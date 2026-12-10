@@ -6,11 +6,16 @@
   "apiVersion": 1,
   "minClientVersion": "5.2.3",
   "author": "缥缈",
+  "authorUrl": "https://cnb.cool/u/cnb.dIJY3idYwEA",
   "license": "MIT",
   "official": false,
   "featured": false,
   "category": "game",
-  "platforms": ["windows", "macos", "linux"],
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
   "offlineOnly": true,
   "permissions": [
     "pet.snapshot",
