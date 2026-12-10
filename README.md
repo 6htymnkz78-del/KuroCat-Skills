@@ -20,6 +20,7 @@
 | 📊 今日打字战绩 (`daily-typing-report`) | `KCS-DAILY-STATS` | 24 小时键鼠效率曲线 + 你的专属猫咪累瘫战绩图，支持个人历史榜、自定义下班时间提醒与手动下班打卡 | Windows / macOS / Linux | [skills/daily-typing-report](skills/daily-typing-report) |
 | ☕ 猫猫咖啡厅 (`cat-cafe`) | `KCS-CAT-CAFE` | 无缝切入 3D 透明木质吧台挂机手冲，12 款特调、5 款可放大亲手画招牌拉花、右侧 3 杯点哪杯喝哪杯与离线白噪音 | Windows / macOS / Linux | [skills/cat-cafe](skills/cat-cafe) |
 | 💰 今日工资 (`salary-report`) | `KCS-SALARY` | 按秒实时跳动的桌面工资条，支持实时抓拍当前猫咪、日薪/月薪与午休加班倍率、心愿单进度与 3 套主题配色（社区投稿 by [@mizyukuatu](https://github.com/mizyukuatu)） | Windows / macOS / Linux | [skills/salary-report](skills/salary-report) |
+| 🦆 猫咪抓鸭子 (`cat-catch-duck`) | `KCS-CATCH-DUCK` | 30 秒一轮的池塘抓鸭子小游戏，鸭子左右游入、金色鸭子 3 分、连击加成与 S/A/B/C 评级，结算用你此刻正在养的猫导出 1080×1440 分享图，含 3 套浅色配色（社区投稿 by 缥缈） | Windows / macOS / Linux | [skills/cat-catch-duck](skills/cat-catch-duck) |
 
 ## 如何使用
 
@@ -59,3 +60,4 @@
 感谢以下社区开发者为 KuroCat 开放技能生态贡献开源技能与创意！
 
 - **[@mizyukuatu](https://github.com/mizyukuatu)** — 首个社区投稿开源技能 **💰 今日工资 (`KCS-SALARY`)**（[#1](https://github.com/qianyiai/KuroCat-Skills/issues/1) · [mizyukuatu/kurocat-salary](https://github.com/mizyukuatu/kurocat-salary)）
+- **缥缈** — 社区投稿开源技能 **🦆 猫咪抓鸭子 (`KCS-CATCH-DUCK`)**（[skills/cat-catch-duck](skills/cat-catch-duck)）

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "cat-catch-duck",
+  "code": "KCS-CATCH-DUCK",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minClientVersion": "5.2.3",
+  "author": "缥缈",
+  "license": "MIT",
+  "official": false,
+  "featured": false,
+  "category": "game",
+  "platforms": ["windows", "macos", "linux"],
+  "offlineOnly": true,
+  "permissions": [
+    "pet.snapshot",
+    "pet.meta",
+    "storage.local",
+    "image.export"
+  ],
+  "sourceUrl": "https://cnb.cool/kurocat/KuroCat-Skills/-/tree/main/skills/cat-catch-duck",
+  "window": {
+    "width": 480,
+    "height": 760,
+    "resizable": true,
+    "minWidth": 400,
+    "minHeight": 640
+  },
+  "name": {
+    "zh-CN": "猫咪抓鸭子",
+    "zh-TW": "貓咪抓鴨子",
+    "en-US": "Cat Catches Ducks",
+    "ja-JP": "ねこアヒル捕り",
+    "ko-KR": "고양이 오리 잡기",
+    "es-ES": "Gato Caza Patos",
+    "pt-BR": "Gato Pega Patos",
+    "ru-RU": "Кот ловит утят",
+    "de-DE": "Katze fängt Enten"
+  },
+  "tagline": {
+    "zh-CN": "30 秒点中池塘里的鸭子，用你此刻正在养的猫生成分享图",
+    "zh-TW": "30 秒點中池塘裡的鴨子，用你此刻正在養的貓產生分享圖",
+    "en-US": "Tap ducks in the pond for 30s, then export a share card with your exact cat",
+    "ja-JP": "30秒で池のアヒルをタップ、いま飼っている猫で共有画像を作成",
+    "ko-KR": "30초 동안 연못의 오리를 클릭하고, 지금 키우는 고양이로 공유 카드를 만드세요",
+    "es-ES": "Toca patos en el estanque 30 s y exporta una tarjeta con tu gato actual",
+    "pt-BR": "Toque nos patos por 30 s e exporte um card com o seu gato atual",
+    "ru-RU": "Ловите утят 30 секунд и сохраните открытку с вашим котом",
+    "de-DE": "Tippe 30 Sekunden lang Enten und exportiere eine Karte mit deiner Katze"
+  },
+  "description": {
+    "zh-CN": "浅色卡片小游戏：30 秒一轮，鸭子从池塘两侧游过，点中即可抓住，金色鸭子 3 分，连击越高分数越高。猫咪蹲在木栈桥上看你手速，开局与结算时会抓拍你当前正在养的猫（含捏脸、饰品、皮肤），结束后按得分给出 S / A / B / C 评级，并可一键复制或保存 1080×1440 分享图。最高分只存在本地隔离存储里。",
+    "zh-TW": "淺色卡片小遊戲：30 秒一輪，鴨子從池塘兩側游過，點中即可抓住，金色鴨子 3 分，連擊越高分數越高。貓咪蹲在木棧橋上看你手速，開局與結算時會抓拍你目前正在養的貓（含捏臉、飾品、皮膚），結束後依得分給出 S / A / B / C 評級，並可一鍵複製或儲存 1080×1440 分享圖。最高分只存在本地隔離儲存裡。",
+    "en-US": "A light-card mini game: 30-second rounds where ducks swim across the pond. Tap to catch them, golden ducks are worth 3 points, and higher combos score more. Your cat waits on the wooden dock while the snapshot of your live pet (custom face, accessories, skins) is captured at start and at the result screen, where you get an S/A/B/C rank and a one-tap copy or save of a 1080×1440 share card. Best score stays in local isolated storage.",
+    "ja-JP": "ライトなカード型ミニゲーム。30秒1ラウンドでアヒルが池を横切り、タップで捕まえます。金色のアヒルは3点、コンボが続くほど高得点。木の桟橋で愛猫が見守り、開始時と結果画面で今の猫（カスタム顔・アクセサリー・スキン）を撮影し、S/A/B/C 評価と1080×1440の共有画像のコピー・保存ができます。最高得点はローカルのみに保存されます。",
+    "ko-KR": "밝은 카드형 미니 게임. 30초 한 판, 연못을 가로지르는 오리를 클릭해 잡습니다. 황금 오리는 3점, 콤보가 이어질수록 점수가 높아집니다. 나무 부두에서 고양이가 지켜보고, 시작과 결과 화면에서 지금 키우는 고양이(커스텀 얼굴·액세서리·스킨)를 촬영해 S/A/B/C 등급과 1080×1440 공유 카드 복사·저장을 지원합니다. 최고 점수는 로컬에만 저장됩니다.",
+    "es-ES": "Minijuego de tarjeta clara: rondas de 30 segundos con patos cruzando el estanque. Toca para atraparlos, los dorados valen 3 puntos y las cadenas suben la puntuación. Tu gato espera en el muelle y se captura una foto de tu mascota real (rostro, accesorios, skins) al empezar y al terminar, con rango S/A/B/C y tarjeta 1080×1440 para copiar o guardar. La mejor marca se queda en el almacenamiento local.",
+    "pt-BR": "Minijogo em card claro: rodadas de 30 segundos com patos cruzando o lago. Toque para pegar, os dourados valem 3 pontos e combos maiores somam mais. Seu gato espera no deque e uma foto do seu pet atual (rosto, acessórios, skins) é capturada no início e no resultado, com nota S/A/B/C e card 1080×1440 para copiar ou salvar. O recorde fica só no armazenamento local.",
+    "ru-RU": "Мини-игра в светлой карточке: раунд 30 секунд, утята плывут по пруду. Нажимайте, чтобы поймать: золотой утёнок даёт 3 очка, серии увеличивают счёт. Кот ждёт на помосте, а в начале и в конце снимается ваш настоящий питомец (мордочка, аксессуары, скины), выдаётся ранг S/A/B/C и открытка 1080×1440 для копирования или сохранения. Рекорд хранится только локально.",
+    "de-DE": "Mini-Spiel in einer hellen Karte: 30-Sekunden-Runden, Enten schwimmen über den Teich. Antippen zum Fangen, goldene Enten geben 3 Punkte, höhere Combos mehr. Deine Katze wartet auf dem Steg, beim Start und im Ergebnis wird dein echtes Tier (Gesicht, Accessoires, Skins) fotografiert – mit S/A/B/C-Rang und 1080×1440-Karte zum Kopieren oder Speichern. Der Highscore bleibt nur im lokalen Speicher."
+  },
+  "privacyNote": {
+    "zh-CN": "100% 纯本地离线运行：零网络请求，不读取键盘、剪贴板或窗口标题，最高分仅写入本技能 64 KB 隔离存储，猫咪截图只用于本面板与分享图。",
+    "zh-TW": "100% 純本地離線運行：零網路請求，不讀取鍵盤、剪貼簿或視窗標題，最高分僅寫入本技能 64 KB 隔離儲存，貓咪截圖只用於本面板與分享圖。",
+    "en-US": "100% local & offline: zero network requests, no keyboard, clipboard or window-title access. Best score goes only to this skill's 64 KB isolated storage, and the cat snapshot is used only in the panel and the share card.",
+    "ja-JP": "完全ローカル・オフライン動作：通信ゼロ、キーボード・クリップボード・ウィンドウタイトルは読み取りません。最高得点は本スキルの64KB隔離ストレージのみ、猫の画像はパネルと共有画像にのみ使用します。",
+    "ko-KR": "100% 로컬 오프라인 실행: 네트워크 요청 없음, 키보드·클립보드·창 제목에 접근하지 않습니다. 최고 점수는 이 스킬의 64KB 격리 저장소에만, 고양이 사진은 패널과 공유 카드에만 사용됩니다.",
+    "es-ES": "100% local y sin conexión: cero peticiones de red y sin acceso al teclado, portapapeles o títulos de ventana. La mejor marca solo va al almacenamiento aislado de 64 KB y la foto del gato se usa únicamente en el panel y la tarjeta.",
+    "pt-BR": "100% local e offline: zero requisições de rede e nenhum acesso a teclado, área de transferência ou títulos de janela. O recorde fica apenas no armazenamento isolado de 64 KB e a foto do gato é usada só no painel e no card.",
+    "ru-RU": "100% локально и офлайн: без сетевых запросов и без доступа к клавиатуре, буферу обмена и заголовкам окон. Рекорд хранится только в изолированном хранилище 64 КБ, а снимок кота используется лишь в панели и открытке.",
+    "de-DE": "100% lokal & offline: keine Netzwerkanfragen, kein Zugriff auf Tastatur, Zwischenablage oder Fenstertitel. Der Highscore liegt nur im isolierten 64-KB-Speicher, das Katzenfoto wird nur im Panel und auf der Karte verwendet."
+  }
+}

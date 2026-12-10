@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KuroCat 猫咪抓鸭子</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-accent="mint">
+  <div class="app">
+    <main class="card" id="card">
+      <header class="card-head">
+        <div class="head-left">
+          <h1 class="title" id="title-text">猫咪抓鸭子</h1>
+          <p class="subtitle" id="cat-line">正在叫醒你的猫…</p>
+        </div>
+        <div class="best-chip">
+          <span class="best-label" id="best-label">最高分</span>
+          <strong class="best-value" id="best-score">0</strong>
+        </div>
+      </header>
+
+      <section class="hud" aria-live="polite">
+        <div class="hud-item">
+          <span class="hud-label" id="hud-score-label">得分</span>
+          <strong class="hud-value" id="score">0</strong>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label" id="hud-combo-label">连击</span>
+          <strong class="hud-value" id="combo">0</strong>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label" id="hud-time-label">剩余</span>
+          <strong class="hud-value" id="time">30s</strong>
+        </div>
+      </section>
+
+      <div class="timebar"><i class="timebar-fill" id="timebar-fill"></i></div>
+
+      <section class="pond" id="pond">
+        <div class="pond-sky" aria-hidden="true">
+          <span class="cloud cloud-a"></span>
+          <span class="cloud cloud-b"></span>
+          <span class="sun"></span>
+        </div>
+        <div class="pond-water" aria-hidden="true">
+          <span class="ripple ripple-a"></span>
+          <span class="ripple ripple-b"></span>
+          <span class="ripple ripple-c"></span>
+        </div>
+        <div class="duck-layer" id="duck-layer"></div>
+        <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+
+        <div class="cat-dock" id="cat-dock">
+          <div class="dock-wood" aria-hidden="true"></div>
+          <div class="cat-shadow" aria-hidden="true"></div>
+          <img class="cat-img hidden" id="cat-img" alt="" draggable="false" />
+          <svg class="cat-fallback" id="cat-fallback" viewBox="0 0 180 160" aria-hidden="true">
+            <ellipse cx="90" cy="151" rx="50" ry="6" fill="rgba(52,64,60,.10)" />
+            <path d="M124 120c24 6 33-8 31-26" stroke="#3d3a44" stroke-width="11" fill="none" stroke-linecap="round" />
+            <ellipse cx="90" cy="112" rx="31" ry="27" fill="#3d3a44" />
+            <circle cx="90" cy="66" r="34" fill="#3d3a44" />
+            <path d="M60 44l-6-24 24 12z" fill="#3d3a44" />
+            <path d="M120 44l6-24-24 12z" fill="#3d3a44" />
+            <path d="M64 42l-3-13 12 6z" fill="#c98d8a" />
+            <path d="M116 42l3-13-12 6z" fill="#c98d8a" />
+            <ellipse cx="76" cy="64" rx="8" ry="9" fill="#8ef0d6" />
+            <ellipse cx="104" cy="64" rx="8" ry="9" fill="#8ef0d6" />
+            <ellipse cx="77" cy="65" rx="3.4" ry="4.6" fill="#23302d" />
+            <ellipse cx="105" cy="65" rx="3.4" ry="4.6" fill="#23302d" />
+            <path d="M86 78h8l-4 5z" fill="#f2a9a0" />
+            <path d="M90 84c0 6-6 8-10 6M90 84c0 6 6 8 10 6" stroke="#5f5a66" stroke-width="2.4" fill="none" stroke-linecap="round" />
+            <ellipse cx="76" cy="127" rx="11" ry="8" fill="#4a4652" />
+            <ellipse cx="104" cy="127" rx="11" ry="8" fill="#4a4652" />
+          </svg>
+        </div>
+
+        <div class="overlay" id="overlay-start">
+          <p class="ov-title" id="start-title">帮小猫抓鸭子</p>
+          <p class="ov-text" id="start-text">30 秒内点中池塘里的鸭子，金色鸭子 3 分，连击越多分越高。</p>
+          <button type="button" class="btn btn-primary" id="btn-start">开始抓鸭子</button>
+        </div>
+
+        <div class="overlay result hidden" id="overlay-result">
+          <div class="rank-badge" id="rank-badge">A</div>
+          <p class="ov-title" id="result-title">抓到 12 只！</p>
+          <p class="ov-text" id="result-text">最高连击 7 · 评级 A</p>
+          <div class="result-stats">
+            <div class="rs-item"><span id="rs-caught-label">抓到</span><strong id="rs-caught">0</strong></div>
+            <div class="rs-item"><span id="rs-combo-label">最高连击</span><strong id="rs-combo">0</strong></div>
+            <div class="rs-item"><span id="rs-rate-label">命中率</span><strong id="rs-rate">0%</strong></div>
+          </div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-again">再来一局</button>
+            <button type="button" class="btn btn-ghost" id="btn-close-result">看看猫</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="card-foot">
+        <div class="foot-row">
+          <div class="accent-dots" role="group" aria-label="配色">
+            <button type="button" class="accent-dot active" data-accent-pick="mint" title="薄荷"></button>
+            <button type="button" class="accent-dot" data-accent-pick="peach" title="蜜桃"></button>
+            <button type="button" class="accent-dot" data-accent-pick="lilac" title="香芋"></button>
+          </div>
+          <div class="foot-actions">
+            <button type="button" class="btn btn-mini" id="btn-copy" title="复制分享图到剪贴板">复制分享图</button>
+            <button type="button" class="btn btn-mini btn-mini-strong" id="btn-save" title="保存 1080×1440 PNG">保存 PNG</button>
+          </div>
+        </div>
+        <p class="privacy" id="privacy-line">🔒 纯本地离线 · 零网络请求 · 不记录任何输入</p>
+      </footer>
+    </main>
+
+    <div class="toast hidden" id="toast" role="status"></div>
+  </div>
+
+  <script src="./skill.js"></script>
+</body>
+</html>
