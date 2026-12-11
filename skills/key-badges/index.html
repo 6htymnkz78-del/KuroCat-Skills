@@ -12,7 +12,7 @@
         <div class="head-text">
           <span class="pill">KCS-KEY-BADGES</span>
           <h1 id="title">敲键成就徽章墙</h1>
-          <p id="sub" class="sub">今天的每一次敲击，都算一枚勋章</p>
+          <p id="sub" class="sub">铁铜银金传说，三十二枚徽章等你挂满整面墙</p>
         </div>
         <div class="cat-box">
           <img id="cat-snap" alt="当前养的猫" hidden />
@@ -30,14 +30,56 @@
           <span id="lbl-clicks">今日点击</span>
         </div>
         <div class="cell">
-          <b id="unlocked-count">0/8</b>
-          <span id="lbl-unlocked">已解锁</span>
+          <b id="streak-value">0</b>
+          <span id="lbl-streak">连续天数</span>
+        </div>
+        <div class="cell">
+          <b id="lifetime-value">0</b>
+          <span id="lbl-lifetime">累计击键</span>
         </div>
       </section>
 
+      <nav class="tabs" id="tabs">
+        <button class="tab on" type="button" data-group="keyboard">
+          <span class="tab-name" data-name="keyboard">键盘</span>
+          <i class="tab-count" data-count="keyboard">0/5</i>
+        </button>
+        <button class="tab" type="button" data-group="mouse">
+          <span class="tab-name" data-name="mouse">鼠标</span>
+          <i class="tab-count" data-count="mouse">0/5</i>
+        </button>
+        <button class="tab" type="button" data-group="streak">
+          <span class="tab-name" data-name="streak">坚持</span>
+          <i class="tab-count" data-count="streak">0/5</i>
+        </button>
+        <button class="tab" type="button" data-group="lifetime">
+          <span class="tab-name" data-name="lifetime">累计</span>
+          <i class="tab-count" data-count="lifetime">0/5</i>
+        </button>
+        <button class="tab" type="button" data-group="hidden">
+          <span class="tab-name" data-name="hidden">隐藏</span>
+          <i class="tab-count" data-count="hidden">0/12</i>
+        </button>
+      </nav>
+
       <section class="wall" id="wall"></section>
 
-      <section class="progress">
+      <section class="calendar" id="calendar" hidden>
+        <div class="calendar-head">
+          <span id="lbl-calendar">最近 90 天打卡</span>
+          <span class="muted" id="calendar-sum">—</span>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+        <div class="calendar-legend">
+          <span id="lbl-empty">没有记录</span>
+          <i class="dot"></i>
+          <span id="lbl-full">有输入</span>
+          <i class="dot best"></i>
+          <span id="lbl-best">最长连续</span>
+        </div>
+      </section>
+
+      <section class="progress" id="progress">
         <div class="progress-head">
           <span id="lbl-next">下一枚</span>
           <span id="next-text" class="muted">—</span>
@@ -53,6 +95,27 @@
         <p class="note">100% 本地离线 · 只读汇总次数 · 不记录你打了什么字</p>
       </footer>
     </main>
+
+    <div class="detail" id="detail" hidden>
+      <div class="detail-card" role="dialog" aria-modal="true">
+        <button class="detail-close" id="detail-close" type="button" aria-label="关闭">×</button>
+        <div class="detail-head">
+          <span class="detail-ico" id="detail-ico">🏅</span>
+          <div class="detail-title">
+            <h2 id="detail-name">徽章</h2>
+            <span class="tier-tag" id="detail-tier">铁</span>
+          </div>
+        </div>
+        <p class="detail-note" id="detail-note">—</p>
+        <div class="detail-bar"><div id="detail-fill" class="bar-fill"></div></div>
+        <div class="detail-rows">
+          <div class="detail-row"><span id="lbl-detail-value">当前</span><b id="detail-value">0</b></div>
+          <div class="detail-row"><span id="lbl-detail-target">目标</span><b id="detail-target">0</b></div>
+          <div class="detail-row"><span id="lbl-detail-date">解锁于</span><b id="detail-date">—</b></div>
+        </div>
+      </div>
+    </div>
+
     <div id="toast" class="toast" hidden></div>
     <script src="./skill.js"></script>
   </body>

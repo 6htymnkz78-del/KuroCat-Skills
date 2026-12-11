@@ -87,6 +87,89 @@
     },
     {
       "schemaVersion": 1,
+      "id": "cat-vitals",
+      "code": "KCS-CAT-VITALS",
+      "version": "1.0.0",
+      "apiVersion": 1,
+      "minClientVersion": "5.2.3",
+      "author": "半夏",
+      "license": "MIT",
+      "official": false,
+      "featured": false,
+      "category": "companion",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "offlineOnly": true,
+      "permissions": [
+        "activity.daily_stats",
+        "pet.snapshot",
+        "pet.meta",
+        "storage.local",
+        "image.export"
+      ],
+      "sourceUrl": "https://cnb.cool/kurocat/KuroCat-Skills/-/tree/main/skills/cat-vitals",
+      "window": {
+        "width": 480,
+        "height": 720,
+        "resizable": true,
+        "minWidth": 400,
+        "minHeight": 620
+      },
+      "name": {
+        "zh-CN": "猫猫数值面板",
+        "zh-TW": "貓貓數值面板",
+        "en-US": "Cat Vitals",
+        "ja-JP": "ねこステータス",
+        "ko-KR": "고양이 스테이터스",
+        "es-ES": "Signos Vitales del Gato",
+        "pt-BR": "Sinais Vitais do Gato",
+        "ru-RU": "Показатели кота",
+        "de-DE": "Katzen-Werte"
+      },
+      "tagline": {
+        "zh-CN": "饱食、心情、精力三条命，打字会饿，歇一会就回血",
+        "zh-TW": "飽食、心情、精力三條命，打字會餓，歇一會就回血",
+        "en-US": "Satiety, mood and energy: typing burns it, resting refills it",
+        "ja-JP": "満腹度・機嫌・元気の3本バー、タイピングで減り、休むと回復",
+        "ko-KR": "포만감·기분·체력 세 가지, 타이핑하면 줄고 쉬면 회복",
+        "es-ES": "Saciedad, ánimo y energía: escribir consume, descansar repone",
+        "pt-BR": "Saciedade, humor e energia: digitar gasta, descansar repõe",
+        "ru-RU": "Сытость, настроение и силы: печать тратит, отдых восполняет",
+        "de-DE": "Sättigung, Laune und Energie: Tippen verbraucht, Pausen füllen auf"
+      },
+      "description": {
+        "zh-CN": "给猫猫装上三条会呼吸的命：饱食、心情、精力。打字会消耗饱食、攒一点心情和精力，停手三分钟后精力每分钟回升，凌晨回得更快；饿着或累着的时候心情掉得更凶。可以喂小鱼干、罐头、布丁，也可以摸摸头，每次都会即时反馈。每小时的采样会画成三色曲线，能看出这一天你把它养得怎么样，并可导出 720×900 的状态卡。全部本地运行，只读取今日键鼠次数，不记录任何按键内容。",
+        "zh-TW": "給貓貓裝上三條會呼吸的命：飽食、心情、精力。打字會消耗飽食、累積一點心情和精力，停手三分鐘後精力每分鐘回升，凌晨回得更快；餓著或累著的時候心情掉得更凶。可以餵小魚乾、罐頭、布丁，也可以摸摸頭，每次都有即時回饋。每小時取樣畫成三色曲線，看得出這一天你把它養得如何，還能匯出 720×900 的狀態卡。全部本機執行，只讀取今日鍵鼠次數，不記錄按鍵內容。",
+        "en-US": "Three living bars for your cat: satiety, mood and energy. Typing burns satiety and slowly builds mood and energy; stop for three minutes and energy recovers every minute, faster after midnight. Being hungry or tired makes mood drop harder. Feed dried fish, canned food or pudding, or pet the cat, and every action answers instantly. Hourly samples draw a three-colour curve so you can see how well you raised it today, and the whole thing exports as a 720×900 status card. Fully local, reading only today's key and click counts, never what you typed.",
+        "ja-JP": "ねこに3本の命を：満腹度・機嫌・元気。タイピングで満腹度が減り、機嫌と元気が少しずつ育ちます。3分休むと元気が毎分回復し、深夜はさらに速く戻ります。お腹が空いていたり疲れていると機嫌の落ち方が激しくなります。煮干し・缶詰・プリンをあげたり、頭をなでるとすぐ反応します。1時間ごとの記録が3色のカーブになり、今日どれだけ育てたかが分かり、720×900のステータスカードとして書き出せます。すべてローカル動作、今日のキー・クリック回数だけを読み、入力内容は読みません。",
+        "ko-KR": "고양이에게 세 개의 생명 게이지를: 포만감·기분·체력. 타이핑하면 포만감이 줄고 기분과 체력이 조금씩 쌓입니다. 3분 쉬면 체력이 매분 회복되고 새벽에는 더 빨리 찹니다. 배고프거나 지치면 기분이 더 빠르게 떨어집니다. 멸치·캔·푸딩을 주거나 머리를 쓰다듬으면 바로 반응합니다. 매시간 기록이 세 색 커브로 그려져 오늘 얼마나 잘 키웠는지 보이고, 720×900 상태 카드로 내보낼 수 있습니다. 전부 로컬 실행, 오늘의 키·클릭 횟수만 읽고 입력 내용은 읽지 않습니다.",
+        "es-ES": "Tres barras vivas para tu gato: saciedad, ánimo y energía. Escribir gasta saciedad y acumula algo de ánimo y energía; tras tres minutos sin teclear la energía se recupera cada minuto, más rápido de madrugada. Tener hambre o estar cansado hace caer el ánimo más rápido. Da pescaditos, lata o pudin, o acarícialo: cada acción responde al instante. Las muestras por hora dibujan una curva de tres colores y todo se exporta como tarjeta 720×900. Todo local: solo lee los recuentos de teclas y clics de hoy, nunca lo que escribes.",
+        "pt-BR": "Três barras vivas para o seu gato: saciedade, humor e energia. Digitar gasta saciedade e acumula humor e energia; após três minutos parado a energia volta a cada minuto, mais rápido de madrugada. Fome ou cansaço fazem o humor cair mais rápido. Dê peixinho, lata ou pudim, ou faça carinho: cada ação responde na hora. Amostras por hora formam uma curva de três cores e tudo sai como cartão 720×900. Tudo local: lê apenas as contagens de teclas e cliques de hoje, nunca o que você digita.",
+        "ru-RU": "Три живые шкалы для вашего кота: сытость, настроение и силы. Печать тратит сытость и понемногу добавляет настроение и силы; после трёх минут без ввода силы восстанавливаются каждую минуту, а ночью быстрее. Голод и усталость заставляют настроение падать сильнее. Дайте сушёную рыбку, консервы или пудинг, или погладьте кота — отклик мгновенный. Часовые замеры рисуют кривую из трёх цветов, а всё вместе сохраняется как карточка 720×900. Всё локально: читаются только сегодняшние счётчики клавиш и кликов, а не то, что вы печатаете.",
+        "de-DE": "Drei lebendige Balken für deine Katze: Sättigung, Laune und Energie. Tippen verbraucht Sättigung und baut langsam Laune und Energie auf; nach drei Minuten Pause steigt die Energie pro Minute, nachts noch schneller. Hunger oder Müdigkeit lassen die Laune stärker fallen. Gib Trockenfisch, Dose oder Pudding oder streichle den Kopf – jede Aktion antwortet sofort. Stündliche Messungen ergeben eine dreifarbige Kurve, alles exportierbar als 720×900-Statuskarte. Alles lokal: nur die heutigen Tasten- und Klickzahlen werden gelesen, nie der Inhalt."
+      },
+      "privacyNote": {
+        "zh-CN": "100% 本地离线：不联网、不读取按键内容，只使用今日键鼠总次数驱动数值。",
+        "zh-TW": "100% 本機離線：不連網、不讀取按鍵內容，只用今日鍵鼠總次數驅動數值。",
+        "en-US": "100% local and offline: no network, no keystroke contents, only today's key and click totals.",
+        "ja-JP": "完全ローカル・オフライン：通信なし、入力内容の読み取りなし、今日の合計回数だけを使用します。",
+        "ko-KR": "100% 로컬 오프라인: 네트워크 없음, 입력 내용 없음, 오늘의 총 횟수만 사용합니다.",
+        "es-ES": "100% local y sin conexión: sin red, sin leer pulsaciones, solo los totales de hoy.",
+        "pt-BR": "100% local e offline: sem rede, sem ler o que você digita, apenas os totais de hoje.",
+        "ru-RU": "100% локально и офлайн: без сети, без чтения ввода, только сегодняшние счётчики.",
+        "de-DE": "100% lokal & offline: kein Netzwerk, keine Tastatureingaben, nur die heutigen Gesamtzahlen."
+      },
+      "sourcePath": "skills/cat-vitals",
+      "packFile": "packs/cat-vitals@1.0.0.kcskill.json",
+      "packSha256": "ef113b4e81f2bd92bef1d565c50f8e0a539040cc7a246aa86d48cae5668a6f56",
+      "packBytes": 41432,
+      "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M6.5 5.2 6.2 2.4l2.6 1.5\" />\n  <path d=\"M17.5 5.2l.3-2.8-2.6 1.5\" />\n  <path d=\"M5 6.6h14v12.2a2.2 2.2 0 0 1-2.2 2.2H7.2A2.2 2.2 0 0 1 5 18.8V6.6z\" fill=\"rgba(245,184,108,0.14)\" />\n  <path d=\"M8.2 10.4h7.6\" stroke=\"rgba(224,104,138,0.95)\" />\n  <path d=\"M8.2 13.8h5.4\" stroke=\"rgba(90,168,220,0.95)\" />\n  <path d=\"M8.2 17.2h6.6\" stroke=\"rgba(74,169,138,0.95)\" />\n  <circle cx=\"16.2\" cy=\"13.8\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\" />\n  <circle cx=\"16.6\" cy=\"17.2\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\" />\n</svg>"
+    },
+    {
+      "schemaVersion": 1,
       "id": "daily-typing-report",
       "code": "KCS-DAILY-STATS",
       "version": "1.0.6",
@@ -228,7 +311,7 @@
       "schemaVersion": 1,
       "id": "key-badges",
       "code": "KCS-KEY-BADGES",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "apiVersion": 1,
       "minClientVersion": "5.2.3",
       "author": "半夏",
@@ -247,15 +330,16 @@
         "pet.snapshot",
         "pet.meta",
         "storage.local",
-        "image.export"
+        "image.export",
+        "pet.reminder"
       ],
-      "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/key-badges",
+      "sourceUrl": "https://cnb.cool/kurocat/KuroCat/-/tree/skills-mirror/skills/key-badges",
       "window": {
-        "width": 520,
-        "height": 740,
+        "width": 560,
+        "height": 780,
         "resizable": true,
-        "minWidth": 430,
-        "minHeight": 620
+        "minWidth": 460,
+        "minHeight": 660
       },
       "name": {
         "zh-CN": "敲键成就徽章墙",
@@ -269,43 +353,125 @@
         "de-DE": "Tipp-Abzeichenwand"
       },
       "tagline": {
-        "zh-CN": "把今天的键鼠次数换成徽章，一枚一枚挂到墙上",
-        "zh-TW": "把今天的鍵鼠次數換成徽章，一枚一枚掛到牆上",
-        "en-US": "Turn today's keystrokes and clicks into badges on a wall",
-        "ja-JP": "今日のキー入力とクリックをバッジに変えて壁に飾ろう",
-        "ko-KR": "오늘의 키 입력과 클릭을 배지로 바꿔 벽에 걸어요",
-        "es-ES": "Convierte tus pulsaciones y clics de hoy en insignias",
-        "pt-BR": "Transforme suas teclas e cliques de hoje em distintivos",
-        "ru-RU": "Превратите сегодняшние нажатия и клики в значки",
-        "de-DE": "Mach aus heutigen Anschlägen und Klicks Abzeichen"
+        "zh-CN": "铁铜银金传说，三十二枚徽章等你挂满整面墙",
+        "zh-TW": "鐵銅銀金傳說，三十二枚徽章等你掛滿整面牆",
+        "en-US": "Iron to Legend, thirty-two badges to fill a whole wall",
+        "ja-JP": "鉄・銅・銀・金・伝説、32枚のバッジを壁いっぱいに",
+        "ko-KR": "철·구리·은·금·전설, 32개 배지를 벽에 가득",
+        "es-ES": "Hierro a Leyenda, treinta y dos insignias para el muro",
+        "pt-BR": "Ferro a Lenda, trinta e dois distintivos para o mural",
+        "ru-RU": "От железа до легенды — тридцать два значка на всю стену",
+        "de-DE": "Von Eisen bis Legende, zweiunddreißig Abzeichen für die Wand"
       },
       "description": {
-        "zh-CN": "读取宿主本地统计的今日键鼠总次数与最近 90 天历史，自动换算成 8 枚成就徽章：百键起步、千键手速、五千耐力、万键之王、鼠标狂人、七日连击、十万累计、周末打工。已解锁的徽章彩色点亮，未解锁的保持灰色并显示进度。徽章墙可以导出成 PNG 分享，也能看到你此刻养的猫站在墙前。只使用汇总数字，不读取任何按键内容，100% 本地离线。",
-        "zh-TW": "讀取宿主本機統計的今日鍵鼠總次數與最近 90 天歷史，自動換算成 8 枚成就徽章：百鍵起步、千鍵手速、五千耐力、萬鍵之王、滑鼠狂人、七日連擊、十萬累計、週末打工。已解鎖的徽章彩色點亮，未解鎖的保持灰色並顯示進度。徽章牆可以匯出成 PNG 分享，也能看到你此刻養的貓站在牆前。只使用彙總數字，不讀取任何按鍵內容，100% 本機離線。",
-        "en-US": "Reads the host's local daily keystroke and click totals plus the last 90 days of history, then converts them into 8 badges: first hundred, thousand-keys, five-thousand grind, ten-thousand king, click maniac, seven-day streak, hundred-thousand total, weekend worker. Unlocked badges light up in colour while locked ones stay grey with a progress hint. The wall exports as a PNG, with your own cat standing in front of it. Only aggregated numbers are used, never key contents, fully local and offline.",
-        "ja-JP": "ホストがローカル集計した今日のキー入力・クリック合計と直近90日の履歴から、8つの実績バッジに変換します：百回達成、千回、五千回、一万回の王、クリック中毒、七日連続、累計十万、週末出勤。解除済みはカラー、未解除はグレーで進捗表示。壁はPNG書き出しでき、いま飼っている猫が壁の前に立ちます。使うのは合計値のみで、入力内容は一切読みません。",
-        "ko-KR": "호스트가 로컬에서 집계한 오늘의 키 입력·클릭 합계와 최근 90일 기록을 8개 업적 배지로 바꿉니다: 백 번, 천 번, 오천 번, 만 번의 왕, 클릭 중독, 7일 연속, 누적 10만, 주말 근무. 해금된 배지는 색으로 빛나고 잠긴 배지는 회색으로 진행률을 보여 줍니다. 벽은 PNG로 내보낼 수 있고 지금 키우는 고양이가 벽 앞에 섭니다. 합계 값만 사용하며 입력 내용은 읽지 않습니다.",
-        "es-ES": "Lee los totales diarios de pulsaciones y clics que cuenta el host y el historial de 90 días, y los convierte en 8 insignias: primer centenar, mil teclas, cinco mil, rey de diez mil, maníaco del clic, racha de 7 días, cien mil acumuladas, fin de semana. Las desbloqueadas se encienden en color y las pendientes quedan en gris con su progreso. El muro se exporta en PNG con tu gato delante. Solo se usan cifras agregadas, nunca el contenido.",
-        "pt-BR": "Lê os totais diários de teclas e cliques contados pelo host e o histórico de 90 dias, convertendo tudo em 8 distintivos: primeira centena, mil teclas, cinco mil, rei dos dez mil, viciado em cliques, sequência de 7 dias, cem mil acumuladas e fim de semana. Os conquistados acendem em cor, os pendentes ficam cinza com progresso. O mural é exportado em PNG com o seu gato na frente. Apenas números agregados, nunca o conteúdo.",
-        "ru-RU": "Берёт локальные суточные суммы нажатий и кликов и историю за 90 дней, превращая их в 8 значков: первая сотня, тысяча, пять тысяч, король десяти тысяч, кликоман, серия семь дней, сто тысяч всего, работа в выходные. Полученные значки цветные, остальные серые с прогрессом. Стену можно сохранить в PNG, а перед ней стоит ваш кот. Используются только суммы, без содержимого ввода.",
-        "de-DE": "Liest die lokal gezählten Tageswerte für Anschläge und Klicks sowie 90 Tage Verlauf und macht daraus 8 Abzeichen: erste hundert, tausend Tasten, fünftausend, König der zehntausend, Klick-Fanatiker, sieben Tage Serie, hunderttausend gesamt, Wochenendarbeit. Freigeschaltete leuchten farbig, gesperrte bleiben grau mit Fortschritt. Die Wand lässt sich als PNG exportieren, deine Katze steht davor. Nur Summen, niemals Inhalte."
+        "zh-CN": "把宿主本地统计的键鼠次数换成一面分级徽章墙：键盘、鼠标、坚持、累计四个系列，每系列铁、铜、银、金、传说五档共 20 枚，另有 12 枚隐藏成就，条件不公开、解锁后才揭晓。解锁瞬间猫会在屏幕角落弹一句提醒（银以上才打扰你），同一分钟连开多枚合并成一条。内置 90 天打卡日历与徽章图鉴，点开单枚能看到解锁日期与达成轨迹；长期数据按月聚合存进隔离存储，跨过 90 天也不会丢失。徽章用金属渐变描边区分等级，传说档带彩虹光环。整面墙可导出 1080×1440 分享图。只读汇总数字，绝不记录按键内容，100% 本地离线。",
+        "zh-TW": "把宿主本機統計的鍵鼠次數換成一面分級徽章牆：鍵盤、滑鼠、堅持、累計四個系列，每系列鐵、銅、銀、金、傳說五檔共 20 枚，另有 12 枚隱藏成就，條件不公開、解鎖後才揭曉。解鎖瞬間貓會在螢幕角落彈一句提醒（銀以上才打擾你），同一分鐘連開多枚合併成一條。內建 90 天打卡日曆與徽章圖鑑，點開單枚能看到解鎖日期與達成軌跡；長期數據按月聚合存進隔離儲存，跨過 90 天也不會遺失。徽章用金屬漸變描邊區分等級，傳說檔帶彩虹光環。整面牆可匯出 1080×1440 分享圖。只讀彙總數字，絕不記錄按鍵內容，100% 本機離線。",
+        "en-US": "Turns the host's local keystroke and click counts into a tiered badge wall: keyboard, mouse, streak and lifetime series, each with five tiers — iron, bronze, silver, gold, legend — for 20 badges, plus 12 hidden achievements whose conditions stay secret until you unlock them. When you unlock one, your cat pops a short line in the corner of the screen (only silver and above are worth interrupting you for), and several unlocks in the same minute merge into one message. A 90-day check-in calendar and a badge codex are built in: tap a badge to see when you earned it and how you got there. Long-term figures roll into monthly aggregates in isolated storage so nothing is lost past the 90-day window. Tiers are drawn with metallic gradient borders and the legend tier carries a rainbow halo. The whole wall exports as a 1080×1440 share card. Aggregate numbers only, never key contents, fully local and offline.",
+        "ja-JP": "ホストがローカル集計したキー入力・クリック回数を、階層化されたバッジの壁に変えます。キーボード・マウス・継続・累計の4シリーズ、各シリーズに鉄・銅・銀・金・伝説の5段階で計20枚、さらに条件非公開の隠し実績12枚。解除の瞬間、猫が画面の隅で一言知らせます（銀以上のみ邪魔します）。同じ1分間に複数解除された場合は1件にまとめます。90日分のチェックインカレンダーと図鑑を内蔵し、バッジを押すと解除日と到達の軌跡が見えます。長期データは月単位の集計として分離ストレージに保存され、90日を超えても失われません。等級は金属グラデーションの縁取りで表現し、伝説は虹色の光をまといます。壁全体は1080×1440の共有画像に書き出せます。使うのは合計値のみ、入力内容は一切読みません。完全ローカル・オフライン。",
+        "ko-KR": "호스트가 로컬에서 집계한 키 입력·클릭 횟수를 등급별 배지 벽으로 바꿉니다. 키보드·마우스·연속·누적 네 시리즈, 각 시리즈에 철·구리·은·금·전설 다섯 단계로 총 20개, 여기에 조건이 공개되지 않는 숨은 업적 12개가 더해집니다. 해금 순간 고양이가 화면 한쪽에 짧게 알려 주며(은 등급 이상만 알림), 같은 1분 안에 여러 개가 열리면 하나로 합칩니다. 90일 출석 달력과 도감이 들어 있어 배지를 눌러 해금 날짜와 도달 과정을 볼 수 있습니다. 장기 데이터는 월 단위 집계로 격리 저장소에 보관되어 90일이 지나도 사라지지 않습니다. 등급은 금속 그라데이션 테두리로 구분하고 전설 등급에는 무지개 광채가 붙습니다. 벽 전체는 1080×1440 공유 이미지로 내보낼 수 있습니다. 합계 값만 사용하며 입력 내용은 저장하지 않습니다. 완전 로컬·오프라인.",
+        "es-ES": "Convierte los conteos locales de pulsaciones y clics en un muro de insignias por niveles: series de teclado, ratón, constancia y acumulado, cada una con cinco niveles — hierro, bronce, plata, oro, leyenda — para 20 insignias, más 12 logros ocultos cuyas condiciones permanecen secretas hasta desbloquearlos. Al desbloquear uno, tu gato dice una frase breve en una esquina de la pantalla (solo plata y superiores interrumpen), y varios desbloqueos en el mismo minuto se unen en un aviso. Incluye un calendario de 90 días y un códice: toca una insignia para ver cuándo la conseguiste y cómo llegaste. Los datos a largo plazo se guardan como agregados mensuales en el almacenamiento aislado, así nada se pierde pasados 90 días. Los niveles usan bordes con degradado metálico y la leyenda lleva un halo arcoíris. El muro completo se exporta como imagen 1080×1440. Solo cifras agregadas, nunca el contenido, 100% local y sin conexión.",
+        "pt-BR": "Transforma as contagens locais de teclas e cliques em um mural de distintivos por níveis: séries de teclado, mouse, constância e acumulado, cada uma com cinco níveis — ferro, bronze, prata, ouro, lenda — somando 20 distintivos, mais 12 conquistas ocultas cujas condições ficam em segredo até serem desbloqueadas. Ao desbloquear, seu gato diz uma frase curta no canto da tela (apenas prata e acima interrompem), e vários desbloqueios no mesmo minuto viram um único aviso. Há um calendário de 90 dias e um codex: toque em um distintivo para ver quando o conquistou e como chegou lá. Os dados de longo prazo são guardados como agregados mensais no armazenamento isolado, então nada se perde depois de 90 dias. Os níveis usam bordas com gradiente metálico e a lenda tem um halo arco-íris. O mural inteiro é exportado como imagem 1080×1440. Apenas números agregados, nunca o conteúdo, 100% local e offline.",
+        "ru-RU": "Превращает локальные счётчики нажатий и кликов в стену значков с уровнями: серии «клавиатура», «мышь», «серия дней» и «всего», по пять уровней в каждой — железо, бронза, серебро, золото, легенда — итого 20 значков, плюс 12 скрытых достижений, условия которых не раскрываются до получения. В момент получения кот говорит короткую фразу в углу экрана (беспокоят только серебро и выше), а несколько получений в одну минуту объединяются в одно сообщение. Внутри — календарь 90 дней и кодекс: нажмите на значок, чтобы увидеть дату получения и путь к нему. Долгосрочные данные сохраняются месячными агрегатами в изолированном хранилище, поэтому ничего не теряется после 90 дней. Уровни различаются металлическим градиентом рамки, у легенды — радужный ореол. Вся стена экспортируется как картинка 1080×1440. Только суммы, без содержимого ввода, полностью локально и офлайн.",
+        "de-DE": "Macht aus lokal gezählten Anschlägen und Klicks eine Wand aus gestuften Abzeichen: Serien für Tastatur, Maus, Serie und Gesamt, je fünf Stufen — Eisen, Bronze, Silber, Gold, Legende — also 20 Abzeichen, dazu 12 versteckte Erfolge, deren Bedingungen bis zum Freischalten geheim bleiben. Beim Freischalten sagt deine Katze einen kurzen Satz in der Bildschirmecke (erst ab Silber wird gestört), und mehrere Freischaltungen in derselben Minute werden zu einer Meldung zusammengefasst. Ein 90-Tage-Kalender und ein Abzeichen-Kodex sind eingebaut: Tippe auf ein Abzeichen und sieh, wann du es holtest und wie du dahin kamst. Langfristige Werte werden als Monatsaggregate im isolierten Speicher abgelegt, damit nach 90 Tagen nichts verloren geht. Die Stufen erkennt man an metallischen Verlaufsrahmen, die Legende trägt einen Regenbogen-Schein. Die ganze Wand lässt sich als 1080×1440-Bild exportieren. Nur Summenwerte, niemals Inhalte, vollständig lokal und offline."
       },
       "privacyNote": {
-        "zh-CN": "100% 本地离线：只读取宿主统计的键鼠总次数，绝不记录按键内容，零网络请求。",
-        "zh-TW": "100% 本機離線：只讀取宿主統計的鍵鼠總次數，絕不記錄按鍵內容，零網路請求。",
-        "en-US": "100% local and offline: only aggregated counts from the host, never key contents, zero network.",
-        "ja-JP": "完全ローカル・オフライン：ホストの合計値のみ読み、入力内容は記録しません。通信ゼロ。",
-        "ko-KR": "100% 로컬 오프라인: 호스트의 합계 값만 읽고 입력 내용은 저장하지 않습니다. 네트워크 없음.",
-        "es-ES": "100% local y sin conexión: solo totales agregados, nunca el contenido, cero red.",
-        "pt-BR": "100% local e offline: apenas totais agregados, nunca o conteúdo, sem rede.",
-        "ru-RU": "100% локально и офлайн: только суммы, без содержимого, без сети.",
-        "de-DE": "100% lokal & offline: nur Summenwerte, niemals Inhalte, kein Netzwerk."
+        "zh-CN": "100% 本地离线：只读取宿主统计的键鼠总次数与小时分布，绝不记录按键内容，零网络请求。",
+        "zh-TW": "100% 本機離線：只讀取宿主統計的鍵鼠總次數與小時分布，絕不記錄按鍵內容，零網路請求。",
+        "en-US": "100% local and offline: only aggregated counts and hourly distribution from the host, never key contents, zero network.",
+        "ja-JP": "完全ローカル・オフライン：ホストの合計値と時間帯分布のみを読み、入力内容は記録しません。通信ゼロ。",
+        "ko-KR": "100% 로컬 오프라인: 호스트의 합계 값과 시간대 분포만 읽고 입력 내용은 저장하지 않습니다. 네트워크 없음.",
+        "es-ES": "100% local y sin conexión: solo totales agregados y distribución horaria, nunca el contenido, cero red.",
+        "pt-BR": "100% local e offline: apenas totais agregados e distribuição por hora, nunca o conteúdo, sem rede.",
+        "ru-RU": "100% локально и офлайн: только суммы и почасовое распределение, без содержимого ввода, без сети.",
+        "de-DE": "100% lokal & offline: nur Summenwerte und Stundenverteilung, niemals Inhalte, kein Netzwerk."
       },
       "sourcePath": "skills/key-badges",
-      "packFile": "packs/key-badges@1.0.0.kcskill.json",
-      "packSha256": "788016b76fa2d29870830940525fceb85e98ace9b50fbfa5b28b3a515dd4d2c4",
-      "packBytes": 33107,
-      "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"9.6\" r=\"5.6\" fill=\"rgba(240,198,116,0.24)\" />\n  <path d=\"M12 6.2l1.1 2.2 2.4.35-1.75 1.7.42 2.4-2.17-1.14-2.17 1.14.42-2.4-1.75-1.7 2.4-.35z\" />\n  <path d=\"M8.4 14.6L7 21l5-2.4 5 2.4-1.4-6.4\" />\n</svg>"
+      "packFile": "packs/key-badges@2.0.0.kcskill.json",
+      "packSha256": "7cfec839916ed23b994adb1cd979eff8838c6bec5b771fd4745b21982ad44118",
+      "packBytes": 76420,
+      "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" width=\"512\" height=\"512\" role=\"img\" aria-label=\"Typing badge wall\">\n  <defs>\n    <linearGradient id=\"metal\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#f7e3a8\"/>\n      <stop offset=\"0.28\" stop-color=\"#d8a53c\"/>\n      <stop offset=\"0.5\" stop-color=\"#8f5f1c\"/>\n      <stop offset=\"0.72\" stop-color=\"#e8bf5c\"/>\n      <stop offset=\"1\" stop-color=\"#b3801f\"/>\n    </linearGradient>\n    <linearGradient id=\"inner\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#fffaf0\"/>\n      <stop offset=\"1\" stop-color=\"#f4e6c8\"/>\n    </linearGradient>\n    <linearGradient id=\"tier\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n      <stop offset=\"0\" stop-color=\"#8f98a4\"/>\n      <stop offset=\"0.25\" stop-color=\"#c98b52\"/>\n      <stop offset=\"0.5\" stop-color=\"#e8eef5\"/>\n      <stop offset=\"0.75\" stop-color=\"#f2cc63\"/>\n      <stop offset=\"1\" stop-color=\"#c78bff\"/>\n    </linearGradient>\n  </defs>\n  <circle cx=\"256\" cy=\"256\" r=\"196\" fill=\"url(#metal)\"/>\n  <circle cx=\"256\" cy=\"256\" r=\"170\" fill=\"url(#inner)\"/>\n  <circle cx=\"256\" cy=\"256\" r=\"170\" fill=\"none\" stroke=\"#c8952f\" stroke-opacity=\"0.35\" stroke-width=\"2\"/>\n  <g fill=\"#8a6524\">\n    <circle cx=\"212\" cy=\"196\" r=\"21\"/>\n    <circle cx=\"256\" cy=\"182\" r=\"22\"/>\n    <circle cx=\"300\" cy=\"196\" r=\"21\"/>\n    <circle cx=\"188\" cy=\"228\" r=\"17\"/>\n    <circle cx=\"324\" cy=\"228\" r=\"17\"/>\n    <path d=\"M256 228c-46 0-84 34-84 78 0 30 24 50 52 50 16 0 24-8 32-8s16 8 32 8c28 0 52-20 52-50 0-44-38-78-84-78z\"/>\n  </g>\n  <rect x=\"128\" y=\"368\" width=\"256\" height=\"14\" rx=\"7\" fill=\"url(#tier)\"/>\n  <g fill=\"url(#metal)\">\n    <rect x=\"136\" y=\"392\" width=\"40\" height=\"10\" rx=\"5\"/>\n    <rect x=\"192\" y=\"392\" width=\"40\" height=\"10\" rx=\"5\"/>\n    <rect x=\"248\" y=\"392\" width=\"40\" height=\"10\" rx=\"5\"/>\n    <rect x=\"304\" y=\"392\" width=\"40\" height=\"10\" rx=\"5\"/>\n    <rect x=\"360\" y=\"392\" width=\"40\" height=\"10\" rx=\"5\"/>\n  </g>\n</svg>"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "lucky-paw",
+      "code": "KCS-LUCKY-PAW",
+      "version": "1.0.0",
+      "apiVersion": 1,
+      "minClientVersion": "5.2.3",
+      "author": "半夏",
+      "license": "MIT",
+      "official": false,
+      "featured": false,
+      "category": "companion",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "offlineOnly": true,
+      "permissions": [
+        "pet.snapshot",
+        "pet.meta",
+        "storage.local",
+        "image.export"
+      ],
+      "sourceUrl": "https://cnb.cool/kurocat/KuroCat-Skills/-/tree/main/skills/lucky-paw",
+      "window": {
+        "width": 470,
+        "height": 720,
+        "resizable": true,
+        "minWidth": 400,
+        "minHeight": 600
+      },
+      "name": {
+        "zh-CN": "猫猫签筒",
+        "zh-TW": "貓貓籤筒",
+        "en-US": "Lucky Paw Draw",
+        "ja-JP": "ねこみくじ",
+        "ko-KR": "고양이 뽑기",
+        "es-ES": "Sorteo de la Pata",
+        "pt-BR": "Sorteio da Pata",
+        "ru-RU": "Кошачья лотерея",
+        "de-DE": "Katzen-Orakel"
+      },
+      "tagline": {
+        "zh-CN": "摇一摇猫爪，抽今天这一签，把每天的运气收进小相册",
+        "zh-TW": "搖一搖貓爪，抽今天這一籤，把每天的運氣收進小相簿",
+        "en-US": "Shake the paw, draw one slip a day, and keep every day's luck in a little album",
+        "ja-JP": "猫の手を振って今日のおみくじを引く、日々の運気を小さなアルバムに",
+        "ko-KR": "고양이 발을 흔들어 오늘의 뽑기를 뽑고, 매일의 행운을 작은 앨범에",
+        "es-ES": "Agita la pata, saca una papeleta al día y guarda la suerte en un pequeño álbum",
+        "pt-BR": "Balance a pata, tire uma papeleta por dia e guarde a sorte num álbum pequeno",
+        "ru-RU": "Встряхните лапу, вытяните билет на день и храните удачу в маленьком альбоме",
+        "de-DE": "Pfote schütteln, täglich ein Los ziehen und das Glück in einem kleinen Album sammeln"
+      },
+      "description": {
+        "zh-CN": "一个纯玩的抽签小盒子。点一下猫爪，签筒会抖动几下，落出一张今天的签：签文带吉凶等级和一句劝告，你的猫就坐在签卡旁边。同一天打开看到的是同一签，想换可以再摇并覆盖当天记录。每天求一次就收进「运气相册」，最近十二格一眼看到这半个月的吉凶分布，点格子能翻看当天签文；还会给你记累计求签天数与连续天数。能把这天的签卡导出成 PNG 分享，签面、日期与猫一起印在卡上。全部本地离线，签库写在代码里，不联网、不读按键、不上传任何东西。",
+        "zh-TW": "一個純玩的抽籤小盒子。點一下貓爪，籤筒會抖動幾下，落出一張今天的籤：籤文帶吉凶等級和一句勸告，你的貓就坐在籤卡旁邊。同一天打開看到的是同一籤，想換可以再搖並覆蓋當天紀錄。每天求一次就收進「運氣相簿」，最近十二格一眼看到這半個月的吉凶分布，點格子能翻看當天籤文；還會幫你記累計求籤天數與連續天數。能把這天的籤卡匯出成 PNG 分享，籤面、日期與貓一起印在卡上。全部本機離線，籤庫寫在程式裡，不連網、不讀按鍵、不上傳任何東西。",
+        "en-US": "A tiny draw-your-luck box. Tap the paw and the fortune tube rattles a few times before a slip for today pops out: a fortune level, a line of advice, and your own cat sitting right beside the slip. The same day always shows the same slip, though you can shake again to overwrite it. Every draw lands in a small luck album — the last twelve cells show at a glance how this fortnight went, and tapping a cell reopens that day's fortune. It also counts total draws and your streak. Export the day's slip as a PNG with the fortune, the date and your cat on it. Fully local: the fortune library lives in the code, nothing is fetched, nothing is read from your keyboard, nothing is uploaded.",
+        "ja-JP": "ただ遊ぶための小さなおみくじ箱。猫の手を押すと筒が数回ゆれて、今日のおみくじが落ちてきます。吉凶の等級と一言の助言、そして飼っている猫が隣に座ります。同じ日は同じおみくじで、引き直すとその日の記録を上書きできます。引いた日は「運気アルバム」に入り、直近12マスでこの半月の吉凶が見えるほか、マスを押すとその日の内容を開けます。累計回数と連続日数も数えます。その日のカードは PNG で書き出せ、おみくじ・日付・猫が一緒に載ります。すべてローカル、籤の内容はコード内にあり、通信も入力読み取りもアップロードもしません。",
+        "ko-KR": "그냥 재미로 뽑는 작은 통. 고양이 발을 누르면 통이 몇 번 흔들리고 오늘의 뽑기가 나옵니다. 길흉 등급과 한 줄 조언, 그리고 키우는 고양이가 옆에 앉습니다. 같은 날은 같은 뽑기가 나오고, 다시 뽑으면 그날 기록을 덮어씁니다. 뽑은 날은 '행운 앨범'에 쌓여 최근 12칸으로 이 보름의 길흉을 한눈에 보고, 칸을 누르면 그날 내용을 다시 봅니다. 누적 횟수와 연속 일수도 기록합니다. 그날의 카드는 PNG로 내보낼 수 있고 뽑기·날짜·고양이가 함께 담깁니다. 모두 로컬, 내용은 코드 안에 있으며 네트워크·입력·업로드는 없습니다.",
+        "es-ES": "Una pequeña caja de suerte. Toca la pata, el tubo se agita unas veces y sale la papeleta del día: nivel de suerte, un consejo y tu propio gato al lado. El mismo día muestra la misma papeleta, aunque puedes volver a agitar y sobreescribirla. Cada tirada cae en un pequeño álbum: las últimas doce casillas muestran de un vistazo cómo fue la quincena y al tocar una se reabre esa papeleta. También cuenta tiradas totales y racha. Exporta la papeleta del día en PNG con suerte, fecha y gato. Todo local: la biblioteca vive en el código, sin red, sin leer el teclado y sin subir nada.",
+        "pt-BR": "Uma caixinha de sorteio. Toque na pata, o tubo balança algumas vezes e sai a papeleta do dia: nível de sorte, um conselho e o seu gato ao lado. O mesmo dia mostra a mesma papeleta, mas você pode sacudir de novo e sobrescrevê-la. Cada sorteio vai para um álbum: as últimas doze casas mostram de relance como foi a quinzena e, ao tocar numa casa, aquela papeleta reabre. Também conta sorteios totais e sequência. Exporte a papeleta do dia em PNG com sorte, data e gato. Tudo local: a biblioteca fica no código, sem rede, sem ler o teclado e sem enviar nada.",
+        "ru-RU": "Маленькая коробочка удачи. Нажмите на лапу, трубка несколько раз встряхнётся и выпадет билет на сегодня: уровень удачи, строка совета и ваш кот рядом. В один день билет всегда один и тот же, но можно встряхнуть снова и перезаписать его. Каждый билет попадает в альбом: последние двенадцать клеток сразу показывают, как прошла половина месяца, а по нажатию открывается тот день. Считаются всего билетов и серия дней. Билет дня можно выгрузить в PNG вместе с удачей, датой и котом. Всё локально: тексты лежат в коде, без сети, без чтения клавиатуры и без отправки данных.",
+        "de-DE": "Eine kleine Glücksbox. Tippe auf die Pfote, die Röhre rasselt ein paar Mal und das Los des Tages fällt heraus: Glücksstufe, ein Satz Rat und deine eigene Katze daneben. Am selben Tag erscheint dasselbe Los, du kannst aber erneut schütteln und es überschreiben. Jedes Los landet in einem kleinen Album: die letzten zwölf Felder zeigen auf einen Blick, wie die halbe Monatshälfte lief, und ein Klick öffnet das Los jenes Tages. Gezählt werden außerdem Gesamtzahl und Serie. Das Tageslos lässt sich als PNG exportieren, mit Glück, Datum und Katze. Alles lokal: die Lose stehen im Code, kein Netz, kein Tastaturlesen, kein Upload."
+      },
+      "privacyNote": {
+        "zh-CN": "100% 本地离线：签库写在代码里，不联网、不记录按键内容，签历只存在本机隔离存储。",
+        "zh-TW": "100% 本機離線：籤庫寫在程式裡，不連網、不記錄按鍵內容，籤歷只存在本機隔離儲存。",
+        "en-US": "100% local and offline: the fortune library is in the code, no network, no keystrokes, the album stays in local storage.",
+        "ja-JP": "完全ローカル・オフライン：おみくじはコード内にあり、通信なし、入力内容の記録なし、履歴はローカル保存のみ。",
+        "ko-KR": "100% 로컬 오프라인: 뽑기 내용은 코드 안에 있고, 네트워크·입력 기록 없이, 기록은 로컬 저장소에만 남습니다.",
+        "es-ES": "100% local y sin conexión: las papeletas están en el código, sin red, sin pulsaciones, el álbum solo en local.",
+        "pt-BR": "100% local e offline: as papeletas ficam no código, sem rede, sem registrar teclas, o álbum só no armazenamento local.",
+        "ru-RU": "100% локально и офлайн: билеты лежат в коде, без сети, без записи ввода, альбом только в локальном хранилище.",
+        "de-DE": "100% lokal & offline: die Lose stehen im Code, kein Netzwerk, keine Eingaben, das Album bleibt lokal."
+      },
+      "sourcePath": "skills/lucky-paw",
+      "packFile": "packs/lucky-paw@1.0.0.kcskill.json",
+      "packSha256": "27511910dc286b9b760849b5eceab89f2cec6f8ce75718d5311c99277a0d4504",
+      "packBytes": 42044,
+      "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"Lucky Paw\">\n  <rect x=\"14\" y=\"24\" width=\"36\" height=\"30\" rx=\"10\" fill=\"#fff8ea\" stroke=\"#e2c789\" stroke-width=\"2.4\"/>\n  <rect x=\"22\" y=\"10\" width=\"6\" height=\"20\" rx=\"3\" fill=\"#f2d79b\" stroke=\"#d9b56b\" stroke-width=\"1.6\"/>\n  <rect x=\"29\" y=\"6\" width=\"6\" height=\"24\" rx=\"3\" fill=\"#f7e6b8\" stroke=\"#d9b56b\" stroke-width=\"1.6\"/>\n  <rect x=\"36\" y=\"12\" width=\"6\" height=\"18\" rx=\"3\" fill=\"#f2d79b\" stroke=\"#d9b56b\" stroke-width=\"1.6\"/>\n  <circle cx=\"32\" cy=\"41\" r=\"4.2\" fill=\"#e7a87e\"/>\n  <circle cx=\"25\" cy=\"37.6\" r=\"2.7\" fill=\"#e7a87e\"/>\n  <circle cx=\"32\" cy=\"35\" r=\"2.7\" fill=\"#e7a87e\"/>\n  <circle cx=\"39\" cy=\"37.6\" r=\"2.7\" fill=\"#e7a87e\"/>\n</svg>"
     },
     {
       "schemaVersion": 1,
