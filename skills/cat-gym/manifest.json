@@ -1,0 +1,55 @@
+{
+      "schemaVersion": 1,
+        "id": "cat-gym",
+          "code": "KCS-CAT-GYM",
+            "version": "1.0.0",
+              "apiVersion": 1,
+                "minClientVersion": "5.2.3",
+                  "author": "MM",
+                    "license": "MIT",
+                      "official": false,
+                        "featured": false,
+                          "category": "companion",
+                            "platforms": ["windows", "macos", "linux"],
+                              "offlineOnly": true,
+                                "permissions": [
+                                    "pet.snapshot",
+                                        "pet.meta",
+                                            "storage.local",
+                                                "image.export",
+                                                    "pet.reminder"
+                                                      ],
+                                                        "sourceUrl": "https://cnb.cool/kurocat/KuroCat-Skills/-/tree/main/skills/cat-gym",
+                                                          "window": {
+                                                              "width": 420,
+                                                                  "height": 780,
+                                                                      "resizable": true,
+                                                                          "minWidth": 360,
+                                                                              "minHeight": 620
+                                                                                },
+                                                                                  "name": {
+                                                                                      "zh-CN": "猫猫健身房",
+                                                                                          "zh-TW": "貓貓健身房",
+                                                                                              "en-US": "Cat Gym",
+                                                                                                  "ja-JP": "ねこジム"
+                                                                                                    },
+                                                                                                      "tagline": {
+                                                                                                          "zh-CN": "六项猫系运动随便点，猫咪练完自己加练，练完出一张汗津津的战报图",
+                                                                                                              "zh-TW": "六項貓系運動隨便點，貓咪練完自己加練，練完輸出一張汗津津的戰報圖",
+                                                                                                                  "en-US": "Six cat-sized workouts, auto-reps when idle, and a sweaty report card to share",
+                                                                                                                      "ja-JP": "6種のねこトレをワンタップ、留守中は自分で自主練、仕上げに汗だくレポート"
+                                                                                                                        },
+                                                                                                                          "description": {
+                                                                                                                              "zh-CN": "把你在养的猫咪请进一间奶油粉小健身房：举哑铃、跳绳、跑步机、瑜伽拉伸、扑毛球、爬猫爬架六项运动随手点，它会当场做完整组并带出汗水、跳跃与喘息的小动作；你忙起来不理它时，它还会挑今天练得最少的一项自己偷偷加练。每次训练都记在本地今日战绩里（组数、总次数、连续打卡天数），一键生成 1080×1440 高清「训练战报」，把你此刻的猫咪画进海报发朋友圈。全部离线运行，不联网、不读按键、不弹广告。",
+                                                                                                                                  "zh-TW": "把你在養的貓咪請進一間奶油粉小健身房：舉啞鈴、跳繩、跑步機、瑜伽拉伸、撲毛球、爬貓爬架六項運動隨手點，牠會當場做完整組並帶出汗水、跳躍與喘氣的小動作；你忙起來不理牠時，牠還會挑今天練得最少的一項自己偷偷加練。每次訓練都記在本地今日戰績裡（組數、總次數、連續打卡天數），一鍵生成 1080×1440 高清「訓練戰報」。全部離線運行，不連網、不讀按鍵、不彈廣告。",
+                                                                                                                                      "en-US": "Invite your active cat into a cream-pink mini gym: dumbbell press, jump rope, treadmill, cat yoga, yarn-ball pounce and cat-tower climb. Tap any card and the cat performs a full set right away with hopping, stretching and sweat-drop motion; leave it alone and it will quietly pick the exercise you skipped today and train on its own. Every set is counted locally (sets, total reps, day streak) and one tap renders a crisp 1080×1440 workout report starring your exact cat. Fully offline — no network, no keystroke reading, no ads.",
+                                                                                                                                          "ja-JP": "今のお気に入りのねこをクリームピンクの小さなジムへ：ダンベル、縄跳び、トレッドミル、ねこヨガ、毛糸玉キャッチ、キャットタワーの6種目をタップするだけで、その場で1セットこなします。放っておくと、今日いちばん練習していない種目を自分で選んで自主練。セット数・総回数・連続日数はローカルに記録され、ワンタップで1080×1440の「トレーニングレポート」を書き出せます。完全オフライン、通信なし・キー入力の記録なし・広告なし。"
+                                                                                                                                            },
+                                                                                                                                              "privacyNote": {
+                                                                                                                                                  "zh-CN": "100% 纯本地离线：只保存今日组数、总次数与连续天数这几个数字，猫咪实拍图仅在面板与导出图里使用，不落盘上传；零网络请求，不记录任何按键内容，没有广告与付费入口。",
+                                                                                                                                                      "zh-TW": "100% 純本地離線：只保存今日組數、總次數與連續天數這幾個數字，貓咪實拍圖僅在面板與匯出圖裡使用，不落盤上傳；零網路請求，不記錄任何按鍵內容，沒有廣告與付費入口。",
+                                                                                                                                                          "en-US": "100% local & offline: only today's set counts, total reps and streak are stored. The cat snapshot is used inside the panel and the exported image only — never written to disk or uploaded. Zero network requests, no keystroke logging, no ads or payments.",
+                                                                                                                                                              "ja-JP": "100% ローカル＆オフライン：保存するのは本日のセット数・総回数・連続日数のみ。ねこの撮影画像はパネルと書き出し画像の中だけで使い、保存も送信もしません。通信ゼロ、キー入力の記録なし、広告・課金なし。"
+                                                                                                                                                                }
+                                                                                                                                                                }
+}
