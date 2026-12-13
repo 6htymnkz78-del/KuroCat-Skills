@@ -53,7 +53,11 @@
    - 技能码 `code` 全局唯一，须符合 `^KCS-[A-Z0-9-]{3,32}$`（如 `KCS-DAILY-STATS`）；
    - `schemaVersion: 1`、`apiVersion: 1`，标准 SemVer `version` 与 `minClientVersion`（如 `5.2.3`）；
    - `index.html` 须显式引用 `./style.css` 与 `./skill.js`；单个打包产物上限 **512 KB**，单技能隔离存储上限 **64 KB**。
-3. **最小权限白名单**：仅可按需申请 `activity.daily_stats`、`pet.snapshot`、`pet.meta`、`storage.local`、`image.export`、`pet.reminder`（将在客户端详情页公示给用户）。
+3. **最小权限白名单与桌面联动桥接 API**：
+   - 仅可按需申请 6 项白名单权限：`activity.daily_stats`、`pet.snapshot`、`pet.meta`、`storage.local`、`image.export`、`pet.reminder`（将在客户端详情页公示给用户）。
+   - **`v5.2.4+` 桌面联动桥接 API（免额外权限声明，建议通过可选链 `window.KuroSkill?.bubble?.show` 做兼容检测，或设置 `minClientVersion: "5.2.4"`）**：
+     - **猫头顶气泡**：`KuroSkill.bubble.show({ title, sub?, icon?, actionLabel?, accent?: 'violet'|'sky'|'amber'|'lime'|'rose', ttlMs? })` / `KuroSkill.bubble.dismiss()`（技能窗口运行期间可在桌宠头顶冒出互动提醒气泡，`title` ≤ 72 字、`sub` ≤ 84 字、`ttlMs` 2500–60000 ms）；
+     - **贴猫 Skill Dock 实时小条**：`KuroSkill.dock.set({ value, unit?, badge?, tooltip?, accent?: 'violet'|'lime'|'amber' })` / `KuroSkill.dock.clear()`（在猫旁持久固定实时数值槽位，点击可快速唤起技能）。
 4. **提交前本地自检**：
    ```bash
    node scripts/build-skills.mjs --check
