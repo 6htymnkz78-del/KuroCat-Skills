@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "cat-aquarium",
+  "code": "KCS-CAT-AQUARIUM",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minClientVersion": "5.2.3",
+  "author": "CJP",
+  "license": "MIT",
+  "official": false,
+  "featured": false,
+  "category": "companion",
+  "platforms": ["windows", "macos", "linux"],
+  "offlineOnly": true,
+  "permissions": [
+    "activity.daily_stats",
+    "pet.snapshot",
+    "pet.meta",
+    "storage.local",
+    "image.export",
+    "pet.reminder"
+  ],
+  "sourceUrl": "https://cnb.cool/kurocat/KuroCat-Skills/-/tree/main/skills/cat-aquarium",
+  "window": {
+    "width": 500,
+    "height": 780,
+    "resizable": true,
+    "minWidth": 420,
+    "minHeight": 620
+  },
+  "name": {
+    "zh-CN": "猫咪养鱼",
+    "zh-TW": "貓咪養魚",
+    "en-US": "Cat Aquarium",
+    "ja-JP": "ねこ水族館",
+    "ko-KR": "고양이 어항",
+    "es-ES": "Acuario del Gato",
+    "pt-BR": "Aquário do Gato",
+    "ru-RU": "Кошачий аквариум",
+    "de-DE": "Katzen-Aquarium"
+  },
+  "tagline": {
+    "zh-CN": "15 种 1–5 星小鱼、2D/3D 鱼缸，控量投喂、换水、卖鱼与猫咪陪伴",
+    "zh-TW": "15 種 1–5 星小魚、2D/3D 魚缸，控量投餵、換水、賣魚與貓咪陪伴",
+    "en-US": "15 star-rated fish, a 2D/3D tank, careful feeding, water changes, selling, and your cat",
+    "ja-JP": "15 種の星付きの魚と2D/3D水槽。餌やり、水替え、売却、猫の陪伴",
+    "ko-KR": "15종의 별 등급 물고기와 2D/3D 어항, 급여·물갈이·판매·고양이 동행",
+    "es-ES": "15 peces con estrellas, acuario 2D/3D, alimentación, cambio de agua, venta y tu gato",
+    "pt-BR": "15 peixes com estrelas, aquário 2D/3D, alimentação, troca de água, venda e seu gato",
+    "ru-RU": "15 рыб со звёздами, аквариум 2D/3D, кормление, замена воды, продажа и ваш кот",
+    "de-DE": "15 Fische mit Sternen, 2D/3D-Aquarium, Fütterung, Wasserwechsel, Verkauf und deine Katze"
+  },
+  "description": {
+    "zh-CN": "技能自带独立鱼缸（不读取客户端钓鱼数据）：每天控量投喂，鱼群会聚集抢食、成长，成鱼可出售；喂太多会撑死，6 秒内可抢救；水质到期不换会死鱼。收集 15 种 1–5 星小鱼，解锁 8 套背景与 12 件装饰，随时切换 2D 侧视 / 3D 水族箱。当前猫咪会站在缸边陪伴，支持鱼缸明信片导出、Dock 进度与每日提醒。",
+    "zh-TW": "技能自帶獨立魚缸（不讀取客戶端釣魚資料）：每天控量投餵，魚群會聚集搶食、成長，成魚可出售；餵太多會撐死，6 秒內可搶救；水質到期不換會死魚。收集 15 種 1–5 星小魚，解鎖 8 套背景與 12 件裝飾，隨時切換 2D 側視 / 3D 水族箱。目前貓咪會站在缸邊陪伴，支援魚缸明信片匯出、Dock 進度與每日提醒。",
+    "en-US": "A self-contained aquarium skill (it does not read the client's fishing tank): feed carefully each day and watch fish gather, grow, and be sold once adult. Overfeeding can kill a fish—rescue it within 6 seconds. Neglected water changes can also be fatal. Collect 15 fish across 1–5 stars, unlock 8 backgrounds and 12 decorations, and switch between a 2D side view and a 3D tank anytime. Your current cat sits by the tank, with postcard export, dock progress, and daily reminders.",
+    "ja-JP": "独立した水槽つきの育成スキル（クライアントの釣り水槽は読みません）。毎日こまめに餌をやり、魚が集まって食べ、成長し、成魚は売却できます。与えすぎると死にかけ、6秒以内に救出可能。水換えを怠ると死ぬことも。15種の1〜5つ星の魚、8つの背景、12の装飾、2D/3D切替、猫の陪伴、ポストカード出力、Dock進捗、毎日のリマインダーに対応。",
+    "ko-KR": "독립 수족관 스킬입니다(클라이언트 낚시 어항은 읽지 않음). 매일 적당히 먹이를 주면 물고기가 모여 먹고 성장하며, 성어는 판매할 수 있습니다. 과식하면 6초 안에 구조할 수 있고, 물갈이를 미루면 죽을 수 있습니다. 15종의 1~5성 물고기, 8개 배경, 12개 장식, 2D/3D 전환, 고양이 동행, 엽서 내보내기, Dock 진행률과 매일 알림을 지원합니다.",
+    "es-ES": "Habilidad de acuario independiente (no lee el tanque de pesca del cliente): alimenta con cuidado cada día, los peces se reúnen, crecen y los adultos se pueden vender. La sobrealimentación puede matar; rescátalos en 6 segundos. No cambiar el agua también puede ser fatal. Colecciona 15 peces de 1–5 estrellas, 8 fondos, 12 decoraciones, cambia entre 2D y 3D, con tu gato, postal, Dock y recordatorios.",
+    "pt-BR": "Habilidade de aquário independente (não lê o tanque de pesca do cliente): alimente com cuidado, os peixes se reúnem, crescem e os adultos podem ser vendidos. Excesso de comida pode matar; resgate em 6 segundos. Não trocar a água também pode ser fatal. Colecione 15 peixes de 1–5 estrelas, 8 fundos, 12 decorações, alterne 2D/3D, com seu gato, cartão-postal, Dock e lembretes.",
+    "ru-RU": "Самостоятельный аквариум (не читает рыболовный аквариум клиента): кормите аккуратно, рыбы собираются, растут, взрослых можно продавать. Перекорм может убить — спасите за 6 секунд. Без замены воды рыбы тоже могут погибнуть. 15 рыб 1–5 звёзд, 8 фонов, 12 украшений, переключение 2D/3D, кот рядом, открытка, Dock и напоминания.",
+    "de-DE": "Eigenständiges Aquarium (liest den Angel-Tank des Clients nicht): täglich sorgfältig füttern, Fische sammeln sich, wachsen, Erwachsene lassen sich verkaufen. Überfütterung kann tödlich sein – rette sie in 6 Sekunden. Ohne Wasserwechsel können Fische sterben. 15 Fische mit 1–5 Sternen, 8 Hintergründe, 12 Deko, 2D/3D-Umschaltung, deine Katze, Postkarte, Dock und Erinnerungen."
+  },
+  "privacyNote": {
+    "zh-CN": "100% 纯本地离线：仅保存鱼缸游戏状态（≤64KB），不联网、不记录按键内容；猫咪快照只在本地展示/导出；不读取客户端钓鱼鱼缸数据。",
+    "zh-TW": "100% 純本地離線：僅保存魚缸遊戲狀態（≤64KB），不聯網、不記錄按鍵內容；貓咪快照只在本機展示/匯出；不讀取客戶端釣魚魚缸資料。",
+    "en-US": "100% local & offline: stores only aquarium game state (≤64KB), no network, no key contents; the cat snapshot is only displayed/exported locally; the client's fishing tank is never read.",
+    "ja-JP": "100% ローカル・オフライン：水槽のゲーム状態（≤64KB）のみ保存し、通信・キー内容の記録はありません。猫のスナップショットはローカル表示/出力のみ。釣り水槽は読みません。",
+    "ko-KR": "100% 로컬 오프라인: 수족관 게임 상태(≤64KB)만 저장하며 네트워크·키 입력 내용 기록이 없습니다. 고양이 스냅샷은 로컬 표시/내보내기만 하며 낚시 어항은 읽지 않습니다.",
+    "es-ES": "100% local y sin conexión: solo guarda el estado del acuario (≤64KB), sin red ni contenido de teclas; la instantánea del gato solo se muestra/exporta localmente; nunca lee el tanque de pesca.",
+    "pt-BR": "100% local e offline: salva apenas o estado do aquário (≤64KB), sem rede nem conteúdo de teclas; o snapshot do gato só é exibido/exportado localmente; nunca lê o tanque de pesca.",
+    "ru-RU": "100% локально и офлайн: хранится только состояние аквариума (≤64KB), без сети и содержимого клавиш; снимок кота только локально; рыболовный аквариум не читается.",
+    "de-DE": "100 % lokal & offline: speichert nur den Aquarium-Spielstand (≤64KB), kein Netzwerk, keine Tasteninhalte; der Katzen-Snapshot wird nur lokal angezeigt/exportiert; der Angel-Tank wird nie gelesen."
+  }
+}

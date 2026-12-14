@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KuroCat Cat Aquarium</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" role="img" aria-label="Cat Aquarium">
+            <path d="M12 28 L14 12 L26 21 Z" fill="#2F7E78"/>
+            <path d="M52 28 L50 12 L38 21 Z" fill="#2F7E78"/>
+            <path d="M10 26 Q10 21 16 21 L48 21 Q54 21 54 26 L54 32 Q54 54 32 54 Q10 54 10 32 Z" fill="#FDFBF4" stroke="#2F7E78" stroke-width="2.4"/>
+            <path d="M14 31 Q14 50 32 50 Q50 50 50 31 Z" fill="#6FC3B8"/>
+            <ellipse cx="27" cy="37" rx="8" ry="5.5" fill="#F6A23C"/>
+            <path d="M20 37 L13 32 L13 42 Z" fill="#F08A3C"/>
+            <circle cx="31" cy="36" r="1.4" fill="#233B37"/>
+            <circle cx="46" cy="14" r="1.6" fill="#F2B84B"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 id="app-title">猫咪养鱼</h1>
+          <p id="app-sub">Cat Aquarium</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="chip mode-chip" id="btn-mode" type="button" title="切换 2D / 3D">3D</button>
+        <span class="chip coin-chip" title="鱼币">🪙 <b id="coin-val">30</b></span>
+        <span class="chip streak-chip" title="连续照顾">🔥 <b id="streak-val">0</b></span>
+        <button class="icon-btn" id="btn-settings" type="button" aria-label="设置">⚙️</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="tank-card">
+        <div class="tank-head">
+          <div class="water-wrap">
+            <span class="water-label" id="water-label">水质</span>
+            <div class="water-bar"><i id="water-fill"></i></div>
+            <span class="water-val" id="water-val">100%</span>
+          </div>
+          <button class="mini-btn" id="btn-water" type="button">换水</button>
+        </div>
+
+        <div class="tank-stage" id="tank-stage">
+          <canvas id="tank2d" aria-label="2D 鱼缸"></canvas>
+          <canvas id="tank3d" aria-label="3D 鱼缸"></canvas>
+          <div class="glass-glare" aria-hidden="true"></div>
+          <div class="feeding-zone" id="feeding-zone" title="点击或拖动投食"></div>
+          <div class="feed-hint" id="feed-hint">点鱼缸上方投食</div>
+          <div class="tank-badge">🐟 <b id="fish-count">2</b></div>
+          <div class="quality-warn hidden" id="quality-warn">水质偏低，记得换水</div>
+
+          <div class="cat-perch" id="cat-perch">
+            <div class="cat-bubble hidden" id="cat-bubble"></div>
+            <img id="cat-img" alt="当前猫咪" />
+            <div class="cat-fallback" id="cat-fallback">🐈</div>
+            <div class="cat-name" id="cat-name">KuroCat</div>
+          </div>
+        </div>
+
+        <div class="feed-dock">
+          <button class="primary-btn" id="btn-feed" type="button">
+            <span>投喂 1 粒</span><span class="food-pill">🍤 <b id="food-count">4</b></span>
+          </button>
+          <div class="feed-meta">
+            <div class="feed-stat">今日已投 <b id="fed-today">0</b> 粒</div>
+            <div class="feed-tip" id="feed-tip">鱼吃饱就停，别过量</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="side-info">
+        <div class="section-head">
+          <span>鱼缸成员</span>
+          <span class="muted" id="member-count">2/8</span>
+        </div>
+        <div class="member-strip" id="member-strip"></div>
+
+        <div class="task-card">
+          <div class="section-head">
+            <span>今日任务</span>
+            <span class="muted" id="task-progress">0/5</span>
+          </div>
+          <div class="task-list" id="task-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="action-bar">
+      <button id="btn-shop" type="button"><span class="nav-ico">🛒</span><span>商店</span></button>
+      <button id="btn-catalog" type="button"><span class="nav-ico">📖</span><span>图鉴</span></button>
+      <button id="btn-decor" type="button"><span class="nav-ico">🪸</span><span>布景</span></button>
+      <button id="btn-share" type="button"><span class="nav-ico">📷</span><span>分享</span></button>
+    </nav>
+  </div>
+
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="modal-title">商店</h2>
+        <button class="icon-btn" id="modal-close" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-tabs" id="modal-tabs"></div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="rescue hidden" id="rescue">
+    <div class="rescue-card">
+      <div class="rescue-emoji">🐟💨</div>
+      <h2>吃撑了！</h2>
+      <p id="rescue-desc">6 秒内点击抢救这条鱼</p>
+      <div class="rescue-ring"><span id="rescue-sec">6</span></div>
+      <button class="primary-btn" id="btn-rescue" type="button">点击抢救</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="./skill.js"></script>
+</body>
+</html>
