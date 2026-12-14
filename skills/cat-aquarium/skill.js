@@ -123,7 +123,10 @@
     foodPackPrice: 15,
     hungerPerDay: 18,
     hungerPerPellet: 6,
-    growthPerDay: 6,
+    growthPerDay: 10,
+    // 当天喂食成长：每吃 1 粒 +2，单鱼每天最多 +10
+    growthFeedPerDay: 10,
+    growthFeedPerPellet: 2,
     waterDecay: 20,
     activityPerReward: 1000,
     activityRewardCap: 5,
@@ -202,6 +205,7 @@
       achNote: "解锁成就自动发放鱼币/鱼食；集齐全部成就额外 +50 🪙 +5 🍤。", achClaimed: "已领取", achReward: "奖励", help: "玩法说明",
       emptyTank: "鱼缸空了，领养一条小金鱼吧", adopt: "免费领养小金鱼",
       stage1: "鱼苗", stage2: "小鱼", stage3: "成鱼", hunger: "饥饿", fullness: "饱食", growth: "成长",
+      growthHint: "今日喂食成长 {x}/10 · 明天进入 +10 · 66% 成鱼（约 3 天）",
       sellPrice: "回收价", confirmSell: "确认出售", waterOff: "自动循环中", qualityTip: "低于 30% 会预警",
       catLines: ["今天也要好好吃饭", "这条鱼看起来很好吃…", "别喂太多啦", "鱼缸的水要清清的", "我帮你看着鱼"],
       feedOk: "投下一粒鱼食", noFish: "先领养一条鱼吧", noWater: "换水机制已关闭", freshWater: "水已经很干净了"
@@ -238,6 +242,7 @@
       achNote: "Achievements pay out automatically; complete them all for an extra +50 coins +5 food.", achClaimed: "Claimed", achReward: "Reward", help: "How to play",
       emptyTank: "The tank is empty. Adopt a goldfish!", adopt: "Adopt a free goldfish",
       stage1: "Fry", stage2: "Juvenile", stage3: "Adult", hunger: "Hunger", fullness: "Fullness", growth: "Growth",
+      growthHint: "Fed growth today {x}/10 · +10 on next entry · adult at 66% (~3 days)",
       sellPrice: "Sell for", confirmSell: "Confirm sale", waterOff: "Auto circulation", qualityTip: "Warns below 30%",
       catLines: ["Eat well today", "That fish looks tasty…", "Don't overfeed them", "Keep the water clean", "I'm watching the fish"],
       feedOk: "Food dropped", noFish: "Adopt a fish first", noWater: "Water changes are off", freshWater: "Water is already clean"
@@ -249,7 +254,7 @@
     zh: {
       title: "玩法说明",
       eventsTitle: "随机事件",
-      eventsIntro: "技能窗口打开且鱼缸里有鱼时，每 3–6 分钟随机出现一次；卡片会出现在鱼缸上方，同时 KuroCat 头顶会弹出气泡提示，带倒计时和处理按钮。",
+      eventsIntro: "技能窗口打开且鱼缸里有鱼时，首次约 1 分钟出现，之后每 3–6 分钟随机一次；卡片会出现在鱼缸上方，同时 KuroCat 头顶会弹出气泡提示，带倒计时和处理按钮。",
       events: [
         ["🐟💨 小鱼跳缸", "10 秒内点「捞回」", "超时死一条鱼"],
         ["💨 缺氧浮头", "12 秒内点「打氧」", "超时死一条鱼"],
@@ -267,12 +272,12 @@
       starsTitle: "星级与解锁",
       stars: "★/★★ 金币直购；★★★ 连续照顾 ≥3 天；★★★★ ≥7 天；★★★★★ ≥14 天且拥有一条 4★鱼。",
       careTitle: "其他",
-      care: "饱食度 >100% 有 6 秒抢救；水质 <30% 预警，到 0 后再拖 1 天会死鱼；成鱼可在详情里出售。"
+      care: "成长：每吃 1 粒 +2，单鱼每天最多 +10；第二天进入再 +10；66% 成鱼，约 3 天。饱食度 >100% 有 6 秒抢救；水质 <30% 预警，到 0 后再拖 1 天会死鱼；成鱼可在详情里出售。"
     },
     en: {
       title: "How to play",
       eventsTitle: "Random events",
-      eventsIntro: "While the skill window is open and fish are in the tank, an event appears every 3–6 minutes. A card shows above the tank, and a bubble pops above the KuroCat cat with the title and action.",
+      eventsIntro: "While the skill window is open and fish are in the tank, the first event appears in about 1 minute, then every 3–6 minutes. A card shows above the tank, and a bubble pops above the KuroCat cat with the title and action.",
       events: [
         ["🐟💨 Fish jumps out", "Catch within 10s", "A fish dies"],
         ["💨 Low oxygen", "Aerate within 12s", "A fish dies"],
@@ -290,7 +295,7 @@
       starsTitle: "Stars & unlocks",
       stars: "★/★★ buy with coins; ★★★ 3-day streak; ★★★★ 7-day streak; ★★★★★ 14-day streak + own a 4★ fish.",
       careTitle: "Other",
-      care: "Fullness above 100% triggers a 6-second rescue; water below 30% warns, and 1 more day at 0 kills a fish; adult fish can be sold."
+      care: "Growth: +2 per pellet, up to +10 per fish per day; +10 more on the next entry; adult at 66% (~3 days). Fullness above 100% triggers a 6-second rescue; water below 30% warns, and 1 more day at 0 kills a fish; adult fish can be sold."
     }
   };
 
@@ -365,6 +370,7 @@
       uid: uid(),
       species: speciesId,
       growth: 0,
+      growthToday: 0,
       hunger: rand(20, 40),
       fullness: 0,
       fedToday: 0,
@@ -545,7 +551,7 @@
       settings: state.settings,
       fish: state.fish.map(function (f) {
         return {
-          uid: f.uid, species: f.species, growth: f.growth, hunger: f.hunger,
+          uid: f.uid, species: f.species, growth: f.growth, growthToday: f.growthToday || 0, hunger: f.hunger,
           fullness: f.fullness, fedToday: f.fedToday, perfectDays: f.perfectDays,
           bornDay: f.bornDay, distressUntil: f.distressUntil || 0
         };
@@ -619,6 +625,7 @@
         var f = freshFish(rf.species);
         f.uid = typeof rf.uid === "string" ? rf.uid : f.uid;
         f.growth = clamp(Number(rf.growth) || 0, 0, 100);
+        f.growthToday = clamp(Number(rf.growthToday) || 0, 0, ECON.growthFeedPerDay);
         f.hunger = clamp(Number(rf.hunger) || 0, 0, 100);
         f.fullness = clamp(Number(rf.fullness) || 0, 0, 200);
         f.fedToday = Math.max(0, Number(rf.fedToday) || 0);
@@ -686,7 +693,7 @@
       state.fish.forEach(function (f) {
         f.hunger = Math.min(100, f.hunger + ECON.hungerPerDay);
       });
-      state.fish.forEach(function (f) { f.fullness = 0; f.fedToday = 0; });
+      state.fish.forEach(function (f) { f.fullness = 0; f.fedToday = 0; f.growthToday = 0; });
       state.fedToday = 0;
       state.noDeathToday = true;
       state.tasks = {};
@@ -1189,6 +1196,20 @@
     f.fullness = Math.min(200, f.fullness + fullnessGain(f));
     f.hunger = Math.max(0, f.hunger - ECON.hungerPerPellet);
     f.fedToday += 1;
+    // 当天喂食成长：每粒 +2，单鱼每天最多 +10；跨阶段立即补发奖励
+    var growLeft = Math.max(0, ECON.growthFeedPerDay - (f.growthToday || 0));
+    if (growLeft > 0) {
+      var oldStage = stageOf(f);
+      var growAdd = Math.min(ECON.growthFeedPerPellet, growLeft);
+      f.growth = Math.min(100, f.growth + growAdd);
+      f.growthToday = (f.growthToday || 0) + growAdd;
+      var newStage = stageOf(f);
+      if (newStage > oldStage) {
+        var stageCoins = newStage === 2 ? 5 : 10;
+        state.coins += stageCoins;
+        toast("成长奖励 +" + stageCoins + " 🪙");
+      }
+    }
     collectFish(f);
     var sp = speciesOf(f);
     f.scatter = { until: Date.now() + 500, x: rand(-1, 1), y: rand(-0.2, 0.4), z: rand(-0.6, 0.6) };
@@ -2886,6 +2907,7 @@
       bar(t("hunger"), f.hunger, 100) +
       bar(t("fullness"), f.fullness, 100) +
       '<div class="muted">' + esc(stageName(st)) + ' · ' + esc(t("growth")) + ' ' + Math.round(f.growth) + '% · 完美照顾 ' + (f.perfectDays || 0) + ' 天</div>' +
+      '<div class="muted" style="font-size:10px">' + esc(t("growthHint").replace("{x}", Math.round(f.growthToday || 0))) + '</div>' +
       (sell
         ? '<div class="card-foot"><span class="price">' + esc(t("sellPrice")) + ' 🪙 ' + price + '</span><button class="buy-btn" type="button" data-act="sell">' + esc(sellArmed ? t("confirmSell") : t("sell")) + '</button></div>'
         : '<div class="lock-note">' + esc(t("notMature")) + '：' + esc(t("matureOnly")) + '</div>') +
@@ -3497,7 +3519,8 @@
     }
     setInterval(maybeRemind, 60000);
     setInterval(refreshActivity, 30000);
-    scheduleEvent(rand(180000, 360000));
+    // 首次打开约 45–90 秒先来一次，方便看到鱼缸顶部事件卡与猫头顶气泡；之后回到 3–6 分钟
+    scheduleEvent(rand(45000, 90000));
     updateDock();
   }
 
