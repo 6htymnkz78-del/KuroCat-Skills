@@ -10,6 +10,15 @@
   var TIER_OVER = 1800;
   var MAX_RUNS = 6;
 
+  // 兜底猫 SVG 的 viewBox 是 0 0 280 210：
+  // - 两只耳朵是两根尖刺，耳尖大约在 y=8
+  // - 两耳之间真正能坐东西的是颅顶，在 y=26
+  // 没有猫图抓拍时（权限被拒、快照失败）必须用颅顶当锚点，
+  // 不能用 state.catTopRatio 的抓拍默认值 0.22，否则陀螺会压到额头上盖住耳朵。
+  var FALLBACK_CAT_VB_H = 210;
+  var FALLBACK_CAT_SKULL_Y = 26;
+  var FALLBACK_HEAD_RATIO = FALLBACK_CAT_SKULL_Y / FALLBACK_CAT_VB_H;
+
   var I18N = {
     zh: {
       appName: '指尖陀螺',
@@ -1286,10 +1295,13 @@
     var fb = $('cat-fallback');
     if (!mount || !visual) return;
     var stageH = visual.clientHeight || 254;
-    var shown = img && !img.hidden ? img : fb;
+    var usingShot = !!(img && !img.hidden);
+    var shown = usingShot ? img : fb;
     var catH = shown ? shown.clientHeight : 0;
     if (!catH) catH = 186;
-    var r = typeof ratio === 'number' ? ratio : state.catTopRatio;
+    // 有抓拍图就用手动量出来的头顶比例；没有抓拍时必须用兜底猫自己的颅顶常量，
+    // 否则会退回 0.22 把陀螺压到额头上
+    var r = usingShot ? (typeof ratio === 'number' ? ratio : state.catTopRatio) : FALLBACK_HEAD_RATIO;
     // headTop 是从槽位底部往上量的头顶高度
     var headTop = catH - catH * clamp(r, 0, 0.7);
     // 陀螺底端压在头顶下方约 10px，像真的坐上去
@@ -1297,7 +1309,7 @@
     mount.style.bottom = Math.round(Math.max(8, Math.min(stageH - 40, bottom))) + 'px';
 
     // 水平方向跟着猫身的实际中心走，而不是死钉在容器正中
-    if (img && !img.hidden) {
+    if (usingShot) {
       var stageW = visual.clientWidth || 0;
       var imgW = img.clientWidth || 0;
       var cx = clamp(state.catCenterX, 0, 1);
@@ -1526,8 +1538,8 @@
         ctx.ellipse(W / 2, dy + dh - 4, Math.min(230, Math.max(96, dw * 0.38)), 20, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // 兜底猫的耳尖在 viewBox 的 y=12/210 处
-        var headRatio = state.catUrl ? state.catTopRatio : 12 / 210;
+        // 兜底猫用颅顶常量，和实时界面共用同一套换算
+        var headRatio = state.catUrl ? state.catTopRatio : FALLBACK_HEAD_RATIO;
         var headY = dy + dh * clamp(headRatio, 0, 0.7);
         drawSpinner(ctx, dx + dw / 2, headY - sr + 16, sr, state.angle, theme);
       } else {
@@ -1815,13 +1827,13 @@
 
     if (!window.KuroSkill) {
       state.lang = detectLang(null);
-      state.catTopRatio = 0.05;
+      state.catTopRatio = FALLBACK_HEAD_RATIO;
       applyTheme();
       seedDemo();
       renderAll();
       renderBubble(true, dict().bubbles.stop[0]);
       applyAngle();
-      placeSpinner(0.05);
+      placeSpinner(FALLBACK_HEAD_RATIO);
       window.setTimeout(function () {
         showToast(dict().demoNote);
       }, 700);

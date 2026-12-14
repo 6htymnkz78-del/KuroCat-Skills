@@ -248,8 +248,8 @@
       },
       "sourcePath": "skills/fidget-spinner",
       "packFile": "packs/fidget-spinner@1.0.0.kcskill.json",
-      "packSha256": "936206fa70918fc7d42a75f0d53ca47e2a9a49fb47700645bc0f8bf0843ff1e5",
-      "packBytes": 111939,
+      "packSha256": "40eff3f69220989476cdbaf78367a0f487b810183132737770a3a516cbc97976",
+      "packBytes": 112735,
       "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"12\" r=\"2.6\" />\n  <path d=\"M12 3.2v3.1M12 17.7v3.1M4.4 7.6l2.7 1.6M16.9 14.8l2.7 1.6M4.4 16.4l2.7-1.6M16.9 9.2l2.7-1.6\" />\n  <circle cx=\"12\" cy=\"12\" r=\"9.2\" stroke-dasharray=\"3 5\" opacity=\"0.55\" />\n</svg>"
     },
     {
