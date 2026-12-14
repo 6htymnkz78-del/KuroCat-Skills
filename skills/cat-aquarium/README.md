@@ -76,10 +76,11 @@ KuroCat 社区开源技能 · MIT · 100% 纯本地离线运行。
 |---|---|---|
 | `activity.daily_stats` | 读取今日每小时键鼠**总次数**，换算「敲键奖励」（每 1000 次 +6 鱼币 +2 鱼食，每日 5 份） | 只读数字聚合，不接触按键字符、密码框或窗口标题 |
 | `pet.snapshot` | 抓拍当前 KuroCat 放到缸边 | 仅本地展示/导出，不上传 |
-| `pet.meta` | 读取猫咪名称，显示在缸边 | 仅名称等元数据 |
 | `storage.local` | 保存鱼缸状态（鱼、鱼币、水质、背景、装饰、成就等） | ≤64KB 隔离存储 |
 | `image.export` | 复制/保存 1080×1440 鱼缸明信片 | 仅本地 |
 | `pet.reminder` | 每日到点提醒喂鱼 | 仅一次/天 |
+
+猫咪名称直接使用宿主 `ready()` 返回的 `petMeta`，因此不申请 `pet.meta` 权限。
 
 桌面联动 `bubble` / `dock` 为 v5.2.4+ 可选能力，通过 `window.KuroSkill?.bubble?.show` / `?.dock?.set` 可选链调用；`minClientVersion` 为 `5.2.3`，旧客户端会自动跳过。
 
@@ -98,6 +99,12 @@ KuroCat 社区开源技能 · MIT · 100% 纯本地离线运行。
 - 3D 基础网格：**Quaternius**（CC0 1.0）低模鱼，经 [Poly Pizza](https://poly.pizza/u/Quaternius) 获取：Goldfish `/m/qS6CgsWFAh`、Clownfish `/m/769fHo3eEB`、Koi `/m/qyGtRmhgzl`、Puffer `/m/UKHtgpxTOk`、Butterfly Fish `/m/s2MkBeSzGy`、Flatfish `/m/X5EjEA6fMF`、Whale `/m/JGFwp6xWgk`。
 - 构建期转换为静态顶点色网格并减面（丢弃骨骼/动画/贴图），嵌入 `skill.js`；运行时不加载任何外部模型或贴图。CC0 允许商用与再分发，这里仍保留署名。
 
+### 3D 模型说明与改进邀请
+
+- 当前 3D 鱼为 Quaternius CC0 低模，构建期为满足 **512KB** 包体做了减面与顶点色烘焙，近距离看精度一般；2D 模式为程序绘制，观感更稳定。
+- 15 种鱼共用 7 个身体模板，通过 `TINT3D` 的色相/饱和度微调与顶点色区分。**欢迎大佬直接改** `skill.js` 里的 `MODELS`、`TINT3D`、`buildFishMeshes()`，或提交新的低模网格 / 摆尾动画 PR。
+- 所有 3D 网格都是**明文数组**（注释说明 `c/p/n/i` 含义），不是混淆或压缩产物；替换后按 `npm run build` 重新打包即可。
+
 ## 兼容性与构建
 
 - 客户端：KuroCat `v5.2.3+`（气泡/Dock 建议 `v5.2.4+`）。
@@ -108,12 +115,13 @@ node scripts/build-skills.mjs --check
 npm run build
 ```
 
-当前包体约 490KB，低于 512KB 上限。
+当前包体约 491KB，低于 512KB 上限。
 
 ## 作者与协议
 
 - 作者：CJP（社区投稿）
 - 协议：MIT（3D 基础网格为 CC0 1.0，来源见上）
+- **源码完全开放**：6 个文件（manifest / icon / index / style / skill / README）均可直接阅读与修改，无混淆、无加密、无压缩。
 - 版本：1.0.0
 - 技能码：`KCS-CAT-AQUARIUM`
 - 目录：`skills/cat-aquarium/`

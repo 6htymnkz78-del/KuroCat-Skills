@@ -10,6 +10,7 @@
 
   /* FISH_MODELS_BEGIN */
   // 3D 基础鱼网格：Quaternius (CC0 1.0) via Poly Pizza，静态绑定姿态、顶点色、构建期减面。
+  // MODELS 为明文数组（非混淆/压缩）：parts[].c=顶点色，p=位置×30000 取整，n=法线×127 取整，i=索引。
   // 运行时只读取内嵌几何；不访问网络，不加载外部贴图。来源：
   // Goldfish https://poly.pizza/m/qS6CgsWFAh · Clownfish https://poly.pizza/m/769fHo3eEB
   // Koi https://poly.pizza/m/qyGtRmhgzl · Puffer https://poly.pizza/m/UKHtgpxTOk

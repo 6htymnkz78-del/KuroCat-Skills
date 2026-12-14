@@ -15,7 +15,6 @@
   "permissions": [
     "activity.daily_stats",
     "pet.snapshot",
-    "pet.meta",
     "storage.local",
     "image.export",
     "pet.reminder"
