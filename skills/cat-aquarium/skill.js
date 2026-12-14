@@ -7,7 +7,6 @@
   "use strict";
 
   var STORE_KEY = "cat-aquarium.v1";
-  var MAX_FISH = 8;
 
   /* FISH_MODELS_BEGIN */
   // 3D 基础鱼网格：Quaternius (CC0 1.0) via Poly Pizza，静态绑定姿态、顶点色、构建期减面。
@@ -134,6 +133,14 @@
     waterDeathReset: 30
   };
 
+  // 鱼缸扩容档位：容量随升级增加，必须按顺序购买
+  var TANKS = [
+    { id: "cream-nano", icon: "🫙", capacity: 8, price: 0, name: { zh: "奶油小缸", en: "Cream Nano" }, desc: { zh: "初始鱼缸，最多养 8 条鱼", en: "Starter tank, up to 8 fish" }, tint: ["#fdf6e8", "#cfeae4"] },
+    { id: "salt-cube", icon: "🧊", capacity: 12, price: 120, name: { zh: "海盐方缸", en: "Sea-Salt Cube" }, desc: { zh: "扩容到 12 条，适合开始收集", en: "Expand to 12 fish" }, tint: ["#e8f7f4", "#a8d8d0"] },
+    { id: "coral-grand", icon: "🪸", capacity: 16, price: 280, name: { zh: "珊瑚大缸", en: "Coral Grand" }, desc: { zh: "扩容到 16 条，鱼群更热闹", en: "Expand to 16 fish" }, tint: ["#ffe9e2", "#ffb9a8"] },
+    { id: "starlight-mega", icon: "🌌", capacity: 20, price: 480, name: { zh: "星光巨缸", en: "Starlight Mega" }, desc: { zh: "终极鱼缸，最多养 20 条鱼", en: "Ultimate tank, up to 20 fish" }, tint: ["#2d3b6e", "#9fd8ff"] }
+  ];
+
   var TASKS = [
     { id: "fed", coins: 3, name: { zh: "投喂 1 次", en: "Feed once" } },
     { id: "noDeath", coins: 4, name: { zh: "今天没有鱼撑死", en: "No fish overeaten today" } },
@@ -153,6 +160,8 @@
     { id: "streak7", icon: "🔥", reward: 20, food: 2, name: { zh: "七日陪伴", en: "7-Day Streak" }, desc: { zh: "连续照顾 7 天", en: "Care for 7 days in a row" }, test: function () { return state.streak >= 7; } },
     { id: "streak30", icon: "🏆", reward: 30, food: 3, name: { zh: "月之铲屎官", en: "30-Day Caretaker" }, desc: { zh: "连续照顾 30 天", en: "Care for 30 days in a row" }, test: function () { return state.streak >= 30; } },
     { id: "fullTank", icon: "🐠", reward: 25, food: 3, name: { zh: "满缸热闹", en: "Full House" }, desc: { zh: "鱼缸里同时有 8 条鱼", en: "8 fish at once" }, test: function () { return state.fish.length >= 8; } },
+    { id: "bigTank", icon: "🏠", reward: 20, food: 2, name: { zh: "换大房子", en: "Bigger Home" }, desc: { zh: "把鱼缸扩容到 12 条以上", en: "Upgrade the tank to 12+ fish" }, test: function () { return tankCapacity() >= 12; } },
+    { id: "megaTank", icon: "🌊", reward: 40, food: 4, name: { zh: "海景豪宅", en: "Mega Mansion" }, desc: { zh: "把鱼缸扩容到 20 条", en: "Upgrade the tank to 20 fish" }, test: function () { return tankCapacity() >= 20; } },
     { id: "waterMaster", icon: "💧", reward: 20, food: 1, name: { zh: "换水达人", en: "Water Master" }, desc: { zh: "累计换水 10 次", en: "Change water 10 times" }, test: function () { return state.waterChanges >= 10; } },
     { id: "decorator", icon: "🪸", reward: 20, name: { zh: "造景师", en: "Aquascaper" }, desc: { zh: "拥有 6 件装饰", en: "Own 6 decorations" }, test: function () { return state.ownedDecor.length >= 6; } },
     { id: "wanderer", icon: "🌌", reward: 25, name: { zh: "环游水族馆", en: "Tank Traveler" }, desc: { zh: "拥有 4 套背景", en: "Own 4 backgrounds" }, test: function () { return state.ownedBackgrounds.length >= 4; } }
@@ -165,7 +174,8 @@
       feed: "投喂 1 粒", fedToday: "今日已投", fishCount: "鱼缸成员",
       water: "水质", changeWater: "换水", waterWarn: "水质偏低，记得换水",
       tasks: "今日任务", shop: "商店", catalog: "图鉴", decor: "布景", share: "分享",
-      settings: "设置", close: "关闭", shopFish: "鱼", shopFood: "鱼食", shopBg: "背景", shopDecor: "装饰",
+      settings: "设置", close: "关闭", shopFish: "鱼", shopFood: "鱼食", shopTank: "鱼缸", shopBg: "背景", shopDecor: "装饰",
+      tankInUse: "使用中", tankUpgrade: "升级", tankCapacityLabel: "最多 {n} 条", tankNeedPrev: "请先升级上一档", tankCurrent: "当前鱼缸", tankUpgraded: "升级成功，最多养",
       buy: "购买", owned: "已拥有", apply: "使用", equip: "布置", unequip: "收起",
       locked: "未解锁", tankFull: "鱼缸已满", notEnough: "鱼币不足", foodNotEnough: "鱼食不够了，去商店买一点吧",
       distress: "吃撑了！", rescue: "按住抢救", rescued: "抢救成功！", died: "一条鱼吃太撑了…",
@@ -188,7 +198,7 @@
       starLegendTitle: "星级与解锁", starRule12: "金币直购", starRule3: "连续照顾 ≥3 天",
       starRule4: "连续照顾 ≥7 天", starRule5: "连续照顾 ≥14 天 + 拥有一条 4★鱼",
       starUnlocked: "已解锁", starLocked: "未解锁",
-      achNote: "解锁成就自动发放鱼币/鱼食；集齐 12 个额外 +50 🪙 +5 🍤。", achClaimed: "已领取", achReward: "奖励", help: "玩法说明",
+      achNote: "解锁成就自动发放鱼币/鱼食；集齐全部成就额外 +50 🪙 +5 🍤。", achClaimed: "已领取", achReward: "奖励", help: "玩法说明",
       emptyTank: "鱼缸空了，领养一条小金鱼吧", adopt: "免费领养小金鱼",
       stage1: "鱼苗", stage2: "小鱼", stage3: "成鱼", hunger: "饥饿", fullness: "饱食", growth: "成长",
       sellPrice: "回收价", confirmSell: "确认出售", waterOff: "自动循环中", qualityTip: "低于 30% 会预警",
@@ -200,7 +210,8 @@
       feed: "Feed 1", fedToday: "Fed today", fishCount: "Tank Members",
       water: "Water", changeWater: "Change", waterWarn: "Water quality low",
       tasks: "Daily Tasks", shop: "Shop", catalog: "Catalog", decor: "Decor", share: "Share",
-      settings: "Settings", close: "Close", shopFish: "Fish", shopFood: "Food", shopBg: "Backgrounds", shopDecor: "Decor",
+      settings: "Settings", close: "Close", shopFish: "Fish", shopFood: "Food", shopTank: "Tanks", shopBg: "Backgrounds", shopDecor: "Decor",
+      tankInUse: "In use", tankUpgrade: "Upgrade", tankCapacityLabel: "Up to {n} fish", tankNeedPrev: "Upgrade previous tank first", tankCurrent: "Current tank", tankUpgraded: "Upgraded — up to",
       buy: "Buy", owned: "Owned", apply: "Use", equip: "Place", unequip: "Hide",
       locked: "Locked", tankFull: "Tank is full", notEnough: "Not enough coins", foodNotEnough: "No food left, visit the shop",
       distress: "Overfed!", rescue: "Hold to rescue", rescued: "Rescued!", died: "A fish ate too much…",
@@ -223,7 +234,7 @@
       starLegendTitle: "Stars & unlocks", starRule12: "Buy with coins", starRule3: "3-day streak",
       starRule4: "7-day streak", starRule5: "14-day streak + own a 4★ fish",
       starUnlocked: "Unlocked", starLocked: "Locked",
-      achNote: "Achievements pay out automatically; complete all 12 for an extra +50 coins +5 food.", achClaimed: "Claimed", achReward: "Reward", help: "How to play",
+      achNote: "Achievements pay out automatically; complete them all for an extra +50 coins +5 food.", achClaimed: "Claimed", achReward: "Reward", help: "How to play",
       emptyTank: "The tank is empty. Adopt a goldfish!", adopt: "Adopt a free goldfish",
       stage1: "Fry", stage2: "Juvenile", stage3: "Adult", hunger: "Hunger", fullness: "Fullness", growth: "Growth",
       sellPrice: "Sell for", confirmSell: "Confirm sale", waterOff: "Auto circulation", qualityTip: "Warns below 30%",
@@ -237,7 +248,7 @@
     zh: {
       title: "玩法说明",
       eventsTitle: "随机事件",
-      eventsIntro: "技能窗口打开且鱼缸里有鱼时，每 90–210 秒随机出现一次；卡片会出现在鱼缸上方，带倒计时和处理按钮。",
+      eventsIntro: "技能窗口打开且鱼缸里有鱼时，每 3–6 分钟随机出现一次；卡片会出现在鱼缸上方，同时 KuroCat 头顶会弹出气泡提示，带倒计时和处理按钮。",
       events: [
         ["🐟💨 小鱼跳缸", "10 秒内点「捞回」", "超时死一条鱼"],
         ["💨 缺氧浮头", "12 秒内点「打氧」", "超时死一条鱼"],
@@ -250,6 +261,8 @@
       handle: "在倒计时结束前点卡片右侧的粉色按钮；处理及时 +1 鱼币，鱼卵额外 +5 鱼币 +2 鱼食。",
       typingTitle: "敲键奖励",
       typing: "今日键鼠每 1000 次 = +6 鱼币 +2 鱼食；每日最多 5 份（30 鱼币 +10 鱼食）。主界面「领取 1 份」每次只领 1 份。",
+      tankTitle: "鱼缸扩容",
+      tank: "商店 → 鱼缸 可按顺序升级：奶油小缸 8 条 → 海盐方缸 12 条（120 🪙）→ 珊瑚大缸 16 条（280 🪙）→ 星光巨缸 20 条（480 🪙）。升级后最多可养 20 条鱼。",
       starsTitle: "星级与解锁",
       stars: "★/★★ 金币直购；★★★ 连续照顾 ≥3 天；★★★★ ≥7 天；★★★★★ ≥14 天且拥有一条 4★鱼。",
       careTitle: "其他",
@@ -258,7 +271,7 @@
     en: {
       title: "How to play",
       eventsTitle: "Random events",
-      eventsIntro: "While the skill window is open and fish are in the tank, an event appears every 90–210 seconds. A card with a countdown and action button shows above the tank.",
+      eventsIntro: "While the skill window is open and fish are in the tank, an event appears every 3–6 minutes. A card shows above the tank, and a bubble pops above the KuroCat cat with the title and action.",
       events: [
         ["🐟💨 Fish jumps out", "Catch within 10s", "A fish dies"],
         ["💨 Low oxygen", "Aerate within 12s", "A fish dies"],
@@ -271,6 +284,8 @@
       handle: "Click the pink button on the event card before the countdown ends. Handled events give +1 coin; eggs give +5 coins +2 food.",
       typingTitle: "Typing rewards",
       typing: "Every 1000 inputs today = +6 coins +2 food; up to 5 rewards/day (30 coins +10 food). The Claim 1 button grants exactly one reward per click.",
+      tankTitle: "Tank upgrades",
+      tank: "Shop → Tanks upgrades in order: Cream Nano 8 → Sea-Salt Cube 12 (120 coins) → Coral Grand 16 (280 coins) → Starlight Mega 20 (480 coins). Max 20 fish after upgrading.",
       starsTitle: "Stars & unlocks",
       stars: "★/★★ buy with coins; ★★★ 3-day streak; ★★★★ 7-day streak; ★★★★★ 14-day streak + own a 4★ fish.",
       careTitle: "Other",
@@ -281,6 +296,11 @@
   /* ---------------- 工具 ---------------- */
   function $(id) { return document.getElementById(id); }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  // 当前鱼缸档位与容量（升到最后一档为 20 条）
+  function tankTierNow() {
+    return state ? clamp(Math.floor(state.tankTier || 0), 0, TANKS.length - 1) : 0;
+  }
+  function tankCapacity() { return TANKS[tankTierNow()].capacity; }
   function rand(a, b) { return a + Math.random() * (b - a); }
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
   function pad2(n) { return n < 10 ? "0" + n : "" + n; }
@@ -371,6 +391,7 @@
       waterChangeEnabled: true,
       waterChanges: 0,
       waterZeroDays: 0,
+      tankTier: 0,
       fish: [],
       background: "cream-beach",
       ownedBackgrounds: ["cream-beach"],
@@ -503,6 +524,7 @@
       waterQuality: state.waterQuality,
       waterChangeEnabled: state.waterChangeEnabled,
       waterChanges: state.waterChanges,
+      tankTier: state.tankTier,
       background: state.background,
       ownedBackgrounds: state.ownedBackgrounds,
       ownedDecor: state.ownedDecor,
@@ -561,6 +583,8 @@
     if (!isFinite(s.waterQuality)) s.waterQuality = 100;
     s.waterChangeEnabled = raw.waterChangeEnabled !== false;
     s.waterChanges = Math.max(0, Number(raw.waterChanges) || 0);
+    // 旧存档没有 tankTier，默认停在初始小缸
+    s.tankTier = clamp(Math.floor(Number(raw.tankTier) || 0), 0, TANKS.length - 1);
     s.background = backgroundOf(raw.background).id;
     s.ownedBackgrounds = Array.isArray(raw.ownedBackgrounds) && raw.ownedBackgrounds.length ? raw.ownedBackgrounds.filter(function (id) { return !!BACKGROUNDS.filter(function (b) { return b.id === id; }).length; }) : ["cream-beach"];
     if (s.ownedBackgrounds.indexOf(s.background) < 0) s.ownedBackgrounds.push(s.background);
@@ -812,7 +836,7 @@
 
   /* ---------------- 玩法动作 ---------------- */
   function addFish(speciesId) {
-    if (state.fish.length >= MAX_FISH) { toast(t("tankFull")); return null; }
+    if (state.fish.length >= tankCapacity()) { toast(t("tankFull") + "（" + tankCapacity() + "）"); return null; }
     var sp = null;
     for (var i = 0; i < SPECIES.length; i++) if (SPECIES[i].id === speciesId) sp = SPECIES[i];
     if (!sp) return null;
@@ -931,12 +955,26 @@
   }
 
   function buyFish(sp) {
-    if (state.fish.length >= MAX_FISH) { toast(t("tankFull")); return false; }
+    if (state.fish.length >= tankCapacity()) { toast(t("tankFull") + "（" + tankCapacity() + "）"); return false; }
     if (state.coins < sp.price) { toast(t("notEnough")); return false; }
     if (!starUnlocked(sp)) { toast(t("locked")); return false; }
     state.coins -= sp.price;
     addFish(sp.id);
     toast("🐟 " + loc(sp.name) + " +1");
+    saveState();
+    updateUI();
+    return true;
+  }
+
+  // 按顺序购买下一档鱼缸，立即提升容量
+  function buyTank(tk) {
+    var i = TANKS.indexOf(tk);
+    if (i !== tankTierNow() + 1) { toast(t("tankNeedPrev")); return false; }
+    if (state.coins < tk.price) { toast(t("notEnough")); return false; }
+    state.coins -= tk.price;
+    state.tankTier = i;
+    toast("🫙 " + loc(tk.name) + " · " + t("tankUpgraded") + " " + tk.capacity + " 🐟");
+    checkAchievements();
     saveState();
     updateUI();
     return true;
@@ -2525,7 +2563,7 @@
     $("food-count").textContent = String(state.food);
     $("fish-count").textContent = String(state.fish.length);
     $("fed-today").textContent = String(state.fedToday);
-    $("member-count").textContent = state.fish.length + "/" + MAX_FISH;
+    $("member-count").textContent = state.fish.length + "/" + tankCapacity();
     $("app-title").textContent = t("title");
     $("app-sub").textContent = state.demo ? t("demo") : t("sub");
 
@@ -2654,7 +2692,7 @@
     var tabs = [];
     if (modalKind === "shop") {
       title = t("shop");
-      tabs = [["fish", t("shopFish")], ["food", t("shopFood")], ["backgrounds", t("shopBg")], ["decor", t("shopDecor")]];
+      tabs = [["fish", t("shopFish")], ["food", t("shopFood")], ["tank", t("shopTank")], ["backgrounds", t("shopBg")], ["decor", t("shopDecor")]];
     } else if (modalKind === "catalog") {
       title = t("catalog");
       tabs = [["all", t("all")], ["1", "★"], ["2", "★★"], ["3", "★★★"], ["4", "★★★★"], ["5", "★★★★★"], ["ach", t("achievements")]];
@@ -2680,6 +2718,7 @@
     if (modalKind === "shop") {
       if (modalTab === "fish") body = renderStarLegend() + renderSpeciesCards(true, 0);
       else if (modalTab === "food") body = renderFoodCards();
+      else if (modalTab === "tank") body = renderTankCards();
       else if (modalTab === "backgrounds") body = renderBackgroundCards();
       else body = renderDecorCards();
     } else if (modalKind === "catalog") {
@@ -2718,7 +2757,7 @@
       var owned = state.fish.filter(function (f) { return f.species === sp.id; }).length;
       var collected = !!state.collected[sp.id];
       var locked = !starUnlocked(sp);
-      var canBuy = buy && !locked && state.coins >= sp.price && state.fish.length < MAX_FISH;
+      var canBuy = buy && !locked && state.coins >= sp.price && state.fish.length < tankCapacity();
       var stateText = locked ? (t("starLocked") + "：" + starLockText(sp)) : (sp.star >= 3 ? t("starUnlocked") : t("starRule12"));
       var stateClass = locked ? "star-state locked" : "star-state ok";
       var action = "";
@@ -2751,6 +2790,32 @@
       '<div class="card-desc">小包装更划算，适合连续照顾。</div>' +
       '<div class="card-foot"><span class="price">🪙 ' + ECON.foodPackPrice + '</span><button class="buy-btn" type="button" data-act="buy-food" data-id="5">' + esc(t("buy")) + '</button></div></div>' +
       '</div>';
+  }
+
+  function renderTankCards() {
+    var cur = tankTierNow();
+    var curTk = TANKS[cur];
+    var html = '<div class="muted" style="margin-bottom:8px">' + esc(t("tankCurrent")) + '：' +
+      esc(loc(curTk.name)) + ' · ' + esc(t("tankCapacityLabel").replace("{n}", curTk.capacity)) + '</div><div class="grid">';
+    TANKS.forEach(function (tk, i) {
+      var current = i === cur;
+      var owned = i < cur;
+      var next = i === cur + 1;
+      var btn;
+      if (current) btn = '<button class="buy-btn secondary" type="button" disabled>' + esc(t("tankInUse")) + '</button>';
+      else if (owned) btn = '<span class="muted">✓ ' + esc(t("owned")) + '</span>';
+      else if (next) btn = '<button class="buy-btn" type="button" data-act="buy-tank" data-id="' + tk.id + '"' + (state.coins < tk.price ? " disabled" : "") + '>' + esc(t("tankUpgrade")) + '</button>';
+      else btn = '<span class="muted">🔒 ' + esc(t("tankNeedPrev")) + '</span>';
+      var grad = "linear-gradient(135deg," + tk.tint[0] + "," + tk.tint[1] + ")";
+      html += '<div class="card' + (current ? " is-owned" : "") + '">' +
+        '<div style="height:52px;border-radius:10px;background:' + grad + ';display:grid;place-items:center;font-size:26px;border:1px solid rgba(47,126,120,.14)">' + tk.icon + '</div>' +
+        '<div class="card-title">' + esc(loc(tk.name)) + '</div>' +
+        '<div class="card-desc">' + esc(loc(tk.desc)) + '</div>' +
+        '<div class="star-state ok">🐟 ' + esc(t("tankCapacityLabel").replace("{n}", tk.capacity)) + '</div>' +
+        '<div class="card-foot"><span class="price">' + (owned || current ? "✓" : "🪙 " + tk.price) + '</span>' + btn + '</div>' +
+        '</div>';
+    });
+    return html + "</div>";
   }
 
   function renderBackgroundCards() {
@@ -2840,6 +2905,7 @@
     });
     html += '<p class="help-note">' + esc(h.handle) + '</p></div>';
     html += '<div class="help-section"><b>' + esc(h.typingTitle) + '</b><p>' + esc(h.typing) + '</p></div>';
+    html += '<div class="help-section"><b>' + esc(h.tankTitle) + '</b><p>' + esc(h.tank) + '</p></div>';
     html += '<div class="help-section"><b>' + esc(h.starsTitle) + '</b><p>' + esc(h.stars) + '</p></div>';
     html += '<div class="help-section"><b>' + esc(h.careTitle) + '</b><p>' + esc(h.care) + '</p></div>';
     return html + '</div>';
@@ -3155,12 +3221,13 @@
   var lastEventType = "";
 
   function scheduleEvent(delay) {
-    nextEventAt = Date.now() + (delay || rand(90000, 210000));
+    // 随机事件间隔 3–6 分钟，避免过于频繁打扰
+    nextEventAt = Date.now() + (delay || rand(180000, 360000));
   }
 
   function maybeTriggerEvent(now) {
     if (!state || !state.fish.length || activeEvent || activeDistress || document.hidden) return;
-    if (!nextEventAt) { scheduleEvent(rand(60000, 120000)); return; }
+    if (!nextEventAt) { scheduleEvent(rand(180000, 360000)); return; }
     if (now < nextEventAt) return;
     triggerRandomEvent("");
   }
@@ -3186,6 +3253,15 @@
     card.classList.remove("hidden");
     updateEventCountdown(ev.duration);
     catSay(ev.id === "cat" ? "看我的爪子！" : "鱼缸有情况！");
+    // 事件出现时同步在桌面 KuroCat 头顶弹气泡：即使技能窗口被挡住也能看到标题与处理动作
+    hostBubble({
+      title: loc(ev.title),
+      sub: loc(ev.sub),
+      icon: ev.icon.length > 2 ? ev.icon.slice(0, 2) : ev.icon,
+      actionLabel: loc(ev.action),
+      accent: ev.id === "eggs" ? "sky" : "rose",
+      ttlMs: Math.max(9000, ev.duration * 1000)
+    });
   }
 
   function hideEventCard() {
@@ -3215,6 +3291,8 @@
     if (!ev) return;
     activeEvent = null;
     hideEventCard();
+    // 事件结束/处理后收起猫头顶的事件气泡
+    hostBubbleDismiss();
     if (handled) {
       try { if (ev.ok) ev.ok(); } catch (e) { }
       if (ev.id !== "eggs") state.coins += 1;
@@ -3323,6 +3401,10 @@
         } else if (act === "buy-food") {
           buyFood(id === "5");
           renderModal(); updateUI();
+        } else if (act === "buy-tank") {
+          var tk = TANKS.filter(function (x) { return x.id === id; })[0];
+          if (tk) buyTank(tk);
+          renderModal(); updateUI();
         } else if (act === "buy-bg") {
           var bg = BACKGROUNDS.filter(function (x) { return x.id === id; })[0];
           if (bg) buyBackground(bg);
@@ -3414,7 +3496,7 @@
     }
     setInterval(maybeRemind, 60000);
     setInterval(refreshActivity, 30000);
-    scheduleEvent(rand(90000, 180000));
+    scheduleEvent(rand(180000, 360000));
     updateDock();
   }
 
@@ -3506,6 +3588,10 @@
     },
     distress: function () { if (state.fish[0]) distressFish(state.fish[0]); },
     event: function (type) { triggerRandomEvent(type || "jump"); },
+    tank: function (id) {
+      var tk = TANKS.filter(function (x) { return x.id === id; })[0];
+      return tk ? buyTank(tk) : false;
+    },
     rollover: dailyRollover,
     fishScreen: function () {
       var ps = fishScreenPositions();
