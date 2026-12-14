@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>猫猫旅行记 · KCS-TRAVEL-CAT</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="card">
+      <header class="head">
+        <div class="head-text">
+          <span class="pill">KCS-TRAVEL-CAT</span>
+          <h1 id="title">猫猫旅行记</h1>
+          <p id="sub" class="sub">放它出去走一趟，它会把明信片寄回来</p>
+        </div>
+        <div class="cat-box">
+          <img id="cat-snap" alt="当前养的猫" hidden />
+          <span id="cat-fallback" class="cat-fallback">🧳</span>
+        </div>
+      </header>
+
+      <section class="status" id="status">
+        <div class="status-main">
+          <span id="state-label" class="state-label">在家</span>
+          <b id="countdown" class="countdown">—</b>
+          <span id="dest-label" class="dest-label">—</span>
+        </div>
+        <div class="status-actions">
+          <button id="btn-go" class="btn btn-main" type="button">送它出门</button>
+          <button id="btn-go-bento" class="btn btn-soft" type="button" hidden>带便当出门</button>
+        </div>
+      </section>
+
+      <nav class="tabs" id="tabs">
+        <button class="tab on" type="button" data-tab="inbox">
+          <span id="tab-inbox">信箱</span>
+          <i id="inbox-count" class="tab-count">0</i>
+        </button>
+        <button class="tab" type="button" data-tab="album">
+          <span id="tab-album">相册</span>
+          <i id="album-count" class="tab-count">0/31</i>
+        </button>
+        <button class="tab" type="button" data-tab="bag">
+          <span id="tab-bag">背包</span>
+          <i id="bag-count" class="tab-count">0</i>
+        </button>
+      </nav>
+
+      <section class="panel" id="panel-inbox"></section>
+      <section class="panel" id="panel-album" hidden></section>
+      <section class="panel" id="panel-bag" hidden></section>
+
+      <footer class="foot">
+        <div class="foot-row">
+          <button id="btn-png" class="btn btn-soft" type="button">导出最新一张</button>
+        </div>
+        <div class="pet-bridge">
+          <button id="toggle-bubble" class="mini is-on" type="button">猫头顶气泡</button>
+          <button id="toggle-dock" class="mini is-on" type="button">猫旁小条</button>
+        </div>
+        <p class="note">100% 本地离线 · 只读汇总次数 · 不记录你打了什么字</p>
+      </footer>
+    </main>
+
+    <div class="detail" id="detail" hidden>
+      <div class="detail-card" role="dialog" aria-modal="true">
+        <button class="detail-close" id="detail-close" type="button" aria-label="关闭">×</button>
+        <div class="detail-head">
+          <h2 id="detail-name">城市</h2>
+          <span id="detail-tier" class="tier-tag">普通</span>
+        </div>
+        <canvas id="detail-canvas" width="600" height="800"></canvas>
+        <p class="detail-note" id="detail-note">—</p>
+        <div class="detail-rows">
+          <div class="detail-row"><span id="lbl-detail-date">寄出于</span><b id="detail-date">—</b></div>
+          <div class="detail-row"><span id="lbl-detail-gift">特产</span><b id="detail-gift">—</b></div>
+          <div class="detail-row"><span id="lbl-detail-pal">同伴</span><b id="detail-pal">—</b></div>
+        </div>
+        <div class="detail-actions">
+          <button id="btn-detail-png" class="btn btn-main" type="button">保存这张明信片</button>
+          <button id="btn-detail-copy" class="btn btn-soft" type="button">复制到剪贴板</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" hidden></div>
+    <script src="./skill.js"></script>
+  </body>
+</html>
