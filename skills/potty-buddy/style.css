@@ -1,0 +1,709 @@
+:root{
+  --page:#ddd8cd;
+  --card:#fffdf7;
+  --ink:#2b2823;
+  --ink-2:#6f685c;
+  --ink-3:#a49b8a;
+  --line:#e2dccd;
+  --paper:#fdfaf1;
+  --paper-line:#d9d1bd;
+  --paper-edge:#cfc6b0;
+  --coral:#c2503c;
+  --mint:#2f8a6f;
+  --s-wall:#e9f2ee;
+  --s-grout:#d3e3db;
+  --s-floor:#e7dfd1;
+  --s-floor2:#dbd1c0;
+  --s-prop:#ffffff;
+  --s-prop-line:#d0c9b9;
+  --s-prop-hole:#dfe8e3;
+  --s-accent:#dd9f42;
+}
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{height:100%;margin:0}
+body{
+  background:var(--page);
+  display:flex;align-items:center;justify-content:center;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  user-select:none;
+  padding:16px;
+}
+.page{display:flex;flex-direction:column;gap:10px;align-items:center}
+.cap{font-size:11.5px;color:#6f685c;letter-spacing:.2px}
+.card{
+  position:relative;width:500px;height:620px;background:var(--card);
+  border-radius:20px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 18px 44px rgba(60,48,30,.16),0 2px 4px rgba(60,48,30,.08);
+}
+
+/* ---------- header ---------- */
+.header{display:flex;align-items:center;gap:8px;padding:10px 14px 6px;flex:0 0 auto}
+.title{font-size:15px;font-weight:600;letter-spacing:.2px}
+.sub{font-size:11.5px;color:var(--ink-2);white-space:nowrap}
+.chip{margin-left:auto;font-size:11.5px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);white-space:nowrap}
+.chip.flash{animation:rankpop .52s cubic-bezier(.3,1.4,.5,1)}
+@keyframes rankpop{0%{transform:scale(1)}35%{transform:scale(1.14);border-color:var(--coral);color:var(--coral)}100%{transform:scale(1)}}
+
+/* ---------- scene ---------- */
+.scene{position:relative;flex:1 1 auto;margin:0 14px;border-radius:16px;overflow:hidden;background:var(--s-wall);box-shadow:0 1px 3px rgba(60,48,30,.10)}
+.wall{position:absolute;inset:0;background-image:
+  repeating-linear-gradient(0deg,transparent 0 34px,var(--s-grout) 34px 35px),
+  repeating-linear-gradient(90deg,transparent 0 78px,var(--s-grout) 78px 79px);
+  opacity:.85}
+.floor{position:absolute;left:0;right:0;bottom:0;height:24%;background:var(--s-floor);border-top:2px solid var(--s-floor2)}
+.dado{position:absolute;left:0;right:0;bottom:24%;height:3px;background:var(--s-grout);opacity:.8}
+
+.shelf{position:absolute;left:8%;top:32.4%;width:24%;height:3px;background:var(--s-prop-line);border-radius:2px;opacity:.8}
+
+/* 今日目标：钉在左上角墙上的一张小牌，与架子留出间距，不压瓶口 */
+.goalcard{
+  position:absolute;left:5.2%;top:7.6%;width:23.4%;padding:5px 8px 6px;z-index:3;
+  background:#fffdf5;border:1px solid #e8ddc5;border-radius:4px;
+  box-shadow:0 2px 5px rgba(80,64,40,.11);transform:rotate(-2deg);
+}
+.goalcard::before{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;
+  background:#b6ab95;box-shadow:inset -1px -1px 1px rgba(0,0,0,.22)}
+.goalcard.done{border-color:#e4bda9;background:#fff9f3}
+.gc-top{display:flex;align-items:baseline;gap:4px}
+.gc-k{font-size:8px;color:#9c9280;letter-spacing:.7px}
+.gc-n{margin-left:auto;font-size:9.5px;color:#a29882;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.gc-n b{font-size:12px;color:var(--ink);font-weight:700;margin-right:1px}
+.goalcard.done .gc-n b{color:var(--coral)}
+.gc-bar{display:flex;gap:2.5px;margin-top:5px}
+.gc-bar i{flex:1 1 0;height:4px;border-radius:2px;background:#e9dfca}
+.gc-bar i.on{background:var(--s-accent)}
+.goalcard.done .gc-bar i.on{background:var(--coral)}
+.bottle{position:absolute;bottom:3px;background:var(--s-prop);border:1.4px solid var(--s-prop-line);border-radius:3px}
+.b1{left:6px;width:16px;height:30px}
+.b2{left:28px;width:13px;height:20px;background:var(--s-accent);opacity:.8;border-color:transparent}
+.b3{left:47px;width:18px;height:38px}
+
+/* 出纸口（挂墙热敏机） */
+.printer{
+  position:absolute;right:5.5%;top:13%;width:27%;height:30px;background:#fff;
+  border:1.6px solid var(--s-prop-line);border-radius:5px;z-index:4;
+  box-shadow:0 2px 6px rgba(60,48,30,.10);
+}
+.printer::before{content:"";position:absolute;left:9%;right:9%;top:6px;height:3px;background:var(--s-prop-hole);border-radius:2px}
+.printer::after{content:"";position:absolute;left:14%;right:14%;bottom:-3px;height:6px;background:#3c352c;border-radius:1px 1px 4px 4px}
+.paper-slot{position:absolute;right:9%;top:calc(13% + 29px);width:20%;bottom:9%;z-index:3;pointer-events:none}
+
+/* 正在打印的纸：唯一的时间显示。长度 = 已蹲时长，每满一分钟多印一行 */
+/* 正在打印的纸：唯一的时间显示。长度由印出的行数决定（每满一分钟一行） */
+.strip{
+  position:absolute;top:0;left:0;right:0;height:auto;min-height:54px;max-height:calc(100% - 6px);overflow:hidden;
+  background:var(--paper);border:1px solid var(--paper-edge);border-top:0;
+  box-shadow:1px 2px 6px rgba(80,64,40,.10);
+}.strip::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:5px;
+  background:repeating-linear-gradient(135deg,transparent 0 3px,var(--s-wall) 3px 6px);
+}
+.strip-body{padding:7px 4px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.sp-clock{font-size:15px;font-weight:700;letter-spacing:.2px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15;white-space:nowrap}
+.sp-clock.idle{color:#b6ad9c;font-weight:600}
+.sp-meta{font-size:9px;color:var(--ink-2);margin-top:3px;white-space:nowrap;letter-spacing:-.1px;line-height:1.2}
+.sp-meta i{font-style:normal;color:#b6ad9c;margin:0 2px}
+.sp-rule{display:none;gap:4px;margin-top:6px}
+.sp-rule.on{display:flex}
+.sp-rule i{height:1px;background:var(--paper-line)}
+.sp-rule i:first-child{width:64%}
+.sp-rule i:last-child{width:22%;margin-left:auto}
+.sp-rule.dim i:first-child{width:46%}
+.sp-rule.dim i:last-child{width:16%}
+.sp-dot{display:none;text-align:center;font-size:7px;color:#b9b0a0;margin-top:6px;letter-spacing:2px}
+.sp-dot.on{display:block}
+.strip.cut{transform:translateY(18px) rotate(1.6deg);opacity:0;transition:transform .3s ease,opacity .3s ease}
+
+/* 钉在左墙架子下面的旧票：一摞错开的票根 */
+.pins{position:absolute;left:9%;top:calc(32.4% + 14px);width:20%;height:64px;z-index:3;transition:opacity .25s ease}
+.pins.hide{opacity:0}
+.pins::after{content:"";position:absolute;left:26px;top:-4px;width:8px;height:8px;border-radius:50%;background:#8d8577;box-shadow:inset -1px -1px 1px rgba(0,0,0,.25)}
+.pin{
+  position:absolute;width:40px;height:52px;background:var(--paper);
+  border:1px solid var(--paper-edge);box-shadow:0 2px 5px rgba(80,64,40,.15);
+  transform:rotate(-4deg);
+}
+.pin::before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:var(--ink-3);opacity:.45}
+.pin::after{content:"";position:absolute;left:7px;right:7px;top:12px;height:1px;background:var(--paper-line);box-shadow:0 5px 0 var(--paper-line),0 10px 0 var(--paper-line),0 15px 0 var(--paper-line),0 20px 0 var(--paper-line),0 25px 0 var(--paper-line),0 30px 0 var(--paper-line)}
+.pin.p1{left:2px;top:2px;transform:rotate(-4deg)}
+.pin.p2{left:5px;top:5px;transform:rotate(-4deg)}
+.pin.p3{left:8px;top:8px;transform:rotate(-4deg)}
+
+/* 器具 */
+.prop{position:absolute;pointer-events:none}
+.prop.pback{z-index:2}
+.prop.pfront{z-index:4}
+.pc{fill:var(--s-prop);stroke:var(--s-prop-line);stroke-width:1.6}
+.pl{fill:none;stroke:var(--s-prop-line);stroke-width:1.4}
+.ph{fill:var(--s-prop-hole)}
+.ps{fill:var(--s-accent);stroke:var(--s-accent);stroke-width:1.2}
+.pr{fill:none;stroke:var(--s-accent);stroke-width:2.4;stroke-linecap:round}
+.sand{fill:var(--s-accent);opacity:.34}
+
+.p-toilet{left:50%;bottom:11%;width:47%;transform:translateX(-46%)}
+.p-litter{left:50%;bottom:10%;width:48%;transform:translateX(-46%);display:none}
+.p-squat{left:50%;bottom:10%;width:52%;transform:translateX(-47%);display:none}
+
+/* 猫：侧视时蹲在器座上，压在器具前层（手绘搭子本就是照「下半身被桶沿挡住」画的） */
+.cat{position:absolute;left:18%;bottom:7.5%;width:24%;transform:translateX(-50%);z-index:3;
+  transition:left .6s cubic-bezier(.4,1.2,.5,1),bottom .6s cubic-bezier(.4,1.2,.5,1),width .6s ease,height .6s ease,transform .6s ease}
+.cat.on{left:var(--cat-l,51%);bottom:var(--cat-b,26%);width:var(--cat-w,32%);transform:translateX(-58%)}
+.cat svg{display:block;width:100%;height:auto}
+
+/* 自家猫（抓拍照片）：改用「按高度定尺」的舞台框——框高、底边、座位中心都由 layoutCat()
+   按真实 DOM 量成 px，底边正好落在座圈线上。层级夹在器具后层(2)与前层(4)之间，
+   跟手绘搭子一样被桶沿挡一截，才像蹲在坑里、不是贴在最前面的贴纸；
+   蹲坐 / 趴蹲的整只猫都留在画面里；宽度只做上限钳制，横躺的猫靠 object-fit 等比回缩。 */
+.cat.ph{left:var(--cat-seat-l,50%);bottom:var(--cat-foot,26%);width:var(--cat-maxw,48%);height:var(--cat-h,22%);
+  transform:translateX(-50%);z-index:3}
+.cat.ph.idle{left:var(--cat-idle-l,24%);bottom:var(--cat-idle-b,7%)}
+.cat.ph img.cat-real{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;
+  filter:drop-shadow(0 5px 6px rgba(80,70,50,.18));
+  transform-origin:50% 92%;animation:cat-breath 3.4s ease-in-out infinite}
+/* 接触阴影：照片是透明底的，底下垫一层，才像坐在桶沿 / 地上，而不是浮着 */
+.cat.ph::after{content:"";position:absolute;left:50%;bottom:-2px;width:56%;height:8px;transform:translateX(-50%);
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(86,74,54,.24),rgba(86,74,54,0))}
+/* 首屏 / 抓不到猫的占位：不画假猫，只留虚线轮廓和一句实话。
+   说法放框顶（墙面上），虚线圈贴底（座圈 / 地面）——不然在蹲坑态会被桶沿挤住 */
+.cat-hold{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  color:var(--ink-3);font-size:10.5px;line-height:1.4;text-align:center;pointer-events:none;padding:1px 0 2px}
+.cat-hold .ch-cap{display:flex;flex-direction:column;align-items:center;gap:4px}
+.cat-hold svg{height:74%;width:auto;max-width:88%;opacity:.9}
+.cat-hold .ch-t{background:rgba(255,253,247,.88);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.cat-hold .ch-hint{background:none;padding:0;color:var(--ink-3);font-size:10px}
+.cat-hold .ch-btn{pointer-events:auto;font-family:inherit;font-size:10.5px;line-height:1.2;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-2);cursor:pointer}
+.cat-hold .ch-btn:active{transform:scale(.96)}
+/* 图到货换猫：淡入一下，别硬切 */
+.cat.ph.is-in img.cat-real{animation:cat-in .26s ease-out}
+@keyframes cat-in{from{opacity:0}to{opacity:1}}
+.cat.hop img.cat-real{animation:cat-hop .55s ease-out}
+.cat.hop svg{animation:cat-hop .55s ease-out}
+/* 甩尾巴：整个身子左右一甩，把水珠抖掉（真猫照片也能甩） */
+.cat.fx-shake svg{animation:cat-shake .4s ease-in-out 2}
+.cat.fx-shake img.cat-real{animation:cat-shake .4s ease-in-out 2}
+@keyframes cat-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4.5%) rotate(-2deg)}75%{transform:translateX(4.5%) rotate(2deg)}}
+/* 真猫没有眨眼摆尾，用轻微呼吸补生命感；跳跳/摇头时被对应动画覆盖 */
+@keyframes cat-breath{0%,100%{transform:scale(1)}50%{transform:scale(1.014)}}
+/* 手绘猫也呼吸：耳朵抖/眨眼/摆尾之外再加一档起伏；跳/摇/点头时被覆盖 */
+.cat svg{transform-origin:50% 92%;animation:cat-breath 3.4s ease-in-out infinite}
+/* 耳朵偶发抖一下（左右耳错开拍子；抖在子 path 上，不干扰父组的姿势倾斜） */
+.cat .earl,.cat .earr{transform-box:fill-box;transform-origin:50% 100%}
+.cat .earl{animation:ear-twitch 6.5s ease-in-out infinite}
+.cat .earr{animation:ear-twitch 7.8s ease-in-out infinite 2.4s}
+@keyframes ear-twitch{0%,78%,92%,100%{transform:rotate(0)}81%{transform:rotate(-9deg)}86%{transform:rotate(6deg)}}
+/* 热敏纸每分钟吐行：猫点一下头表示「听到了」 */
+.cat.notice svg,.cat.notice img.cat-real{animation:cat-nod .55s ease-in-out}
+@keyframes cat-nod{0%,100%{transform:scaleY(1)}35%{transform:scaleY(.962) translateY(2.5%)}}
+/* 舔毛小剧场：抬起的爪轻轻挠 */
+.cat .lick{transform-box:view-box;transform-origin:134px 140px;animation:arm-press .9s ease-in-out infinite alternate}
+/* 看表催你（真猫版）：照片不会画表，头边浮一只小表盘。位置跟着框中心走——
+   照片是等比 contain 居中的，钉在框边四角会飘到猫身外 */
+.cat .cat-watch{position:absolute;top:6%;left:calc(50% + 26px);width:20px;height:20px;animation:watch-bob 1.6s ease-in-out infinite}
+@keyframes watch-bob{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-16%) rotate(7deg)}}
+/* 自绘搭子的小动作：尾巴慢摆 + 三秒一眨眼 */
+.cat .tail{transform-origin:174px 170px;animation:tail-sway 3.4s ease-in-out infinite alternate}
+@keyframes tail-sway{from{transform:rotate(-4deg)}to{transform:rotate(6deg)}}
+.cat .e-closed{opacity:0;animation:cat-blink 4.8s infinite}
+.cat .e-open{animation:cat-blink-open 4.8s infinite}
+@keyframes cat-blink{0%,92%,100%{opacity:0}94.5%,96.5%{opacity:1}}
+@keyframes cat-blink-open{0%,92%,100%{opacity:1}94.5%,96.5%{opacity:0}}
+@keyframes cat-hop{0%{transform:translateY(0)}32%{transform:translateY(-15%) scaleY(1.05)}66%{transform:translateY(-3%)}100%{transform:translateY(0)}}
+
+/* ---- 结束演出：冲水 / 刨砂 ---- */
+/* 猫跳上水箱盖（马桶与蹲便水箱位置接近，共用一个站位） */
+.cat.on.up{left:63.5%;bottom:36.5%;width:21%;transform:translateX(-50%)}
+/* 按冲水钮：前爪一下一下往下压 */
+.cat .arm-press{transform-box:view-box;transform-origin:84px 146px;animation:arm-press .8s ease-in-out infinite alternate}
+@keyframes arm-press{from{transform:rotate(0)}to{transform:rotate(13deg)}}
+/* 刨砂：前爪快速挠动 */
+.cat .arm-dig{transform-box:view-box;transform-origin:96px 158px;animation:arm-dig .42s ease-in-out infinite alternate}
+@keyframes arm-dig{from{transform:rotate(-7deg)}to{transform:rotate(15deg)}}
+
+/* 特效层：默认隐藏，演出时点亮 */
+.fx{position:absolute;pointer-events:none;opacity:0;z-index:5}
+.fx.on{opacity:1}
+.fx-toilet{left:50%;bottom:11%;width:47%;transform:translateX(-46%)}
+.fx-squat{left:50%;bottom:10%;width:52%;transform:translateX(-47%)}
+.fx-litter{left:50%;bottom:10%;width:48%;transform:translateX(-46%);z-index:3}
+/* 漩涡：虚线椭圆旋转，像水在打转 */
+.fx-toilet .swirl{transform-box:view-box;transform-origin:115px 93px}
+.fx-squat .swirl{transform-box:view-box;transform-origin:127px 116px}
+.fx.on .swirl{animation:fx-swirl .75s linear infinite}
+@keyframes fx-swirl{to{transform:rotate(360deg)}}
+/* 水花：往上蹦（基础可见，动画只管跳动，避免截图/卡顿时空无一物） */
+.drop{opacity:.85}
+.fx.on .drop{animation:fx-drop .8s ease-out infinite}
+.fx.on .d2{animation-delay:.18s}.fx.on .d3{animation-delay:.34s}.fx.on .d4{animation-delay:.5s}
+@keyframes fx-drop{0%{transform:translateY(4px)}30%{opacity:1}100%{transform:translateY(-18px);opacity:.15}}
+/* 砂粒：往后上方飞 */
+.chip{opacity:.9}
+.fx.on .chip{animation:fx-chip .5s ease-out infinite}
+.fx.on .c2{animation-delay:.1s}.fx.on .c3{animation-delay:.22s}.fx.on .c4{animation-delay:.32s}.fx.on .c5{animation-delay:.42s}
+@keyframes fx-chip{0%{transform:translate(0,0)}30%{opacity:1}100%{transform:translate(15px,-22px);opacity:.15}}
+.fx.on .dust{transform-box:view-box;transform-origin:105px 74px;animation:fx-dust .6s ease-out infinite}
+@keyframes fx-dust{0%{transform:scale(.6);opacity:.5}100%{transform:scale(1.4);opacity:0}}
+
+.rc-gap{clear:both;height:16px}
+
+/* 不再覆盖在场景上：票夹 / 换坑位 / 设置 收进底部一行 */
+
+/* 撕下来的那张：完整小票，盖在退后的场景上 */
+.scrim{position:absolute;inset:0;background:rgba(238,232,220,.74);opacity:0;transition:opacity .3s ease;z-index:10;pointer-events:none}
+.scrim.on{opacity:1;pointer-events:auto}
+
+.receipt-big{
+  position:absolute;left:50%;top:50%;width:74%;max-width:330px;background:var(--paper);
+  padding:15px 16px 12px;z-index:12;
+  opacity:0;transform:translate(-50%,-50%) scale(.9) rotate(-1.6deg);pointer-events:none;
+  box-shadow:0 16px 36px rgba(80,64,40,.24),0 2px 4px rgba(80,64,40,.12);
+  transition:opacity .26s ease,transform .42s cubic-bezier(.2,.85,.3,1);
+}
+.receipt-big.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-.5deg);pointer-events:auto}
+.rc-gold{position:absolute;inset:7px;border:2px solid #d0a850;border-radius:2px;opacity:0;pointer-events:none}
+.receipt-big.record .rc-gold{opacity:.85}
+.rc-newtag{position:absolute;top:-9px;left:50%;transform:translateX(-50%) rotate(-4deg);
+  background:#c39a41;color:#fffdf4;font-size:8.5px;letter-spacing:2.5px;font-weight:600;
+  padding:3px 10px;border-radius:999px;opacity:0;pointer-events:none;
+  box-shadow:0 2px 6px rgba(120,90,30,.28)}
+.receipt-big.record .rc-newtag{opacity:1}
+.receipt-big.gone{
+  opacity:0;transform:translate(-58%,-34%) scale(.13) rotate(-9deg);
+  transition:opacity .4s ease,transform .46s cubic-bezier(.45,0,.65,1);
+}
+.receipt-big::before,.receipt-big::after{
+  content:"";position:absolute;left:0;right:0;height:7px;
+  background:repeating-linear-gradient(135deg,transparent 0 3.5px,#e6dfcd 3.5px 7px);
+}
+.receipt-big::before{top:-1px;transform:scaleY(-1)}
+.receipt-big::after{bottom:-1px}
+.rc-brand{font-size:8.5px;letter-spacing:1.5px;color:var(--ink-3);text-align:center}
+.rc-title{font-size:17px;font-weight:700;letter-spacing:1px;text-align:center;margin-top:3px}
+.rc-time{font-size:9.5px;color:var(--ink-3);text-align:center;margin-top:3px;letter-spacing:.4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.rc-dash{border-top:1px dashed var(--paper-line);margin:9px 0 7px}
+.rc-row{display:flex;justify-content:space-between;font-size:11.5px;color:#5c5548;line-height:1.85}
+.rc-row b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.rc-row.hi b{color:var(--coral);font-size:12.5px}
+.rc-numb{display:inline-flex;align-items:center;gap:3px}
+.mb{width:6px;height:6px;border-radius:1.5px;background:#e2dac6;display:inline-block}
+.mb.on{background:var(--coral)}
+.rc-numb em{font-style:normal;font-size:11px;font-weight:600;margin-left:3px;color:var(--ink)}
+/* 小票上的段位区块：段位章 + 到下一段还差多少 */
+.rc-rankbox{margin-top:9px;padding:7px 9px 6px;border:1px dashed var(--paper-line);border-radius:5px}
+.rc-rk-top{display:flex;align-items:center;gap:8px}
+.rc-rk-k{font-size:9.5px;color:var(--ink-3);letter-spacing:1.2px}
+.rc-rk-v{
+  margin-left:auto;font-size:11.5px;font-weight:700;color:var(--coral);letter-spacing:2px;
+  border:1.6px solid var(--coral);border-radius:4px;padding:1px 6px;transform:rotate(-4deg);opacity:.92;
+}
+.rc-rk-bar{display:block;height:3px;background:#e8e1cf;border-radius:2px;margin-top:6px;overflow:hidden}
+.rc-rk-bar i{display:block;height:100%;width:40%;background:var(--coral);opacity:.72;border-radius:2px}
+.rc-rk-next{font-size:9px;color:#a49b8a;margin-top:4px;letter-spacing:.2px}
+#rc-size{font-family:"Segoe UI Emoji","Apple Color Emoji",sans-serif}
+.rc-note-k{font-size:9.5px;color:var(--ink-3)}.note-cat{float:left;width:34px;height:34px;border-radius:50%;object-fit:cover;margin:1px 8px 2px 0;border:1.5px solid rgba(216,205,184,.95);background:#fff}
+.rc-note{font-size:12.5px;font-weight:600;margin-top:3px;line-height:1.5}
+.rc-barcode{clear:both;height:30px;margin-top:4px;background:
+  repeating-linear-gradient(90deg,#3a332a 0 1px,transparent 1px 4px),
+  repeating-linear-gradient(90deg,#3a332a 0 2px,transparent 2px 9px);opacity:.82}
+.rc-id{font-size:8px;color:var(--ink-3);text-align:center;margin-top:5px;letter-spacing:.6px}
+.rc-foot{font-size:8.5px;color:#a49b8a;text-align:center;margin-top:2px}
+
+/* 产量选择：直接在小票「本次产量」这一行点选 */
+.rc-szs{display:inline-flex;align-items:center;gap:3px}
+.rc-sz{
+  height:20px;min-width:22px;padding:0 4px;border:1px solid transparent;border-radius:6px;background:none;
+  font-family:inherit;font-size:12.5px;line-height:1;color:var(--ink-3);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;letter-spacing:-1px;
+  transition:border-color .14s ease,color .14s ease,background .14s ease;
+}
+.rc-sz[data-s="0"]{letter-spacing:0}
+.rc-sz:hover{background:#f5f0e4;color:var(--ink-2)}
+.rc-sz.on{border-color:var(--coral);color:var(--coral);background:#fdf3f0;font-weight:600}
+
+/* 猫头顶的气泡（真机上走 KuroSkill.bubble.show） */
+.bubble{
+  position:absolute;left:50%;bottom:51%;transform:translate(-50%,6px) scale(.96);
+  max-width:60%;background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:7px 11px;z-index:9;opacity:0;pointer-events:none;
+  box-shadow:0 6px 18px rgba(60,48,30,.14);
+  transition:opacity .22s ease,transform .26s cubic-bezier(.2,.9,.3,1);
+}
+.bubble.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.bubble::after{
+  content:"";position:absolute;left:50%;margin-left:-5px;bottom:-6px;width:10px;height:10px;
+  background:#fff;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  transform:rotate(45deg);
+}
+.bub-t{display:block;font-size:11.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+.bub-s{display:block;font-size:10px;color:var(--ink-3);margin-top:2px;white-space:nowrap}
+
+/* 设置里的地点分段 */
+.seg{display:flex;gap:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;font-family:inherit;font-size:11.5px;color:var(--ink-2);padding:5px 11px;cursor:pointer}
+.seg button.on{background:#f1ece0;color:var(--ink);font-weight:600}
+.mini-test{border:0;background:none;font-family:inherit;font-size:10.5px;color:var(--mint);cursor:pointer;padding:0 0 0 3px;text-decoration:underline;text-underline-offset:2px}
+.mini-test:hover{color:#26705a}
+/* 蹲坑时刻 */
+.slots{display:flex;flex-direction:column;gap:5px;margin-top:9px}
+.slot{display:flex;align-items:center;gap:9px}
+.slot-i{
+  width:17px;height:17px;border-radius:50%;border:1px solid var(--line);background:#fff;
+  font-size:9.5px;line-height:15px;text-align:center;color:var(--ink-3);flex:0 0 auto;
+}
+.slot-arr,.slot-t{
+  padding:3px 7px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);
+  font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;cursor:pointer;
+}
+.slot-arr{width:24px;padding:3px 0;font-size:13px;line-height:1;color:var(--ink-3)}
+.slot-arr:hover{color:var(--ink);border-color:var(--ink-3)}
+.slot-t{min-width:56px;text-align:center;font-weight:600}
+.slot-t:hover{border-color:var(--mint)}
+.slot-s{margin-left:auto;font-size:10.5px;color:var(--ink-3);letter-spacing:.2px}
+.slot.done .slot-i{background:#eef5f1;border-color:#bcd9cb;color:var(--mint)}
+.slot.done .slot-s{color:var(--mint)}
+.slot.done .slot-t{color:var(--ink-3);border-style:dashed}
+.slot.missed .slot-s{color:var(--coral)}
+.slot.missed .slot-t{border-color:#e8cdc2}
+.slot.next .slot-i{border-color:var(--mint);color:var(--mint);font-weight:700}
+
+/* ---------- actions ---------- */
+.actions{flex:0 0 auto;padding:10px 14px 8px;display:flex;flex-direction:column;gap:6px;align-items:center;transition:opacity .16s ease}
+/* 冲水/埋砂演出中：底部按钮区整块淡出（保留占位不跳版），话全交给猫头顶的气泡；
+   坑位按钮也一起退场，这几秒画面里只有猫和器具 */
+body.is-finale .actions{opacity:0;pointer-events:none}
+body.is-finale .tool.seat{opacity:0;pointer-events:none}
+.btn-main{
+  width:100%;height:44px;border:0;border-radius:14px;background:#2f8a6f;color:#fff;
+  font-size:15px;font-weight:600;letter-spacing:.6px;cursor:pointer;
+  transition:transform .12s ease,background .2s ease;
+}
+.btn-main:active{transform:scale(.985)}
+.btn-main.is-stop{background:#c2503c}
+.btn-main.is-save{background:#3d372e}
+.btn-main:disabled{cursor:default}
+.btn-main:disabled:active{transform:none}
+
+/* 结算时的两个附加动作：两者都会先把这张票存成图 */
+.ticket-acts{display:none;gap:8px;width:100%}
+.ticket-acts.on{display:flex}
+.tk-act{
+  flex:1 1 0;height:32px;display:flex;align-items:center;justify-content:center;gap:5px;
+  border:1px solid var(--line);background:#fff;border-radius:10px;
+  font-family:inherit;font-size:11.5px;color:var(--ink-2);cursor:pointer;padding:0;
+  transition:border-color .15s ease,color .15s ease,background .15s ease,transform .1s ease;
+}
+.tk-act:hover{border-color:#d9cdb4;color:var(--ink);background:#fffdf8}
+.tk-act:active{transform:scale(.985)}
+.tk-act svg{width:13px;height:13px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tk-act.brag{color:#a8492f;border-color:#e8cdc2}
+.tk-act.brag:hover{background:#fdf3ef;border-color:var(--coral);color:var(--coral)}
+.tk-act.drop{color:var(--ink-3)}
+.tk-act.drop:hover{background:#faf4ef;border-color:#e2d2c6;color:#8a5a45}
+.tk-act.drop.arm{background:#fdf3f0;border-color:var(--coral);color:var(--coral);font-weight:600}
+.tk-act.done{border-color:#bcd9cb;background:#f2f8f5;color:var(--mint)}
+.tk-act.done svg{stroke:var(--mint)}
+
+/* 场内右下角一行：票夹 / 换坑位 / 设置，只有图标，名称走悬浮提示 */
+.tools{position:absolute;right:4.5%;bottom:3.5%;display:flex;align-items:center;gap:5px;z-index:5}
+.tool{
+  position:relative;width:32px;height:32px;border-radius:11px;padding:0;cursor:pointer;
+  border:1px solid var(--line);background:rgba(255,255,255,.88);
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .15s ease,background .15s ease,transform .1s ease;
+}
+.tool:hover{border-color:var(--s-accent);background:#fff}
+.tool:active{transform:scale(.95)}
+.tool svg{width:17px;height:17px;flex:0 0 auto;stroke:var(--ink-2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tool:hover svg{stroke:var(--ink)}
+.tool.seat svg{display:none;width:19px;height:19px}
+.tool.seat svg.on{display:block}
+.tools.locked .tool{opacity:.4}
+.tools.locked .tool:hover{border-color:var(--line);background:rgba(255,255,255,.88)}
+.tools.locked .tool:hover svg{stroke:var(--ink-2)}
+/* 真禁用（蹲着/冲水中）：既不响应点击，也别再弹「换坑位」的提示误导人 */
+.tool:disabled{opacity:.4;cursor:default;pointer-events:none}
+.tool:disabled::after{display:none}
+.tool:disabled:hover{border-color:var(--line);background:rgba(255,255,255,.88)}
+.tool:disabled:hover svg{stroke:var(--ink-2)}
+/* 悬浮提示 */
+.tool::after{
+  content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;
+  transform:translate(-50%,3px);
+  background:rgba(43,40,35,.92);color:#fff;font-size:10px;line-height:1;
+  padding:5px 8px;border-radius:7px;white-space:nowrap;
+  opacity:0;pointer-events:none;
+  transition:opacity .16s ease,transform .16s ease;
+}
+.tool::before{
+  content:"";position:absolute;bottom:calc(100% + 4px);left:50%;margin-left:-3px;
+  width:6px;height:6px;background:rgba(43,40,35,.92);transform:rotate(45deg);
+  opacity:0;pointer-events:none;transition:opacity .16s ease;
+}
+.tool:hover::after{opacity:1;transform:translate(-50%,0)}
+.tool:hover::before{opacity:1}
+.foot{flex:0 0 auto;padding:0 14px 9px;display:flex;justify-content:space-between;font-size:10px;color:var(--ink-3)}
+
+/* ---------- overlay ---------- */
+.overlay{position:absolute;inset:0;background:#f2ece0;display:none;flex-direction:column;z-index:20}
+.overlay.on{display:flex}
+.ov-bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:10px 12px}
+.ov-back{width:30px;height:30px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:14px;line-height:1;color:var(--ink)}
+.ov-title{font-size:13.5px;font-weight:600}
+.ov-actions{margin-left:auto;display:flex;gap:6px}
+.ov-act{font-size:11px;padding:5px 10px;border-radius:9px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink-2)}
+.scroll{flex:1 1 auto;overflow-y:auto;padding:0 12px 14px;scrollbar-width:thin}
+.scroll::-webkit-scrollbar{width:6px}
+.scroll::-webkit-scrollbar-thumb{background:#d6cdb9;border-radius:3px}
+
+.sheet{background:var(--paper);border:1px solid var(--paper-edge);border-radius:4px;box-shadow:0 2px 10px rgba(80,64,40,.08);position:relative;overflow:hidden}
+.sheet-head{padding:14px 16px 12px;border-bottom:1px dashed var(--paper-line)}
+.brand{font-size:9px;letter-spacing:1.4px;color:#a49b8a}
+.rank{font-size:30px;font-weight:700;letter-spacing:1px;margin-top:2px}
+.rank-sub{font-size:10.5px;color:#8e8577;margin-top:3px}
+.sum{display:flex;gap:14px;padding:10px 16px;border-bottom:1px dashed var(--paper-line)}
+.sum-i{flex:1}
+.sum-v{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.sum-k{font-size:9.5px;color:#9a917f;margin-top:1px}
+/* 票夹：一张流水单 */
+.ledger{padding:12px 16px 10px}
+.lg-head{display:flex;align-items:baseline;gap:8px}
+.lg-head .rk{font-size:12.5px;font-weight:700;letter-spacing:.5px}
+.lg-head .tot{margin-left:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;color:#9a917f;letter-spacing:0}
+.lg-day{display:flex;align-items:center;gap:7px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;color:var(--ink-2);margin-top:10px;padding:7px 4px 7px 2px;border-top:1px dashed var(--paper-line);cursor:pointer;border-radius:5px}
+.lg-day:hover{background:#f5efe1}
+.lg-day b{font-weight:700;color:var(--ink);letter-spacing:0}
+.lg-day span{margin-left:auto;color:#9a917f}
+.lg-cv{width:5px;height:5px;flex:0 0 auto;border-right:1px solid #a49b8a;border-bottom:1px solid #a49b8a;transform:rotate(-45deg);transition:transform .16s ease}
+.lg-day.open .lg-cv{transform:rotate(45deg);border-color:var(--coral)}
+.lg-day.open{background:#f7f0df}
+.lg-day.open span{color:var(--coral);opacity:.75}
+.lg-day.open b{color:var(--coral)}
+.lg-day.first{border-top:1px dashed var(--paper-line);margin-top:10px;padding-top:9px}
+.lg-day b{font-weight:700;color:var(--ink);letter-spacing:0}
+.lg-day span{margin-left:auto;color:#9a917f}
+.lg-row{
+  display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:2.05;color:#5c5548;
+  border:0;background:none;padding:0 4px;border-radius:5px;cursor:pointer;
+}
+.lg-row:hover{background:#f7f2e6}
+.lg-row:active{background:#f2ebd9}
+.lg-del{
+  margin-left:7px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  width:15px;height:15px;border-radius:4px;font-style:normal;font-size:12px;line-height:1;color:#c2b9a4;
+  opacity:.45;transition:opacity .14s ease,color .14s ease,background .14s ease;
+}
+.lg-row:hover .lg-del{opacity:1}
+.lg-del:hover{background:#f2e2d8;color:#a8492f}
+.lg-row.ask{background:#fdf1ec;border-radius:5px}
+.lg-row.ask:hover{background:#fdf1ec}
+.lg-ask-k{margin-right:auto;color:#a8492f;font-size:10.5px;letter-spacing:0}
+.lg-yes,.lg-no{
+  font-family:inherit;font-size:10.5px;line-height:1;padding:3px 8px;border-radius:6px;cursor:pointer;
+  border:1px solid #e2cdc2;background:#fff;color:#a8492f;
+}
+.lg-yes:hover{background:#fbeae3;border-color:var(--coral)}
+.lg-no{margin-left:5px;border-color:var(--line);color:var(--ink-3)}
+.lg-no:hover{background:#f5efe1}
+.lg-fold{font-size:9.5px;color:#a08f74;margin:3px 0 2px 6px;cursor:pointer;display:inline-block;
+  text-decoration:underline;text-underline-offset:2px;text-decoration-color:#ded5c1}
+.lg-empty{padding:42px 6px 46px;text-align:center;font-size:11px;color:#a49b8a;line-height:1.8}
+.lg-empty b{display:block;font-size:12px;color:var(--ink-2);font-weight:600;margin-bottom:3px}
+/* 三张小卡一行：近 7 天柱 / 一起蹲过 / 厕所基金 */
+.lg-cards{display:flex;gap:8px;margin-top:11px}
+.lg-cards:empty{display:none}
+.lg-card{flex:1 1 0;min-width:0;border:1px solid #e9dfca;background:#fbf7ec;border-radius:9px;padding:8px 9px 9px;display:flex;flex-direction:column}
+.lg-card .k{font-size:9px;color:#9a917f;letter-spacing:.5px;white-space:nowrap}
+.lg-card .v{font-size:13px;font-weight:700;color:var(--ink);margin-top:3px;font-variant-numeric:tabular-nums;letter-spacing:-.2px;white-space:nowrap}
+.lg-card .v em{font-style:normal;font-size:9px;color:#a08f74;font-weight:400;margin-left:3px;letter-spacing:0}
+.lg-card .s{font-size:9px;color:#a08f74;margin-top:auto;padding-top:4px;line-height:1.5}
+.lg-card .s b{color:var(--ink);font-weight:600}
+.lg-card .s2{font-size:9px;color:#a08f74;margin-top:3px;line-height:1.4}
+.lg-card .bars{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:28px;margin-top:6px}
+.lg-card .bars i{display:block;width:7px;background:#e0d7c3;border-radius:2px}
+.lg-card .bars i.now{background:var(--coral);opacity:.88}
+.lg-t{width:38px;color:#a08f74}
+.lg-d{width:58px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.lg-z{width:50px;flex:0 0 auto;text-align:left;white-space:nowrap;letter-spacing:-1px;color:var(--ink);font-size:12px;font-family:"Segoe UI Emoji","Apple Color Emoji",sans-serif}
+.lg-z.none{opacity:.85;letter-spacing:0}
+.lg-s{margin-left:auto;color:#8e8577}
+/* 柜子：更早的那些天，点开才能看 */
+.lg-cab{
+  width:100%;margin-top:12px;padding:9px 11px;border:1px dashed #ded3bd;border-radius:8px;background:#faf6ea;
+  font-family:inherit;font-size:9.5px;color:#9c8d72;letter-spacing:.2px;cursor:pointer;
+  display:flex;align-items:center;gap:6px;text-align:left;
+}
+.lg-cab:hover{background:#f6f1e2;border-color:#d3c6ab}
+.lg-cab span{margin-left:auto;color:#a08f74}
+.lg-cab.open{color:var(--ink-2);background:#f7f1e1}
+.lg-cab.open span{color:var(--coral);opacity:.8}
+.lg-cab .lg-cv{transform:rotate(-45deg)}
+.lg-cab.open .lg-cv{transform:rotate(45deg);border-color:var(--coral)}
+.lg-cab-body{margin-top:6px;padding:2px 0 0 6px;border-left:2px solid #eee3ca}
+.lg-day.old{background:none;margin-top:0;padding:6px 4px 6px 2px;border-top:0;border-bottom:1px solid #f1e9d9;font-size:10px}
+.lg-day.old:last-child{border-bottom:0}
+.lg-day.old b{font-weight:600;color:var(--ink-2)}
+.lg-day.old.open{background:#f9f4e6;border-bottom-color:transparent}
+
+/* 单张票只读层 */
+.tk-layer{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px 22px;background:rgba(28,22,15,.58);backdrop-filter:blur(2px)}
+.tk-layer.on{display:flex}
+.tk-paper{
+  width:100%;max-height:100%;overflow-y:auto;background:var(--paper);color:var(--ink);position:relative;
+  border:1px solid var(--paper-edge);border-radius:3px;padding:16px 18px 14px;
+  box-shadow:0 16px 34px rgba(50,40,26,.22);
+}
+.tk-paper::before,.tk-paper::after{content:"";position:absolute;left:0;right:0;height:6px;
+  background:repeating-linear-gradient(135deg,transparent 0 3px,#e6dfcd 3px 6px)}
+.tk-paper::before{top:-1px;transform:scaleY(-1)}
+.tk-paper::after{bottom:-1px}
+.ro-brand{font-size:8px;letter-spacing:1.5px;color:var(--ink-3);text-align:center}
+.ro-title{font-size:15px;font-weight:700;letter-spacing:1px;text-align:center;margin-top:3px}
+.ro-time{font-size:9px;color:var(--ink-3);text-align:center;margin-top:3px;letter-spacing:.4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.ro-dash{border-top:1px dashed var(--paper-line);margin:8px 0 6px}
+.ro-row{display:flex;justify-content:space-between;font-size:11px;color:#5c5548;line-height:1.9}
+.ro-row b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.ro-row.hi b{color:var(--coral);font-size:12px}
+.ro-note-k{font-size:9px;color:var(--ink-3)}
+.ro-note{font-size:11.5px;font-weight:600;margin-top:2px;line-height:1.5}
+.ro-gap{clear:both;height:6px}
+.ro-barcode{clear:both;height:22px;margin-top:2px;background:
+  repeating-linear-gradient(90deg,#3a332a 0 1px,transparent 1px 4px),
+  repeating-linear-gradient(90deg,#3a332a 0 2px,transparent 2px 9px);opacity:.8}
+.ro-id{font-size:7.5px;color:var(--ink-3);text-align:center;margin-top:4px;letter-spacing:.6px}
+.ro-tip{font-size:8.5px;color:#b0a795;text-align:center;margin-top:5px}
+.tk-bar{display:flex;gap:8px;width:100%;margin-top:10px;flex:0 0 auto}
+.tk-bar .tk-act{height:34px;background:rgba(255,255,255,.95)}
+
+/* 总账长图预览 */
+#ov-export{z-index:32;background:#efe9dc}
+.xscroll{flex:1 1 auto;overflow:auto;padding:2px 0 18px;display:block}
+.xbox{width:454px;margin:0 auto;position:relative}
+.xsheet{
+  width:1080px;background:var(--paper);
+  border:1px solid var(--paper-edge);box-shadow:0 2px 14px rgba(80,64,40,.10);
+  padding:56px 62px 44px;box-sizing:border-box;
+  position:absolute;left:0;top:0;transform:scale(.42);transform-origin:top left;
+}
+.x-brand{font-size:20px;letter-spacing:3px;color:#a49b8a}
+.x-rank{font-size:60px;font-weight:700;letter-spacing:2px;margin-top:6px;line-height:1.1}
+.x-sub{font-size:23px;color:#8e8577;margin-top:10px}
+.x-sums{display:flex;gap:52px;margin-top:32px}
+.x-sum-v{font-size:40px;font-weight:600;font-variant-numeric:tabular-nums}
+.x-sum-v.sm{font-size:26px;letter-spacing:-.5px}
+.x-sum-k{font-size:20px;color:#9a917f;margin-top:4px}
+.x-bars{display:flex;align-items:flex-end;gap:10px;height:86px;margin-top:30px}
+.x-bars i{display:block;width:26px;background:#e0d7c3;border-radius:3px}
+.x-bars i.now{background:var(--coral);opacity:.86}
+.x-dash{border-top:2px dashed #d9d1bd;margin:30px 0 20px}
+.x-day{display:flex;align-items:baseline;gap:16px;font-size:23px;color:#5c5548;
+  margin-top:20px;padding-top:16px;border-top:2px dashed #e6dfcd}
+.x-day b{font-size:25px;font-weight:700;color:var(--ink)}
+.x-day span{margin-left:auto;color:#9a917f}
+.x-row{display:flex;align-items:baseline;gap:16px;font-size:22px;line-height:1.95;color:#5c5548;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.x-row .t{width:92px;color:#a08f74}
+.x-row .d{width:118px;font-weight:700;color:var(--ink)}
+.x-row .z{width:104px;letter-spacing:-2px}
+.x-row .s{margin-left:auto;color:#8e8577}
+.x-cards{display:flex;gap:22px;margin:20px 0 4px}
+.x-cards>div{flex:1 1 0;border:2px solid #e6dbc4;border-radius:14px;padding:16px 20px 18px;background:#fbf6e9}
+.x-cards .k{font-size:19px;color:#9a917f;letter-spacing:2px}
+.x-cards .v{font-size:34px;font-weight:700;margin-top:8px;letter-spacing:0}
+.x-cards .v em{font-style:normal;font-size:19px;color:#a08f74;font-weight:400;margin-left:6px;letter-spacing:0}
+.x-cards .s{font-size:19px;color:#a08f74;margin-top:8px}
+.x-more{font-size:19px;color:#9a8f79;margin-top:26px;text-align:center;padding:16px 20px;border:2px dashed #ded3bd;border-radius:12px;background:#faf6ea;letter-spacing:.5px}
+.x-stamps{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.x-st.hid{opacity:.35;border-style:dashed}
+.x-st{width:74px;height:74px;display:flex;align-items:center;justify-content:center;
+  background:#efe9dc;color:#c0b7a3;font-size:26px;font-weight:700;border-radius:9px}
+.x-st.on{background:var(--coral);color:#fff8f3}
+.x-code{font-size:17px;color:#a49b8a;text-align:center;margin-top:26px;letter-spacing:2px}
+.x-foot{font-size:15px;color:#b0a795;text-align:center;margin-top:8px}
+
+.stamps{padding:12px 14px 16px;border-top:1px dashed var(--paper-line)}
+.stamps-h{display:flex;align-items:baseline;gap:6px;margin-bottom:9px}
+.stamps-h b{font-size:11.5px;font-weight:600}
+.stamps-h span{font-size:10px;color:#9a917f}
+.st-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;padding:2px 0 4px}
+.bd{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:default}
+.bd-s{width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;letter-spacing:0;transition:transform .18s ease}
+.bd-s b{font-weight:700;line-height:1}
+.bd.on .bd-s{background:var(--coral);color:#fff8f3;transform:rotate(-5deg);opacity:.9}
+.bd.off .bd-s{background:#efe9dc;color:#c0b7a3}
+.bd.hid .bd-s{background:#f8f4ea;color:#cdc4b1;box-shadow:inset 0 0 0 1.5px #e2d9c6}
+.bd.hid .bd-n{color:#c2b9a6;letter-spacing:.6px}
+.bd.hid .bd-p{color:#cdc4b1}
+.bd.on:hover .bd-s{transform:rotate(0deg) scale(1.06);opacity:1}
+.bd.c .bd-s{border-radius:50%}
+.bd.s .bd-s{border-radius:7px}
+.bd.t .bd-s{clip-path:polygon(50% 2%,97% 94%,3% 94%)}
+.bd.t .bd-s b{transform:translateY(3px);font-size:11px}
+.bd.h .bd-s{clip-path:polygon(25% 2%,75% 2%,98% 50%,75% 98%,25% 98%,2% 50%)}
+.bd.x .bd-s{clip-path:polygon(50% 0,61% 34%,97% 34%,68% 56%,79% 92%,50% 71%,21% 92%,32% 56%,3% 34%,39% 34%)}
+.bd.d .bd-s{border-radius:50%;box-shadow:inset 0 0 0 3.5px #fffdf7}
+.bd.o .bd-s{clip-path:polygon(30% 2%,70% 2%,98% 30%,98% 70%,70% 98%,30% 98%,2% 70%,2% 30%)}
+.bd.k .bd-s{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.bd-n{font-size:8.5px;color:#8d836f;text-align:center;line-height:1.2}
+.bd.off .bd-n{color:#b9b09c}
+.bd-p{font-size:8px;color:#b0a795;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.bd.on .bd-p{color:var(--coral);opacity:.75}
+
+/* 设置 */
+.set-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 12px 10px}
+.set-row{display:flex;align-items:center;gap:10px}
+.set-k{font-size:12px}
+.set-v{margin-left:auto;display:flex;align-items:center;gap:6px}
+.set-v input{width:70px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;font-size:12px;font-family:inherit;background:#fff;color:var(--ink)}
+.set-unit{font-size:11px;color:var(--ink-3)}
+.set-tip{font-size:10.5px;color:var(--ink-3);line-height:1.6;margin-top:7px}
+.danger{border:1px solid #e3c3bb;background:#fff;color:#b8503c;font-size:11.5px;padding:6px 12px;border-radius:9px;cursor:pointer}
+.danger.arm{background:#fdf3f0;border-color:var(--coral);color:var(--coral);font-weight:600}
+
+.toast{position:absolute;left:50%;bottom:70px;transform:translateX(-50%) translateY(6px);background:rgba(43,40,35,.9);color:#fff;font-size:11.5px;padding:7px 14px;border-radius:999px;opacity:0;transition:opacity .2s ease,transform .2s ease;z-index:40;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* 数据备份 */
+.ghost-btn{border:1px solid var(--line);background:#fff;color:var(--ink);font-size:11.5px;padding:6px 12px;border-radius:9px;cursor:pointer;font-family:inherit;margin-left:6px}
+.cat-prev{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;background:rgba(255,255,255,.6)}
+.cat-prev[hidden]{display:none}
+.cat-prev img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#f2ecdd;flex:none}
+.cat-prev span{font-size:11px;color:var(--ink-2);line-height:1.5}
+.ghost-btn:hover{border-color:#cdbf9f}
+.data-box{width:100%;height:220px;margin-top:9px;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink-2);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;line-height:1.5;resize:none;user-select:text}
+.data-acts{display:flex;gap:8px;margin-top:10px}
+.data-acts .tk-act{flex:1 1 0}
+
+
+/* 提醒时刻选择弹层：常用时刻格子 + 微调提示 */
+.slot-pop{
+  display:none;position:absolute;inset:0;z-index:30;background:rgba(38,32,24,.38);
+  align-items:center;justify-content:center;padding:18px;
+}
+.slot-pop.on{display:flex}
+.slot-pop::before{content:'';position:absolute;inset:0}
+.slot-pop .sp-card{position:relative;background:#fffdf8;border-radius:14px;box-shadow:0 10px 34px rgba(38,32,24,.3);padding:14px 14px 10px;width:300px}
+.slot-pop .sp-t{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:10px}
+.slot-pop .sp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-height:230px;overflow-y:auto}
+.slot-pop .sp-grid button{
+  padding:6px 0;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);
+  font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;cursor:pointer;
+}
+.slot-pop .sp-grid button:hover{border-color:var(--mint)}
+.slot-pop .sp-grid button.on{background:var(--mint);border-color:var(--mint);color:#fff}
+.slot-pop .sp-tip{margin-top:10px;font-size:10.5px;color:var(--ink-3)}
+
+.slot-pop .sp-custom{display:flex;gap:6px;margin-top:10px}
+.slot-pop .sp-custom input{
+  flex:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+  font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  background:#fff;color:var(--ink);outline:none;
+}
+.slot-pop .sp-custom input:focus{border-color:var(--mint)}
+.slot-pop .sp-custom button{
+  padding:6px 12px;border:1px solid var(--mint);border-radius:8px;background:var(--mint);
+  color:#fff;font-size:12px;cursor:pointer;
+}

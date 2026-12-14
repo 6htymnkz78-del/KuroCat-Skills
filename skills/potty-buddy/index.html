@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>猫猫蹲坑搭子</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<div class="card" id="card">
+
+    <div class="header">
+      <span class="title">猫猫蹲坑搭子</span>
+      <span class="chip" id="hdr-rank">新手蹲</span>
+    </div>
+
+    <div class="scene" id="scene">
+      <div class="wall"></div>
+      <div class="dado"></div>
+      <div class="floor"></div>
+      <div class="shelf"><i class="bottle b1"></i><i class="bottle b2"></i><i class="bottle b3"></i></div>
+      <div class="goalcard" id="goalcard">
+        <div class="gc-top"><span class="gc-k">今日目标</span>
+          <span class="gc-n"><b id="gc-now">2</b>/<span id="gc-goal">3</span></span>
+        </div>
+        <div class="gc-bar" id="gc-bar"><i class="on"></i><i class="on"></i><i></i></div>
+      </div>
+
+      <div class="printer"></div>
+      <div class="paper-slot" id="paper-slot">
+        <div class="strip" id="strip">
+          <div class="strip-body">
+            <div class="sp-clock idle" id="sp-clock">00:00</div>
+            <div class="sp-meta" id="sp-meta">马桶<i>·</i>第 3 次</div>
+            <div class="sp-dot" id="sp-dot">· · · · · · ·</div>
+            <div id="sp-rules"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pins" id="pins">
+        <i class="pin p1"></i><i class="pin p2"></i><i class="pin p3"></i>
+      </div>
+
+      <div class="cat" id="cat"></div>
+
+      <!-- 器具分三层：pback（在猫后）/ 猫 / pfront（在猫前），同一 viewBox 叠放 -->
+
+      <!-- 马桶 · 后层：水箱 + 桶身基座 -->
+      <svg class="prop p-toilet pback" id="p-toilet" viewBox="0 0 250 160">
+        <rect class="pc" x="136" y="16" width="100" height="72" rx="8"/>
+        <rect class="pc" x="130" y="8" width="112" height="12" rx="6"/>
+        <rect class="ps" x="148" y="3" width="16" height="6" rx="3"/>
+        <path class="pl" d="M148 40 H224" opacity=".55"/>
+        <path class="pc" d="M150 88 H222 L216 104 H156 Z"/>
+      </svg>
+
+      <!-- 马桶 · 前层：桶圈 + 盆体 -->
+      <svg class="prop p-toilet pfront" id="p-toilet-f" viewBox="0 0 250 160">
+        <rect class="pc" x="14" y="84" width="192" height="13" rx="6.5"/>
+        <path class="pc" d="M24 97 C22 122 48 141 90 145 H152 C194 141 208 122 206 97 Z"/>
+        <path class="pl" d="M46 106 C64 116 176 116 194 106" opacity=".7"/>
+        <path class="pc" d="M104 145 H152 L158 158 H98 Z"/>
+        <path class="pr" d="M26 90 H194"/>
+      </svg>
+
+      <!-- 猫砂盆 · 后层：后壁 -->
+      <svg class="prop p-litter pback" id="p-litter" viewBox="0 0 250 122">
+        <rect class="pc" x="34" y="46" width="182" height="26" rx="8"/>
+      </svg>
+
+      <!-- 猫砂盆 · 前层：前壁 + 盆沿 + 砂面 + 铲子 -->
+      <svg class="prop p-litter pfront" id="p-litter-f" viewBox="0 0 250 122">
+        <path class="pc" d="M50 78 H200 L192 118 H58 Z"/>
+        <rect class="pc" x="44" y="70" width="162" height="11" rx="5.5"/>
+        <rect class="sand" x="54" y="73" width="142" height="7" rx="3.5"/>
+        <path class="pl" d="M70 112 H180" opacity=".7"/>
+        <ellipse class="pl" cx="92" cy="77" rx="4" ry="1.6"/>
+        <ellipse class="pl" cx="104" cy="77" rx="4" ry="1.6"/>
+        <rect class="pc" x="204" y="52" width="11" height="34" rx="5"/>
+        <path class="pl" d="M207 58 H212 M207 65 H212"/>
+        <path class="pr" d="M48 68 H200"/>
+      </svg>
+
+      <!-- 蹲便 · 后层：壁挂水箱 + 一根细落水管直落到盆体后缘 -->
+      <svg class="prop p-squat pback" id="p-squat" viewBox="0 0 250 142">
+        <rect class="pc" x="185" y="56" width="9" height="49" rx="2.5"/>
+        <circle class="pl" cx="189.5" cy="66" r="3.2" stroke-width="1.4" opacity=".5"/>
+        <rect class="pc" x="158" y="18" width="60" height="42" rx="2.5"/>
+        <rect class="pc" x="152" y="8" width="72" height="11" rx="3"/>
+        <rect class="ps" x="185" y="2" width="19" height="6" rx="2.5"/>
+        <path class="pl" d="M163 34 H213" opacity=".14"/>
+        <path class="pl" d="M163 52 H213" opacity=".2"/>
+      </svg>
+
+      <!-- 蹲便 · 前层：扁平长条盆体 + 又长又浅的坑槽 -->
+      <svg class="prop p-squat pfront" id="p-squat-f" viewBox="0 0 250 142">
+        <path class="pc" d="M31 103 H219 A7 7 0 0 1 226 110 V129 A7 7 0 0 1 219 136 H31 A7 7 0 0 1 24 129 V110 A7 7 0 0 1 31 103 Z"/>
+        <path d="M31 103 H219 A7 7 0 0 1 226 110 V113 H24 V110 A7 7 0 0 1 31 103 Z" fill="#f3efe4"/>
+        <path class="pr" d="M28 104 H222" opacity=".35"/>
+        <rect x="66" y="109" width="122" height="14" rx="4.5" fill="var(--s-prop-hole)"/>
+        <path class="pl" d="M68 110.4 H186" opacity=".5"/>
+        <rect x="66" y="109" width="122" height="4" rx="2" fill="var(--s-prop-line)" opacity=".45"/>
+        <rect x="170" y="112" width="14" height="8" rx="2.5" fill="var(--s-prop)" opacity=".55"/>
+        <path class="pl" d="M34 132 H216" opacity=".16"/>
+      </svg>
+
+      <!-- 结束动作特效：冲水漩涡+水花（马桶 / 蹲便）与刨砂飞粒（猫砂盆） -->
+      <svg class="fx fx-toilet" id="fx-flush" viewBox="0 0 250 160">
+        <g class="swirl">
+          <ellipse cx="115" cy="93" rx="30" ry="8" fill="none" stroke="#9FC8E8" stroke-width="2.6" stroke-dasharray="14 9" opacity=".85"/>
+          <ellipse cx="115" cy="93" rx="17" ry="4.5" fill="none" stroke="#9FC8E8" stroke-width="2" stroke-dasharray="8 7" opacity=".6"/>
+        </g>
+        <g fill="#9FC8E8">
+          <circle class="drop d1" cx="96" cy="86" r="2.6"/>
+          <circle class="drop d2" cx="112" cy="82" r="2.2"/>
+          <circle class="drop d3" cx="130" cy="85" r="2.6"/>
+          <circle class="drop d4" cx="140" cy="80" r="2"/>
+        </g>
+      </svg>
+      <svg class="fx fx-squat" id="fx-flush-s" viewBox="0 0 250 142">
+        <g class="swirl">
+          <ellipse cx="127" cy="116" rx="30" ry="6" fill="none" stroke="#9FC8E8" stroke-width="2.4" stroke-dasharray="14 9" opacity=".85"/>
+          <ellipse cx="127" cy="116" rx="16" ry="3.4" fill="none" stroke="#9FC8E8" stroke-width="1.8" stroke-dasharray="8 6" opacity=".6"/>
+        </g>
+        <g fill="#9FC8E8">
+          <circle class="drop d1" cx="104" cy="108" r="2.2"/>
+          <circle class="drop d2" cx="127" cy="104" r="2.4"/>
+          <circle class="drop d3" cx="148" cy="107" r="2"/>
+        </g>
+      </svg>
+      <svg class="fx fx-litter" id="fx-dig" viewBox="0 0 250 122">
+        <g fill="var(--s-accent)">
+          <circle class="chip c1" cx="86" cy="72" r="3"/>
+          <circle class="chip c2" cx="98" cy="70" r="2.4"/>
+          <circle class="chip c3" cx="110" cy="73" r="3.2"/>
+          <circle class="chip c4" cx="122" cy="70" r="2.2"/>
+          <circle class="chip c5" cx="134" cy="72" r="2.8"/>
+        </g>
+        <ellipse class="dust" cx="105" cy="74" rx="16" ry="4" fill="#B9A98C" opacity=".4"/>
+      </svg>
+
+      <div class="bubble" id="bubble">
+        <span class="bub-t" id="bub-t">十分钟了</span>
+        <span class="bub-s" id="bub-s">该考虑起来了</span>
+      </div>
+
+      <div class="scrim" id="scrim"></div>
+      <div class="receipt-big" id="receipt">
+        <div class="rc-gold"></div>
+        <div class="rc-newtag">新纪录</div>
+        <div class="rc-brand">KUROCAT · W.C.</div>
+        <div class="rc-title" id="rc-title">带薪如厕结算单</div>
+        <div class="rc-time" id="rc-time">2026-12-13 17:17</div>
+        <div class="rc-dash"></div>
+        <div class="rc-row"><span>位置</span><b id="rc-place">公司 · 马桶</b></div>
+        <div class="rc-row"><span>今日第</span><b id="rc-order">3 次</b></div>
+        <div class="rc-row hi"><span>本次时长</span><b id="rc-dur">23:01</b></div>
+        <div class="rc-row rc-sz-row"><span>本次产量</span>
+          <span class="rc-szs" id="rc-size">
+            <button class="rc-sz" type="button" data-s="0" title="空手而归">💨</button>
+            <button class="rc-sz on" type="button" data-s="1">💩</button>
+            <button class="rc-sz" type="button" data-s="2">💩💩</button>
+            <button class="rc-sz" type="button" data-s="3">💩💩💩</button>
+          </span>
+        </div>
+        <div class="rc-row"><span>本次带薪</span><b id="rc-pay">¥11.51</b></div>
+        <div class="rc-row"><span>本次腿麻指数</span><b class="rc-numb" id="rc-numb"></b></div>
+        <div class="rc-rankbox">
+          <div class="rc-rk-top"><span class="rc-rk-k">段位</span><b class="rc-rk-v" id="rc-rank">蹲神</b></div>
+          <i class="rc-rk-bar"><i id="rc-rank-fill"></i></i>
+          <div class="rc-rk-next" id="rc-rank-next"></div>
+        </div>
+        <div class="rc-dash"></div>
+        <div class="rc-note-k">猫猫评语</div>
+        <img class="note-cat" id="rc-cat" alt="" hidden>
+        <div class="rc-note" id="rc-note">再不站起来，腿要报废了。</div>
+        <div class="rc-gap"></div>
+        <div class="rc-barcode"></div>
+        <div class="rc-id">KCS-SQUAT-TOGETHER / 20261213</div>
+        <div class="rc-foot">纯玩笑换算 · 不涉及任何真实支付</div>
+      </div>
+
+      <div class="tools" id="tools">
+        <button class="tool seat" id="seat-btn" data-tip="换坑位 · 当前 马桶">
+          <svg data-seat="toilet" viewBox="0 0 24 24" stroke-width="1.9">
+            <path d="M12.5 2.8h7.2v7.4h-7.2z"/>
+            <path d="M2.6 11.2h16.8v1.6a6 6 0 0 1-6 6h-4.6a6 6 0 0 1-6-6z"/>
+            <path d="M8.6 18.8V21h4.4v-2.2"/>
+          </svg>
+          <svg data-seat="litter" viewBox="0 0 24 24" stroke-width="1.6">
+            <path d="M2.5 9h19l-2 10.5H4.5z"/><path d="M4.5 12.5h15"/>
+            <path d="M8 16.5h1.2M13 17h1.2M17 16.5h1.2"/>
+          </svg>
+          <svg data-seat="squat" viewBox="0 0 24 24" stroke-width="1.6">
+            <path d="M2 18h20"/><ellipse cx="10.5" cy="16.5" rx="7.5" ry="2.2"/>
+            <path d="M20.5 16V7.5h1.5"/>
+          </svg>
+        </button>
+        <button class="tool" id="btn-open" data-tip="票夹 · 全部记录">
+          <svg viewBox="0 0 24 24">
+            <path d="M4.9 3.3h14.2v16.9l-2.4-1.5-2.4 1.5-2.3-1.5-2.4 1.5-2.4-1.5-2.3 1.5z"/>
+            <path d="M8.2 9.1h7.6"/>
+          </svg>
+        </button>
+        <button class="tool" id="btn-set" data-tip="设置">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 7.5h6.4M16 7.5h4M4 16.5h4M13.6 16.5H20"/>
+            <circle cx="13.2" cy="7.5" r="2.3"/>
+            <circle cx="10.8" cy="16.5" r="2.3"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-main" id="btn-main">开始蹲</button>
+      <div class="ticket-acts" id="ticket-acts">
+        <button class="tk-act brag" id="btn-brag">
+          <svg viewBox="0 0 24 24">
+            <path d="M9.2 3.6l1.5 3.9 3.9 1.5-3.9 1.5-1.5 3.9-1.5-3.9L4.8 9l3.9-1.5z"/>
+            <path d="M16.8 12.6l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/>
+          </svg>
+          <span>炫耀一下</span>
+        </button>
+        <button class="tk-act" id="btn-save-tk">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3.6v10.2"/>
+            <path d="M8.2 10.2L12 14l3.8-3.8"/>
+            <path d="M4.6 16.2v2.6a1.6 1.6 0 0 0 1.6 1.6h11.6a1.6 1.6 0 0 0 1.6-1.6v-2.6"/>
+          </svg>
+          <span>存图到桌面</span>
+        </button>
+        <button class="tk-act drop" id="btn-drop">
+          <svg viewBox="0 0 24 24">
+            <path d="M4.8 7h14.4"/>
+            <path d="M9.8 7V5a1.2 1.2 0 0 1 1.2-1.2h2a1.2 1.2 0 0 1 1.2 1.2v2"/>
+            <path d="M6.8 7l.8 11.3a1.8 1.8 0 0 0 1.8 1.7h5.2a1.8 1.8 0 0 0 1.8-1.7L17.2 7"/>
+          </svg>
+          <span>丢掉这张票</span>
+        </button>
+      </div>
+    </div>
+    <div class="foot">
+      <span>纯本地 · 不联网 · 关窗即停（官方接口限制）</span>
+      <span id="foot-note">已记录 12 次</span>
+    </div>
+
+    <!-- 票夹 -->
+    <div class="overlay" id="ov-scroll">
+      <div class="ov-bar">
+        <button class="ov-back" id="ov-close">‹</button>
+        <span class="ov-title">票夹</span>
+        <div class="ov-actions">
+          <button class="ov-act" id="ov-export-roll">导出总账</button>
+        </div>
+      </div>
+      <div class="scroll" id="scroll-body">
+        <div class="sheet">
+          <div class="ledger">
+            <div class="lg-head">
+              <span class="rk" id="lg-rank">新手蹲</span>
+              <span class="tot" id="lg-tot">48 次 · 11h04</span>
+            </div>
+            <div class="lg-cards" id="lg-cards"></div>
+            <div id="ledger-body"></div>
+          </div>
+          <div class="stamps">
+            <div class="stamps-h"><b>集章</b><span>达成就盖一枚</span><span style="margin-left:auto" id="st-count">4 / 8</span></div>
+            <div class="st-grid" id="st-grid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 单张票（只读）：票夹里点一条进来 -->
+    <div class="tk-layer" id="ov-ticket">
+      <div class="tk-paper">
+        <div class="ro-brand">KUROCAT · W.C.</div>
+        <div class="ro-title" id="ro-title">如厕小票</div>
+        <div class="ro-time" id="ro-time">2026-12-13 17:44</div>
+        <div class="ro-dash"></div>
+        <div class="ro-row"><span>位置</span><b id="ro-place">公司 · 马桶</b></div>
+        <div class="ro-row"><span>当天第</span><b id="ro-order">4 次</b></div>
+        <div class="ro-row hi"><span>本次时长</span><b id="ro-dur">15:18</b></div>
+        <div class="ro-row"><span>本次产量</span><b id="ro-size">💩💩💩</b></div>
+        <div class="ro-row"><span>本次带薪</span><b id="ro-pay">¥7.65</b></div>
+        <div class="ro-row"><span>本次腿麻指数</span><b class="rc-numb" id="ro-numb"></b></div>
+        <div class="ro-dash"></div>
+        <div class="ro-note-k">猫猫评语</div>
+        <div class="ro-note" id="ro-note">这个时长，刚刚好。</div>
+        <div class="ro-gap"></div>
+        <div class="ro-barcode"></div>
+        <div class="ro-id" id="ro-id">KCS-20261213-1744</div>
+        <div class="ro-tip">纯玩笑换算 · 不涉及任何真实支付</div>
+      </div>
+      <div class="tk-bar">
+        <button class="tk-act brag" id="ro-copy">炫耀一下</button>
+        <button class="tk-act" id="ro-save">存图到桌面</button>
+        <button class="tk-act drop" id="ro-del">删掉</button>
+      </div>
+    </div>
+
+    <!-- 周五 · 本周总结票 -->
+    <div class="tk-layer" id="ov-weekly">
+      <div class="tk-paper">
+        <div class="ro-brand">KUROCAT · W.C.</div>
+        <div class="ro-title">本周总结</div>
+        <div class="ro-time" id="wk-range">2026-12-07 ~ 12-13</div>
+        <div class="ro-dash"></div>
+        <div class="ro-row"><span>本周次数</span><b id="wk-times">20 次</b></div>
+        <div class="ro-row hi"><span>本周时长</span><b id="wk-total">3h41</b></div>
+        <div class="ro-row"><span>最久一次</span><b id="wk-best">18'24" · 周三</b></div>
+        <div class="ro-row"><span>比上周</span><b id="wk-diff">多 163 分钟</b></div>
+        <div class="ro-dash"></div>
+        <div class="ro-note-k">猫猫周报</div>
+        <img class="note-cat" id="wk-cat" alt="" hidden>
+        <div class="ro-note" id="wk-note">这周你在厕所待了 3 小时，够看完一部电影。</div>
+        <div class="ro-gap"></div>
+        <div class="ro-barcode"></div>
+        <div class="ro-id">KCS-WEEK-20261213</div>
+        <div class="ro-tip">每周五 18:00 后自动打一张 · 纯玩笑换算</div>
+      </div>
+      <div class="tk-bar">
+        <button class="tk-act" id="wk-close">收下</button>
+        <button class="tk-act brag" id="wk-copy">炫耀一下</button>
+        <button class="tk-act" id="wk-save">存图到桌面</button>
+      </div>
+    </div>
+
+    <!-- 总账长图预览 -->
+    <div class="overlay" id="ov-export">
+      <div class="ov-bar">
+        <button class="ov-back" id="ov-x-close">‹</button>
+        <span class="ov-title">总账长图</span>
+        <div class="ov-actions">
+          <button class="ov-act" id="ov-x-save">存到桌面</button>
+        </div>
+      </div>
+      <div class="scroll xscroll">
+        <div class="xbox" id="export-box"><div class="xsheet" id="export-sheet"></div></div>
+      </div>
+    </div>
+
+    <!-- 设置 -->
+    <div class="overlay" id="ov-set">
+      <div class="ov-bar">
+        <button class="ov-back" id="set-close">‹</button>
+        <span class="ov-title">设置</span>
+      </div>
+      <div class="scroll">
+        <div class="set-card">
+          <div class="set-row"><span class="set-k">蹲坑地点</span>
+            <div class="set-v seg" id="seg-place">
+              <button data-p="0" class="on">公司</button>
+              <button data-p="1">家里</button>
+            </div>
+          </div>
+        </div>
+        <div class="set-card">
+          <div class="set-row"><span class="set-k">音效</span>
+            <div class="set-v seg" id="seg-sound">
+              <button data-s="1" class="on">开</button>
+              <button data-s="0">关</button>
+            </div>
+          </div>
+        </div>
+        <div class="set-card">
+          <div class="set-row"><span class="set-k">时薪</span>
+            <div class="set-v"><input id="inp-wage" type="number" value="30" /><span class="set-unit">元 / 小时</span></div>
+          </div>
+        </div>
+        <div class="set-card">
+          <div class="set-row"><span class="set-k">每日目标</span>
+            <div class="set-v"><input id="inp-goal" type="number" value="3" min="1" max="6" /><span class="set-unit">次</span></div>
+          </div>
+        </div>
+        <div class="set-card">
+          <div class="set-row"><span class="set-k">蹲坑时刻</span>
+            <div class="set-v"><span class="set-unit" id="slot-count">3 个点</span></div>
+          </div>
+          <div class="slots" id="slot-list"></div>
+          <div class="set-row" style="margin-top:10px" title="到点没蹲，每 5 分钟催一次；蹲了或到下个点就停"><span class="set-k">没蹲再催</span>
+            <div class="set-v seg" id="seg-renag">
+              <button data-n="1" class="on">开</button>
+              <button data-n="0">关</button>
+            </div>
+          </div>
+        </div>
+        <div class="slot-pop" id="slot-pop"></div>
+        <div class="set-card">
+          <div class="set-row"><span class="set-k">数据</span>
+            <div class="set-v"><button class="ghost-btn" id="btn-data-out">导出</button><button class="ghost-btn" id="btn-data-in">导入</button><button class="danger" id="btn-clear">清空全部记录</button></div>
+          </div>
+          <div class="set-tip">想留底就先导出；清空不可恢复。</div>
+        </div>
+        <div class="set-card">
+          <div class="set-row"><span class="set-k">搭子</span>
+            <div class="set-v seg" id="seg-cat">
+              <button data-b="real" class="on">我养的猫</button>
+              <button data-b="orange">橘猫</button>
+              <button data-b="black">黑猫</button>
+            </div>
+          </div>
+          <div class="cat-prev" id="cat-prev" hidden>
+            <img id="cat-prev-img" alt="">
+            <span id="cat-prev-tip"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <input type="file" id="file-in" accept=".json,.png,application/json,image/png" hidden>
+    <div class="overlay" id="ov-data">
+      <div class="ov-bar">
+        <button class="ov-back" id="data-close">‹</button>
+        <span class="ov-title">记录备份</span>
+      </div>
+      <div class="scroll">
+        <div class="set-card">
+          <div class="set-tip" id="data-tip">全部记录都在下面，复制走存哪儿都行。</div>
+          <textarea id="data-box" class="data-box" spellcheck="false"></textarea>
+          <div class="data-acts">
+            <button type="button" class="tk-act" id="data-copy"><span>复制全部</span></button>
+            <button type="button" class="tk-act" id="data-import"><span>导入这段</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+  <script src="./skill.js"></script>
+</body>
+</html>
