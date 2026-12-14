@@ -123,7 +123,7 @@
     foodPackPrice: 15,
     hungerPerDay: 18,
     hungerPerPellet: 6,
-    growthPerDay: 10,
+    growthPerDay: 18,
     // 当天喂食成长：每吃 1 粒 +2，单鱼每天最多 +10
     growthFeedPerDay: 10,
     growthFeedPerPellet: 2,
@@ -205,7 +205,7 @@
       achNote: "解锁成就自动发放鱼币/鱼食；集齐全部成就额外 +50 🪙 +5 🍤。", achClaimed: "已领取", achReward: "奖励", help: "玩法说明",
       emptyTank: "鱼缸空了，领养一条小金鱼吧", adopt: "免费领养小金鱼",
       stage1: "鱼苗", stage2: "小鱼", stage3: "成鱼", hunger: "饥饿", fullness: "饱食", growth: "成长",
-      growthHint: "今日喂食成长 {x}/10 · 明天进入 +10 · 66% 成鱼（约 3 天）",
+      growthHint: "今日喂食成长 {x}/10 · 明天进入 +18 · 66% 成鱼（约 3 天）",
       sellPrice: "回收价", confirmSell: "确认出售", waterOff: "自动循环中", qualityTip: "低于 30% 会预警",
       catLines: ["今天也要好好吃饭", "这条鱼看起来很好吃…", "别喂太多啦", "鱼缸的水要清清的", "我帮你看着鱼"],
       feedOk: "投下一粒鱼食", noFish: "先领养一条鱼吧", noWater: "换水机制已关闭", freshWater: "水已经很干净了"
@@ -242,7 +242,7 @@
       achNote: "Achievements pay out automatically; complete them all for an extra +50 coins +5 food.", achClaimed: "Claimed", achReward: "Reward", help: "How to play",
       emptyTank: "The tank is empty. Adopt a goldfish!", adopt: "Adopt a free goldfish",
       stage1: "Fry", stage2: "Juvenile", stage3: "Adult", hunger: "Hunger", fullness: "Fullness", growth: "Growth",
-      growthHint: "Fed growth today {x}/10 · +10 on next entry · adult at 66% (~3 days)",
+      growthHint: "Fed growth today {x}/10 · +18 on next entry · adult at 66% (~3 days)",
       sellPrice: "Sell for", confirmSell: "Confirm sale", waterOff: "Auto circulation", qualityTip: "Warns below 30%",
       catLines: ["Eat well today", "That fish looks tasty…", "Don't overfeed them", "Keep the water clean", "I'm watching the fish"],
       feedOk: "Food dropped", noFish: "Adopt a fish first", noWater: "Water changes are off", freshWater: "Water is already clean"
@@ -272,7 +272,7 @@
       starsTitle: "星级与解锁",
       stars: "★/★★ 金币直购；★★★ 连续照顾 ≥3 天；★★★★ ≥7 天；★★★★★ ≥14 天且拥有一条 4★鱼。",
       careTitle: "其他",
-      care: "成长：每吃 1 粒 +2，单鱼每天最多 +10；第二天进入再 +10；66% 成鱼，约 3 天。饱食度 >100% 有 6 秒抢救；水质 <30% 预警，到 0 后再拖 1 天会死鱼；成鱼可在详情里出售。"
+      care: "成长：每天让鱼吃到 5 粒 +10（每粒 +2）；第二天进入再 +18；66% 成鱼，连续 3 天吃满即可成鱼。饱食度 >100% 有 6 秒抢救；水质 <30% 预警，到 0 后再拖 1 天会死鱼；成鱼可在详情里出售。"
     },
     en: {
       title: "How to play",
@@ -295,7 +295,7 @@
       starsTitle: "Stars & unlocks",
       stars: "★/★★ buy with coins; ★★★ 3-day streak; ★★★★ 7-day streak; ★★★★★ 14-day streak + own a 4★ fish.",
       careTitle: "Other",
-      care: "Growth: +2 per pellet, up to +10 per fish per day; +10 more on the next entry; adult at 66% (~3 days). Fullness above 100% triggers a 6-second rescue; water below 30% warns, and 1 more day at 0 kills a fish; adult fish can be sold."
+      care: "Growth: feed 5 pellets for +10 per day (+2 each); +18 more on the next entry; adult at 66% after 3 full days. Fullness above 100% triggers a 6-second rescue; water below 30% warns, and 1 more day at 0 kills a fish; adult fish can be sold."
     }
   };
 
@@ -1197,6 +1197,7 @@
     f.hunger = Math.max(0, f.hunger - ECON.hungerPerPellet);
     f.fedToday += 1;
     // 当天喂食成长：每粒 +2，单鱼每天最多 +10；跨阶段立即补发奖励
+    var wasGrowthFull = (f.growthToday || 0) >= ECON.growthFeedPerDay;
     var growLeft = Math.max(0, ECON.growthFeedPerDay - (f.growthToday || 0));
     if (growLeft > 0) {
       var oldStage = stageOf(f);
@@ -1208,6 +1209,9 @@
         var stageCoins = newStage === 2 ? 5 : 10;
         state.coins += stageCoins;
         toast("成长奖励 +" + stageCoins + " 🪙");
+      }
+      if (!wasGrowthFull && f.growthToday >= ECON.growthFeedPerDay) {
+        toast("今日成长已满 +10 · 明天进入 +18");
       }
     }
     collectFish(f);
