@@ -628,6 +628,7 @@
     state.coins += task.coins;
     toast(t("taskDone") + task.coins + " 🪙");
     saveState();
+    updateUI();
   }
 
   function checkAchievements() {
@@ -2356,6 +2357,8 @@
   }
 
   function openModal(kind, tab) {
+    // 打开商店即完成「逛一次商店」任务
+    if (kind === "shop") completeTask("shop");
     modalKind = kind;
     modalTab = tab || (kind === "shop" ? "fish" : kind === "catalog" ? "all" : kind === "decor" ? "backgrounds" : "");
     modalFish = null;
@@ -2768,6 +2771,35 @@
     }
   }
 
+  // 计算每条鱼在当前渲染模式下的屏幕坐标（用于点击命中与调试）
+  function fishScreenPositions() {
+    var stage = $("tank-stage");
+    if (!stage) return [];
+    var rect = stage.getBoundingClientRect();
+    var use3d = state.settings.mode === "3d" && glReady;
+    var mvp = null;
+    if (use3d) {
+      var proj = m4Perspective(42 * Math.PI / 180, rect.width / Math.max(1, rect.height), 0.1, 30);
+      var view = m4LookAt([0, 0.52, 4.25], [0, 0.03, 0], [0, 1, 0]);
+      mvp = m4Multiply(proj, view);
+    }
+    return state.fish.map(function (f) {
+      var sx, sy;
+      if (use3d && mvp) {
+        var w = mvp[3] * f.x + mvp[7] * f.y + mvp[11] * f.z + mvp[15];
+        if (w <= 0.0001) return { f: f, x: -9999, y: -9999 };
+        var nx = (mvp[0] * f.x + mvp[4] * f.y + mvp[8] * f.z + mvp[12]) / w;
+        var ny = (mvp[1] * f.x + mvp[5] * f.y + mvp[9] * f.z + mvp[13]) / w;
+        sx = (nx * 0.5 + 0.5) * rect.width;
+        sy = (1 - (ny * 0.5 + 0.5)) * rect.height;
+      } else {
+        sx = mapX2D(f.x, rect.width);
+        sy = mapY2D(f.y + f.z * 0.16, rect.height);
+      }
+      return { f: f, x: sx, y: sy };
+    });
+  }
+
   function bindEvents() {
     if (bound) return;
     bound = true;
@@ -2809,6 +2841,28 @@
     }
     document.addEventListener("pointerup", function () { feedDrag = false; });
     document.addEventListener("pointercancel", function () { feedDrag = false; });
+
+    // 点击鱼缸里的鱼：2D 用侧视投影、3D 用当前相机投影做命中，打开鱼详情并完成「点一点鱼」任务
+    var stageEl = $("tank-stage");
+    if (stageEl) {
+      stageEl.addEventListener("click", function (e) {
+        if (e.target && e.target.closest && e.target.closest("#feeding-zone")) return;
+        var rect = stageEl.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var x = e.clientX - rect.left;
+        var y = e.clientY - rect.top;
+        var hit = null;
+        var best = 1e9;
+        fishScreenPositions().forEach(function (pos) {
+          var dx = pos.x - x;
+          var dy = pos.y - y;
+          var radius = Math.max(32, 48 * (rect.width / 500) * fishSize(pos.f));
+          var d = dx * dx + dy * dy;
+          if (d < radius * radius && d < best) { best = d; hit = pos.f; }
+        });
+        if (hit) openFish(hit);
+      });
+    }
 
     var closeBtn = $("modal-close");
     if (closeBtn) closeBtn.onclick = closeModal;
@@ -3016,7 +3070,15 @@
       if (f) openFish(f);
     },
     distress: function () { if (state.fish[0]) distressFish(state.fish[0]); },
-    rollover: dailyRollover
+    rollover: dailyRollover,
+    fishScreen: function () {
+      var ps = fishScreenPositions();
+      var stage = $("tank-stage");
+      var r = stage ? stage.getBoundingClientRect() : { left: 0, top: 0 };
+      return ps.map(function (p) {
+        return { species: p.f.species, x: p.x + r.left, y: p.y + r.top };
+      });
+    }
   };
 
   if (document.readyState === "loading") {
