@@ -865,8 +865,8 @@
       },
       "sourcePath": "skills/travel-cat",
       "packFile": "packs/travel-cat@1.0.0.kcskill.json",
-      "packSha256": "5b462ca2a63297731248172b06d29422b3f6992359995d11f237eae9b4c713d3",
-      "packBytes": 78979,
+      "packSha256": "b8a9594ab8cee4b05d399f96219e50cfdb9b5734532d3fac7e6f6146233561d4",
+      "packBytes": 83323,
       "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3.2\" y=\"6.4\" width=\"17.6\" height=\"12.4\" rx=\"2.4\" fill=\"rgba(45,74,99,0.1)\" />\n  <path d=\"M3.2 10.2h17.6\" />\n  <path d=\"M9.6 6.4V4.6c0-.7.6-1.3 1.3-1.3h2.2c.7 0 1.3.6 1.3 1.3v1.8\" />\n  <circle cx=\"9\" cy=\"14.6\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\" />\n  <circle cx=\"15\" cy=\"14.6\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\" />\n  <path d=\"M10.8 17.2c.7.7 1.7.7 2.4 0\" />\n  <path d=\"M15.4 20.4l2.6 2.2-2.6 2.2\" opacity=\"0\" />\n</svg>"
     },
     {

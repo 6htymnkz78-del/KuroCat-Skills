@@ -631,6 +631,110 @@
     ctx.restore();
   }
 
+  function drawCatFallback(ctx, cx, feetY, size) {
+    var s = size / 100;
+    ctx.save();
+    ctx.translate(cx, feetY);
+    ctx.scale(s, s);
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+
+    // 尾巴
+    ctx.strokeStyle = '#d8ac7d';
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.moveTo(29, -12);
+    ctx.quadraticCurveTo(58, -16, 47, -50);
+    ctx.stroke();
+
+    // 身体
+    ctx.fillStyle = '#e9c39a';
+    ctx.beginPath();
+    ctx.moveTo(-30, 0);
+    ctx.bezierCurveTo(-36, -44, -24, -64, 0, -64);
+    ctx.bezierCurveTo(24, -64, 36, -44, 30, 0);
+    ctx.closePath();
+    ctx.fill();
+
+    // 耳朵
+    ctx.beginPath();
+    ctx.moveTo(-26, -88);
+    ctx.lineTo(-15, -112);
+    ctx.lineTo(-3, -92);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(26, -88);
+    ctx.lineTo(15, -112);
+    ctx.lineTo(3, -92);
+    ctx.closePath();
+    ctx.fill();
+
+    // 头
+    ctx.beginPath();
+    ctx.arc(0, -74, 28, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 内耳
+    ctx.fillStyle = '#f3b9aa';
+    ctx.beginPath();
+    ctx.moveTo(-22, -91);
+    ctx.lineTo(-15, -104);
+    ctx.lineTo(-8, -92);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(22, -91);
+    ctx.lineTo(15, -104);
+    ctx.lineTo(8, -92);
+    ctx.closePath();
+    ctx.fill();
+
+    // 眼睛
+    ctx.fillStyle = '#3a2f26';
+    ctx.beginPath();
+    ctx.arc(-10, -78, 3.6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(10, -78, 3.6, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 鼻子与嘴
+    ctx.fillStyle = '#d98b7d';
+    ctx.beginPath();
+    ctx.moveTo(-2.6, -68);
+    ctx.lineTo(2.6, -68);
+    ctx.lineTo(0, -65);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#c9a077';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(0, -65);
+    ctx.lineTo(0, -62);
+    ctx.moveTo(0, -62);
+    ctx.quadraticCurveTo(-5, -59, -8, -62);
+    ctx.moveTo(0, -62);
+    ctx.quadraticCurveTo(5, -59, 8, -62);
+    ctx.stroke();
+
+    // 胡须
+    ctx.strokeStyle = 'rgba(120, 96, 60, 0.55)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(-13, -69);
+    ctx.lineTo(-27, -72);
+    ctx.moveTo(-13, -65);
+    ctx.lineTo(-26, -64);
+    ctx.moveTo(13, -69);
+    ctx.lineTo(27, -72);
+    ctx.moveTo(13, -65);
+    ctx.lineTo(26, -64);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
   function drawCard(canvas, card, w, h) {
     if (!canvas) return;
     var dest = destById(card.d);
@@ -649,22 +753,30 @@
     var seed = hashOf(card.id + card.d);
     drawSkyline(ctx, dest, seed);
 
-    // 猫：站在地平线上，脚底贴住留白边
+    // 猫：抓客户端的 2D 形象，等比贴到地平线上
+    var catFeetY = 584;
     if (state.catImg) {
-      var cw = 252;
-      var chh = 252;
-      var cx = CW / 2 - cw / 2;
-      var cy = 584 - chh;
-      ctx.save();
-      ctx.globalAlpha = 0.18;
-      ctx.fillStyle = '#3a2f26';
-      ctx.beginPath();
-      ctx.ellipse(CW / 2, 580, 96, 16, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-      try {
-        ctx.drawImage(state.catImg, cx, cy, cw, chh);
-      } catch (e) {}
+      var iw = state.catImg.naturalWidth || state.catImg.width || 0;
+      var ih = state.catImg.naturalHeight || state.catImg.height || 0;
+      if (iw > 0 && ih > 0) {
+        var boxW = 250;
+        var boxH = 286;
+        var fit = Math.min(boxW / iw, boxH / ih);
+        var dw = iw * fit;
+        var dh = ih * fit;
+        ctx.save();
+        ctx.globalAlpha = 0.16;
+        ctx.fillStyle = '#3a2f26';
+        ctx.beginPath();
+        ctx.ellipse(CW / 2, catFeetY - 4, Math.min(110, dw * 0.42), 14, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        try {
+          ctx.drawImage(state.catImg, CW / 2 - dw / 2, catFeetY - dh, dw, dh);
+        } catch (e) {}
+      }
+    } else {
+      drawCatFallback(ctx, CW / 2, catFeetY, 236);
     }
 
     // 底部留白
@@ -1378,8 +1490,14 @@
       })
       .then(function () {
         if (api.pet && typeof api.pet.captureSnapshot === 'function') {
-          return api.pet
-            .captureSnapshot()
+          // 抓客户端当前的 2D 猫形象，要一张正方形的大图，明信片导出到 1200 宽也够清晰
+          var shot;
+          try {
+            shot = api.pet.captureSnapshot({ pose: 'current', width: 512, height: 512 });
+          } catch (e) {
+            shot = api.pet.captureSnapshot();
+          }
+          return Promise.resolve(shot)
             .then(function (snap) {
               if (snap && snap.dataUrl) {
                 state.catSnap = snap.dataUrl;
@@ -1413,8 +1531,13 @@
             });
             api.on('pet-changed', function () {
               if (!api.pet || typeof api.pet.captureSnapshot !== 'function') return;
-              api.pet
-                .captureSnapshot()
+              var shot;
+              try {
+                shot = api.pet.captureSnapshot({ pose: 'current', width: 512, height: 512 });
+              } catch (e) {
+                shot = api.pet.captureSnapshot();
+              }
+              Promise.resolve(shot)
                 .then(function (snap) {
                   if (snap && snap.dataUrl) {
                     return loadCatImage(snap.dataUrl).then(function (im) {

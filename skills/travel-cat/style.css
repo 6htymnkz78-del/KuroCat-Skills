@@ -97,6 +97,8 @@ h1 {
 }
 
 .cat-fallback {
+  width: 54px;
+  height: 54px;
   font-size: 26px;
 }
 
