@@ -88,27 +88,27 @@
 
   /* ---------------- 经济与任务 ---------------- */
   var ECON = {
-    startCoins: 30,
-    startFood: 4,
-    foodPrice: 5,
-    foodPackPrice: 20,
+    startCoins: 100,
+    startFood: 10,
+    foodPrice: 4,
+    foodPackPrice: 15,
     hungerPerDay: 18,
     hungerPerPellet: 6,
     growthPerDay: 6,
     waterDecay: 20,
     activityPerFood: 2000,
     activityFoodCap: 3,
-    streakReward: 20,
+    streakReward: 30,
     streakRewardEvery: 7,
     waterDeathReset: 30
   };
 
   var TASKS = [
-    { id: "fed", coins: 2, name: { zh: "投喂 1 次", en: "Feed once" } },
-    { id: "noDeath", coins: 3, name: { zh: "今天没有鱼撑死", en: "No fish overeaten today" } },
+    { id: "fed", coins: 3, name: { zh: "投喂 1 次", en: "Feed once" } },
+    { id: "noDeath", coins: 4, name: { zh: "今天没有鱼撑死", en: "No fish overeaten today" } },
     { id: "water", coins: 2, name: { zh: "换一次水", en: "Change water once" } },
-    { id: "pet", coins: 1, name: { zh: "点一点鱼缸里的鱼", en: "Tap a fish" } },
-    { id: "shop", coins: 1, name: { zh: "逛一次商店", en: "Visit the shop" } }
+    { id: "pet", coins: 2, name: { zh: "点一点鱼缸里的鱼", en: "Tap a fish" } },
+    { id: "shop", coins: 2, name: { zh: "逛一次商店", en: "Visit the shop" } }
   ];
 
   /* ---------------- 成就 ---------------- */
@@ -140,7 +140,7 @@
       distress: "吃撑了！", rescue: "按住抢救", rescued: "抢救成功！", died: "一条鱼吃太撑了…",
       waterChanged: "换水完成，水质恢复 100%", waterDead: "水质太差，一条鱼离开了…",
       sell: "出售", sellConfirm: "再点一次确认出售", sold: "出售成功", matureOnly: "成鱼才能出售", notMature: "还没长大",
-      checkin: "每日签到 +5 鱼币 +2 鱼食", streakWeek: "连续照顾 7 天，奖励 20 鱼币",
+      checkin: "每日签到 +8 鱼币", streakWeek: "连续照顾 7 天，奖励 30 鱼币 +3 鱼食",
       taskDone: "任务完成 +", achievement: "成就解锁",
       reminder: "鱼缸饿了，去喂喂小鱼吧", bubbleTitle: "鱼缸饿了", bubbleSub: "今天还没喂鱼，别让小鱼饿肚子", bubbleAction: "去喂鱼", dockTip: "猫咪养鱼 · 今日投喂",
       demo: "示例预览", reset: "重置鱼缸", resetConfirm: "再点一次确认重置",
@@ -167,7 +167,7 @@
       distress: "Overfed!", rescue: "Hold to rescue", rescued: "Rescued!", died: "A fish ate too much…",
       waterChanged: "Water changed to 100%", waterDead: "Dirty water took a fish…",
       sell: "Sell", sellConfirm: "Tap again to confirm", sold: "Sold", matureOnly: "Only adults can be sold", notMature: "Not grown up yet",
-      checkin: "Daily check-in +5 coins +2 food", streakWeek: "7-day streak reward +20 coins",
+      checkin: "Daily check-in +8 coins", streakWeek: "7-day streak reward +30 coins +3 food",
       taskDone: "Task complete +", achievement: "Achievement unlocked",
       reminder: "The tank is hungry", bubbleTitle: "Tank is hungry", bubbleSub: "No feeding today yet", bubbleAction: "Feed fish", dockTip: "Cat Aquarium · today's feeding",
       demo: "Demo preview", reset: "Reset tank", resetConfirm: "Tap again to confirm reset",
@@ -519,6 +519,7 @@
     var days = dayDiff(state.lastVisit, today);
     if (!isFinite(days) || days < 1) days = 1;
     if (days > 60) days = 60;
+    var stageBonus = 0;
 
     for (var i = 0; i < days; i++) {
       // 水质：开启时每天下降；到 0 的次日死一条
@@ -536,7 +537,10 @@
       if (i === 0) {
         state.fish.forEach(function (f) {
           if (f.fedToday > 0) {
+            var oldStage = stageOf(f);
             f.growth = Math.min(100, f.growth + ECON.growthPerDay);
+            var newStage = stageOf(f);
+            if (newStage > oldStage) stageBonus += newStage === 2 ? 5 : 10;
             f.perfectDays = Math.min(30, f.perfectDays + (f.fullness <= 100 ? 1 : 0));
           }
         });
@@ -544,6 +548,7 @@
           state.streak += 1;
           if (state.streak % ECON.streakRewardEvery === 0) {
             state.coins += ECON.streakReward;
+            state.food += 3;
             toast(t("streakWeek"));
           }
         } else {
@@ -562,6 +567,10 @@
       state.tasks = {};
     }
 
+    if (stageBonus > 0) {
+      state.coins += stageBonus;
+      toast("成长奖励 +" + stageBonus + " 🪙");
+    }
     state.lastVisit = today;
     state.tasks = {};
     saveState();
@@ -571,9 +580,11 @@
     var today = todayStr();
     if (state.lastCheckin === today) return false;
     state.lastCheckin = today;
-    state.coins += 5;
-    state.food += 2;
-    toast(t("checkin"));
+    state.coins += 8;
+    // 按鱼数发放当日鱼食：2 + 鱼数，最多 8
+    var foodGain = 2 + Math.min(6, state.fish.length);
+    state.food += foodGain;
+    toast(t("checkin") + " +" + foodGain + " 🍤");
     saveState();
     return true;
   }
@@ -2932,8 +2943,8 @@
   }
 
   function seedDemo() {
-    state.coins = 180;
-    state.food = 9;
+    state.coins = 260;
+    state.food = 16;
     state.streak = 4;
     state.waterQuality = 76;
     state.food = 9;
