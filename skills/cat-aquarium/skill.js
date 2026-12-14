@@ -184,7 +184,7 @@
       source: "查看开源源码", achievements: "成就", all: "全部", stars: "星", collected: "已收集",
       actTitle: "今日敲键", actNoData: "开启技能后开始统计：1000 次键鼠换 6 鱼币 +2 鱼食",
       actClaim: "可领取 {n} 份（+{coins} 🪙 +{food} 🍤）", actCap: "今日已达上限（{coins} 🪙 +{food} 🍤）",
-      actNext: "再敲 {n} 次换 {coins} 🪙 +{food} 🍤", actClaimBtn: "领取",
+      actNext: "再敲 {n} 次换 {coins} 🪙 +{food} 🍤", actClaimBtn: "领取 1 份",
       starLegendTitle: "星级与解锁", starRule12: "金币直购", starRule3: "连续照顾 ≥3 天",
       starRule4: "连续照顾 ≥7 天", starRule5: "连续照顾 ≥14 天 + 拥有一条 4★鱼",
       starUnlocked: "已解锁", starLocked: "未解锁",
@@ -219,7 +219,7 @@
       source: "View source", achievements: "Achievements", all: "All", stars: "stars", collected: "Collected",
       actTitle: "Keystrokes today", actNoData: "Enable the skill to count: 1000 inputs = 6 coins +2 food",
       actClaim: "Claim {n} rewards (+{coins} coins +{food} food)", actCap: "Daily cap reached ({coins} coins +{food} food)",
-      actNext: "{n} more inputs for {coins} coins +{food} food", actClaimBtn: "Claim",
+      actNext: "{n} more inputs for {coins} coins +{food} food", actClaimBtn: "Claim 1",
       starLegendTitle: "Stars & unlocks", starRule12: "Buy with coins", starRule3: "3-day streak",
       starRule4: "7-day streak", starRule5: "14-day streak + own a 4★ fish",
       starUnlocked: "Unlocked", starLocked: "Locked",
@@ -679,13 +679,14 @@
   }
 
   function claimActivityRewards() {
-    var n = Math.max(0, Math.min(state.activityPending || 0, ECON.activityRewardCap - (state.activityClaimed || 0)));
-    if (!n) return;
-    state.activityClaimed += n;
-    state.activityPending = 0;
-    state.coins += n * ECON.activityCoinsPerReward;
-    state.food += n * ECON.activityFoodPerReward;
-    toast("⌨️ +" + (n * ECON.activityCoinsPerReward) + " 🪙 +" + (n * ECON.activityFoodPerReward) + " 🍤");
+    var can = Math.min(state.activityPending || 0, ECON.activityRewardCap - (state.activityClaimed || 0));
+    if (!can) return;
+    // 每次点击只领取 1 份，避免一次点击直接领满 5 份
+    state.activityClaimed += 1;
+    state.activityPending = Math.max(0, (state.activityPending || 0) - 1);
+    state.coins += ECON.activityCoinsPerReward;
+    state.food += ECON.activityFoodPerReward;
+    toast("⌨️ +" + ECON.activityCoinsPerReward + " 🪙 +" + ECON.activityFoodPerReward + " 🍤");
     saveState();
     updateUI();
   }
