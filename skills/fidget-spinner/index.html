@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KuroCat Fidget Spinner</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="2.6" />
+            <path d="M12 3.2v3.1M12 17.7v3.1M4.4 7.6l2.7 1.6M16.9 14.8l2.7 1.6M4.4 16.4l2.7-1.6M16.9 9.2l2.7-1.6" />
+          </svg>
+        </span>
+        <span class="brand-name" id="brand-name">指尖陀螺</span>
+      </div>
+      <div class="top-right">
+        <span class="today-date" id="today-date">----</span>
+        <button type="button" class="icon-btn" id="btn-settings" aria-label="陀螺设置" aria-expanded="false"><svg class="icon-gear" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M0 0h48v48H0z" fill="none" />
+            <g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="4">
+              <path d="M18.284 43.171a20 20 0 0 1-8.696-5.304a6 6 0 0 0-5.182-9.838A20 20 0 0 1 4 24c0-2.09.32-4.106.916-6H5a6 6 0 0 0 5.385-8.65a20 20 0 0 1 8.267-4.627A6 6 0 0 0 24 8a6 6 0 0 0 5.348-3.277a20 20 0 0 1 8.267 4.627A6 6 0 0 0 43.084 18A20 20 0 0 1 44 24c0 1.38-.14 2.728-.406 4.03a6 6 0 0 0-5.182 9.838a20 20 0 0 1-8.696 5.303a6.003 6.003 0 0 0-11.432 0Z" />
+              <path d="M24 31a7 7 0 1 0 0-14a7 7 0 0 0 0 14Z" />
+            </g>
+          </svg><svg class="icon-back" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9.9 3.4L5.3 8L9.9 12.6" />
+          </svg></button>
+      </div>
+    </header>
+
+    <main class="spinner-card" id="spinner-card">
+      <section class="hero">
+        <div class="cat-stage">
+          <div class="cat-bubble" id="cat-bubble">顶稳了，甩我一把试试</div>
+
+          <div class="cat-visual" id="cat-visual">
+            <img class="cat-img" id="cat-img" alt="当前桌面猫咪" hidden draggable="false" />
+            <div class="cat-fallback" id="cat-fallback" aria-hidden="true"></div>
+            <div class="spinner-mount" id="spinner-mount">
+              <div class="spinner" id="spinner" role="button" tabindex="0" aria-label="指尖陀螺，按住左右甩动">
+                <div class="spinner-glow"></div>
+                <div class="blade blade-1"></div>
+                <div class="blade blade-2"></div>
+                <div class="blade blade-3"></div>
+                <div class="spinner-hub"><span class="hub-dot"></span></div>
+              </div>
+            </div>
+            <div class="cat-shadow" aria-hidden="true"></div>
+          </div>
+
+          <div class="flick-hint" id="flick-hint">按住陀螺左右甩，松手就开转</div>
+        </div>
+
+        <div class="speed-block">
+          <div class="rpm-wrap">
+            <span class="rpm-value" id="rpm-value">0</span>
+            <span class="rpm-unit">RPM</span>
+          </div>
+          <div class="tier-chip" id="tier-chip">停着</div>
+          <div class="speed-bar" id="speed-bar">
+            <span class="speed-fill" id="speed-fill"></span>
+            <span class="speed-tick" style="left: 25%"></span>
+            <span class="speed-tick" style="left: 50%"></span>
+            <span class="speed-tick" style="left: 75%"></span>
+          </div>
+          <div class="speed-meta">
+            <span id="tier-next">下一档 --</span>
+            <span id="best-rpm">最佳 0</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-row">
+        <div class="stat-cell">
+          <span class="stat-value" id="stat-turns">0</span>
+          <span class="stat-label">今日圈数</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-value" id="stat-total">0</span>
+          <span class="stat-label">累计圈数</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-value" id="stat-flicks">0</span>
+          <span class="stat-label">今日拨动</span>
+        </div>
+      </section>
+
+      <section class="action-row">
+        <button type="button" class="btn-main" id="btn-flick">
+          <span class="btn-main-ico" aria-hidden="true">👆</span>
+          <span id="lbl-flick">轻推一把</span>
+        </button>
+        <button type="button" class="btn-ghost" id="btn-spin-hard">
+          <span id="lbl-spin-hard">猛转</span>
+        </button>
+        <button type="button" class="btn-ghost btn-stop" id="btn-stop" aria-label="停下陀螺">
+          <span id="lbl-stop">按住停</span>
+        </button>
+      </section>
+
+      <section class="dock-row">
+        <span class="dock-dot" aria-hidden="true"></span>
+        <span class="dock-text" id="lbl-dock-title">贴猫小条</span>
+        <span class="dock-meta" id="dock-meta">已同步 RPM</span>
+        <label class="switch">
+          <input type="checkbox" id="chk-dock" />
+          <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+        </label>
+      </section>
+
+      <button type="button" class="details-toggle" id="btn-details" aria-expanded="false" aria-controls="details">
+        <span class="details-title" id="lbl-details">陀螺的底细</span>
+        <span class="details-sub" id="details-sub">--</span>
+        <span class="details-chev" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.2 3.6L10.6 8L6.2 12.4" />
+          </svg>
+        </span>
+      </button>
+
+      <section class="details" id="details" hidden>
+        <div class="details-head">
+          <span class="details-head-title" id="lbl-details-title">陀螺的底细</span>
+          <span class="details-head-sum" id="details-sum">--</span>
+        </div>
+
+        <div class="detail-block">
+          <div class="sec-head">
+            <span id="lbl-timeline">最近几次转速</span>
+            <span class="sec-tag" id="timeline-sum">--</span>
+          </div>
+          <div class="timeline-list" id="timeline-list"></div>
+        </div>
+
+        <div class="detail-block">
+          <div class="sec-head">
+            <span id="lbl-history">最近七天</span>
+            <span class="sec-tag" id="history-avg">--</span>
+          </div>
+          <div class="history-bars" id="history-bars"></div>
+        </div>
+
+        <div class="detail-block">
+          <div class="sec-head">
+            <span id="lbl-settings">陀螺的规矩</span>
+            <span class="sec-tag" id="remind-hint">气泡只在技能开着时冒</span>
+          </div>
+          <div class="setting-row">
+            <span class="setting-label" id="lbl-theme">陀螺配色</span>
+            <div class="setting-chips" id="theme-chips"></div>
+          </div>
+          <div class="setting-row">
+            <span class="setting-label" id="lbl-friction">摩擦手感</span>
+            <div class="setting-chips" id="friction-chips"></div>
+          </div>
+          <div class="setting-row">
+            <span class="setting-label" id="lbl-bubble">桌面气泡</span>
+            <label class="switch">
+              <input type="checkbox" id="chk-bubble" />
+              <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <span class="setting-label" id="lbl-sway">猫跟着晃</span>
+            <label class="switch">
+              <input type="checkbox" id="chk-sway" />
+              <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="action-row action-row-sheet">
+          <button type="button" class="btn-primary" id="btn-copy">
+            <span id="lbl-copy">复制成绩图</span>
+          </button>
+          <button type="button" class="btn-secondary" id="btn-save">
+            <span id="lbl-save">保存高清 PNG</span>
+          </button>
+        </div>
+
+        <div class="sheet-links">
+          <button type="button" class="btn-text" id="btn-reset-today">
+            <span id="lbl-reset-today">今日归零</span>
+          </button>
+          <span class="sheet-sep" aria-hidden="true">·</span>
+          <button type="button" class="btn-text btn-text-danger" id="btn-clear-history">
+            <span id="lbl-clear-history">全清了</span>
+          </button>
+        </div>
+      </section>
+
+      <p class="privacy-pill" id="privacy-pill">🔒 只存转速 · 不联网 · 不看你键盘</p>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script src="./skill.js"></script>
+</body>
+</html>
