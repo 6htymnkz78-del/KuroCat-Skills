@@ -10,6 +10,13 @@
 <body>
   <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
+      <symbol id="i-paw" viewBox="0 0 24 24" stroke="none" fill="currentColor">
+        <ellipse cx="4.1" cy="10" rx="2.5" ry="3.4" transform="rotate(-24 4 10)"/>
+        <ellipse cx="9.4" cy="5.8" rx="2.6" ry="3.6"/>
+        <ellipse cx="15.7" cy="6.3" rx="2.6" ry="3.6" transform="rotate(12 16 6)"/>
+        <ellipse cx="20.3" cy="11.2" rx="2.3" ry="3.1" transform="rotate(26 20 11)"/>
+        <path d="M5 18c0-3 4-7 7-7s7 4 7 7c0 5-5 2-7 2s-7 3-7-2"/>
+      </symbol>
       <symbol id="i-cup" viewBox="0 0 24 24">
         <path d="M6 4h12v5c0 4-3 7-6 7s-6-3-6-7zM6 6H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v4m-4 1h8"/>
       </symbol>
@@ -68,6 +75,11 @@
         <button id="next" data-label="下一辆赛车|Next kart"><svg><use href="#i-next"/></svg></button>
       </div>
       <button id="driver" data-label="更换猫咪车手|Choose a cat driver"></button>
+      <button id="driver-tag" hidden>
+        <svg><use href="#i-paw"/></svg>
+        <span id="driver-name" aria-live="polite"></span>
+        <svg><use href="#i-next"/></svg>
+      </button>
     </div>
     <section class="paddock">
       <div class="track-heading">

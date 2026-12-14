@@ -81,7 +81,7 @@
   // sample every 6 m. It contains vehicle coordinates, never an input stream.
   const defaults = {
     track: 0, car: 0, cat: 0, song: 0, laps: 2, trial: false, auto: true,
-    ghost: true, mute: false, effects: true, desktop: true
+    ghost: true, mute: false, effects: true, desktop: true, usePet: true
   };
   let prefs = { ...defaults };
   const records = {};
@@ -98,7 +98,7 @@
 
   function readResult(row, allowGhost) {
     if (!row || !inRange(row.track, 0, 2) || !inRange(row.car, 0, 2) ||
-        !inRange(row.cat, 0, 3) || !inRange(row.laps, 1, 3) ||
+        !inRange(row.cat, 0, petSlot) || !inRange(row.laps, 1, 3) ||
         typeof row.trial !== 'boolean' || !inRange(row.ms, 1, maxTime) ||
         !inRange(row.rank, 1, 6) || (row.trial && (row.laps !== 1 || row.rank !== 1))) return;
     const { track, car, cat, trial, laps, ms, rank, ghost } = row;
@@ -171,6 +171,148 @@
       tooltip: nameOf(race.track) + ' · ' + tr('点击回到赛道', 'Click to return'),
       accent: race.rank === 1 ? 'amber' : 'lime'
     });
+  }
+
+  // Only a driver slot is recorded. The host owns the cat catalogue, skin and
+  // name. Snapshots live in this window, with one stable driver per race.
+  const petSlot = 4; // Stable ID in championship-v1, following the four original drivers.
+  const hasCamera = typeof api?.pet?.captureSnapshot === 'function';
+  let pet = null;
+  let petState = hasCamera ? 'idle' : 'offline';
+  let captureId = 0;
+  let refreshChooser;
+  const selectedPet = () => prefs.usePet ? pet : null;
+  const petTitle = () => tr('我的桌宠', 'My pet');
+  const driverName = (id, driver) => driver?.name || (id === petSlot ? petTitle() : nameOf(cats[id]));
+
+  function withTimeout(task, ms) {
+    let timer;
+    return Promise.race([task, new Promise((_, reject) => {
+      timer = setTimeout(reject, ms);
+    })]).finally(() => clearTimeout(timer));
+  }
+
+  // Both renderers include the desk and tail in the PNG bounds. Measure the
+  // longest opaque run in each upper scanline to centre the face independently
+  // of mouse side, keyboard layout, whiskers and transparent margins.
+  function framePet(image) {
+    const probe = document.createElement('canvas');
+    const width = probe.width = 192;
+    const height = probe.height = round(width * image.height / image.width);
+    const ctx = probe.getContext('2d');
+    ctx.drawImage(image, 0, 0, width, height);
+    const data = ctx.getImageData(0, 0, width, Math.ceil(height * .41)).data;
+    const rows = [];
+    let top = -1;
+    for (let y = 0; y < height * .41; y++) {
+      let span = 0, run = 0, center = 0;
+      for (let x = 0; x < width; x++) {
+        run = data[(y * width + x) * 4 + 3] >= 96 ? run + 1 : 0;
+        if (run > span) {
+          span = run;
+          center = x + 1 - span / 2;
+        }
+      }
+      if (span >= 3 && top === -1) top = y;
+      if (span >= width * .12) rows.push({ y, span, center });
+    }
+    if (rows.length < 5) throw new Error('Empty pet');
+    rows.sort((a, b) => a.span - b.span);
+    const face = rows[floor(rows.length * .78)].span;
+    const wide = rows.filter(row => row.span >= face * .94).sort((a, b) => a.center - b.center);
+    const center = wide[floor(wide.length / 2)].center;
+    // Bake the outline once at 2x. Leave the bottom behind the kart body.
+    const portrait = document.createElement('canvas');
+    portrait.width = 504;
+    portrait.height = 456;
+    const c = portrait.getContext('2d');
+    // Tall accessories push the eyes lower. Leave extra room above the scarf.
+    const brow = Math.min(...rows.filter(row => row.span >= face * .8).map(row => row.y));
+    const hat = Math.max(0, brow - top - face * .245);
+    const scale = Math.max(184 / (face + 1.65 * hat), 220 / (height * .60 - top));
+    c.scale(2, 2);
+    c.drawImage(image, 126 - center * scale, 8 - top * scale, width * scale, height * scale);
+    const rim = document.createElement('canvas');
+    rim.width = portrait.width;
+    rim.height = portrait.height;
+    const r = rim.getContext('2d');
+    r.drawImage(portrait, 0, 0);
+    // Don't expand fine whiskers into thick stripes with the outline.
+    r.globalCompositeOperation = 'destination-in';
+    r.drawImage(portrait, 0, 3);
+    r.drawImage(portrait, 0, -3);
+    r.globalCompositeOperation = 'source-in';
+    r.fillStyle = ink;
+    r.fillRect(0, 0, rim.width, rim.height);
+    c.globalCompositeOperation = 'destination-over';
+    for (let i = 0; i < 12; i++) {
+      c.drawImage(rim, 3.4 * cos(i * TAU / 12), 4.7 * sin(i * TAU / 12), 252, 228);
+    }
+    return portrait;
+  }
+
+  async function capture(pose) {
+    const shot = await api.pet.captureSnapshot({ pose, width: 960, height: 640 });
+    const src = shot?.dataUrl;
+    if (typeof src !== 'string' || !src.startsWith('data:image/png;base64,') || src.length > 8 * 1024 * 1024) {
+      throw new Error('Invalid pet image');
+    }
+    const image = new Image();
+    image.src = src;
+    await image.decode();
+    if (image.width < 32 || image.height < 32 || image.width * image.height > 12000000 ||
+        image.height > 4 * image.width || image.width > 4 * image.height) throw new Error('Invalid pet size');
+    return { portrait: framePet(image), breed: shot.breed, mode: shot.mode };
+  }
+
+  function syncPet() {
+    syncGarage();
+    if (panelName === 'driver') refreshChooser?.();
+    else if (!garage.hidden) showroom();
+  }
+
+  async function loadPet(meta) {
+    if (!hasCamera) return;
+    const id = ++captureId;
+    pet = null;
+    petState = 'loading';
+    syncPet();
+    try {
+      const info = meta || withTimeout(Promise.resolve().then(() => api.pet.getMeta()), 1400).catch(() => null);
+      const [photo, details] = await Promise.all([withTimeout(capture('current'), 4800), info]);
+      if (id !== captureId) return;
+      const name = details?.breed === photo.breed && typeof details?.name === 'string'
+        ? details.name.trim().slice(0, 32) : '';
+      const driver = {
+        portrait: photo.portrait, mode: photo.mode === '3d' ? '3D' : '2D',
+        name: name && name !== 'KuroCat' ? name : petTitle()
+      };
+      pet = driver;
+      petState = 'ready';
+      syncPet();
+      // Boost and finish use a second pose when supported. Never mix cats
+      // if the user changes skins between the two asynchronous host replies.
+      if (photo.mode === '3d') {
+        const happy = await withTimeout(capture('happy'), 4800).catch(() => null);
+        if (id === captureId && happy?.breed === photo.breed && happy?.mode === photo.mode) {
+          driver.happy = happy.portrait;
+        }
+      }
+    } catch {
+      if (id !== captureId) return;
+      pet = null;
+      petState = 'error';
+      syncPet();
+    }
+  }
+
+  function petChanged(meta) {
+    if (prefs.usePet || panelName === 'driver') loadPet(meta);
+    else {
+      captureId++;
+      pet = null;
+      petState = 'idle';
+    }
   }
 
   // Canvas artwork uses small vector primitives at a fixed design scale.
@@ -362,9 +504,9 @@
     });
   }
 
-  // Three-quarter view. The steering wheel, paws and cockpit are separate
-  // layers, so changing driver or paint never crops a face to fit a photo.
-  function showcase(c, carIndex, catIndex, blink) {
+  // The seat is behind the real pet. Scarf, wheel, gloves and bonnet sit
+  // in front, hiding the desk in the original transparent host snapshot.
+  function showcase(c, carIndex, catIndex, blink, driver = selectedPet(), finish = false) {
     const car = cars[carIndex];
     const [light, main, mid, dark] = car.paint;
     const trim = car.trim;
@@ -390,15 +532,27 @@
     // Scarf trails behind the driver.
     shape(c, 'M290 147Q353 116 372 141T447 150Q429 161 404 161L420 172Q370 181 332 160L289 166Z', '#ff5345', ink, 4);
     shape(c, 'M322 145Q359 124 377 144L400 155Q374 154 359 143Z', '#ffb041');
-    shape(c, 'M204 208Q209 152 270 145Q322 143 335 203Z', cat.fur, ink, 5);
-    shape(c, 'M205 163Q265 173 317 153L312 176Q264 197 209 180Z', '#e82f44', ink, 4);
-    at(c, 261, 101, 1.03, () => catHead(c, catIndex, blink), -.05);
+    if (driver) {
+      c.save();
+      c.clip(new Path2D('M118-12H388V140L336 222H198L150 165H118Z'));
+      const photo = (finish || blink) && driver.happy ? driver.happy : driver.portrait;
+      at(c, 254, 105, 1, () => c.drawImage(photo, -126, -103, 252, 228), -.045);
+      c.restore();
+      shape(c, 'M181 151Q253 181 335 146L328 168Q264 199 185 169Z', '#ef3544', ink, 4);
+      shape(c, 'M269 167L300 155L281 190Z', '#ff4c3f', ink, 4);
+      oval(c, 284, 167, 11, 10, yellow, ink, 3);
+      paw(c, 284, 168, .43, ink);
+    } else {
+      shape(c, 'M204 208Q209 152 270 145Q322 143 335 203Z', cat.fur, ink, 5);
+      shape(c, 'M205 163Q265 173 317 153L312 176Q264 197 209 180Z', '#e82f44', ink, 4);
+      at(c, 261, 101, 1.03, () => catHead(c, catIndex, blink), -.05);
+    }
     oval(c, 208, 195, 48, 26, null, ink, 14, .15);
     oval(c, 208, 195, 48, 26, null, '#46516c', 7, .15);
     line(c, yellow, 8, 202, 169, 214, 170);
     for (const [x, y, tilt] of [[164,180,-.34],[252,190,.28]]) {
       at(c, x, y, 1, () => {
-        oval(c, 0, 0, 19, 15, cat.bib, ink, 4);
+        oval(c, 0, 0, 19, 15, driver ? '#fff8e7' : cat.bib, ink, 4);
         shape(c, 'M-7 13L-6 7M4 14L5 8', null, '#c68d72', 2.5);
       }, tilt);
     }
@@ -797,7 +951,7 @@
       line(c, '#ffffff3b', i % 3 + 1, x - 115, y + 15, x + 7, y - 1);
     }
     c.restore();
-    const base = tall ? h - $('car').offsetHeight - h * .045 - 12 : h * .97;
+    const base = tall ? h - $('car').offsetHeight - h * .045 - $('driver-tag').offsetHeight - 18 : h * .97;
     const nav = $('help').parentElement;
     const safeTop = nav.offsetTop + nav.offsetHeight + 5;
     const scale = tall ? Math.min(w * .88 / 480, (base - h * .30) / 330)
@@ -953,8 +1107,9 @@
       }
     }
     const x = prefs.trial ? 0 : -2.35;
+    const driver = selectedPet();
     return {
-      track, car, rivals, carId: prefs.car, catId: prefs.cat,
+      track, car, rivals, carId: prefs.car, catId: driver ? petSlot : prefs.cat, driver,
       x, d: 0, vx: 0, v: 0, steer: 0, energy: 50, boost: 0, bump: 0, slide: 0,
       elapsed: 0, lap: 1, lapTimes: [], rank: 1 + rivals.length, countdown: 3,
       total: track.length * laps(), collected: new Set(), fish: 0,
@@ -1138,7 +1293,7 @@
     return canvas;
   }
 
-  function rearKart(c, carId, catId, steer, wave, brake) {
+  function rearKart(c, carId, catId, steer, wave, brake, portrait) {
     const car = opponentCars[carId];
     const [shine, main, mid, dark] = car.paint;
     // Rear tyres, tread and rear axle.
@@ -1156,10 +1311,17 @@
       });
     }
     shape(c, 'M-109-70L-76-115Q0-146 76-115L109-70Z', mid, ink, 5);
-    // Driver leans into turns. The goggle strap is the same one seen in the garage.
+    // The host supplies a front view. The pet looks back over the spoiler
+    // and leans with the kart. Past pet ghosts use a neutral silhouette.
     at(c, steer * 7, -146 + wave, .855, () => {
-      catHead(c, catId, false, true);
-      shape(c, 'M-54 57Q0 67 55 55L56 81H-58Z', '#ff5648', ink, 4);
+      if (portrait) {
+        c.drawImage(portrait, 0, 0, 504, 374, -121, -106, 242, 180);
+        shape(c, 'M-77 38Q0 64 77 38L72 62Q0 92-72 62Z', '#ff4941', ink, 4);
+        line(c, '#ffac45', 4, -34, 55, 16, 60);
+      } else {
+        catHead(c, catId === petSlot ? 1 : catId, false, true);
+        shape(c, 'M-54 57Q0 67 55 55L56 81H-58Z', '#ff5648', ink, 4);
+      }
     }, steer * .087);
     at(c, -29, -95, 1, () => {
       shape(c, 'M15 8Q-17 22-42 3T-113-1L-90-14L-105-25Q-65-32-35-13Q-13 0 10-9Z', '#ff4941', ink, 4);
@@ -1191,6 +1353,14 @@
       line(c, shine, 3, -103, -94, 103, -94);
       for (const side of [-1, 1]) {
         box(c, side * 104 - 7, -105, 14, 35, 5, mid, ink, 4);
+      }
+    }
+    if (portrait) {
+      for (const side of [-1, 1]) {
+        at(c, 51 * side + steer * 5, -99 + wave * .32, 1, () => {
+          oval(c, 0, 0, 17, 12, '#fff8e7', ink, 4);
+          shape(c, 'M-5 10L-5 4M5 10L5 4', null, '#c68d72', 2.5);
+        }, side * .09);
       }
     }
     paw(c, 0, -86, .66, car.trim);
@@ -1541,7 +1711,8 @@
         continue;
       }
       at(c, px, py + wave * .45, k, () => {
-        rearKart(c, r.carId, r.catId, r.steer, wave, inputs.brake);
+        const portrait = (r.boost > 0 || r.done) && r.driver?.happy || r.driver?.portrait;
+        rearKart(c, r.carId, r.catId, r.steer, wave, inputs.brake, portrait);
         if (r.boost > 0) exhaust(c, r.elapsed, 1);
       }, reduced.matches ? 0 : r.steer * (r.slide ? .125 : .049));
       if (r.slide > .08 && !reduced.matches) {
@@ -1866,6 +2037,7 @@
       previewing = -1;
     }
     panelName = '';
+    refreshChooser = null;
     panel.close();
   }
   function dismiss() {
@@ -1884,7 +2056,17 @@
     $('car-name').textContent = nameOf(cars[prefs.car]);
     $('car-type').textContent = tr(...cars[prefs.car].type);
     label($('car'), tr('选择赛车与车手', 'Choose kart and cat') + ' · ' + nameOf(cars[prefs.car]));
-    label($('driver'), tr('更换车手', 'Choose driver') + ' · ' + nameOf(cats[prefs.cat]));
+    const driver = selectedPet();
+    const waiting = prefs.usePet && petState === 'loading';
+    const title = driverName(prefs.cat, driver);
+    const status = waiting ? tr('桌宠上车中…', 'Loading pet…')
+      : prefs.usePet && petState === 'error' ? tr('重试桌宠实拍', 'Retry pet photo')
+      : driver ? title + ' · ' + driver.mode : title;
+    label($('driver'), tr('更换车手', 'Choose driver') + ' · ' + title);
+    $('driver-name').textContent = status;
+    $('driver-tag').hidden = !hasCamera;
+    label($('driver-tag'), tr('选择车手', 'Choose driver') + ' · ' + status);
+    $('start').disabled = waiting;
     $('mode-name').textContent = raceType(prefs.trial, laps());
     $('song-name').textContent = nameOf(music[prefs.song]);
     $('best').textContent = shortTime(records[currentKey()]?.ms);
@@ -1935,6 +2117,10 @@
       changed();
     };
     $('car').onclick = $('driver').onclick = chooseDriver;
+    $('driver-tag').onclick = () => {
+      if (prefs.usePet && petState === 'error') loadPet();
+      else chooseDriver();
+    };
     $('music').onclick = chooseMusic;
     $('mode').onclick = configure;
     $('records').onclick = showRecords;
@@ -1970,20 +2156,62 @@
         at(c, w / 2 - 242 * k, (h - k * 330) / 2, k, () => showcase(c, i, prefs.cat, false));
       }
       for (const [i, b] of [...catOptions.children].entries()) {
+        pressed(b, !selectedPet() && i === prefs.cat);
         const { c, w, h } = surface(b.querySelector('canvas'));
         const k = Math.min(w / 210, h / 170);
         at(c, w / 2, h * .59, k, () => catHead(c, i));
+      }
+      const waiting = petState === 'loading';
+      pressed(petButton, !!selectedPet());
+      petButton.disabled = !pet;
+      refreshButton.disabled = waiting;
+      petName.textContent = pet?.name || petTitle();
+      petStatus.textContent = pet ? pet.mode + (selectedPet() ? tr(' · 已上车', ' · Driving') : tr(' · 点此上车', ' · Pick driver'))
+        : waiting ? tr('正在实拍…', 'Taking photo…') : hasCamera ? tr('暂时无法实拍', 'Photo unavailable') : tr('需要 KuroCat 客户端', 'Requires KuroCat');
+      thumbnail.hidden = !pet;
+      placeholder.toggleAttribute('hidden', !!pet);
+      if (pet) {
+        const { c, w, h } = surface(thumbnail);
+        const k = Math.min(w / 242, h / 184);
+        c.drawImage(pet.portrait, 0, 0, 504, 360, w / 2 - 126 * k, 0, 252 * k, 180 * k);
       }
       updateDetails();
       showroom();
     }
     const carOptions = options('car', [0, 1, 2], refresh, i => nameOf(cars[i]));
-    content.append(details, el('h3', '', tr('选择车手', 'Choose your cat')));
-    const catOptions = options('cat', [0, 1, 2, 3], refresh, i => nameOf(cats[i]));
+    content.append(details, el('h3', 'pet-heading', tr('选择车手', 'Choose your cat')));
+    const petRow = el('div', 'pet-row');
+    const petButton = button('', 'choice pet-choice', () => {
+      prefs.usePet = true;
+      changed();
+      refresh();
+    });
+    const thumbnail = el('canvas');
+    const placeholder = icon('paw');
+    const petLabel = el('span', 'pet-label');
+    const petName = el('b');
+    const petStatus = el('small');
+    petStatus.setAttribute('aria-live', 'polite');
+    petLabel.append(petName, petStatus);
+    petButton.append(thumbnail, placeholder, petLabel);
+    const refreshButton = button(tr('重新实拍', 'Refresh'), 'link', () => loadPet());
+    refreshButton.hidden = !hasCamera;
+    petRow.append(petButton, refreshButton);
+    const hint = hasCamera
+      ? tr('在 KuroCat 中切换内置猫或自定义猫，车库会跟着更新。', 'Switch built-in or custom cats in KuroCat to update this garage.')
+      : tr('在 KuroCat 中打开技能，就能让你的内置猫或自定义猫上车。', 'Open the skill in KuroCat to race your own built-in or custom cat.');
+    content.append(petRow, el('p', 'pet-hint', hint));
+    const catOptions = options('cat', [0, 1, 2, 3], () => {
+      prefs.usePet = false;
+      refresh();
+    }, i => nameOf(cats[i]));
     for (const b of [...carOptions.children, ...catOptions.children]) b.prepend(el('canvas'));
     for (const b of catOptions.children) b.classList.add('driver');
     buttons(button(tr('准备好了', 'Ready'), 'primary', hidePanel));
-    refresh();
+    content.lastElementChild.classList.add('driver-ready');
+    refreshChooser = refresh;
+    if (petState === 'idle') loadPet();
+    else refresh();
   }
 
   function configure() {
@@ -2070,8 +2298,8 @@
 
   function instructions() {
     showPanel('help', tr('驾驶指南', 'How to race'));
-    content.append(el('p', '', tr('点猫咪或车名换车手和赛车。赛道右下角的色条越多，急弯越多。',
-      'Tap the cat or kart name to visit the garage. More gold bars mean sharper corners.')));
+    content.append(el('p', '', tr('在 KuroCat 中切换内置或自定义猫咪，车库会自动更新。点猫咪或车名可重新实拍、换车手和赛车。发车后，换猫会在下一场生效。',
+      'Switch built-in or custom cats in KuroCat. Tap the cat or kart name to refresh the photo, pick a driver or change karts. Mid-race switches apply to the next run.')));
     row(tr('左右转向', 'Steer'), '← →  /  A D');
     row(tr('手动油门 / 刹车', 'Gas / Brake'), '↑ ↓  /  W S');
     row(tr('冲刺 / 暂停', 'Boost / Pause'), tr('空格 / Esc 或 P', 'Space / Esc or P'));
@@ -2099,7 +2327,7 @@
         const { track, car, cat, rank, trial, laps, ms } = entry;
         const li = el('div', 'record');
         const info = el('div', '', nameOf(tracks[track]) + ' · ' + raceType(trial, laps));
-        info.append(el('small', '', nameOf(cars[car]) + ' / ' + nameOf(cats[cat])));
+        info.append(el('small', '', nameOf(cars[car]) + ' / ' + driverName(cat)));
         li.append(info, el('b', '', shortTime(ms)), el('span', 'rank' + (rank === 1 ? ' win' : ''),
           trial ? tr('单人', 'Solo') : '#' + rank));
         board.append(li);
@@ -2182,7 +2410,7 @@
       r.lapTimes.forEach((ms, i) => splits.append(el('span', '', tr('第 ' + (i+1) + ' 圈 ', 'Lap ' + (i+1) + ' ') + shortTime(ms))));
     }
     content.append(art, sub, time, ribbon, splits);
-    content.append(el('p', 'center', nameOf(cats[r.catId]) + ' · ' + nameOf(cars[r.carId]) + ' · ' + tr('小鱼 × ', 'Fish × ') + r.fish));
+    content.append(el('p', 'center result-driver', driverName(r.catId, r.driver) + ' · ' + nameOf(cars[r.carId]) + ' · ' + tr('小鱼 × ', 'Fish × ') + r.fish));
     if (!valid) content.append(el('p', 'center', tr('赛程超过 24 小时，未保存。', 'Runs longer than 24 hours are not saved.')));
     buttons(button(tr('回到车库', 'Garage'), 'secondary', returnHome), button(tr('再跑一场', 'Race again'), 'primary', start));
     const { c, w, h } = surface(art);
@@ -2195,7 +2423,7 @@
       if (i % 3 === 0) star(c, x, y, 7, color);
       else line(c, color, 4, x, y, x + 6 * sin(i), y + 7 * cos(i));
     }
-    at(c, w / 2 - 240 * k, 3, k, () => showcase(c, prefs.car, prefs.cat, false));
+    at(c, w / 2 - 240 * k, 3, k, () => showcase(c, r.carId, r.catId, false, r.driver, true));
     content.querySelector('.primary').focus({ preventScroll: true });
     showSaveStatus();
   }
@@ -2306,6 +2534,10 @@
   }
 
   function start() {
+    if (prefs.usePet && petState === 'loading') {
+      if (race) returnHome();
+      return;
+    }
     cancelAnimationFrame(frameId);
     hidePanel();
     clearInput();
@@ -2392,8 +2624,10 @@
     clearDesktop();
   });
   window.addEventListener('resize', () => {
-    if (!garage.hidden) drawGarage();
-    else if (race) {
+    if (!garage.hidden) {
+      drawGarage();
+      if (panelName === 'driver') refreshChooser?.();
+    } else if (race) {
       roadView = surface($('road'), 1.75);
       paintRace();
     }
@@ -2402,36 +2636,34 @@
   async function boot() {
     garage.inert = true;
     storageState = 'memory';
+    let meta;
     if (api?.ready) {
-      let timeout;
       try {
-        const read = async () => {
-          const init = await api.ready();
-          const data = await api.storage.get(storageKey);
-          return { init, data };
-        };
-        const { init, data } = await Promise.race([
-          read(),
-          new Promise((_, reject) => { timeout = setTimeout(reject, 2400); })
-        ]);
+        const init = await withTimeout(api.ready(), 2400);
+        meta = init?.petMeta;
         english = Boolean(init?.locale && !/^zh/i.test(init.locale));
-        restore(data);
+        restore(await withTimeout(api.storage.get(storageKey), 2400));
         storageState = 'ready';
       } catch {
         // A failed read must never lead to overwriting a previous save.
         storageState = 'failed';
-      } finally { clearTimeout(timeout); }
+      }
     }
     initGarage();
+    if (hasCamera) {
+      api.on?.('pet-changed', petChanged);
+      if (prefs.usePet) loadPet(meta);
+    }
     // Idle garages are event-driven apart from a short, infrequent blink.
     setInterval(() => {
       if (race || panel.open || document.hidden || reduced.matches) return;
+      if (selectedPet() && !pet.happy) return;
       blinking = true;
       showroom();
       setTimeout(() => {
         blinking = false;
         if (!garage.hidden) showroom();
-      }, 125);
+      }, selectedPet() ? 580 : 125);
     }, 5400);
     garage.inert = false;
     if (storageState === 'failed') showSaveStatus();

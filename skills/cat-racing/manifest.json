@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "cat-racing",
   "code": "KCS-CAT-RACING",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "apiVersion": 1,
   "minClientVersion": "5.2.3",
   "author": "Thehsy",
@@ -13,7 +13,7 @@
   "category": "companion",
   "platforms": ["windows", "macos", "linux"],
   "offlineOnly": true,
-  "permissions": ["storage.local"],
+  "permissions": ["pet.snapshot", "pet.meta", "storage.local"],
   "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/cat-racing",
   "window": {
     "width": 920,
@@ -28,18 +28,18 @@
     "en-US": "Meow Racers"
   },
   "tagline": {
-    "zh-CN": "带猫咪跑遍海湾、樱山和夜城，与五位车手竞速或挑战自己的最佳路线。",
-    "zh-TW": "帶貓咪跑遍海灣、櫻山和夜城，與五位車手競速或挑戰自己的最佳路線。",
-    "en-US": "Race five rival cats or chase your best run across the bay, mountain and neon city."
+    "zh-CN": "让你的桌宠坐上小赛车，跑遍海湾、樱山和夜城。",
+    "zh-TW": "讓你的桌寵坐上小賽車，跑遍海灣、櫻山和夜城。",
+    "en-US": "Put your own KuroCat behind the wheel, from the sunny bay to the neon city."
   },
   "description": {
-    "zh-CN": "挑选猫咪、赛车和原创配乐。沿弯道收集小鱼，踩过加速带，在直道冲刺。支持键盘和屏幕按钮，按赛道、模式与圈数保存纪录，计时赛可与个人最佳影车同跑。",
-    "zh-TW": "挑選貓咪、賽車和原創配樂。沿彎道收集小魚，踩過加速帶，在直道衝刺。支援鍵盤和螢幕按鈕，依賽道、模式與圈數保存紀錄，計時賽可與個人最佳影車同跑。",
-    "en-US": "Choose a cat, kart and original soundtrack. Collect fish, hit boost pads and sprint out of turns. Use keys or on-screen controls. Save records per course, mode and lap count, with a personal ghost in time trials."
+    "zh-CN": "当前桌宠自动上车，支持内置及自定义猫咪的 2D、3D 形象。挑选赛车和原创配乐，与五位车手竞速。沿弯道收集小鱼，踩过加速带，在直道冲刺。支持键盘和屏幕按钮，按赛道、模式与圈数保存纪录，计时赛可与个人最佳影车同跑。",
+    "zh-TW": "目前的桌寵自動上車，支援內建及自訂貓咪的 2D、3D 形象。挑選賽車和原創配樂，與五位車手競速。沿彎道收集小魚，踩過加速帶，在直道衝刺。支援鍵盤和螢幕按鈕，依賽道、模式與圈數保存紀錄，計時賽可與個人最佳影車同跑。",
+    "en-US": "Race with your active 2D or 3D pet, including custom cats. Pick a kart and original soundtrack. Collect fish, hit boost pads and sprint out of turns. Use keys or on-screen controls. Save records per course, mode and lap count, with a personal ghost in time trials."
   },
   "privacyNote": {
-    "zh-CN": "纯本地离线，仅在技能隔离空间保存选项、成绩和计时赛最佳影车的采样时间与位置。不记录按键内容，不读取桌宠照片或活动统计。",
-    "zh-TW": "純本機離線，僅在技能隔離空間儲存選項、成績和計時賽最佳影車的取樣時間與位置。不記錄按鍵內容，不讀取桌寵照片或活動統計。",
-    "en-US": "Fully offline. Only preferences, race results and sampled ghost times and positions are kept in isolated storage. No key logging, pet photos or activity statistics."
+    "zh-CN": "纯本地离线。当前桌宠的透明图和资料仅在内存中用于展示车手。仅保存选项、成绩和计时赛影车的时间与位置，不记录按键内容或活动统计。",
+    "zh-TW": "純本機離線。目前桌寵的透明圖和資料僅在記憶體中用於顯示車手。僅儲存選項、成績和計時賽影車的時間與位置，不記錄按鍵內容或活動統計。",
+    "en-US": "Offline. Pet images and details stay in memory to display the driver. Only preferences, race results and ghost times and positions are saved. No key logging or activity statistics."
   }
 }
