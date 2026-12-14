@@ -399,6 +399,8 @@ body {
   border-radius: 11px 11px 9px 9px;
   transform-origin: 50% 33px;
   box-shadow: inset 0 -3px 6px rgba(255, 255, 255, 0.45);
+  /* 转速越高越糊，替代「靠更快的转角」来表达速度（转角太快会被看成一帧里倒转） */
+  filter: blur(var(--blade-blur, 0px));
 }
 
 .blade-1 {

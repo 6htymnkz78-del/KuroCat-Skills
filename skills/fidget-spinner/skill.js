@@ -14,6 +14,23 @@
   var TIER_MELT = 2600;
   var MAX_RUNS = 6;
 
+  // 三个叶片按 0°/120°/240° 均布，转角对 120° 取模之后才是人眼看到的变化量。
+  // 一步超过 60° 时视觉会挑更短的路径，于是转速越高反而越像在倒转（车轮效应）。
+  // 所以可见转角用软饱和压到 55° 以内：只要角度一直增，方向就永远朝前。
+  var VISUAL_STEP_CAP = 55;
+  // 软饱和的「半速点」：转角到这里时差不多用掉一半的可见行程。
+  // 取 26° 让 300 RPM 以下基本线性（慢转看得清），再往上逐渐吃满并停在 55°。
+  var VISUAL_KNEE = 26;
+  // 模糊从 400 RPM 起递增到满速，让高频区和低速区在视觉上仍然分得开
+  var BLUR_FROM_RPM = 400;
+
+  // 单步可见转角：deg 越大越接近 VISUAL_STEP_CAP，但永远不会超过，
+  // 同时严格单调递增 —— 不会像硬截断那样把高速区全压成同一个速度。
+  function visualStep(deg) {
+    if (deg <= 0) return deg;
+    return VISUAL_STEP_CAP * (deg / (deg + VISUAL_KNEE));
+  }
+
   // 兜底猫 SVG 的 viewBox 是 0 0 280 210：
   // - 两只耳朵是两根尖刺，耳尖大约在 y=8
   // - 两耳之间真正能坐东西的是颅顶，在 y=26
@@ -585,6 +602,11 @@
     spinner.classList.toggle('melt', tier === 'melt');
     spinner.classList.toggle('hot', tier === 'fast' || tier === 'over' || tier === 'melt');
 
+    // 转速越高叶片越糊：可见转角被软饱和压住之后，靠模糊来区分「快」和「更快」。
+    // 上限只给到 1.5px —— blur 会把绘制范围往外扩，糊过头会越过耳尖压住耳朵。
+    var blur = clamp((state.rpm - BLUR_FROM_RPM) / (MAX_RPM - BLUR_FROM_RPM), 0, 1);
+    spinner.style.setProperty('--blade-blur', (blur * 1.5).toFixed(2) + 'px');
+
     var swayOn = state.prefs.sway && (tier === 'steady' || tier === 'fast' || tier === 'over' || tier === 'melt');
     visual.classList.toggle('sway', !!swayOn);
     visual.classList.toggle('fast', tier === 'fast' || tier === 'over' || tier === 'melt');
@@ -927,8 +949,11 @@
     }
 
     if (state.rpm > 0) {
+      // 真实转角决定圈数，可见转角决定画面：
+      // 可见转角用软饱和压进 55°，既保证方向永远朝前，又保留高速更快的观感
       var deg = state.rpm * 6 * dt;
-      state.angle = (state.angle + deg) % 360;
+      var visDeg = visualStep(deg);
+      state.angle = (state.angle + visDeg) % 360;
       applyAngle();
       if (!state.dragging && !state.braking) accumulateTurns(deg);
     }
@@ -1172,7 +1197,9 @@
     state.lastPointerX = ev.clientX;
     state.lastPointerT = now;
 
-    state.angle = (state.angle + dx * 0.8) % 360;
+    // 拖拽时同样走软饱和：一次 pointermove 甩出几百像素时，
+    // dx*0.8 会轻松超过 60°，画面就会挑短路走成倒转
+    state.angle = (state.angle + visualStep(Math.abs(dx) * 0.8) * (dx < 0 ? -1 : 1)) % 360;
     applyAngle();
 
     var speed = Math.abs(dx) / dt;
