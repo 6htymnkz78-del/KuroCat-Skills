@@ -131,6 +131,19 @@ body {
   background: rgba(56, 189, 248, 0.16);
 }
 
+.icon-btn.is-on {
+  border-color: rgba(196, 181, 253, 0.58);
+  background: rgba(168, 85, 247, 0.2);
+}
+
+.icon-btn.is-off {
+  opacity: 0.56;
+}
+
+.icon-btn.hidden {
+  display: none;
+}
+
 .control-panel {
   display: flex;
   flex-direction: column;
