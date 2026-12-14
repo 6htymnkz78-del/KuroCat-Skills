@@ -406,6 +406,87 @@ body.is-3d #tank2d {
   50% { opacity: 0.72; }
 }
 
+/* ---------- 随机事件卡 ---------- */
+.event-card {
+  position: absolute;
+  top: 40px;
+  left: 10px;
+  right: 10px;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #FFF3E2, #FFE8E1);
+  border: 1px solid rgba(240, 138, 126, 0.55);
+  box-shadow: 0 10px 24px rgba(196, 85, 63, 0.2);
+  animation: eventIn 0.2s ease-out;
+}
+
+@keyframes eventIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.event-ico {
+  font-size: 22px;
+  flex: 0 0 auto;
+}
+
+.event-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.event-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: #8A3E32;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.event-sub {
+  margin-top: 1px;
+  font-size: 9px;
+  line-height: 1.3;
+  color: #8A6A60;
+}
+
+.event-ring {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(#F08A7E calc(var(--p, 1) * 360deg), rgba(240, 138, 126, 0.16) 0);
+}
+
+.event-ring::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: #FFF9EF;
+}
+
+.event-ring span {
+  position: relative;
+  z-index: 1;
+  font-size: 12px;
+  font-weight: 900;
+  color: #C4553F;
+}
+
+.event-card .buy-btn {
+  flex: 0 0 auto;
+  background: linear-gradient(135deg, #E86A5C, #F08A7E);
+}
+
 /* ---------- 猫咪 ---------- */
 .cat-perch {
   position: absolute;
@@ -700,6 +781,53 @@ body.is-3d #tank2d {
   50% { transform: scale(1.02); }
 }
 
+/* ---------- 敲键奖励 ---------- */
+.activity-card {
+  border-radius: 18px;
+  padding: 10px 11px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+}
+
+.activity-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.activity-head b {
+  font-size: 15px;
+  color: var(--teal);
+}
+
+.activity-card .member-bar {
+  margin-top: 6px;
+}
+
+.activity-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.activity-foot span {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.activity-foot .buy-btn {
+  height: 24px;
+  padding: 0 9px;
+  flex: 0 0 auto;
+}
+
 /* ---------- 任务 ---------- */
 .task-card {
   border-radius: 18px;
@@ -889,6 +1017,50 @@ body.is-3d #tank2d {
   padding: 2px 15px 18px;
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+
+/* ---------- 星级与解锁图例 ---------- */
+.star-legend {
+  margin-bottom: 9px;
+  padding: 9px 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--line);
+}
+
+.star-legend-title {
+  margin-bottom: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.star-legend-row {
+  display: flex;
+  gap: 8px;
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.star-legend-row b {
+  min-width: 48px;
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.star-state {
+  font-size: 9px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.star-state.locked {
+  color: #C4553F;
+}
+
+.star-state.ok {
+  color: var(--teal);
 }
 
 /* ---------- 商品 / 图鉴卡片 ---------- */
