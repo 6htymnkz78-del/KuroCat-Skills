@@ -3,11 +3,15 @@
 
   var STORE_KEY = 'spinner.v1';
   var MAX_HISTORY_DAYS = 7;
-  var MAX_RPM = 2600;
-  var BAR_RPM = 2400;
+  // 上限是 2600 × 2：前半程（0~2600）铺满老版本的整根速度条，
+  // 越过 2600 才进「熔毁」，后半程全是真·超载区。
+  var MAX_RPM = 5200;
+  var BAR_RPM = 5200;
   var TIER_STEADY = 300;
   var TIER_FAST = 900;
   var TIER_OVER = 1800;
+  // 2600 是老版本的天花板，留作熔毁线的锚点，正好是速度条 50% 的刻度位置
+  var TIER_MELT = 2600;
   var MAX_RUNS = 6;
 
   // 兜底猫 SVG 的 viewBox 是 0 0 280 210：
@@ -27,6 +31,8 @@
       tierSteady: '稳转',
       tierFast: '高速',
       tierOver: '超载',
+      tierMelt: '熔毁',
+      tierMax: '极限',
       nextTier: '再 {n} 到{tier}',
       best: '最佳 {n}',
       statTurns: '今日圈数',
@@ -69,6 +75,7 @@
       hintDrag: '按住陀螺左右甩，松手就开转',
       hintSpin: '继续甩，看能不能破纪录',
       hintOver: '要飞了，按住停能刹住',
+      hintMelt: '熔毁区！猫的头顶快冒烟了',
       demoNote: '这是示例数据，装上桌面端就能看见自家猫',
       posterTitle: '陀螺成绩单',
       posterToday: '今日最高',
@@ -106,6 +113,12 @@
           '要飞走了，快抓住',
           '猫：这玩意儿转得我头晕',
           '继续！猫陪你一起疯'
+        ],
+        melt: [
+          '熔毁了，猫的头顶在冒烟',
+          '这已经不是陀螺，是风扇',
+          '猫：我不认识这个转速',
+          '陀螺在尖叫，猫也在'
         ]
       },
       bubbleTitle: '陀螺 {r} RPM',
@@ -116,6 +129,11 @@
       frictionNames: { soft: '顺滑', normal: '标准', grip: '紧一点' },
       weekdays: ['日', '一', '二', '三', '四', '五', '六'],
       quotes: {
+        melt: [
+          '陀螺已经进入物理课本的反面。',
+          '这个转速，猫的头顶在发光。',
+          '别停下，猫想看看世界纪录长什么样。'
+        ],
         over: [
           '猫头顶的陀螺快过猫的理智。',
           '这转速，猫已经不认识你了。',
@@ -145,6 +163,8 @@
       tierSteady: 'Steady',
       tierFast: 'Fast',
       tierOver: 'Overdrive',
+      tierMelt: 'Meltdown',
+      tierMax: 'the limit',
       nextTier: '{n} more to {tier}',
       best: 'Best {n}',
       statTurns: 'Turns today',
@@ -187,6 +207,7 @@
       hintDrag: 'Drag the spinner sideways, let go and it spins',
       hintSpin: 'Keep flicking — can you beat the record?',
       hintOver: 'It is flying. Hold stop to brake.',
+      hintMelt: 'Meltdown zone — the cat head is smoking',
       demoNote: 'Sample data — install the desktop app to see your own cat',
       posterTitle: 'Spinner Score Card',
       posterToday: 'Today peak',
@@ -224,6 +245,12 @@
           'About to fly — grab it',
           'Cat says: this is dizzying',
           'Keep going. The cat is in.'
+        ],
+        melt: [
+          'Meltdown. The cat head is smoking.',
+          'That is no longer a spinner, it is a fan',
+          'Cat: I do not know this speed',
+          'The spinner is screaming. So is the cat.'
         ]
       },
       bubbleTitle: 'Spinner at {r} RPM',
@@ -234,6 +261,11 @@
       frictionNames: { soft: 'Slick', normal: 'Standard', grip: 'Grippy' },
       weekdays: ['S', 'M', 'T', 'W', 'T', 'F', 'S'],
       quotes: {
+        melt: [
+          'The spinner crossed into the wrong side of physics.',
+          'At this speed the cat head is glowing.',
+          'Do not stop — the cat wants to see a world record.'
+        ],
         over: [
           'The spinner outran the cat\u2019s common sense.',
           'At this speed the cat no longer recognises you.',
@@ -372,6 +404,7 @@
   /* ---------- 档位 ---------- */
 
   function tierOf(rpm) {
+    if (rpm >= TIER_MELT) return 'melt';
     if (rpm >= TIER_OVER) return 'over';
     if (rpm >= TIER_FAST) return 'fast';
     if (rpm >= TIER_STEADY) return 'steady';
@@ -380,7 +413,7 @@
   }
 
   function tierRank(tier) {
-    return { stop: 0, slow: 1, steady: 2, fast: 3, over: 4 }[tier] || 0;
+    return { stop: 0, slow: 1, steady: 2, fast: 3, over: 4, melt: 5 }[tier] || 0;
   }
 
   function tierLabel(tier) {
@@ -390,13 +423,16 @@
       slow: d.tierSlow,
       steady: d.tierSteady,
       fast: d.tierFast,
-      over: d.tierOver
+      over: d.tierOver,
+      melt: d.tierMelt
     }[tier] || d.tierStop;
   }
 
   function nextTierHint(rpm) {
     var d = dict();
-    if (rpm >= TIER_OVER) return d.tierOver;
+    if (rpm >= MAX_RPM) return d.tierMax;
+    if (rpm >= TIER_MELT) return fmt(d.nextTier, { n: Math.ceil(MAX_RPM - rpm), tier: d.tierMax });
+    if (rpm >= TIER_OVER) return fmt(d.nextTier, { n: Math.ceil(TIER_MELT - rpm), tier: d.tierMelt });
     if (rpm < TIER_STEADY) return fmt(d.nextTier, { n: Math.ceil(TIER_STEADY - rpm), tier: d.tierSteady });
     if (rpm < TIER_FAST) return fmt(d.nextTier, { n: Math.ceil(TIER_FAST - rpm), tier: d.tierFast });
     return fmt(d.nextTier, { n: Math.ceil(TIER_OVER - rpm), tier: d.tierOver });
@@ -532,11 +568,11 @@
     var tier = tierOf(state.rpm);
     var rpmText = Math.round(state.rpm);
     $('rpm-value').textContent = num(rpmText);
-    $('rpm-value').style.color = tier === 'over' ? 'var(--rose)' : tier === 'fast' ? 'var(--mint)' : 'var(--accent-deep)';
+    $('rpm-value').style.color = tier === 'melt' ? 'var(--melt)' : tier === 'over' ? 'var(--rose)' : tier === 'fast' ? 'var(--mint)' : 'var(--accent-deep)';
 
     var chip = $('tier-chip');
     chip.textContent = tierLabel(tier);
-    chip.className = 'tier-chip' + (tier === 'steady' ? ' steady' : tier === 'fast' ? ' fast' : tier === 'over' ? ' over' : '');
+    chip.className = 'tier-chip' + (tier === 'steady' ? ' steady' : tier === 'fast' ? ' fast' : tier === 'over' ? ' over' : tier === 'melt' ? ' melt' : '');
 
     $('speed-fill').style.width = Math.round(clamp(state.rpm / BAR_RPM, 0, 1) * 100) + '%';
     $('tier-next').textContent = nextTierHint(state.rpm);
@@ -546,14 +582,17 @@
     var spinner = $('spinner');
     spinner.classList.toggle('fast', tier === 'fast');
     spinner.classList.toggle('over', tier === 'over');
-    spinner.classList.toggle('hot', tier === 'fast' || tier === 'over');
+    spinner.classList.toggle('melt', tier === 'melt');
+    spinner.classList.toggle('hot', tier === 'fast' || tier === 'over' || tier === 'melt');
 
-    var swayOn = state.prefs.sway && (tier === 'steady' || tier === 'fast' || tier === 'over');
+    var swayOn = state.prefs.sway && (tier === 'steady' || tier === 'fast' || tier === 'over' || tier === 'melt');
     visual.classList.toggle('sway', !!swayOn);
-    visual.classList.toggle('fast', tier === 'fast' || tier === 'over');
+    visual.classList.toggle('fast', tier === 'fast' || tier === 'over' || tier === 'melt');
+    visual.classList.toggle('melt', tier === 'melt');
 
     var bubble = $('cat-bubble');
     bubble.classList.toggle('hot', tier === 'over');
+    bubble.classList.toggle('melt', tier === 'melt');
   }
 
   function renderBubble(force, line) {
@@ -575,7 +614,7 @@
   function renderHint(tier) {
     var d = dict();
     var el = $('flick-hint');
-    el.textContent = tier === 'over' ? d.hintOver : state.flicksToday > 0 ? d.hintSpin : d.hintDrag;
+    el.textContent = tier === 'melt' ? d.hintMelt : tier === 'over' ? d.hintOver : state.flicksToday > 0 ? d.hintSpin : d.hintDrag;
   }
 
   // 最近几次转速画成折线：横轴是先后顺序，纵轴是 RPM，
@@ -681,6 +720,7 @@
     var i;
     for (i = 6; i >= 0; i--) keys.push(shiftKey(state.today, -i));
     var peaks = [];
+    // 基线仍是 1800：七天都没到超载时柱子按老比例画，别因为上限抬高就集体变矮
     var maxPeak = TIER_OVER;
     for (i = 0; i < keys.length; i++) {
       var v = state.days[keys[i]] ? Number(state.days[keys[i]].peak) || 0 : 0;
@@ -696,7 +736,7 @@
       var barWrap = document.createElement('div');
       barWrap.className = 'hb-bar-wrap';
       var bar = document.createElement('div');
-      var barTier = peak >= TIER_OVER ? ' over' : peak >= TIER_FAST ? ' fast' : '';
+      var barTier = peak >= TIER_MELT ? ' melt' : peak >= TIER_OVER ? ' over' : peak >= TIER_FAST ? ' fast' : '';
       bar.className = 'hb-bar' + barTier + (key === state.today ? ' today' : '');
       bar.style.height = Math.max(4, clamp(peak / maxPeak, 0, 1) * 100) + '%';
       bar.title = key + ' · ' + num(peak) + ' RPM';
@@ -979,7 +1019,7 @@
     state.lastBubbleAt = now;
     var d = dict();
     var rpm = Math.round(state.rpm);
-    var accent = tier === 'over' ? 'rose' : tier === 'fast' ? 'violet' : 'sky';
+    var accent = tier === 'melt' ? 'amber' : tier === 'over' ? 'rose' : tier === 'fast' ? 'violet' : 'sky';
     try {
       api.bubble.show({
         title: fmt(d.bubbleTitle, { r: num(rpm) }),
@@ -1404,6 +1444,7 @@
   function posterQuote() {
     var d = dict();
     var tier = tierOf(ensureDay().peak);
+    if (tier === 'melt') return pickLine(d.quotes.melt);
     if (tier === 'over') return pickLine(d.quotes.over);
     if (tier === 'fast') return pickLine(d.quotes.fast);
     if (tier === 'steady') return pickLine(d.quotes.steady);
@@ -1479,9 +1520,11 @@
     ctx.font = '700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif';
     var pillW = ctx.measureText(tierText).width + 52;
     roundRect(ctx, W - 116 - pillW, 318, pillW, 54, 27);
-    ctx.fillStyle = tier === 'over' ? 'rgba(226,102,138,0.14)' : 'rgba(124,108,240,0.12)';
+    ctx.fillStyle = tier === 'melt'
+      ? 'rgba(231,154,52,0.16)'
+      : tier === 'over' ? 'rgba(226,102,138,0.14)' : 'rgba(124,108,240,0.12)';
     ctx.fill();
-    ctx.fillStyle = tier === 'over' ? '#bf476b' : '#5b49d6';
+    ctx.fillStyle = tier === 'melt' ? '#a86a15' : tier === 'over' ? '#bf476b' : '#5b49d6';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(tierText, W - 116 - pillW / 2, 345);

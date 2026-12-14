@@ -17,6 +17,8 @@
   --amber-soft: #fdf3e3;
   --rose: #e2668a;
   --rose-soft: #fdecf1;
+  --melt: #d97316;
+  --melt-soft: #fdf0dd;
   --danger: #d9695f;
   --shadow-card: 0 16px 36px rgba(66, 52, 130, 0.10);
   --shadow-soft: 0 6px 16px rgba(66, 52, 130, 0.08);
@@ -259,6 +261,13 @@ body {
   background: #fffafc;
 }
 
+.cat-bubble.melt {
+  border-color: rgba(217, 115, 22, 0.55);
+  color: #8a4a0d;
+  background: #fffbf4;
+  box-shadow: 0 0 0 3px rgba(217, 115, 22, 0.10);
+}
+
 /* 猫 + 头顶陀螺：槽位高度固定，陀螺位置由脚本按猫图实际高度算 */
 .cat-visual {
   position: relative;
@@ -310,6 +319,12 @@ body {
 .cat-visual.sway.fast .cat-img,
 .cat-visual.sway.fast .cat-fallback {
   animation-duration: 0.38s;
+}
+
+/* 熔毁时猫被带得抖起来 */
+.cat-visual.sway.melt .cat-img,
+.cat-visual.sway.melt .cat-fallback {
+  animation-duration: 0.3s;
 }
 
 @keyframes cat-sway {
@@ -434,6 +449,27 @@ body {
   box-shadow: inset 0 -3px 6px rgba(255, 255, 255, 0.5), 0 0 14px rgba(226, 102, 138, 0.42);
 }
 
+/* 熔毁：越过老版本天花板之后的真·超载区，光晕和叶片都烧起来 */
+.spinner.melt .blade {
+  box-shadow: inset 0 -3px 6px rgba(255, 255, 255, 0.6), 0 0 18px rgba(217, 115, 22, 0.55);
+}
+
+.spinner.melt .spinner-glow {
+  opacity: 1;
+  background: radial-gradient(circle, rgba(217, 115, 22, 0.34) 0%, rgba(226, 102, 138, 0.16) 42%, rgba(217, 115, 22, 0) 70%);
+  animation: melt-glow 0.7s ease-in-out infinite;
+}
+
+@keyframes melt-glow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.spinner.melt .spinner-hub {
+  border-color: rgba(217, 115, 22, 0.55);
+  box-shadow: 0 1px 3px rgba(140, 70, 10, 0.24), 0 0 10px rgba(217, 115, 22, 0.3);
+}
+
 .spinner.bumped {
   animation: none;
 }
@@ -537,6 +573,13 @@ body {
   border-color: rgba(226, 102, 138, 0.38);
 }
 
+.tier-chip.melt {
+  color: #8a4a0d;
+  background: var(--melt-soft);
+  border-color: rgba(217, 115, 22, 0.45);
+  box-shadow: 0 0 0 3px rgba(217, 115, 22, 0.10);
+}
+
 .speed-bar {
   position: relative;
   width: 100%;
@@ -555,7 +598,7 @@ body {
   bottom: 0;
   width: 0%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #b9aefb 0%, #7c6cf0 55%, #e2668a 100%);
+  background: linear-gradient(90deg, #b9aefb 0%, #7c6cf0 30%, #e2668a 52%, #e79a34 78%, #d97316 100%);
   transition: width 0.12s linear;
 }
 
@@ -565,6 +608,13 @@ body {
   bottom: 0;
   width: 1px;
   background: rgba(255, 255, 255, 0.7);
+}
+
+/* 50% 处正好是老版本 2600 的天花板，熔毁线画粗一点 */
+.speed-tick.melt {
+  width: 2px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 4px rgba(217, 115, 22, 0.5);
 }
 
 .speed-meta {
@@ -1083,6 +1133,10 @@ body {
 
 .hb-bar.over {
   background: linear-gradient(180deg, #f7a7bd 0%, #e2668a 100%);
+}
+
+.hb-bar.melt {
+  background: linear-gradient(180deg, #f8c98a 0%, #d97316 100%);
 }
 
 .hb-bar.today {
