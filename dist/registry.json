@@ -311,7 +311,7 @@
       "schemaVersion": 1,
       "id": "key-badges",
       "code": "KCS-KEY-BADGES",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "apiVersion": 1,
       "minClientVersion": "5.2.3",
       "author": "半夏",
@@ -364,9 +364,9 @@
         "de-DE": "Von Eisen bis Legende, zweiunddreißig Abzeichen für die Wand"
       },
       "description": {
-        "zh-CN": "把宿主本地统计的键鼠次数换成一面分级徽章墙：键盘、鼠标、坚持、累计四个系列，每系列铁、铜、银、金、传说五档共 20 枚，另有 12 枚隐藏成就，条件不公开、解锁后才揭晓。解锁瞬间猫会在屏幕角落弹一句提醒（银以上才打扰你），同一分钟连开多枚合并成一条。内置 90 天打卡日历与徽章图鉴，点开单枚能看到解锁日期与达成轨迹；长期数据按月聚合存进隔离存储，跨过 90 天也不会丢失。徽章用金属渐变描边区分等级，传说档带彩虹光环。整面墙可导出 1080×1440 分享图。只读汇总数字，绝不记录按键内容，100% 本地离线。",
+        "zh-CN": "把宿主本地统计的键鼠次数换成一面分级徽章墙：键盘、鼠标、坚持、累计四个系列，每系列铁、铜、银、金、传说五档共 20 枚，另有 12 枚隐藏成就，条件不公开、解锁后才揭晓。解锁瞬间猫会在屏幕角落弹一句提醒（银以上才打扰你），同一分钟连开多枚合并成一条。内置 90 天打卡日历与徽章图鉴，点开单枚能看到解锁日期与达成轨迹；长期数据按月聚合存进隔离存储，跨过 90 天也不会丢失。徽章用金属渐变描边区分等级，传说档带彩虹光环。整面墙可导出 1080×1440 分享图。只读汇总数字，绝不记录按键内容，100% 本地离线。客户端 5.2.4 起，猫旁会常驻一条「今日击键 + 距离下一档还差多少」的小条，解锁银、金、传说徽章时猫头顶直接冒泡报喜（单条合并、单日上限不变），两处都能在窗口底部关掉。",
         "zh-TW": "把宿主本機統計的鍵鼠次數換成一面分級徽章牆：鍵盤、滑鼠、堅持、累計四個系列，每系列鐵、銅、銀、金、傳說五檔共 20 枚，另有 12 枚隱藏成就，條件不公開、解鎖後才揭曉。解鎖瞬間貓會在螢幕角落彈一句提醒（銀以上才打擾你），同一分鐘連開多枚合併成一條。內建 90 天打卡日曆與徽章圖鑑，點開單枚能看到解鎖日期與達成軌跡；長期數據按月聚合存進隔離儲存，跨過 90 天也不會遺失。徽章用金屬漸變描邊區分等級，傳說檔帶彩虹光環。整面牆可匯出 1080×1440 分享圖。只讀彙總數字，絕不記錄按鍵內容，100% 本機離線。",
-        "en-US": "Turns the host's local keystroke and click counts into a tiered badge wall: keyboard, mouse, streak and lifetime series, each with five tiers — iron, bronze, silver, gold, legend — for 20 badges, plus 12 hidden achievements whose conditions stay secret until you unlock them. When you unlock one, your cat pops a short line in the corner of the screen (only silver and above are worth interrupting you for), and several unlocks in the same minute merge into one message. A 90-day check-in calendar and a badge codex are built in: tap a badge to see when you earned it and how you got there. Long-term figures roll into monthly aggregates in isolated storage so nothing is lost past the 90-day window. Tiers are drawn with metallic gradient borders and the legend tier carries a rainbow halo. The whole wall exports as a 1080×1440 share card. Aggregate numbers only, never key contents, fully local and offline.",
+        "en-US": "Turns the host's local keystroke and click counts into a tiered badge wall: keyboard, mouse, streak and lifetime series, each with five tiers — iron, bronze, silver, gold, legend — for 20 badges, plus 12 hidden achievements whose conditions stay secret until you unlock them. When you unlock one, your cat pops a short line in the corner of the screen (only silver and above are worth interrupting you for), and several unlocks in the same minute merge into one message. A 90-day check-in calendar and a badge codex are built in: tap a badge to see when you earned it and how you got there. Long-term figures roll into monthly aggregates in isolated storage so nothing is lost past the 90-day window. Tiers are drawn with metallic gradient borders and the legend tier carries a rainbow halo. The whole wall exports as a 1080×1440 share card. Aggregate numbers only, never key contents, fully local and offline. On client 5.2.4 and newer a small dock next to the cat keeps showing today's keystrokes plus how far you are from the next tier, and the cat bubbles above its head when a silver, gold or legend badge unlocks (merged per minute, same daily cap); both can be switched off at the bottom of the window.",
         "ja-JP": "ホストがローカル集計したキー入力・クリック回数を、階層化されたバッジの壁に変えます。キーボード・マウス・継続・累計の4シリーズ、各シリーズに鉄・銅・銀・金・伝説の5段階で計20枚、さらに条件非公開の隠し実績12枚。解除の瞬間、猫が画面の隅で一言知らせます（銀以上のみ邪魔します）。同じ1分間に複数解除された場合は1件にまとめます。90日分のチェックインカレンダーと図鑑を内蔵し、バッジを押すと解除日と到達の軌跡が見えます。長期データは月単位の集計として分離ストレージに保存され、90日を超えても失われません。等級は金属グラデーションの縁取りで表現し、伝説は虹色の光をまといます。壁全体は1080×1440の共有画像に書き出せます。使うのは合計値のみ、入力内容は一切読みません。完全ローカル・オフライン。",
         "ko-KR": "호스트가 로컬에서 집계한 키 입력·클릭 횟수를 등급별 배지 벽으로 바꿉니다. 키보드·마우스·연속·누적 네 시리즈, 각 시리즈에 철·구리·은·금·전설 다섯 단계로 총 20개, 여기에 조건이 공개되지 않는 숨은 업적 12개가 더해집니다. 해금 순간 고양이가 화면 한쪽에 짧게 알려 주며(은 등급 이상만 알림), 같은 1분 안에 여러 개가 열리면 하나로 합칩니다. 90일 출석 달력과 도감이 들어 있어 배지를 눌러 해금 날짜와 도달 과정을 볼 수 있습니다. 장기 데이터는 월 단위 집계로 격리 저장소에 보관되어 90일이 지나도 사라지지 않습니다. 등급은 금속 그라데이션 테두리로 구분하고 전설 등급에는 무지개 광채가 붙습니다. 벽 전체는 1080×1440 공유 이미지로 내보낼 수 있습니다. 합계 값만 사용하며 입력 내용은 저장하지 않습니다. 완전 로컬·오프라인.",
         "es-ES": "Convierte los conteos locales de pulsaciones y clics en un muro de insignias por niveles: series de teclado, ratón, constancia y acumulado, cada una con cinco niveles — hierro, bronce, plata, oro, leyenda — para 20 insignias, más 12 logros ocultos cuyas condiciones permanecen secretas hasta desbloquearlos. Al desbloquear uno, tu gato dice una frase breve en una esquina de la pantalla (solo plata y superiores interrumpen), y varios desbloqueos en el mismo minuto se unen en un aviso. Incluye un calendario de 90 días y un códice: toca una insignia para ver cuándo la conseguiste y cómo llegaste. Los datos a largo plazo se guardan como agregados mensuales en el almacenamiento aislado, así nada se pierde pasados 90 días. Los niveles usan bordes con degradado metálico y la leyenda lleva un halo arcoíris. El muro completo se exporta como imagen 1080×1440. Solo cifras agregadas, nunca el contenido, 100% local y sin conexión.",
@@ -386,9 +386,9 @@
         "de-DE": "100% lokal & offline: nur Summenwerte und Stundenverteilung, niemals Inhalte, kein Netzwerk."
       },
       "sourcePath": "skills/key-badges",
-      "packFile": "packs/key-badges@2.0.0.kcskill.json",
-      "packSha256": "7cfec839916ed23b994adb1cd979eff8838c6bec5b771fd4745b21982ad44118",
-      "packBytes": 76420,
+      "packFile": "packs/key-badges@2.1.0.kcskill.json",
+      "packSha256": "2cd74437b5384d91264bb34519ce369e47dc2ca04316e9de5d9f0e12623836cc",
+      "packBytes": 84273,
       "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" width=\"512\" height=\"512\" role=\"img\" aria-label=\"Typing badge wall\">\n  <defs>\n    <linearGradient id=\"metal\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#f7e3a8\"/>\n      <stop offset=\"0.28\" stop-color=\"#d8a53c\"/>\n      <stop offset=\"0.5\" stop-color=\"#8f5f1c\"/>\n      <stop offset=\"0.72\" stop-color=\"#e8bf5c\"/>\n      <stop offset=\"1\" stop-color=\"#b3801f\"/>\n    </linearGradient>\n    <linearGradient id=\"inner\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#fffaf0\"/>\n      <stop offset=\"1\" stop-color=\"#f4e6c8\"/>\n    </linearGradient>\n    <linearGradient id=\"tier\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n      <stop offset=\"0\" stop-color=\"#8f98a4\"/>\n      <stop offset=\"0.25\" stop-color=\"#c98b52\"/>\n      <stop offset=\"0.5\" stop-color=\"#e8eef5\"/>\n      <stop offset=\"0.75\" stop-color=\"#f2cc63\"/>\n      <stop offset=\"1\" stop-color=\"#c78bff\"/>\n    </linearGradient>\n  </defs>\n  <circle cx=\"256\" cy=\"256\" r=\"196\" fill=\"url(#metal)\"/>\n  <circle cx=\"256\" cy=\"256\" r=\"170\" fill=\"url(#inner)\"/>\n  <circle cx=\"256\" cy=\"256\" r=\"170\" fill=\"none\" stroke=\"#c8952f\" stroke-opacity=\"0.35\" stroke-width=\"2\"/>\n  <g fill=\"#8a6524\">\n    <circle cx=\"212\" cy=\"196\" r=\"21\"/>\n    <circle cx=\"256\" cy=\"182\" r=\"22\"/>\n    <circle cx=\"300\" cy=\"196\" r=\"21\"/>\n    <circle cx=\"188\" cy=\"228\" r=\"17\"/>\n    <circle cx=\"324\" cy=\"228\" r=\"17\"/>\n    <path d=\"M256 228c-46 0-84 34-84 78 0 30 24 50 52 50 16 0 24-8 32-8s16 8 32 8c28 0 52-20 52-50 0-44-38-78-84-78z\"/>\n  </g>\n  <rect x=\"128\" y=\"368\" width=\"256\" height=\"14\" rx=\"7\" fill=\"url(#tier)\"/>\n  <g fill=\"url(#metal)\">\n    <rect x=\"136\" y=\"392\" width=\"40\" height=\"10\" rx=\"5\"/>\n    <rect x=\"192\" y=\"392\" width=\"40\" height=\"10\" rx=\"5\"/>\n    <rect x=\"248\" y=\"392\" width=\"40\" height=\"10\" rx=\"5\"/>\n    <rect x=\"304\" y=\"392\" width=\"40\" height=\"10\" rx=\"5\"/>\n    <rect x=\"360\" y=\"392\" width=\"40\" height=\"10\" rx=\"5\"/>\n  </g>\n</svg>"
     },
     {
@@ -538,7 +538,7 @@
       "schemaVersion": 1,
       "id": "slack-countdown",
       "code": "KCS-SLACK-COUNTDOWN",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "apiVersion": 1,
       "minClientVersion": "5.2.3",
       "author": "半夏",
@@ -591,9 +591,9 @@
         "de-DE": "Wie lange bis Feierabend und wie viel du heute schon verdient hast, auf den Cent"
       },
       "description": {
-        "zh-CN": "在本机设好上班时间、下班时间和日薪，界面一边倒计时到点，一边按「日薪 ÷ 当日工时秒数」算出每秒工资，从上班那一刻开始累加，金额四舍五入到分、每秒刷新，到点后定格在整日薪；到点时还会弹一次本地提醒叫你别忘了收工。同时用宿主统计的今日键鼠总量算出一个 0-100 的摸鱼指数：打得越少、干得越轻松，指数越高，猫的反应也跟着变——从「今天真干了不少活」一路到「摸得理直气壮」。今日键鼠数字同步展示，下午茶时段点开看一眼，知道自己今天忙到什么程度、挣到了几块几毛。可以把这天的摸鱼战报导出成 PNG。全部本地离线，只读汇总数字，日薪只存在本机隔离存储。",
+        "zh-CN": "在本机设好上班时间、下班时间和日薪，界面一边倒计时到点，一边按「日薪 ÷ 当日工时秒数」算出每秒工资，从上班那一刻开始累加，金额四舍五入到分、每秒刷新，到点后定格在整日薪；到点时还会弹一次本地提醒叫你别忘了收工。同时用宿主统计的今日键鼠总量算出一个 0-100 的摸鱼指数：打得越少、干得越轻松，指数越高，猫的反应也跟着变——从「今天真干了不少活」一路到「摸得理直气壮」。今日键鼠数字同步展示，下午茶时段点开看一眼，知道自己今天忙到什么程度、挣到了几块几毛。可以把这天的摸鱼战报导出成 PNG。全部本地离线，只读汇总数字，日薪只存在本机隔离存储。客户端 5.2.4 起，上班时段猫旁会挂一条实时小条显示今天已挣金额与摸鱼档位，摸鱼指数跨档或到点收工时会冒泡提醒你，两处都能在窗口底部关掉。",
         "zh-TW": "在本機設好上班時間、下班時間和日薪，介面一邊倒數到點，一邊按「日薪 ÷ 當日工時秒數」算出每秒工資，從上班那一刻開始累加，金額四捨五入到分、每秒刷新，到點後定格在整日薪；到點時還會彈一次本機提醒叫你别忘了收工。同時用宿主統計的今日鍵鼠總量算出一個 0-100 的摸魚指數：打得越少、幹得越輕鬆，指數越高，貓的反應也跟著變——從「今天真幹了不少活」一路到「摸得理直氣壯」。今日鍵鼠數字同步展示，下午茶時段點開看一眼，知道自己今天忙到什麼程度、掙到了幾塊幾毛。可以把這天的摸魚戰報匯出成 PNG。全部本機離線，只讀匯總數字，日薪只存在本機隔離儲存。",
-        "en-US": "Set your clock-in time, clock-out time and daily pay locally: the app counts down to clock-out while dividing your daily pay by the length of your shift to get a per-second rate, adding it up from the moment you clock in, rounding to the cent and refreshing every second, then freezing at the full daily pay once the shift is over. It fires one local nudge at clock-out so you actually stop working. Meanwhile the host's daily keystroke and click totals become a 0-100 slack index: the fewer keys you hit, the higher your slack, and your cat reacts along a scale from \"you really worked today\" to \"unapologetically slacking\". Today's counts are shown live, and the daily report exports as a PNG. Fully local, only aggregated numbers; your daily pay stays in local isolated storage.",
+        "en-US": "Set your clock-in time, clock-out time and daily pay locally: the app counts down to clock-out while dividing your daily pay by the length of your shift to get a per-second rate, adding it up from the moment you clock in, rounding to the cent and refreshing every second, then freezing at the full daily pay once the shift is over. It fires one local nudge at clock-out so you actually stop working. Meanwhile the host's daily keystroke and click totals become a 0-100 slack index: the fewer keys you hit, the higher your slack, and your cat reacts along a scale from \"you really worked today\" to \"unapologetically slacking\". Today's counts are shown live, and the daily report exports as a PNG. Fully local, only aggregated numbers; your daily pay stays in local isolated storage. On client 5.2.4 and newer a live side dock next to the cat shows what you've earned so far and your slack band, and the cat bubbles when your slack index crosses a band or the shift ends; both can be switched off at the bottom of the window.",
         "ja-JP": "退勤時刻をローカルに設定すると、その時刻までカウントダウンし、終了時にローカル通知で「もう仕事を終えていい」と教えてくれます。さらにホストが集計した今日のキー入力・クリック合計から 0〜100 のサボり指数を算出。打鍵が少ないほど指数は上がり、猫の反応も「今日はかなり働いた」から「堂々とサボっている」まで変化します。出勤・退勤時刻と日給を入力すると、日給÷勤務秒数で1秒あたりの給与を計算し、出勤からの累積額を1円単位に四捨五入して毎秒更新、退勤時に日給で確定します。今日の数値もリアルタイム表示。戦報は PNG で書き出せます。",
         "ko-KR": "퇴근 시간을 로컬에 설정하면 그때까지 카운트다운하고, 종료 시 로컬 알림으로 일을 마치라고 알려 줍니다. 호스트가 집계한 오늘의 키 입력·클릭 합계로 0~100 몰래 쉬기 지수를 계산합니다. 입력이 적을수록 지수가 높아지고 고양이 반응도 \"오늘 많이 일했네\"에서 \"뻔뻔하게 놀고 있네\"까지 바뀝니다. 출근·퇴근 시각과 일당을 입력하면 초당 급여를 계산해 출근부터 누적 금액을 1원 단위로 반올림해 매초 보여 주고, 퇴근 시 일당으로 확정됩니다. 오늘 수치도 실시간 표시, 전적은 PNG로 내보낼 수 있습니다.",
         "es-ES": "Configura tu hora de salida en local y la app cuenta atrás hasta ella, con un aviso local para que dejes de trabajar. Mientras tanto, los totales diarios de teclas y clics del host se convierten en un índice de relax de 0 a 100: menos pulsaciones, más relax, y tu gato reacciona desde «hoy trabajaste de verdad» hasta «descanso descarado». Además, con tu hora de entrada, salida y el jornal diario, calcula el sueldo por segundo y muestra lo ya ganado redondeado al céntimo. Los números del día se muestran en vivo y el informe se exporta en PNG.",
@@ -613,9 +613,9 @@
         "de-DE": "100% lokal & offline: nur Summenwerte, niemals Inhalte, kein Netzwerk."
       },
       "sourcePath": "skills/slack-countdown",
-      "packFile": "packs/slack-countdown@1.0.1.kcskill.json",
-      "packSha256": "e42559f159096850403d08b5de85d0e8942f3595f37f222c09b0419d4f1f1491",
-      "packBytes": 41693,
+      "packFile": "packs/slack-countdown@1.1.0.kcskill.json",
+      "packSha256": "97475dfa7c1f8e1d83b912c28d2a25f4d8a68db2450b283e29321639bc643e83",
+      "packBytes": 49415,
       "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"11\" r=\"6.4\" fill=\"rgba(120,150,220,0.2)\" />\n  <path d=\"M12 6.6v4.6l3 1.8\" />\n  <path d=\"M8.4 3.6c-1.2-.8-1.5-2-1.4-2.8.9.1 2.1.6 2.9 1.5\" />\n  <path d=\"M15.6 3.6c1.2-.8 1.5-2 1.4-2.8-.9.1-2.1.6-2.9 1.5\" />\n  <path d=\"M4.6 20.4c1.6.9 3.5.9 5.1 0\" />\n</svg>"
     },
     {
@@ -706,7 +706,7 @@
       "schemaVersion": 1,
       "id": "tomato-clock",
       "code": "KCS-TOMATO-CLOCK",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "apiVersion": 1,
       "minClientVersion": "5.2.3",
       "author": "半夏",
@@ -758,9 +758,9 @@
         "de-DE": "25 Minuten Fokus mit deiner Katze, dann 5 Minuten Pause"
       },
       "description": {
-        "zh-CN": "选择 15 / 25 / 45 分钟的专注时长，按下开始，进度环会随着倒计时收拢，你当前养的猫就贴在环心陪你。一轮结束自动切到 5 分钟休息，并在本地提醒；今日完成轮数保存在隔离存储里，关窗再来也不会丢。可以把你和猫的今日战绩导出成 PNG 分享。全部在本地运行，零网络请求，不读取任何按键内容。",
+        "zh-CN": "选择 15 / 25 / 45 分钟的专注时长，按下开始，进度环会随着倒计时收拢，你当前养的猫就贴在环心陪你。一轮结束自动切到 5 分钟休息，并在本地提醒；今日完成轮数保存在隔离存储里，关窗再来也不会丢。可以把你和猫的今日战绩导出成 PNG 分享。全部在本地运行，零网络请求，不读取任何按键内容。客户端 5.2.4 起还能和桌面猫联动：专注中猫旁挂一条剩余时间小条，一轮结束与休息结束时猫头顶冒泡提醒，两处都能在窗口底部一键关掉。",
         "zh-TW": "選擇 15 / 25 / 45 分鐘的專注時長，按下開始，進度環會隨倒數收攏，你現在養的貓就貼在環心陪你。一輪結束自動切到 5 分鐘休息並在本地提醒；今日完成輪數存在隔離儲存裡，關窗再來也不會丟。可以把你和貓的今日戰績匯出成 PNG 分享。全部在本機執行，零網路請求，不讀取按鍵內容。",
-        "en-US": "Pick 15, 25 or 45 minutes, hit start, and the ring closes in as your own cat sits right in the middle of it. Each round auto-switches to a 5-minute break with a local reminder; today's finished rounds persist in isolated storage so closing the window never loses them. Export your session card as a PNG when you want to share it. Everything runs locally with zero network requests and never reads what you type.",
+        "en-US": "Pick 15, 25 or 45 minutes, hit start, and the ring closes in as your own cat sits right in the middle of it. Each round auto-switches to a 5-minute break with a local reminder; today's finished rounds persist in isolated storage so closing the window never loses them. Export your session card as a PNG when you want to share it. Everything runs locally with zero network requests and never reads what you type. On client 5.2.4 and newer the desktop cat joins in: a live side dock shows the remaining time while you focus, and the cat pops a bubble above its head when a round or a break ends — both can be switched off at the bottom of the window.",
         "ja-JP": "15／25／45分から選んで開始すると、リングが残り時間に合わせて縮み、いま飼っている猫がリングの中央で寄り添います。1セット終わると自動で5分休憩に切り替わり、ローカルで通知。完了セット数は隔離ストレージに残るので、閉じても消えません。今日の戦績はPNGで書き出せます。すべてローカル動作、通信ゼロ、入力内容は一切読みません。",
         "ko-KR": "15／25／45분 중 골라 시작하면 링이 남은 시간에 맞춰 줄어들고, 지금 키우는 고양이가 링 한가운데에서 함께합니다. 한 세트가 끝나면 5분 휴식으로 자동 전환되고 로컬에서 알려줍니다. 완료 세트 수는 격리 저장소에 남아 창을 닫아도 사라지지 않습니다. 오늘의 기록은 PNG로 내보낼 수 있습니다. 전부 로컬 실행, 네트워크 요청 없음, 입력 내용은 읽지 않습니다.",
         "es-ES": "Elige 15, 25 o 45 minutos y pulsa iniciar: el anillo se cierra mientras tu propio gato se sienta en el centro. Al terminar cada ronda pasa sola a 5 minutos de descanso con un aviso local; las rondas completadas se guardan en almacenamiento aislado y no se pierden al cerrar. Puedes exportar la tarjeta del día en PNG. Todo se ejecuta localmente, sin red y sin leer lo que escribes.",
@@ -780,9 +780,9 @@
         "de-DE": "100% lokal & offline: kein Netzwerk, keine Tastatureingaben, nur dein eigener Zähler."
       },
       "sourcePath": "skills/tomato-clock",
-      "packFile": "packs/tomato-clock@1.0.0.kcskill.json",
-      "packSha256": "9cde9a90a4617c2702ba086a8b75347d01d71968c51fac2e98f779449244051a",
-      "packBytes": 32648,
+      "packFile": "packs/tomato-clock@1.1.0.kcskill.json",
+      "packSha256": "d3c406d25cf8097d8d3fbb99ae870a78c15f6895f8bf24c9204296e46a07f419",
+      "packBytes": 39411,
       "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <ellipse cx=\"12\" cy=\"14\" rx=\"7.2\" ry=\"6.4\" fill=\"rgba(235,112,124,0.22)\" />\n  <path d=\"M8.6 7.4c-1.7-1.1-2.4-3-2.3-4.1 1.2.1 2.9.9 3.9 2.1\" />\n  <path d=\"M15.4 7.4c1.7-1.1 2.4-3 2.3-4.1-1.2.1-2.9.9-3.9 2.1\" />\n  <path d=\"M12 4.6c1.5 0 2.7.9 3.4 2.2\" />\n  <circle cx=\"9.4\" cy=\"13.4\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\" />\n  <circle cx=\"14.6\" cy=\"13.4\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\" />\n  <path d=\"M10.6 16.2c.7.9 2.1.9 2.8 0\" />\n  <path d=\"M5 19.4h14\" />\n</svg>"
     },
     {

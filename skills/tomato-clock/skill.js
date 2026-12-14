@@ -18,6 +18,8 @@
     ready: false,
     catSnap: null,
     catMeta: null,
+    bridgeBubble: true,
+    bridgeDock: true,
   };
 
   const TEXT = {
@@ -209,13 +211,96 @@
     return true;
   }
 
-  function notify(text) {
-    showToast(text);
+  // ---- v5.2.4+ 桌面桥接：猫头顶气泡 / 猫旁小条。老客户端没有这两个对象时全部静默跳过 ----
+  var bridge = {
+    bubble: null,
+    dock: null,
+    lastDockAt: 0,
+    lastDockKey: '',
+    init: function (api) {
+      if (!api) return;
+      if (api.bubble && typeof api.bubble.show === 'function') bridge.bubble = api.bubble;
+      if (api.dock && typeof api.dock.set === 'function') bridge.dock = api.dock;
+    },
+    clip: function (s, n) {
+      s = String(s == null ? '' : s);
+      if (s.length <= n) return s;
+      return s.slice(0, n - 1) + '…';
+    },
+    say: function (opt) {
+      if (!bridge.bubble || !state.bridgeBubble || !opt) return false;
+      var ttl = Math.round(Number(opt.ttlMs) || 10000);
+      if (!isFinite(ttl) || ttl < 2500) ttl = 2500;
+      if (ttl > 60000) ttl = 60000;
+      var payload = { title: bridge.clip(opt.title, 72), ttlMs: ttl };
+      if (opt.sub) payload.sub = bridge.clip(opt.sub, 84);
+      if (opt.icon) payload.icon = opt.icon;
+      if (opt.actionLabel) payload.actionLabel = bridge.clip(opt.actionLabel, 16);
+      if (opt.accent) payload.accent = opt.accent;
+      try {
+        bridge.bubble.show(payload);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    },
+    slot: function (opt) {
+      if (!bridge.dock || !state.bridgeDock || !opt) return false;
+      var key = [opt.value, opt.unit || '', opt.badge || ''].join('|');
+      if (key === bridge.lastDockKey) return true;
+      var payload = { value: bridge.clip(opt.value, 16) };
+      if (opt.unit) payload.unit = bridge.clip(opt.unit, 10);
+      if (opt.badge) payload.badge = bridge.clip(opt.badge, 12);
+      if (opt.tooltip) payload.tooltip = bridge.clip(opt.tooltip, 60);
+      if (opt.accent) payload.accent = opt.accent;
+      try {
+        bridge.dock.set(payload);
+        bridge.lastDockKey = key;
+        return true;
+      } catch (e) {
+        return false;
+      }
+    },
+    clear: function () {
+      bridge.lastDockKey = '';
+      if (!bridge.dock) return;
+      try {
+        bridge.dock.clear();
+      } catch (e) {}
+    },
+  };
+
+  function petRemind(text) {
     if (window.KuroSkill && window.KuroSkill.pet && typeof window.KuroSkill.pet.remind === 'function') {
       try {
         window.KuroSkill.pet.remind(text).then(function () {}).catch(function () {});
       } catch (e) {}
     }
+  }
+
+  function notify(text, bubbleOpt) {
+    showToast(text);
+    var said = bubbleOpt ? bridge.say(bubbleOpt) : false;
+    if (!said) petRemind(text);
+  }
+
+  function updateDock(force) {
+    var now = Date.now();
+    if (!force && now - bridge.lastDockAt < 1000) return;
+    if (state.mode === 'idle') {
+      bridge.clear();
+      return;
+    }
+    bridge.lastDockAt = now;
+    var t = d();
+    var label = state.mode === 'break' ? t.restIdle : state.mode === 'paused' ? t.paused : t.focus;
+    bridge.slot({
+      value: fmt(state.remain),
+      unit: state.lang === 'zh' ? '剩' : 'left',
+      badge: label,
+      accent: state.mode === 'break' ? 'lime' : 'violet',
+      tooltip: state.lang === 'zh' ? '点击回到番茄钟' : 'Click to reopen the timer',
+    });
   }
 
   function stopTimer() {
@@ -242,11 +327,13 @@
       return;
     }
     render();
+    updateDock(false);
   }
 
   function finishSegment() {
     stopTimer();
     const t = d();
+    const zh = state.lang === 'zh';
     if (state.mode === 'focus') {
       state.rounds += 1;
       state.minutes += state.duration;
@@ -254,16 +341,32 @@
       state.remain = BREAK_MIN * 60;
       persist();
       render();
-      notify(t.done);
+      notify(t.done, {
+        title: zh ? '这一轮结束啦' : 'Round complete',
+        sub: (zh ? '今天第 ' + state.rounds + ' 轮 · 已专注 ' : 'Round ' + state.rounds + ' today · ') + Math.round(state.minutes) + (zh ? ' 分钟' : ' min'),
+        icon: '🍅',
+        actionLabel: zh ? '开始休息' : 'Take a break',
+        accent: 'rose',
+        ttlMs: 12000,
+      });
       startTimer();
+      updateDock(true);
     } else if (state.mode === 'break') {
       state.mode = 'idle';
       state.remain = state.duration * 60;
       render();
-      notify(t.restDone);
+      notify(t.restDone, {
+        title: zh ? '休息结束，回来继续吧' : 'Break over',
+        sub: zh ? '连续专注 ' + state.streak + ' 天' : 'Streak ' + state.streak + ' days',
+        icon: '☕',
+        accent: 'lime',
+        ttlMs: 10000,
+      });
+      updateDock(true);
     } else {
       state.remain = state.duration * 60;
       render();
+      updateDock(true);
     }
   }
 
@@ -273,18 +376,21 @@
       stopTimer();
       state.mode = 'paused';
       render();
+      updateDock(true);
       return;
     }
     if (state.mode === 'paused') {
       state.mode = 'focus';
       render();
       startTimer();
+      updateDock(true);
       return;
     }
     state.mode = 'focus';
     state.remain = state.duration * 60;
     render();
     startTimer();
+    updateDock(true);
   }
 
   function onResetClick() {
@@ -292,6 +398,7 @@
     state.mode = 'idle';
     state.remain = state.duration * 60;
     render();
+    updateDock(true);
   }
 
   function onDurationClick(ev) {
@@ -496,9 +603,52 @@
     rollDate();
   }
 
+  function syncBridgeUI() {
+    const b = $('toggle-bubble');
+    const k = $('toggle-dock');
+    if (b) b.className = 'mini' + (state.bridgeBubble ? ' is-on' : '');
+    if (k) k.className = 'mini' + (state.bridgeDock ? ' is-on' : '');
+  }
+
+  function saveBridge() {
+    const api = window.KuroSkill;
+    if (!api || !api.storage || typeof api.storage.set !== 'function') return;
+    try {
+      api.storage.set('bridge', { bubble: !!state.bridgeBubble, dock: !!state.bridgeDock }).then(function () {}).catch(function () {});
+    } catch (e) {}
+  }
+
+  function bindBridge() {
+    const b = $('toggle-bubble');
+    if (b) {
+      b.addEventListener('click', function () {
+        state.bridgeBubble = !state.bridgeBubble;
+        if (!state.bridgeBubble && bridge.bubble) {
+          try {
+            bridge.bubble.dismiss();
+          } catch (e) {}
+        }
+        syncBridgeUI();
+        saveBridge();
+      });
+    }
+    const k = $('toggle-dock');
+    if (k) {
+      k.addEventListener('click', function () {
+        state.bridgeDock = !state.bridgeDock;
+        if (!state.bridgeDock) bridge.clear();
+        syncBridgeUI();
+        saveBridge();
+        if (state.bridgeDock) updateDock(true);
+      });
+    }
+    syncBridgeUI();
+  }
+
   async function init() {
     state.today = todayIso();
     bind();
+    bindBridge();
     render();
 
     const api = window.KuroSkill;
@@ -507,6 +657,8 @@
       render();
       return;
     }
+
+    bridge.init(api);
 
     try {
       if (typeof api.ready === 'function') {
@@ -526,6 +678,17 @@
     } catch (e) {
       state.today = todayIso();
     }
+
+    try {
+      if (api.storage) {
+        const ui = await api.storage.get('bridge');
+        if (ui && typeof ui === 'object') {
+          if (ui.bubble === false) state.bridgeBubble = false;
+          if (ui.dock === false) state.bridgeDock = false;
+          syncBridgeUI();
+        }
+      }
+    } catch (e) {}
 
     try {
       if (api.pet && typeof api.pet.getMeta === 'function') {
@@ -558,6 +721,7 @@
     state.ready = true;
     applyLocale();
     render();
+    updateDock(true);
   }
 
   if (document.readyState === 'loading') {

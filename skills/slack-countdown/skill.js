@@ -68,6 +68,10 @@
     notifiedDate: '',
     timer: null,
     toastTimer: null,
+    bridgeBubble: true,
+    bridgeDock: true,
+    slackBand: -1,
+    slackPrimed: false,
   };
 
   function d() {
@@ -182,13 +186,118 @@
     }, 2800);
   }
 
-  function notify(text) {
-    showToast(text);
+  // ---- v5.2.4+ 桌面桥接：猫头顶气泡 / 猫旁小条。老客户端没有这两个对象时全部静默跳过 ----
+  const bridge = {
+    bubble: null,
+    dock: null,
+    lastDockAt: 0,
+    lastDockKey: '',
+    init: function (api) {
+      if (!api) return;
+      if (api.bubble && typeof api.bubble.show === 'function') bridge.bubble = api.bubble;
+      if (api.dock && typeof api.dock.set === 'function') bridge.dock = api.dock;
+    },
+    clip: function (s, n) {
+      s = String(s == null ? '' : s);
+      if (s.length <= n) return s;
+      return s.slice(0, n - 1) + '…';
+    },
+    say: function (opt) {
+      if (!bridge.bubble || !state.bridgeBubble || !opt) return false;
+      let ttl = Math.round(Number(opt.ttlMs) || 10000);
+      if (!isFinite(ttl) || ttl < 2500) ttl = 2500;
+      if (ttl > 60000) ttl = 60000;
+      const payload = { title: bridge.clip(opt.title, 72), ttlMs: ttl };
+      if (opt.sub) payload.sub = bridge.clip(opt.sub, 84);
+      if (opt.icon) payload.icon = opt.icon;
+      if (opt.actionLabel) payload.actionLabel = bridge.clip(opt.actionLabel, 16);
+      if (opt.accent) payload.accent = opt.accent;
+      try {
+        bridge.bubble.show(payload);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    },
+    slot: function (opt) {
+      if (!bridge.dock || !state.bridgeDock || !opt) return false;
+      const key = [opt.value, opt.unit || '', opt.badge || ''].join('|');
+      if (key === bridge.lastDockKey) return true;
+      const payload = { value: bridge.clip(opt.value, 16) };
+      if (opt.unit) payload.unit = bridge.clip(opt.unit, 10);
+      if (opt.badge) payload.badge = bridge.clip(opt.badge, 12);
+      if (opt.tooltip) payload.tooltip = bridge.clip(opt.tooltip, 60);
+      if (opt.accent) payload.accent = opt.accent;
+      try {
+        bridge.dock.set(payload);
+        bridge.lastDockKey = key;
+        return true;
+      } catch (e) {
+        return false;
+      }
+    },
+    clear: function () {
+      bridge.lastDockKey = '';
+      if (!bridge.dock) return;
+      try {
+        bridge.dock.clear();
+      } catch (e) {}
+    },
+  };
+
+  function petRemind(text) {
     if (window.KuroSkill && window.KuroSkill.pet && typeof window.KuroSkill.pet.remind === 'function') {
       try {
         window.KuroSkill.pet.remind(text).then(function () {}).catch(function () {});
       } catch (e) {}
     }
+  }
+
+  function notify(text, bubbleOpt) {
+    showToast(text);
+    const said = bubbleOpt ? bridge.say(bubbleOpt) : false;
+    if (!said) petRemind(text);
+  }
+
+  function shiftPhase() {
+    const now = new Date();
+    if (now.getTime() < startDate().getTime()) return 'before';
+    if (remainingSeconds() <= 0) return 'off';
+    return 'work';
+  }
+
+  function dockBadgeFor(idx) {
+    if (state.lang !== 'zh') {
+      if (idx >= 80) return 'slacking';
+      if (idx >= 60) return 'chill';
+      if (idx >= 40) return 'half-half';
+      return 'busy';
+    }
+    if (idx >= 80) return '疯狂摸鱼';
+    if (idx >= 60) return '稳摸';
+    if (idx >= 40) return '半忙半闲';
+    return '有点忙';
+  }
+
+  function updateDock(force) {
+    const now = Date.now();
+    if (!force && now - bridge.lastDockAt < 10000) return;
+    bridge.lastDockAt = now;
+    const phase = shiftPhase();
+    if (phase !== 'work') {
+      bridge.clear();
+      return;
+    }
+    const idx = slackIndex();
+    const cd = $('countdown');
+    const left = cd && cd.textContent ? cd.textContent : '';
+    bridge.slot({
+      value: '¥' + earnedMoney().toFixed(2),
+      unit: state.lang === 'zh' ? '已挣' : 'earned',
+      badge: dockBadgeFor(idx),
+      accent: idx >= 60 ? 'lime' : 'amber',
+      tooltip: (state.lang === 'zh' ? '距下班 ' : 'Until clock-out ') + left,
+    });
   }
 
   function renderClock() {
@@ -202,7 +311,14 @@
       document.body.classList.add('is-off');
       if (state.notifiedDate !== todayIso()) {
         state.notifiedDate = todayIso();
-        notify(t.offAlert);
+        notify(t.offAlert, {
+          title: state.lang === 'zh' ? '到点下班啦' : 'Clock-out time',
+          sub: (state.lang === 'zh' ? '今天已挣 ¥' : 'Earned today ¥') + earnedMoney().toFixed(2),
+          icon: '🐟',
+          accent: 'lime',
+          ttlMs: 30000,
+        });
+        bridge.clear();
       }
       return;
     }
@@ -273,6 +389,23 @@
     const clicksEl = $('today-clicks');
     if (clicksEl) clicksEl.textContent = num(state.todayClicks);
 
+    const band = Math.floor(idx / 20);
+    if (!state.slackPrimed) {
+      state.slackPrimed = true;
+      state.slackBand = band;
+    } else if (band > state.slackBand) {
+      state.slackBand = band;
+      bridge.say({
+        title: (state.lang === 'zh' ? '摸鱼指数升到 ' : 'Slack index up to ') + idx,
+        sub: tipFor(idx),
+        icon: '🐟',
+        accent: 'lime',
+        ttlMs: 8000,
+      });
+    } else if (band < state.slackBand) {
+      state.slackBand = band;
+    }
+
     const titleEl = $('title');
     if (titleEl) {
       titleEl.textContent = state.catMeta && state.catMeta.catName
@@ -284,6 +417,56 @@
 
     const pngBtn = $('btn-png');
     if (pngBtn) pngBtn.textContent = state.lang === 'zh' ? '保存摸鱼战报' : 'Save report';
+  }
+
+  function renderBridgeLabels() {
+    const b = $('toggle-bubble');
+    if (b) b.textContent = state.lang === 'zh' ? '猫头顶气泡' : 'Pet bubble';
+    const k = $('toggle-dock');
+    if (k) k.textContent = state.lang === 'zh' ? '猫旁小条' : 'Side dock';
+  }
+
+  function syncBridgeUI() {
+    const b = $('toggle-bubble');
+    const k = $('toggle-dock');
+    if (b) b.className = 'mini' + (state.bridgeBubble ? ' is-on' : '');
+    if (k) k.className = 'mini' + (state.bridgeDock ? ' is-on' : '');
+    renderBridgeLabels();
+  }
+
+  function saveBridge() {
+    const api = window.KuroSkill;
+    if (!api || !api.storage || typeof api.storage.set !== 'function') return;
+    try {
+      api.storage.set('bridge', { bubble: !!state.bridgeBubble, dock: !!state.bridgeDock }).then(function () {}).catch(function () {});
+    } catch (e) {}
+  }
+
+  function bindBridge() {
+    const b = $('toggle-bubble');
+    if (b) {
+      b.addEventListener('click', function () {
+        state.bridgeBubble = !state.bridgeBubble;
+        if (!state.bridgeBubble && bridge.bubble) {
+          try {
+            bridge.bubble.dismiss();
+          } catch (e) {}
+        }
+        syncBridgeUI();
+        saveBridge();
+      });
+    }
+    const k = $('toggle-dock');
+    if (k) {
+      k.addEventListener('click', function () {
+        state.bridgeDock = !state.bridgeDock;
+        if (!state.bridgeDock) bridge.clear();
+        syncBridgeUI();
+        saveBridge();
+        if (state.bridgeDock) updateDock(true);
+      });
+    }
+    syncBridgeUI();
   }
 
   function renderChips() {
@@ -538,12 +721,14 @@
     state.timer = setInterval(function () {
       renderClock();
       renderEarnings();
+      updateDock(false);
     }, 1000);
   }
 
   async function init() {
     state.offTime = '18:00';
     bind();
+    bindBridge();
     render();
     startTicking();
 
@@ -554,6 +739,8 @@
       render();
       return;
     }
+
+    bridge.init(api);
 
     try {
       if (typeof api.ready === 'function') {
@@ -584,6 +771,17 @@
             const inpSalary = $('inp-salary');
             if (inpSalary) inpSalary.value = String(state.salary);
           }
+        }
+      }
+    } catch (e) {}
+
+    try {
+      if (api.storage) {
+        const ui = await api.storage.get('bridge');
+        if (ui && typeof ui === 'object') {
+          if (ui.bubble === false) state.bridgeBubble = false;
+          if (ui.dock === false) state.bridgeDock = false;
+          syncBridgeUI();
         }
       }
     } catch (e) {}
@@ -635,6 +833,7 @@
     }
 
     render();
+    updateDock(true);
   }
 
   function applyDay(day) {

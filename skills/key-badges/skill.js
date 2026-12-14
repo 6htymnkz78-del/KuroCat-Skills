@@ -152,6 +152,8 @@
     silent: true,
     current: null,
     toastTimer: null,
+    bridgeBubble: true,
+    bridgeDock: true,
   };
 
   var store = {
@@ -170,6 +172,113 @@
 
   function t() {
     return TEXT[state.lang] || TEXT.zh;
+  }
+
+  // ---- v5.2.4+ 桌面桥接：猫头顶气泡 / 猫旁小条。老客户端没有这两个对象时全部静默跳过 ----
+  var bridge = {
+    bubble: null,
+    dock: null,
+    lastDockAt: 0,
+    lastDockKey: '',
+    init: function (api) {
+      if (!api) return;
+      if (api.bubble && typeof api.bubble.show === 'function') bridge.bubble = api.bubble;
+      if (api.dock && typeof api.dock.set === 'function') bridge.dock = api.dock;
+    },
+    clip: function (s, n) {
+      s = String(s == null ? '' : s);
+      if (s.length <= n) return s;
+      return s.slice(0, n - 1) + '…';
+    },
+    say: function (opt) {
+      if (!bridge.bubble || !state.bridgeBubble || !opt) return false;
+      var ttl = Math.round(Number(opt.ttlMs) || 12000);
+      if (!isFinite(ttl) || ttl < 2500) ttl = 2500;
+      if (ttl > 60000) ttl = 60000;
+      var payload = { title: bridge.clip(opt.title, 72), ttlMs: ttl };
+      if (opt.sub) payload.sub = bridge.clip(opt.sub, 84);
+      if (opt.icon) payload.icon = opt.icon;
+      if (opt.actionLabel) payload.actionLabel = bridge.clip(opt.actionLabel, 16);
+      if (opt.accent) payload.accent = opt.accent;
+      try {
+        bridge.bubble.show(payload);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    },
+    slot: function (opt) {
+      if (!bridge.dock || !state.bridgeDock || !opt) return false;
+      var key = [opt.value, opt.unit || '', opt.badge || ''].join('|');
+      if (key === bridge.lastDockKey) return true;
+      var payload = { value: bridge.clip(opt.value, 16) };
+      if (opt.unit) payload.unit = bridge.clip(opt.unit, 10);
+      if (opt.badge) payload.badge = bridge.clip(opt.badge, 12);
+      if (opt.tooltip) payload.tooltip = bridge.clip(opt.tooltip, 60);
+      if (opt.accent) payload.accent = opt.accent;
+      try {
+        bridge.dock.set(payload);
+        bridge.lastDockKey = key;
+        return true;
+      } catch (e) {
+        return false;
+      }
+    },
+    clear: function () {
+      bridge.lastDockKey = '';
+      if (!bridge.dock) return;
+      try {
+        bridge.dock.clear();
+      } catch (e) {}
+    },
+  };
+
+  function petRemind(text) {
+    if (window.KuroSkill && window.KuroSkill.pet && typeof window.KuroSkill.pet.remind === 'function') {
+      try {
+        window.KuroSkill.pet.remind(text).then(function () {}).catch(function () {});
+      } catch (e) {}
+    }
+  }
+
+  function accentOfTier(tier) {
+    if (tier === 'legend') return 'violet';
+    if (tier === 'gold') return 'amber';
+    if (tier === 'silver') return 'sky';
+    if (tier === 'copper') return 'amber';
+    return 'rose';
+  }
+
+  function nextKeyboardBadge() {
+    for (var i = 0; i < BADGES.length; i++) {
+      if (BADGES[i].g !== 'keyboard') continue;
+      if (!store.unlocked[BADGES[i].id]) return BADGES[i];
+    }
+    return null;
+  }
+
+  function updateDock(force) {
+    var now = Date.now();
+    if (!force && now - bridge.lastDockAt < 60000) return;
+    bridge.lastDockAt = now;
+    var nb = nextKeyboardBadge();
+    var badge;
+    var accent = 'sky';
+    if (nb) {
+      var gap = Math.max(0, nb.target - state.todayKeys);
+      badge = (state.lang === 'zh' ? '距' : 'to ') + tierLabel(nb.tier) + ' ' + num(gap);
+      accent = accentOfTier(nb.tier);
+    } else {
+      badge = state.lang === 'zh' ? '键盘全解锁' : 'All unlocked';
+      accent = 'violet';
+    }
+    bridge.slot({
+      value: num(state.todayKeys),
+      unit: state.lang === 'zh' ? '键' : 'keys',
+      badge: badge,
+      accent: accent,
+      tooltip: state.lang === 'zh' ? '点击回到徽章墙' : 'Click to reopen the wall',
+    });
   }
 
   function $(id) {
@@ -559,6 +668,7 @@
 
     renderAll();
     scheduleSave();
+    updateDock(fresh.length > 0);
 
     if (fresh.length && !silent) announce(fresh);
     state.silent = false;
@@ -609,11 +719,31 @@
     }
     var who = state.catMeta && state.catMeta.catName ? state.catMeta.catName + ' ' : '';
     showToast(who + text);
-    if (window.KuroSkill && window.KuroSkill.pet && typeof window.KuroSkill.pet.remind === 'function') {
-      try {
-        window.KuroSkill.pet.remind(text).then(function () {}).catch(function () {});
-      } catch (e) {}
+
+    var said = false;
+    if (loud.length === 1) {
+      var one = loud[0];
+      said = bridge.say({
+        title: (state.lang === 'zh' ? '解锁 ' : 'Unlocked ') + badgeName(one),
+        sub: tierLabel(one.tier) + ' · ' + (store.unlocked[one.id] || ''),
+        icon: one.ico,
+        actionLabel: state.lang === 'zh' ? '看徽章墙' : 'Open wall',
+        accent: accentOfTier(one.tier),
+        ttlMs: one.tier === 'legend' ? 20000 : 14000,
+      });
+    } else {
+      var names = [];
+      for (var n = 0; n < loud.length && names.length < 3; n++) names.push(badgeName(loud[n]));
+      said = bridge.say({
+        title: state.lang === 'zh' ? '一次解锁 ' + loud.length + ' 枚徽章' : loud.length + ' badges unlocked',
+        sub: names.join(' · '),
+        icon: '✨',
+        actionLabel: state.lang === 'zh' ? '看徽章墙' : 'Open wall',
+        accent: 'violet',
+        ttlMs: 16000,
+      });
     }
+    if (!said) petRemind(text);
   }
 
   function badgeName(b) {
@@ -1205,6 +1335,50 @@
     } catch (e) {}
   }
 
+  function syncBridgeUI() {
+    var b = $('toggle-bubble');
+    var k = $('toggle-dock');
+    if (b) b.className = 'mini' + (state.bridgeBubble ? ' is-on' : '');
+    if (k) k.className = 'mini' + (state.bridgeDock ? ' is-on' : '');
+    if (b) b.textContent = state.lang === 'zh' ? '猫头顶气泡' : 'Pet bubble';
+    if (k) k.textContent = state.lang === 'zh' ? '猫旁小条' : 'Side dock';
+  }
+
+  function saveBridge() {
+    var api = window.KuroSkill;
+    if (!api || !api.storage || typeof api.storage.set !== 'function') return;
+    try {
+      api.storage.set('bridge', { bubble: !!state.bridgeBubble, dock: !!state.bridgeDock }).then(function () {}).catch(function () {});
+    } catch (e) {}
+  }
+
+  function bindBridge() {
+    var b = $('toggle-bubble');
+    if (b) {
+      b.addEventListener('click', function () {
+        state.bridgeBubble = !state.bridgeBubble;
+        if (!state.bridgeBubble && bridge.bubble) {
+          try {
+            bridge.bubble.dismiss();
+          } catch (e) {}
+        }
+        syncBridgeUI();
+        saveBridge();
+      });
+    }
+    var k = $('toggle-dock');
+    if (k) {
+      k.addEventListener('click', function () {
+        state.bridgeDock = !state.bridgeDock;
+        if (!state.bridgeDock) bridge.clear();
+        syncBridgeUI();
+        saveBridge();
+        if (state.bridgeDock) updateDock(true);
+      });
+    }
+    syncBridgeUI();
+  }
+
   function init() {
     var api = window.KuroSkill;
     var pngBtn = $('btn-png');
@@ -1212,6 +1386,8 @@
     var copyBtn = $('btn-copy');
     if (copyBtn) copyBtn.addEventListener('click', onCopy);
     bindTabs();
+    bindBridge();
+    bridge.init(api);
 
     if (!api) {
       state.lang = 'zh';
@@ -1258,6 +1434,16 @@
         }).catch(function () {});
       }
     }).then(function () {
+      if (api.storage && typeof api.storage.get === 'function') {
+        return api.storage.get('bridge').then(function (ui) {
+          if (ui && typeof ui === 'object') {
+            if (ui.bubble === false) state.bridgeBubble = false;
+            if (ui.dock === false) state.bridgeDock = false;
+          }
+          syncBridgeUI();
+        }).catch(function () {});
+      }
+    }).then(function () {
       if (api.activity) {
         var dayP = typeof api.activity.getDay === 'function' ? api.activity.getDay(todayIso()).catch(function () { return null; }) : Promise.resolve(null);
         var histP = typeof api.activity.getHistory === 'function' ? api.activity.getHistory(90).catch(function () { return null; }) : Promise.resolve(null);
@@ -1295,6 +1481,10 @@
     chain.catch(function () {
       refresh(true);
     });
+
+    setInterval(function () {
+      updateDock(false);
+    }, 60000);
   }
 
   if (document.readyState === 'loading') {
