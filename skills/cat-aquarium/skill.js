@@ -145,15 +145,15 @@
   /* ---------------- 成就 ---------------- */
   var ACHIEVEMENTS = [
     { id: "firstFish", icon: "🐟", reward: 10, name: { zh: "开缸大吉", en: "First Fish" }, desc: { zh: "鱼缸里有了第一条鱼", en: "Your first fish" }, test: function () { return state.fish.length >= 1; } },
-    { id: "firstRescue", icon: "🫧", reward: 15, name: { zh: "妙手回春", en: "Life Saver" }, desc: { zh: "第一次抢救成功", en: "First successful rescue" }, test: function () { return state.rescued >= 1; } },
+    { id: "firstRescue", icon: "🫧", reward: 15, food: 1, name: { zh: "妙手回春", en: "Life Saver" }, desc: { zh: "第一次抢救成功", en: "First successful rescue" }, test: function () { return state.rescued >= 1; } },
     { id: "firstSale", icon: "🪙", reward: 15, name: { zh: "第一笔卖鱼", en: "First Sale" }, desc: { zh: "卖出第一条成鱼", en: "Sell your first adult fish" }, test: function () { return state.soldCount >= 1; } },
-    { id: "fiveSpecies", icon: "📖", reward: 20, name: { zh: "小小收藏家", en: "Collector" }, desc: { zh: "收集 5 种鱼", en: "Collect 5 species" }, test: function () { return Object.keys(state.collected).length >= 5; } },
-    { id: "tenSpecies", icon: "🏅", reward: 25, name: { zh: "鱼类学家", en: "Ichthyologist" }, desc: { zh: "收集 10 种鱼", en: "Collect 10 species" }, test: function () { return Object.keys(state.collected).length >= 10; } },
-    { id: "legendary", icon: "🌟", reward: 30, name: { zh: "传说之鱼", en: "Legendary" }, desc: { zh: "拥有一条 5 星鱼", en: "Own a 5-star fish" }, test: function () { return state.fish.some(function (f) { return speciesOf(f).star === 5; }); } },
-    { id: "streak7", icon: "🔥", reward: 20, name: { zh: "七日陪伴", en: "7-Day Streak" }, desc: { zh: "连续照顾 7 天", en: "Care for 7 days in a row" }, test: function () { return state.streak >= 7; } },
-    { id: "streak30", icon: "🏆", reward: 30, name: { zh: "月之铲屎官", en: "30-Day Caretaker" }, desc: { zh: "连续照顾 30 天", en: "Care for 30 days in a row" }, test: function () { return state.streak >= 30; } },
-    { id: "fullTank", icon: "🐠", reward: 25, name: { zh: "满缸热闹", en: "Full House" }, desc: { zh: "鱼缸里同时有 8 条鱼", en: "8 fish at once" }, test: function () { return state.fish.length >= 8; } },
-    { id: "waterMaster", icon: "💧", reward: 20, name: { zh: "换水达人", en: "Water Master" }, desc: { zh: "累计换水 10 次", en: "Change water 10 times" }, test: function () { return state.waterChanges >= 10; } },
+    { id: "fiveSpecies", icon: "📖", reward: 20, food: 2, name: { zh: "小小收藏家", en: "Collector" }, desc: { zh: "收集 5 种鱼", en: "Collect 5 species" }, test: function () { return Object.keys(state.collected).length >= 5; } },
+    { id: "tenSpecies", icon: "🏅", reward: 25, food: 3, name: { zh: "鱼类学家", en: "Ichthyologist" }, desc: { zh: "收集 10 种鱼", en: "Collect 10 species" }, test: function () { return Object.keys(state.collected).length >= 10; } },
+    { id: "legendary", icon: "🌟", reward: 30, food: 1, name: { zh: "传说之鱼", en: "Legendary" }, desc: { zh: "拥有一条 5 星鱼", en: "Own a 5-star fish" }, test: function () { return state.fish.some(function (f) { return speciesOf(f).star === 5; }); } },
+    { id: "streak7", icon: "🔥", reward: 20, food: 2, name: { zh: "七日陪伴", en: "7-Day Streak" }, desc: { zh: "连续照顾 7 天", en: "Care for 7 days in a row" }, test: function () { return state.streak >= 7; } },
+    { id: "streak30", icon: "🏆", reward: 30, food: 3, name: { zh: "月之铲屎官", en: "30-Day Caretaker" }, desc: { zh: "连续照顾 30 天", en: "Care for 30 days in a row" }, test: function () { return state.streak >= 30; } },
+    { id: "fullTank", icon: "🐠", reward: 25, food: 3, name: { zh: "满缸热闹", en: "Full House" }, desc: { zh: "鱼缸里同时有 8 条鱼", en: "8 fish at once" }, test: function () { return state.fish.length >= 8; } },
+    { id: "waterMaster", icon: "💧", reward: 20, food: 1, name: { zh: "换水达人", en: "Water Master" }, desc: { zh: "累计换水 10 次", en: "Change water 10 times" }, test: function () { return state.waterChanges >= 10; } },
     { id: "decorator", icon: "🪸", reward: 20, name: { zh: "造景师", en: "Aquascaper" }, desc: { zh: "拥有 6 件装饰", en: "Own 6 decorations" }, test: function () { return state.ownedDecor.length >= 6; } },
     { id: "wanderer", icon: "🌌", reward: 25, name: { zh: "环游水族馆", en: "Tank Traveler" }, desc: { zh: "拥有 4 套背景", en: "Own 4 backgrounds" }, test: function () { return state.ownedBackgrounds.length >= 4; } }
   ];
@@ -188,6 +188,7 @@
       starLegendTitle: "星级与解锁", starRule12: "金币直购", starRule3: "连续照顾 ≥3 天",
       starRule4: "连续照顾 ≥7 天", starRule5: "连续照顾 ≥14 天 + 拥有一条 4★鱼",
       starUnlocked: "已解锁", starLocked: "未解锁",
+      achNote: "解锁成就自动发放鱼币/鱼食；集齐 12 个额外 +50 🪙 +5 🍤。", achClaimed: "已领取", achReward: "奖励",
       emptyTank: "鱼缸空了，领养一条小金鱼吧", adopt: "免费领养小金鱼",
       stage1: "鱼苗", stage2: "小鱼", stage3: "成鱼", hunger: "饥饿", fullness: "饱食", growth: "成长",
       sellPrice: "回收价", confirmSell: "确认出售", waterOff: "自动循环中", qualityTip: "低于 30% 会预警",
@@ -222,6 +223,7 @@
       starLegendTitle: "Stars & unlocks", starRule12: "Buy with coins", starRule3: "3-day streak",
       starRule4: "7-day streak", starRule5: "14-day streak + own a 4★ fish",
       starUnlocked: "Unlocked", starLocked: "Locked",
+      achNote: "Achievements pay out automatically; complete all 12 for an extra +50 coins +5 food.", achClaimed: "Claimed", achReward: "Reward",
       emptyTank: "The tank is empty. Adopt a goldfish!", adopt: "Adopt a free goldfish",
       stage1: "Fry", stage2: "Juvenile", stage3: "Adult", hunger: "Hunger", fullness: "Fullness", growth: "Growth",
       sellPrice: "Sell for", confirmSell: "Confirm sale", waterOff: "Auto circulation", qualityTip: "Warns below 30%",
@@ -744,10 +746,21 @@
       if (ok) {
         state.achievements[a.id] = true;
         state.coins += a.reward;
-        toast("🏅 " + loc(a.name) + " +" + a.reward + " 🪙");
+        if (a.food) state.food += a.food;
+        toast("🏅 " + loc(a.name) + " +" + a.reward + " 🪙" + (a.food ? " +" + a.food + " 🍤" : ""));
         saveState();
       }
     });
+    if (!state.achievements.allDone) {
+      var done = ACHIEVEMENTS.filter(function (a) { return !!state.achievements[a.id]; }).length;
+      if (done >= ACHIEVEMENTS.length) {
+        state.achievements.allDone = true;
+        state.coins += 50;
+        state.food += 5;
+        toast("🏆 全成就达成 +50 🪙 +5 🍤");
+        saveState();
+      }
+    }
   }
 
   /* ---------------- 玩法动作 ---------------- */
@@ -2767,12 +2780,15 @@
   }
 
   function renderAchievements() {
-    var html = '<div class="ach-grid">';
+    var onCount = ACHIEVEMENTS.filter(function (a) { return !!state.achievements[a.id]; }).length;
+    var html = '<div class="ach-note">' + esc(t("achNote")) + ' ' + onCount + "/" + ACHIEVEMENTS.length + '</div><div class="ach-grid">';
     ACHIEVEMENTS.forEach(function (a) {
       var on = !!state.achievements[a.id];
+      var reward = "+" + a.reward + " 🪙" + (a.food ? " +" + a.food + " 🍤" : "");
       html += '<div class="ach' + (on ? " unlocked" : "") + '">' +
         '<div class="ach-ico">' + a.icon + '</div>' +
-        '<div><div class="ach-name">' + esc(loc(a.name)) + '</div><div class="ach-desc">' + esc(loc(a.desc)) + '</div></div>' +
+        '<div><div class="ach-name">' + esc(loc(a.name)) + '</div><div class="ach-desc">' + esc(loc(a.desc)) + '</div>' +
+        '<div class="ach-reward">' + (on ? "✓ " + esc(t("achClaimed")) + " " : esc(t("achReward")) + " ") + reward + '</div></div>' +
         '</div>';
     });
     return html + "</div>";

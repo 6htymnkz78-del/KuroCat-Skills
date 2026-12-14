@@ -1291,6 +1291,28 @@ body.is-3d #tank2d {
 }
 
 /* ---------- 成就 ---------- */
+.ach-note {
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(242, 184, 75, 0.12);
+  border: 1px solid rgba(242, 184, 75, 0.25);
+  font-size: 10px;
+  line-height: 1.45;
+  color: #7A5A14;
+}
+
+.ach-reward {
+  margin-top: 3px;
+  font-size: 9px;
+  font-weight: 800;
+  color: #B77A14;
+}
+
+.ach.unlocked .ach-reward {
+  color: var(--teal);
+}
+
 .ach-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
