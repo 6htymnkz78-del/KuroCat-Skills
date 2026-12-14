@@ -23,6 +23,8 @@
     currency: '¥',
     decimals: 5,
     theme: 'lime',
+    bubbleMinutes: 60,
+    bubbleGift: true,
     wishlist: '一瓶可乐=3\n一个煎饼果子=8\n一杯奶茶=15\n一份猪脚饭=22\n一杯咖啡=30\n一张电影票=45\n一件T恤=79\n一顿火锅=120\n一双球鞋=399',
     quotes: '摸鱼不是偷懒，是在给老板省电。\n工资不多，但每一秒都在到账。\n上班是为了下班，下班是为了明天还能上班。\n今天的你，又为老板的新车贡献了一个轮毂。\n别慌，钱在路上，人在工位。\n带薪如厕，是打工人最后的倔强。\n再坚持一下，离下班又近了一秒。'
   };
@@ -35,7 +37,11 @@
     cfg: null,
     saved: false,
     timer: 0,
-    catPose: 'current'
+    catPose: 'current',
+    lastMilestone: 0,
+    lastBubbleSlot: 0,
+    wished: {},
+    dockAt: 0
   };
 
   // ---------- 工具 ----------
@@ -310,7 +316,20 @@
     else if (snap.state === 'overtime') cd.textContent = '已加班 ' + formatCountdown(snap.overtimeSeconds);
     else cd.textContent = snap.state === 'restDay' ? '今天不用搬砖' : '今天已收工';
 
-    $('progress').style.width = Math.min(100, Math.max(0, snap.progress * 100)).toFixed(2) + '%';
+    var pct = Math.min(100, Math.max(0, snap.progress * 100));
+    // 让窗口标题栏也显示实时工资：拖动标题栏时它就是一张“工资条”
+    try {
+      document.title =
+        (cfg.currency || '¥') +
+        (Number.isFinite(snap.earned) ? snap.earned : 0).toFixed(2) +
+        ' · ' +
+        stateLabel(snap.state);
+    } catch (e) {
+      /* 标题不可写就忽略 */
+    }
+    $('progress').style.width = pct.toFixed(2) + '%';
+    var pctEl = $('progress-pct');
+    if (pctEl) pctEl.textContent = Math.round(pct) + '%';
 
     $('hourly').textContent = formatMoney(snap.hourlyPay, cfg.currency, 2);
     $('month').textContent = formatMoney(snap.monthEarned, cfg.currency, 2);
@@ -331,6 +350,132 @@
       quoteEl.hidden = false;
     } else {
       quoteEl.hidden = true;
+    }
+
+    // 刷新猫旁小条与里程碑气泡（老客户端会自动跳过）
+    syncDock(snap);
+    syncBubbles(snap);
+  }
+
+  // ---------- 猫旁 Dock 小条（v5.2.4+）----------
+  // 这是宿主提供的持久小条，挂在猫旁边，比我们自己开窗口稳得多。
+  function syncDock(snap, force) {
+    var dock = window.KuroSkill && window.KuroSkill.dock;
+    if (!dock || typeof dock.set !== 'function') return;
+
+    var now = Date.now();
+    // 10 秒推一次就够了：金额精度到分，太频繁只是白耗 IPC；换配色/换状态时 force 立即推
+    if (!force && now - state.dockAt < 10000) return;
+    state.dockAt = now;
+
+    var cfg = state.cfg;
+    var value;
+    if (snap.state === 'restDay') value = '休息';
+    else value = (cfg.currency || '¥') + snap.earned.toFixed(2);
+
+    var tip = '今日工资 · ' + stateLabel(snap.state);
+    if (snap.state === 'working') tip += ' · 距下班 ' + formatCountdown(snap.secondsToNext);
+    if (snap.progress > 0) tip += ' · 进度 ' + Math.round(snap.progress * 100) + '%';
+    else if (snap.state === 'overtime') tip += ' · 已加班 ' + formatCountdown(snap.overtimeSeconds);
+
+    // 原版宿主在窗口宽度 <280px 时会 display:none 掉 badge，
+    // 所以把「百分比 + ▰▱ 圆角块进度条」放进 unit（上限 10 字符），窄窗口也一定可见。
+    // 铭牌只放一条字符进度条（不显示百分比）
+    var pct = Math.round(snap.progress * 100);
+    var BARS = 5;
+    var filled = Math.max(0, Math.min(BARS, Math.round((pct / 100) * BARS)));
+    var unit = '';
+    if (snap.state === 'restDay') unit = '';
+    else if (snap.state === 'beforeWork') unit = '待上班';
+    else {
+      unit = '\u2009';
+      for (var bi = 0; bi < BARS; bi++) unit += bi < filled ? '\u25B0' : '\u25B1';
+    }
+
+    try {
+      dock.set({
+        value: value,
+        unit: unit,
+        badge: '',
+        tooltip: tip,
+        accent:
+          snap.state === 'overtime' || snap.state === 'lunch'
+            ? 'amber'
+            : cfg.theme === 'violet'
+              ? 'violet'
+              : cfg.theme === 'sunset'
+                ? 'amber'
+                : 'lime',
+        progress: pct,
+      });
+    } catch (e) {
+      /* 老客户端没有 dock，静默跳过 */
+    }
+  }
+
+  // ---------- 猫头顶气泡：整百 / 心愿达成（v5.2.4+）----------
+  function syncBubbles(snap) {
+    var api = window.KuroSkill && window.KuroSkill.bubble;
+    if (!api || typeof api.show !== 'function') return;
+
+    var cfg = state.cfg;
+
+    // ① 按设置的小时级提醒（0 = 关闭）
+    var every = Math.max(0, parseInt(cfg.bubbleMinutes, 10) || 0);
+    if (every > 0 && snap.state !== 'restDay' && snap.state !== 'beforeWork') {
+      var slot = Math.floor(Date.now() / (every * 60000));
+      if (slot !== state.lastBubbleSlot) {
+        state.lastBubbleSlot = slot;
+        var tail = snap.secondsToNext > 0 ? ' · ' + formatCountdown(snap.secondsToNext) + ' 后下班' : '';
+        try {
+          api.show({
+            title: (cfg.currency || '¥') + snap.earned.toFixed(2) + ' · ' + stateLabel(snap.state),
+            sub: '今日进度 ' + Math.round(snap.progress * 100) + '%' + tail,
+            icon: '💰',
+            accent: 'lime',
+            ttlMs: 9000,
+          });
+        } catch (e) {}
+      }
+    }
+
+    if (snap.state !== 'working' && snap.state !== 'overtime' && snap.state !== 'lunch') return;
+
+    // 整百里程碑
+    var mark = Math.floor(snap.earned / 100) * 100;
+    if (mark > state.lastMilestone) {
+      state.lastMilestone = mark;
+      if (mark > 0) {
+        try {
+          api.show({
+            title: '今日已赚 ' + (cfg.currency || '¥') + mark,
+            sub: '再坚持一下，离下班又近了一点',
+            icon: '🎉',
+            accent: 'lime',
+            ttlMs: 9000,
+          });
+        } catch (e) {}
+        return;
+      }
+    }
+
+    // 心愿礼物达成（可在设置里关掉）
+    if (cfg.bubbleGift === false) return;
+    var items = parseWishlist(cfg.wishlist);
+    for (var i = 0; i < items.length; i++) {
+      var w = items[i];
+      if (snap.earned < w.price || state.wished[w.name]) continue;
+      state.wished[w.name] = true;
+      try {
+        api.show({
+          title: '赚到了：' + w.name,
+          sub: w.price + ' 元到手，今天没白干',
+          icon: '✨',
+          accent: 'amber',
+          ttlMs: 8000,
+        });
+      } catch (e) {}
+      break;
     }
   }
 
@@ -381,6 +526,9 @@
     $('row-lunchend').classList.toggle('hidden', !cfg.lunchEnabled);
     $('sw-ot').setAttribute('aria-pressed', cfg.overtime ? 'true' : 'false');
     $('row-otrate').classList.toggle('hidden', !cfg.overtime);
+    var bm = $('in-bubblemins');
+    if (bm && document.activeElement !== bm) bm.value = String(cfg.bubbleMinutes == null ? 60 : cfg.bubbleMinutes);
+    $('sw-bubblegift').setAttribute('aria-pressed', cfg.bubbleGift === false ? 'false' : 'true');
 
     var textareas = {
       'in-wish': cfg.wishlist,
@@ -423,6 +571,9 @@
     cfg.endTime = time('in-end', cfg.endTime);
     cfg.lunchStart = time('in-lunchstart', cfg.lunchStart);
     cfg.lunchEnd = time('in-lunchend', cfg.lunchEnd);
+    var every = parseInt($('in-bubblemins').value, 10);
+    cfg.bubbleMinutes = [0, 30, 60, 120].indexOf(every) >= 0 ? every : 60;
+    cfg.bubbleGift = $('sw-bubblegift').getAttribute('aria-pressed') === 'true';
     cfg.wishlist = $('in-wish').value;
     cfg.quotes = $('in-quotes').value;
     return cfg;
@@ -473,6 +624,10 @@
       state.cfg.overtime = !state.cfg.overtime;
       syncForm();
     });
+    $('sw-bubblegift').addEventListener('click', function () {
+      var on = $('sw-bubblegift').getAttribute('aria-pressed') !== 'true';
+      $('sw-bubblegift').setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
 
     $('btn-save').addEventListener('click', function () {
       var cfg = readForm();
@@ -520,6 +675,12 @@
         applyTheme(e.currentTarget.getAttribute('data-theme-pick'));
         if (window.KuroSkill && window.KuroSkill.storage && state.cfg) {
           window.KuroSkill.storage.set(STORAGE_KEY, state.cfg).catch(function () {});
+        }
+        // 换色后立刻把新配色推给宿主铭牌，不用等 10 秒节流
+        try {
+          if (state.cfg) syncDock(computeSalary(state.cfg), true);
+        } catch (err) {
+          /* 老客户端忽略 */
         }
       });
     }
