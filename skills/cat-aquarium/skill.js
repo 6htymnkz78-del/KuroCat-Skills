@@ -188,7 +188,7 @@
       starLegendTitle: "星级与解锁", starRule12: "金币直购", starRule3: "连续照顾 ≥3 天",
       starRule4: "连续照顾 ≥7 天", starRule5: "连续照顾 ≥14 天 + 拥有一条 4★鱼",
       starUnlocked: "已解锁", starLocked: "未解锁",
-      achNote: "解锁成就自动发放鱼币/鱼食；集齐 12 个额外 +50 🪙 +5 🍤。", achClaimed: "已领取", achReward: "奖励",
+      achNote: "解锁成就自动发放鱼币/鱼食；集齐 12 个额外 +50 🪙 +5 🍤。", achClaimed: "已领取", achReward: "奖励", help: "玩法说明",
       emptyTank: "鱼缸空了，领养一条小金鱼吧", adopt: "免费领养小金鱼",
       stage1: "鱼苗", stage2: "小鱼", stage3: "成鱼", hunger: "饥饿", fullness: "饱食", growth: "成长",
       sellPrice: "回收价", confirmSell: "确认出售", waterOff: "自动循环中", qualityTip: "低于 30% 会预警",
@@ -223,12 +223,58 @@
       starLegendTitle: "Stars & unlocks", starRule12: "Buy with coins", starRule3: "3-day streak",
       starRule4: "7-day streak", starRule5: "14-day streak + own a 4★ fish",
       starUnlocked: "Unlocked", starLocked: "Locked",
-      achNote: "Achievements pay out automatically; complete all 12 for an extra +50 coins +5 food.", achClaimed: "Claimed", achReward: "Reward",
+      achNote: "Achievements pay out automatically; complete all 12 for an extra +50 coins +5 food.", achClaimed: "Claimed", achReward: "Reward", help: "How to play",
       emptyTank: "The tank is empty. Adopt a goldfish!", adopt: "Adopt a free goldfish",
       stage1: "Fry", stage2: "Juvenile", stage3: "Adult", hunger: "Hunger", fullness: "Fullness", growth: "Growth",
       sellPrice: "Sell for", confirmSell: "Confirm sale", waterOff: "Auto circulation", qualityTip: "Warns below 30%",
       catLines: ["Eat well today", "That fish looks tasty…", "Don't overfeed them", "Keep the water clean", "I'm watching the fish"],
       feedOk: "Food dropped", noFish: "Adopt a fish first", noWater: "Water changes are off", freshWater: "Water is already clean"
+    }
+  };
+
+  // 技能内玩法说明：随机事件、敲键奖励、星级与养成规则
+  var HELP = {
+    zh: {
+      title: "玩法说明",
+      eventsTitle: "随机事件",
+      eventsIntro: "技能窗口打开且鱼缸里有鱼时，每 90–210 秒随机出现一次；卡片会出现在鱼缸上方，带倒计时和处理按钮。",
+      events: [
+        ["🐟💨 小鱼跳缸", "10 秒内点「捞回」", "超时死一条鱼"],
+        ["💨 缺氧浮头", "12 秒内点「打氧」", "超时死一条鱼"],
+        ["🐾 猫爪捞鱼", "8 秒内点「拦住猫」", "超时猫吃掉一条鱼"],
+        ["🪸 水藻爆发", "15 秒内点「清理水藻」", "水质 -20"],
+        ["⚔️ 小鱼打架", "10 秒内点「劝架」", "一条鱼成长 -5、饥饿 +10"],
+        ["🍤 神秘投喂", "10 秒内点「阻止」", "一条鱼饱食 +35，可能撑死"],
+        ["🥚 鱼卵惊喜", "12 秒内点「收集鱼卵」", "鱼卵消失（无惩罚）"]
+      ],
+      handle: "在倒计时结束前点卡片右侧的粉色按钮；处理及时 +1 鱼币，鱼卵额外 +5 鱼币 +2 鱼食。",
+      typingTitle: "敲键奖励",
+      typing: "今日键鼠每 1000 次 = +6 鱼币 +2 鱼食；每日最多 5 份（30 鱼币 +10 鱼食）。主界面「领取 1 份」每次只领 1 份。",
+      starsTitle: "星级与解锁",
+      stars: "★/★★ 金币直购；★★★ 连续照顾 ≥3 天；★★★★ ≥7 天；★★★★★ ≥14 天且拥有一条 4★鱼。",
+      careTitle: "其他",
+      care: "饱食度 >100% 有 6 秒抢救；水质 <30% 预警，到 0 后再拖 1 天会死鱼；成鱼可在详情里出售。"
+    },
+    en: {
+      title: "How to play",
+      eventsTitle: "Random events",
+      eventsIntro: "While the skill window is open and fish are in the tank, an event appears every 90–210 seconds. A card with a countdown and action button shows above the tank.",
+      events: [
+        ["🐟💨 Fish jumps out", "Catch within 10s", "A fish dies"],
+        ["💨 Low oxygen", "Aerate within 12s", "A fish dies"],
+        ["🐾 Cat paw", "Stop the cat within 8s", "The cat eats a fish"],
+        ["🪸 Algae bloom", "Clean within 15s", "Water quality -20"],
+        ["⚔️ Fish fight", "Separate within 10s", "Growth -5, hunger +10"],
+        ["🍤 Mystery food", "Block within 10s", "Fullness +35, may overfeed"],
+        ["🥚 Egg surprise", "Collect within 12s", "Eggs disappear (no penalty)"]
+      ],
+      handle: "Click the pink button on the event card before the countdown ends. Handled events give +1 coin; eggs give +5 coins +2 food.",
+      typingTitle: "Typing rewards",
+      typing: "Every 1000 inputs today = +6 coins +2 food; up to 5 rewards/day (30 coins +10 food). The Claim 1 button grants exactly one reward per click.",
+      starsTitle: "Stars & unlocks",
+      stars: "★/★★ buy with coins; ★★★ 3-day streak; ★★★★ 7-day streak; ★★★★★ 14-day streak + own a 4★ fish.",
+      careTitle: "Other",
+      care: "Fullness above 100% triggers a 6-second rescue; water below 30% warns, and 1 more day at 0 kills a fish; adult fish can be sold."
     }
   };
 
@@ -2617,6 +2663,8 @@
       tabs = [["backgrounds", t("shopBg")], ["decor", t("shopDecor")]];
     } else if (modalKind === "settings") {
       title = t("settings");
+    } else if (modalKind === "help") {
+      title = t("help");
     } else if (modalKind === "fish" && modalFish) {
       title = loc(speciesOf(modalFish).name);
     }
@@ -2641,6 +2689,8 @@
       body = modalTab === "backgrounds" ? renderBackgroundCards() : renderDecorCards();
     } else if (modalKind === "settings") {
       body = renderSettings();
+    } else if (modalKind === "help") {
+      body = renderHelp();
     } else if (modalKind === "fish" && modalFish) {
       body = renderFishDetail(modalFish);
     }
@@ -2750,6 +2800,7 @@
       '<div class="setting-row"><div>' + esc(t("mode3d")) + '<small>' + esc(t("mode3dSub")) + '</small></div><button class="switch' + (modeOn ? " on" : "") + '" type="button" data-act="toggle-mode" aria-label="mode"></button></div>' +
       '<div class="setting-row"><div>' + esc(t("remindTime")) + '<small>' + esc(state.settings.remindTime) + '</small></div><input class="time-input" type="time" id="set-time" value="' + esc(state.settings.remindTime) + '"></div>' +
       '<button class="link-btn" type="button" data-act="reset">' + esc(resetArmed ? t("resetConfirm") : t("reset")) + '</button>' +
+      '<button class="link-btn" type="button" data-act="show-help">📖 ' + esc(t("help")) + '</button>' +
       '<button class="link-btn" type="button" data-act="show-achievements">🏅 ' + esc(t("achievements")) + '</button>' +
       '<button class="link-btn" type="button" data-act="source">' + esc(t("source")) + '</button>' +
       '<div class="privacy-box">' + esc(t("privacy")) + '<br><br>独立鱼缸 · 不读取客户端钓鱼数据 · 作者 CJP · MIT</div>' +
@@ -2778,6 +2829,20 @@
   function bar(label, value, max) {
     var pct = clamp((value / max) * 100, 0, 100);
     return '<div><div class="muted" style="display:flex;justify-content:space-between"><span>' + esc(label) + '</span><span>' + Math.round(value) + '</span></div><div class="member-bar' + (pct > 78 ? " full" : "") + '"><i style="width:' + pct + '%"></i></div></div>';
+  }
+
+  function renderHelp() {
+    var h = HELP[lang] || HELP.zh;
+    var html = '<div class="help-list">';
+    html += '<div class="help-section"><b>' + esc(h.eventsTitle) + '</b><p>' + esc(h.eventsIntro) + '</p>';
+    h.events.forEach(function (e) {
+      html += '<div class="help-row"><span>' + esc(e[0]) + '</span><b>' + esc(e[1]) + '</b><em>' + esc(e[2]) + '</em></div>';
+    });
+    html += '<p class="help-note">' + esc(h.handle) + '</p></div>';
+    html += '<div class="help-section"><b>' + esc(h.typingTitle) + '</b><p>' + esc(h.typing) + '</p></div>';
+    html += '<div class="help-section"><b>' + esc(h.starsTitle) + '</b><p>' + esc(h.stars) + '</p></div>';
+    html += '<div class="help-section"><b>' + esc(h.careTitle) + '</b><p>' + esc(h.care) + '</p></div>';
+    return html + '</div>';
   }
 
   function renderAchievements() {
@@ -3288,6 +3353,8 @@
         } else if (act === "reset") {
           if (!resetArmed) { resetArmed = true; renderModal(); }
           else resetTank();
+        } else if (act === "show-help") {
+          openModal("help");
         } else if (act === "show-achievements") {
           openModal("catalog", "ach");
         } else if (act === "source") {
