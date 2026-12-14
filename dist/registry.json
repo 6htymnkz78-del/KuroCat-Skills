@@ -87,6 +87,62 @@
     },
     {
       "schemaVersion": 1,
+      "id": "cat-racing",
+      "code": "KCS-CAT-RACING",
+      "version": "1.0.0",
+      "apiVersion": 1,
+      "minClientVersion": "5.2.3",
+      "author": "Thehsy",
+      "authorUrl": "https://github.com/THEHSY1",
+      "license": "MIT",
+      "official": false,
+      "featured": false,
+      "category": "companion",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "offlineOnly": true,
+      "permissions": [
+        "storage.local"
+      ],
+      "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/cat-racing",
+      "window": {
+        "width": 920,
+        "height": 660,
+        "resizable": true,
+        "minWidth": 380,
+        "minHeight": 500
+      },
+      "name": {
+        "zh-CN": "猫眯赛车",
+        "zh-TW": "貓瞇賽車",
+        "en-US": "Meow Racers"
+      },
+      "tagline": {
+        "zh-CN": "带猫咪跑遍海湾、樱山和夜城，与五位车手竞速或挑战自己的最佳路线。",
+        "zh-TW": "帶貓咪跑遍海灣、櫻山和夜城，與五位車手競速或挑戰自己的最佳路線。",
+        "en-US": "Race five rival cats or chase your best run across the bay, mountain and neon city."
+      },
+      "description": {
+        "zh-CN": "挑选猫咪、赛车和原创配乐。沿弯道收集小鱼，踩过加速带，在直道冲刺。支持键盘和屏幕按钮，按赛道、模式与圈数保存纪录，计时赛可与个人最佳影车同跑。",
+        "zh-TW": "挑選貓咪、賽車和原創配樂。沿彎道收集小魚，踩過加速帶，在直道衝刺。支援鍵盤和螢幕按鈕，依賽道、模式與圈數保存紀錄，計時賽可與個人最佳影車同跑。",
+        "en-US": "Choose a cat, kart and original soundtrack. Collect fish, hit boost pads and sprint out of turns. Use keys or on-screen controls. Save records per course, mode and lap count, with a personal ghost in time trials."
+      },
+      "privacyNote": {
+        "zh-CN": "纯本地离线，仅在技能隔离空间保存选项、成绩和计时赛最佳影车的采样时间与位置。不记录按键内容，不读取桌宠照片或活动统计。",
+        "zh-TW": "純本機離線，僅在技能隔離空間儲存選項、成績和計時賽最佳影車的取樣時間與位置。不記錄按鍵內容，不讀取桌寵照片或活動統計。",
+        "en-US": "Fully offline. Only preferences, race results and sampled ghost times and positions are kept in isolated storage. No key logging, pet photos or activity statistics."
+      },
+      "sourcePath": "skills/cat-racing",
+      "packFile": "packs/cat-racing@1.0.0.kcskill.json",
+      "packSha256": "42951b517b202ef67c8bbd5fe40bf2d377ab1b6b97b7efd31d0961ef9ed4082e",
+      "packBytes": 131789,
+      "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"#142950\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\">\n  <path fill=\"#51ceff\" stroke=\"none\" d=\"M16 2h32q14 0 14 14v32q0 14-14 14H16Q2 62 2 48V16Q2 2 16 2Z\"/>\n  <path fill=\"#ffa942\" d=\"M15 29 14 10q1-5 13 4h11q14-11 13-3l-1 15q10 16-17 17T15 29Z\"/>\n  <path fill=\"#fff4db\" stroke=\"none\" d=\"M18 29q7-7 14-4 8-4 17 4l-2 10H20Z\"/>\n  <path d=\"M22 26v2m20-2v2M30 29h4m-2 0v2M29 15l1 3m6-3-1 3\"/>\n  <path stroke-width=\"6\" d=\"M11 41v12m42-12v12\"/>\n  <path fill=\"#ff4845\" d=\"M10 45q3-11 22-11t22 11v7H10Z\"/>\n  <path fill=\"#fff7e5\" stroke=\"none\" d=\"M28 36h8l3 14H25Z\"/>\n  <path stroke-width=\"5\" stroke=\"#ffdf51\" d=\"M17 44h4m22 0h4\"/>\n  <path d=\"M11 53h42M4 32h5m46 0h5\"/>\n</svg>"
+    },
+    {
+      "schemaVersion": 1,
       "id": "daily-typing-report",
       "code": "KCS-DAILY-STATS",
       "version": "1.0.6",

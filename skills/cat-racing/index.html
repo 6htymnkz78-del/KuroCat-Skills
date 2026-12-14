@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <title>猫眯赛车 · Meow Racers</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-cup" viewBox="0 0 24 24">
+        <path d="M6 4h12v5c0 4-3 7-6 7s-6-3-6-7zM6 6H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v4m-4 1h8"/>
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <path d="M7 8a5 5 0 1 1 7 4.5q-2 1-2 3M12 20v.1" stroke-width="3.2"/>
+      </symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24">
+        <path d="M3 9h4l6-5v16l-6-5H3ZM17 9q2.5 3 0 6m3-10q6 7 0 14"/>
+      </symbol>
+      <symbol id="i-muted" viewBox="0 0 24 24">
+        <path d="M3 9h4l6-5v16l-6-5H3Zm14 1 5 5m0-5-5 5"/>
+      </symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" stroke-width="3.5"/></symbol>
+      <symbol id="i-go" viewBox="0 0 24 24"><path d="m3 5 6 7-6 7m10-14 6 7-6 7" stroke-width="4"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6" stroke-width="3.5"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24">
+        <path d="m3 22 4-20m0 1h15l-2 10H5"/>
+        <path d="M7 3h5l-1 5H6Zm9 5-1 5h-5l1-5Zm1-5h5l-1 5h-5Z" stroke="none" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-timer" viewBox="0 0 24 24">
+        <circle cx="12" cy="14" r="8.5"/><path d="M9 2h6m-3 0v3m6 3 2-2m-8 8 3-4"/>
+      </symbol>
+      <symbol id="i-wheel" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.4"/><circle cx="12" cy="12" r="2"/>
+        <path d="M3 10q9-3 18 0M3 12q8 1 8 9m10-9q-8 1-8 9"/>
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4.5"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke-width="3"/></symbol>
+      <symbol id="i-boost" viewBox="0 0 24 24"><path d="M13 2h6l-5 8h5L6 23l4-10H5z" fill="currentColor"/></symbol>
+      <symbol id="i-brake" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="7"/><path d="M12 9v3m0 3v.1M4 4q-6 8 0 16M20 4q6 8 0 16"/>
+      </symbol>
+      <symbol id="i-gas" viewBox="0 0 24 24"><path d="m5 18 7-6 7 6M5 9l7-6 7 6" stroke-width="3"/></symbol>
+      <symbol id="i-music" viewBox="0 0 24 24">
+        <path d="M9 17V6l12-3v12M9 10l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5" fill="currentColor"/>
+        <ellipse cx="18" cy="15" rx="3" ry="2.5" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main id="garage">
+    <div class="showroom">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <h1 class="sr" data-en="Meow Racers">猫眯赛车</h1>
+      <nav>
+        <button class="round" id="mute" data-label="静音|Mute"><svg><use href="#i-sound"/></svg></button>
+        <button class="round" id="records" data-label="我的战绩|Records"><svg><use href="#i-cup"/></svg><span data-en="Records">战绩</span></button>
+        <button class="round" id="help" data-label="玩法说明|How to play"><svg><use href="#i-info"/></svg></button>
+      </nav>
+      <div class="car-picker">
+        <button id="prev" data-label="上一辆赛车|Previous kart"><svg class="back"><use href="#i-next"/></svg></button>
+        <button id="car" data-label="赛车与车手|Karts and cats">
+          <strong id="car-name"></strong><small id="car-type"></small>
+        </button>
+        <button id="next" data-label="下一辆赛车|Next kart"><svg><use href="#i-next"/></svg></button>
+      </div>
+      <button id="driver" data-label="更换猫咪车手|Choose a cat driver"></button>
+    </div>
+    <section class="paddock">
+      <div class="track-heading">
+        <h2><svg><use href="#i-flag"/></svg><span data-en="Choose a track">选择赛道</span></h2>
+        <div class="best"><svg><use href="#i-timer"/></svg><span data-en="Best">最佳成绩</span><strong id="best"></strong></div>
+      </div>
+      <div class="tracks" role="group" data-label="赛道|Tracks">
+        <button class="track"><canvas></canvas></button>
+        <button class="track"><canvas></canvas></button>
+        <button class="track"><canvas></canvas></button>
+      </div>
+      <div class="grid-actions">
+        <button class="selector" id="mode">
+          <span class="glyph"><svg><use href="#i-wheel"/></svg></span>
+          <span><small data-en="Race setup">比赛模式</small><strong id="mode-name"></strong></span>
+          <svg class="down"><use href="#i-next"/></svg>
+        </button>
+        <button class="selector" id="music">
+          <span class="disc"></span>
+          <span><small data-en="Music">比赛配乐</small><strong id="song-name"></strong></span>
+          <svg class="down"><use href="#i-next"/></svg>
+        </button>
+        <button class="primary" id="start"><span data-en="Race!">开始比赛</span><svg><use href="#i-go"/></svg></button>
+      </div>
+    </section>
+  </main>
+
+  <main id="game" tabindex="-1" hidden>
+    <canvas id="road" aria-hidden="true"></canvas>
+    <div class="hud">
+      <div class="board">
+        <div class="place"><b id="place"></b><span id="field"></span></div>
+        <div class="clock">
+          <strong id="lap"></strong>
+          <span id="timer"></span>
+        </div>
+      </div>
+      <div class="split">
+        <svg viewBox="0 0 26 20" aria-hidden="true"><path d="M7 10Q16-4 25 10Q16 24 7 10L1 16V4Z" fill="currentColor" stroke-width="1"/><circle cx="19" cy="9" r="1.7" fill="#142b52" stroke="none"/></svg>
+        <span id="fish-count">0</span>
+        <span id="delta" hidden></span>
+      </div>
+      <button class="round" id="pause" data-label="暂停比赛|Pause race"><svg><use href="#i-pause"/></svg></button>
+      <canvas id="map" width="360" height="240" aria-hidden="true"></canvas>
+      <div id="callout" role="status"></div>
+      <div id="count"></div>
+      <div id="hint"></div>
+      <div id="telemetry">
+        <div class="speed"><b id="speed">0</b><small>km/h</small></div>
+        <div class="energy"><svg><use href="#i-boost"/></svg><div id="energy-bar"></div></div>
+      </div>
+      <div class="pedals left">
+        <button data-control="left" data-label="左转|Left"><svg class="back"><use href="#i-next"/></svg></button>
+        <button data-control="right" data-label="右转|Right"><svg><use href="#i-next"/></svg></button>
+      </div>
+      <div class="pedals right">
+        <button data-control="brake" data-label="刹车|Brake"><svg><use href="#i-brake"/></svg></button>
+        <button data-control="gas" data-label="油门|Gas"><svg><use href="#i-gas"/></svg></button>
+        <button data-control="boost" data-label="冲刺|Boost"><svg><use href="#i-boost"/></svg></button>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="panel" aria-labelledby="panel-title">
+    <div class="panel-top">
+      <h2 id="panel-title"></h2>
+      <button class="round" id="close" data-label="关闭|Close"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <script src="./skill.js"></script>
+</body>
+</html>
