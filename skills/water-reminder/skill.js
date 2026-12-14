@@ -1570,34 +1570,47 @@
     var total = cupCount();
     var filled = Math.min(total, Math.floor(ml / cupMl()));
     var met = ml >= goal;
-    var overdue = !met && Date.now() >= nextDueAt();
+    var overdue = !met && !!state.prefs.reminderEnabled && !isQuietHour() && Date.now() >= nextDueAt();
     var badge = met ? d.dockMet || '' : overdue ? d.dockDue || '' : '';
     var accent = met ? 'lime' : overdue ? 'amber' : 'violet';
-    var sig = filled + '/' + total + '|' + badge + '|' + accent;
+    var tip = num(ml) + ' / ' + num(goal) + ' ml';
+    var sig = filled + '/' + total + '|' + badge + '|' + accent + '|' + tip;
     if (sig === dockSig) return;
     dockSig = sig;
     try {
-      ks.dock.set({
+      var res = ks.dock.set({
         value: filled + '/' + total,
         unit: d.dockUnit || '',
         badge: badge,
         accent: accent,
-        tooltip: num(ml) + ' / ' + num(goal) + ' ml'
+        tooltip: tip
       });
+      if (res && typeof res.catch === 'function') res.catch(function () {});
+    } catch (e) {}
+  }
+
+  function dismissSkillBubble() {
+    var ks = window.KuroSkill;
+    if (!ks || !ks.bubble || typeof ks.bubble.dismiss !== 'function') return;
+    try {
+      var res = ks.bubble.dismiss();
+      if (res && typeof res.catch === 'function') res.catch(function () {});
     } catch (e) {}
   }
 
   function skillBubble(title) {
+    if (!title) return;
     var ks = window.KuroSkill;
     if (!ks || !ks.bubble || typeof ks.bubble.show !== 'function') return;
     try {
-      ks.bubble.show({
+      var res = ks.bubble.show({
         title: title,
         sub: num(ensureDay().ml) + ' / ' + num(goalMl()) + ' ml',
         icon: '\uD83D\uDCA7',
         accent: 'violet',
         ttlMs: 60000
       });
+      if (res && typeof res.catch === 'function') res.catch(function () {});
     } catch (e) {}
   }
 
@@ -1713,6 +1726,7 @@
     if (day.log.length > 40) day.log = day.log.slice(-40);
     state.lastActionAt = Date.now();
     state.lastNudgeAt = 0;
+    dismissSkillBubble();
     saveStore();
     var freshBadges = evaluateBadges();
     if (freshBadges.length) {
@@ -2335,8 +2349,11 @@
       disarmActions();
       state.prefs.reminderEnabled = !!ev.target.checked;
       state.lastActionAt = Date.now();
+      state.lastNudgeAt = 0;
+      if (!state.prefs.reminderEnabled) dismissSkillBubble();
       saveStore();
       renderReminder();
+      syncDock();
     });
 
     $('btn-settings').addEventListener('click', function () {
