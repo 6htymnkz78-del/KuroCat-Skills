@@ -394,6 +394,86 @@
     },
     {
       "schemaVersion": 1,
+      "id": "pay-ticker",
+      "code": "KCS-PAY-TICKER",
+      "version": "1.0.0",
+      "apiVersion": 2,
+      "minClientVersion": "5.2.5",
+      "author": "栗子",
+      "license": "MIT",
+      "official": false,
+      "featured": false,
+      "category": "productivity",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "offlineOnly": true,
+      "permissions": [
+        "pet.snapshot",
+        "storage.local"
+      ],
+      "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/pay-ticker",
+      "window": {
+        "width": 420,
+        "height": 560,
+        "resizable": true,
+        "minWidth": 360,
+        "minHeight": 520
+      },
+      "name": {
+        "zh-CN": "猫猫工资条",
+        "zh-TW": "貓貓工資條",
+        "en-US": "Cat Pay Slip",
+        "ja-JP": "ねこ給料明細",
+        "ko-KR": "고양이 급여명세서",
+        "es-ES": "Recibo Gatuno",
+        "pt-BR": "Recibo Felino",
+        "ru-RU": "Кошачий расчётник",
+        "de-DE": "Katzen-Lohnzettel"
+      },
+      "tagline": {
+        "zh-CN": "上班到下班，金额逐位滚动；2 位小数实时跳动，猫旁铭牌常驻同步",
+        "zh-TW": "上班到下班，金額逐位滾動；2 位小數即時跳動，貓旁銘牌常駐同步",
+        "en-US": "Every digit rolls from clock-in to clock-out — 2-decimal live pay, always on the Dock",
+        "ja-JP": "出勤から退勤まで桁が回り続ける、小数点以下2桁のライブ給料メーター",
+        "ko-KR": "출근부터 퇴근까지 숫자가 구르는 소수 둘째 자리까지 실시간 급여 오도미터",
+        "es-ES": "Del fichaje a la salida, cada dígito rueda: sueldo en vivo con 2 decimales",
+        "pt-BR": "Da entrada à saída, cada dígito rola: salário ao vivo com 2 casas decimais",
+        "ru-RU": "От прихода до ухода каждая цифра крутится: живой заработок с 2 знаками",
+        "de-DE": "Vom Einstich bis zum Feierabend rollen alle Ziffern: Live-Lohn mit 2 Nachkommastellen"
+      },
+      "description": {
+        "zh-CN": "猫猫工资条：可设置工作日、月薪或日薪金额、上下班时间；月薪按当月工作日自动折算日薪，上班到下班按 0→100% 把当日工资逐毫秒计入。面板用机械滚轮逐位显示金额，固定 2 位小数、逐帧快速跳动；猫旁铭牌常驻实时统计并同步进度条，支持新宿主 liveRate 关窗托管与旧版高频推送两种模式。全程本地离线计算。",
+        "zh-TW": "貓貓工資條：可設定工作日、月薪或日薪金額、上下班時間；月薪依當月工作日自動折算日薪，上班到下班按 0→100% 把當日工資逐毫秒計入。面板以機械滾輪逐位顯示金額，固定 2 位小數、逐幀快速跳動；貓旁銘牌常駐即時統計並同步進度條，支援新宿主 liveRate 關窗託管與舊版高頻推送兩種模式。全程本機離線計算。",
+        "en-US": "Cat Pay Slip — a pay odometer for today: set workdays, monthly or daily pay, and your clock-in / clock-out times. Monthly pay is converted to a daily rate using this month's workdays, and every millisecond between start and end adds to today's amount from 0% to 100%. The panel rolls each digit like a mechanical counter with a fixed 2 decimals; the pet-side Dock shows the same 2-decimal amount with a progress bar, using host-managed liveRate when available and fast pushes on older clients. 100% local and offline.",
+        "ja-JP": "ねこ給料明細：勤務曜日、月給または日給、出退勤時刻を設定可能。月給は当月の勤務日数から日給へ自動換算し、出勤から退勤まで 0→100% の範囲でミリ秒単位に加算します。パネルは機械式カウンターのように各桁が回転し、小数点以下 2 桁を毎フレーム更新。猫の隣のドックにも同じ金額と進捗バーを常時表示し、新ホストの liveRate と旧版向け高頻度更新の両方に対応。完全ローカル・オフライン。",
+        "ko-KR": "고양이 급여명세서: 근무 요일, 월급 또는 일급, 출퇴근 시간을 설정하면 이번 달 근무일수로 일급을 자동 환산하고, 출근부터 퇴근까지 0→100% 구간에서 밀리초 단위로 오늘 급여를 쌓아 줍니다. 패널은 기계식 카운터처럼 각 자리가 소수점 둘째 자리까지 매 프레임 구르며, 고양이 옆 도크에는 같은 금액과 진행 바가 상시 표시됩니다. 새 호스트의 liveRate와 구버전 고빈도 푸시를 모두 지원하며 전부 로컬 오프라인으로 동작합니다.",
+        "es-ES": "Recibo Gatuno: configura días laborables, sueldo mensual o diario y horario de entrada y salida. El sueldo mensual se convierte en diario según los días laborables del mes, y cada milisegundo entre entrada y salida suma de 0% a 100%. El panel hace rodar cada dígito como un contador mecánico con 2 decimales fijos; el Dock junto a la mascota muestra la misma cifra con barra de progreso, usando liveRate del host o envíos frecuentes en versiones antiguas. Todo local y sin conexión.",
+        "pt-BR": "Recibo Felino: configure dias úteis, salário mensal ou diário e horário de entrada e saída. O salário mensal vira diário pelos dias úteis do mês, e cada milissegundo entre entrada e saída soma de 0% a 100%. O painel gira cada dígito como um contador mecânico com 2 casas decimais fixas; o Dock ao lado do pet mostra o mesmo valor com barra de progresso, usando liveRate do host ou envios frequentes em versões antigas. 100% local e offline.",
+        "ru-RU": "Кошачий расчётник: задайте рабочие дни, оклад или дневную ставку и время прихода и ухода. Оклад автоматически делится на рабочие дни месяца, а каждая миллисекунда между приходом и уходом добавляет деньги от 0% до 100%. Панель крутит каждую цифру как механический счётчик с фиксированными 2 знаками после запятой; док рядом с питомцем показывает ту же сумму с полосой прогресса, используя liveRate хоста или частые обновления в старых версиях. Полностью локально и офлайн.",
+        "de-DE": "Katzen-Lohnzettel: Arbeitswochen, Monats- oder Tageslohn sowie Arbeitsbeginn und Feierabend einstellen. Der Monatslohn wird anhand der Arbeitstage des Monats in einen Tageslohn umgerechnet, und jede Millisekunde zwischen Beginn und Feierabend zählt von 0% bis 100% hoch. Das Panel dreht jede Ziffer wie einen mechanischen Zähler mit festen 2 Nachkommastellen; das Dock neben dem Haustier zeigt denselben Betrag mit Fortschrittsbalken – über host-verwaltetes liveRate oder schnelle Aktualisierungen auf älteren Clients. 100 % lokal und offline."
+      },
+      "privacyNote": {
+        "zh-CN": "100% 本地离线：工作日、薪资与上下班时间只保存在本技能的隔离存储中；仅通过 pet.snapshot 抓拍一次当前猫咪用于面板头像，不落盘也不上传；不申请键鼠统计等权限，不读取任何按键、窗口或剪贴板内容，不联网。",
+        "zh-TW": "100% 本機離線：工作日、薪資與上下班時間只保存在本技能的隔離儲存中；僅透過 pet.snapshot 抓拍一次目前貓咪作為面板頭像，不寫入磁碟也不上傳；不申請鍵鼠統計等權限，不讀取任何按鍵、視窗或剪貼簿內容，不連網。",
+        "en-US": "100% local and offline: workdays, pay amounts and work hours are stored only in this skill's sandboxed storage. One snapshot of the current cat is requested via pet.snapshot for the panel avatar, never saved to disk or uploaded. No keyboard or activity permissions are requested; keystrokes, window titles and clipboard are never read, and nothing is sent over the network.",
+        "ja-JP": "100% ローカル・オフライン：勤務曜日・給与額・勤務時間は本スキルの隔離ストレージにのみ保存されます。現在の猫のスナップショットを pet.snapshot で 1 回取得してパネルのアバターに使いますが、保存も送信も行いません。キーボード統計などの権限は申請せず、キー入力・ウィンドウ・クリップボードは一切読み取りません。ネットワーク通信もありません。",
+        "ko-KR": "100% 로컬 오프라인: 근무 요일, 급여, 근무 시간은 이 스킬의 격리 저장소에만 저장됩니다. pet.snapshot으로 현재 고양이를 한 번 캡처해 패널 아바타로만 사용하며 저장하거나 전송하지 않습니다. 키보드 통계 권한을 요청하지 않고 키 입력, 창 제목, 클립보드 내용을 읽지 않으며 네트워크를 사용하지 않습니다.",
+        "es-ES": "100% local y sin conexión: los días laborables, el sueldo y el horario solo se guardan en el almacenamiento aislado de esta skill. Se pide una instantánea de la mascota actual mediante pet.snapshot solo para el avatar del panel, nunca se guarda ni se sube. No se solicitan permisos de teclado ni actividad; no se leen pulsaciones, ventanas ni portapapeles, y no hay conexiones de red.",
+        "pt-BR": "100% local e offline: dias úteis, salário e horário ficam apenas no armazenamento isolado desta skill. Uma captura do pet atual é pedida via pet.snapshot só para o avatar do painel, sem salvar nem enviar. Nenhuma permissão de teclado ou atividade é solicitada; teclas, janelas e área de transferência nunca são lidos, e não há conexão de rede.",
+        "ru-RU": "100% локально и офлайн: рабочие дни, суммы и часы работы хранятся только в изолированном хранилище этого навыка. Один снимок текущего питомца запрашивается через pet.snapshot только для аватара панели и никуда не сохраняется и не отправляется. Разрешения на статистику клавиатуры не запрашиваются; нажатия клавиш, заголовки окон и буфер обмена не читаются, сетевых запросов нет.",
+        "de-DE": "100 % lokal und offline: Arbeitswochen, Lohnbeträge und Arbeitszeiten liegen nur im isolierten Speicher dieses Skills. Ein Schnappschuss des aktuellen Haustiers wird per pet.snapshot nur für den Panel-Avatar angefragt und weder gespeichert noch hochgeladen. Es werden keine Tastatur- oder Aktivitätsberechtigungen angefordert; Tastendrücke, Fenstertitel und Zwischenablage werden nie gelesen, und es gibt keine Netzwerkverbindungen."
+      },
+      "sourcePath": "skills/pay-ticker",
+      "packFile": "packs/pay-ticker@1.0.0.kcskill.json",
+      "packSha256": "5f93ec539da60e74386ef257607774532290cd42059f7a480fa21e4e56adf8a3",
+      "packBytes": 101133,
+      "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"Cat Pay Slip\">\n  <path d=\"M6 4.2 L12 12.2 L18 4.2\"/>\n  <path d=\"M12 12.2 V20.5\"/>\n  <path d=\"M7 13.6 H17\"/>\n  <path d=\"M7 17.2 H17\"/>\n</svg>"
+    },
+    {
+      "schemaVersion": 1,
       "id": "salary-report",
       "code": "KCS-SALARY",
       "version": "2.6.0",
