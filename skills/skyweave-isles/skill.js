@@ -1795,7 +1795,7 @@
     var api = window.KuroSkill;
     if (!api || !api.reminder || typeof api.reminder.set !== 'function') return;
     var hud = tObj().hud;
-    var sig = persisted.reactEnabled ? localeKey : 'off';
+    var sig = persisted.reactEnabled ? (localeKey + '|' + (persisted.muted ? '1' : '0')) : 'off';
     if (sig === lastReminderSig) return;
     lastReminderSig = sig;
     try {
@@ -1806,7 +1806,7 @@
         }
         return;
       }
-      var res = api.reminder.set({
+      var rule = {
         id: 'skyweave-rest',
         kind: 'focus_streak',
         enabled: true,
@@ -1820,8 +1820,9 @@
         actionLabel: String(hud.bRestAction || '').slice(0, 18),
         ttlMs: 14000,
         reaction: 'stretch',
-        sfx: 'notice',
-      });
+      };
+      if (!persisted.muted) rule.sfx = 'notice';
+      var res = api.reminder.set(rule);
       if (res && typeof res.catch === 'function') res.catch(function () {});
     } catch (e) {}
   }
@@ -3029,7 +3030,8 @@
 
     var preview = null;
     var neighborHighlights = {};
-    if (interactiveOverlay && !sandboxEraseMode && hoverHex && isPlaceableHex(isle, hoverHex.q, hoverHex.r)) {
+    var isErasing = Boolean(isle.isSandbox && sandboxEraseMode);
+    if (interactiveOverlay && !isErasing && hoverHex && isPlaceableHex(isle, hoverHex.q, hoverHex.r)) {
       var activeSpec = activeTileInHand(isle);
       if (activeSpec) {
         preview = { q: hoverHex.q, r: hoverHex.r, spec: activeSpec, eval: evaluatePlacement(isle, activeSpec, hoverHex.q, hoverHex.r) };
@@ -3088,7 +3090,7 @@
           neighborHighlights[k] || null
         );
         drawTileArchitecture(g, pt.x, pt.y - dropLift, size, tile, sky);
-      } else if (interactiveOverlay && !sandboxEraseMode && isPlaceableHex(isle, q, r)) {
+      } else if (interactiveOverlay && !isErasing && isPlaceableHex(isle, q, r)) {
         var isHover = preview && preview.q === q && preview.r === r;
         var verts = hexVertices(pt.x, pt.y, size * 0.91, ISO_Y);
         g.save();
@@ -3481,6 +3483,10 @@
         hoverPillEl.textContent = title + (existing.plaque ? ' · 🏷️ ' + existing.plaque : ' · ' + txt.hoverInscribed);
       }
       hoverPillEl.classList.remove('hidden');
+      return;
+    }
+    if (isle.isSandbox && sandboxEraseMode) {
+      hoverPillEl.classList.add('hidden');
       return;
     }
     if (isPlaceableHex(isle, hoverHex.q, hoverHex.r)) {
@@ -4053,6 +4059,8 @@
         return;
       }
       persisted = normalizePersisted(parsed);
+      sandboxEraseMode = false;
+      condenseCancelUntil = 0;
       lastStripSig = '';
       selectedHex = null;
       audio.setMuted(persisted.muted);
@@ -4072,6 +4080,7 @@
 
   /* ---- Focus Crystal Condenser & Activity Ingestion ---- */
   function cycleCondenserPreset() {
+    checkCondenserCompletion();
     if (persisted.condenserEndAt > Date.now()) return;
     var order = [15, 25, 45];
     var idx = order.indexOf(persisted.condenserMins || 25);
@@ -4082,6 +4091,7 @@
   }
 
   function startOrToggleCondenser() {
+    checkCondenserCompletion();
     var now = Date.now();
     var txt = tObj();
     if (persisted.condenserEndAt > now) {
@@ -4114,6 +4124,7 @@
 
   function checkCondenserCompletion() {
     if (persisted.condenserEndAt > 0 && Date.now() >= persisted.condenserEndAt) {
+      condenseCancelUntil = 0;
       persisted.condenserEndAt = 0;
       stopCondenserDomTick();
       enqueueForgedTile('astral', 2, true);
@@ -4436,6 +4447,7 @@
       byId('btn-mute').addEventListener('click', function () {
         persisted.muted = !persisted.muted;
         audio.setMuted(persisted.muted);
+        syncReminderRule();
         schedulePersist();
         syncUi();
         if (persisted.desktopHud) scheduleDockSync(true);
