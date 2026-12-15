@@ -14,12 +14,19 @@
     lastDate: '',
     timer: null,
     tickAt: 0,
+    endAt: 0,
+    pendingNotice: null,
+    pendingDockAction: null,
+    lastDockActionId: '',
+    lastDockActionAt: 0,
+    stretchTimer: null,
     lang: 'zh',
     ready: false,
     catSnap: null,
     catMeta: null,
     bridgeBubble: true,
     bridgeDock: true,
+    bridgeReact: true,
   };
 
   const TEXT = {
@@ -29,6 +36,7 @@
       start: '开始专注',
       pause: '暂停',
       resume: '继续',
+      skipBreak: '跳过休息',
       reset: '重置',
       idle: '待开始',
       focus: '专注中',
@@ -46,6 +54,7 @@
       note: '100% 本地离线 · 不联网 · 不记录你打了什么字',
       cardTitle: '番茄专注战绩',
       cardWho: '和这只猫一起',
+      minUnit: ' 分钟',
     },
     en: {
       title: 'Cat Pomodoro',
@@ -53,6 +62,7 @@
       start: 'Start focus',
       pause: 'Pause',
       resume: 'Resume',
+      skipBreak: 'End break',
       reset: 'Reset',
       idle: 'Ready',
       focus: 'Focusing',
@@ -70,6 +80,7 @@
       note: '100% local and offline · no network · never records what you type',
       cardTitle: 'Pomodoro Report',
       cardWho: 'Together with this cat',
+      minUnit: ' min',
     },
   };
 
@@ -94,6 +105,21 @@
     return (m < 10 ? '0' + m : '' + m) + ':' + (r < 10 ? '0' + r : '' + r);
   }
 
+  function resolveCatDisplayName() {
+    if (!state.catMeta) return '';
+    if (typeof state.catMeta.catName === 'string' && state.catMeta.catName.trim()) {
+      return state.catMeta.catName.trim();
+    }
+    if (
+      typeof state.catMeta.name === 'string' &&
+      state.catMeta.name.trim() &&
+      state.catMeta.name.trim() !== 'KuroCat'
+    ) {
+      return state.catMeta.name.trim();
+    }
+    return '';
+  }
+
   function showToast(msg) {
     const el = $('toast');
     if (!el) return;
@@ -110,7 +136,12 @@
     const titleEl = $('title');
     const subEl = $('sub');
     const noteEl = document.querySelector('.note');
-    if (titleEl) titleEl.textContent = state.catMeta && state.catMeta.catName ? state.catMeta.catName + (state.lang === 'zh' ? ' 的番茄钟' : "'s Pomodoro") : t.title;
+    const customName = resolveCatDisplayName();
+    if (titleEl) {
+      titleEl.textContent = customName
+        ? customName + (state.lang === 'zh' ? ' 的番茄钟' : "'s Pomodoro")
+        : t.title;
+    }
     if (subEl) subEl.textContent = t.sub;
     if (noteEl) noteEl.textContent = t.note;
     renderLabels();
@@ -118,18 +149,31 @@
 
   function renderLabels() {
     const t = d();
+    const zh = state.lang === 'zh';
     const btnStart = $('btn-start');
     if (btnStart) {
       if (state.mode === 'focus') btnStart.textContent = t.pause;
       else if (state.mode === 'paused') btnStart.textContent = t.resume;
+      else if (state.mode === 'break') btnStart.textContent = t.skipBreak;
       else btnStart.textContent = t.start;
     }
     const btnReset = $('btn-reset');
     if (btnReset) btnReset.textContent = t.reset;
     const btnPng = $('btn-png');
-    if (btnPng) btnPng.textContent = state.lang === 'zh' ? '保存战绩图' : 'Save card';
+    if (btnPng) btnPng.textContent = zh ? '保存战绩图' : 'Save card';
     const btnCopy = $('btn-copy');
-    if (btnCopy) btnCopy.textContent = state.lang === 'zh' ? '复制到剪贴板' : 'Copy image';
+    if (btnCopy) btnCopy.textContent = zh ? '复制到剪贴板' : 'Copy image';
+    const btnBubble = $('toggle-bubble');
+    if (btnBubble) btnBubble.textContent = zh ? '猫头顶气泡' : 'Pet bubble';
+    const btnDock = $('toggle-dock');
+    if (btnDock) btnDock.textContent = zh ? '猫旁小条' : 'Side dock';
+    const btnReact = $('toggle-react');
+    if (btnReact) btnReact.textContent = zh ? '桌宠互动' : 'Cat react';
+    const chips = document.querySelectorAll('.chip');
+    for (let i = 0; i < chips.length; i++) {
+      const m = parseInt(chips[i].getAttribute('data-min'), 10);
+      if (m > 0) chips[i].textContent = m + t.minUnit;
+    }
     const roundsLabel = document.querySelectorAll('.stat span');
     if (roundsLabel.length >= 3) {
       roundsLabel[0].textContent = t.rounds;
@@ -144,6 +188,13 @@
     if (state.mode === 'paused') return t.paused;
     if (state.mode === 'break') return t.rest;
     return t.idle;
+  }
+
+  function currentProgress() {
+    const total = state.mode === 'break' ? BREAK_MIN * 60 : state.duration * 60;
+    if (total <= 0) return 0;
+    const elapsed = Math.max(0, total - Math.max(0, state.remain));
+    return Math.max(0, Math.min(1, elapsed / total));
   }
 
   function render() {
@@ -180,6 +231,7 @@
 
   function persist() {
     if (!window.KuroSkill || !window.KuroSkill.storage) return;
+    const isRunning = state.mode === 'focus' || state.mode === 'break';
     const payload = {
       today: state.today,
       lastDate: state.lastDate,
@@ -187,6 +239,9 @@
       minutes: state.minutes,
       streak: state.streak,
       duration: state.duration,
+      activeMode: state.mode,
+      endAt: isRunning ? state.endAt : 0,
+      pausedRemain: state.mode === 'paused' ? Math.max(1, Math.round(state.remain)) : 0,
     };
     window.KuroSkill.storage.set('pomodoro', payload).then(function () {}).catch(function () {});
   }
@@ -211,21 +266,46 @@
     return true;
   }
 
-  // ---- v5.2.4+ 桌面桥接：猫头顶气泡 / 猫旁小条。老客户端没有这两个对象时全部静默跳过 ----
+  // ---- v5.2.5 Skill API v2 桌面桥接：原生托管倒计时、进度条、快捷按钮、气泡与桌宠互动 ----
   var bridge = {
     bubble: null,
     dock: null,
+    pet: null,
+    supportsCountdown: false,
+    supportsProgress: false,
+    supportsQuickAction: false,
     lastDockAt: 0,
     lastDockKey: '',
+    lastProgressBucket: -1,
     init: function (api) {
       if (!api) return;
       if (api.bubble && typeof api.bubble.show === 'function') bridge.bubble = api.bubble;
-      if (api.dock && typeof api.dock.set === 'function') bridge.dock = api.dock;
+      if (api.pet) bridge.pet = api.pet;
+      if (api.dock && typeof api.dock.set === 'function') {
+        bridge.dock = api.dock;
+        bridge.supportsCountdown = !!api.dock.supportsCountdown;
+        bridge.supportsProgress = !!api.dock.supportsProgress;
+        bridge.supportsQuickAction = !!api.dock.supportsQuickAction;
+      }
     },
     clip: function (s, n) {
       s = String(s == null ? '' : s);
       if (s.length <= n) return s;
       return s.slice(0, n - 1) + '…';
+    },
+    react: function (action, durationMs) {
+      if (!state.bridgeReact || !bridge.pet || typeof bridge.pet.react !== 'function') return;
+      try {
+        var res = bridge.pet.react(action, durationMs ? { durationMs: durationMs } : {});
+        if (res && typeof res.catch === 'function') res.catch(function () {});
+      } catch (e) {}
+    },
+    sfx: function (sound) {
+      if (!state.bridgeReact || !bridge.pet || typeof bridge.pet.playSfx !== 'function') return;
+      try {
+        var res = bridge.pet.playSfx(sound);
+        if (res && typeof res.catch === 'function') res.catch(function () {});
+      } catch (e) {}
     },
     say: function (opt) {
       if (!bridge.bubble || !state.bridgeBubble || !opt) return false;
@@ -238,7 +318,8 @@
       if (opt.actionLabel) payload.actionLabel = bridge.clip(opt.actionLabel, 16);
       if (opt.accent) payload.accent = opt.accent;
       try {
-        bridge.bubble.show(payload);
+        var res = bridge.bubble.show(payload);
+        if (res && typeof res.catch === 'function') res.catch(function () {});
         return true;
       } catch (e) {
         return false;
@@ -246,15 +327,38 @@
     },
     slot: function (opt) {
       if (!bridge.dock || !state.bridgeDock || !opt) return false;
-      var key = [opt.value, opt.unit || '', opt.badge || ''].join('|');
+      var progKey = typeof opt.progress === 'number' && isFinite(opt.progress) ? opt.progress.toFixed(2) : '';
+      var qaKey = opt.quickAction ? opt.quickAction.id + ':' + opt.quickAction.label : '';
+      var key = [
+        opt.value,
+        opt.unit || '',
+        opt.badge || '',
+        opt.countdownTo || '',
+        progKey,
+        qaKey,
+        opt.onFinishBubble ? opt.onFinishBubble.title : '',
+      ].join('|');
       if (key === bridge.lastDockKey) return true;
       var payload = { value: bridge.clip(opt.value, 16) };
       if (opt.unit) payload.unit = bridge.clip(opt.unit, 10);
       if (opt.badge) payload.badge = bridge.clip(opt.badge, 12);
       if (opt.tooltip) payload.tooltip = bridge.clip(opt.tooltip, 60);
       if (opt.accent) payload.accent = opt.accent;
+      if (bridge.supportsProgress && typeof opt.progress === 'number' && isFinite(opt.progress)) {
+        payload.progress = Math.max(0, Math.min(1, opt.progress));
+      }
+      if (bridge.supportsQuickAction && opt.quickAction) {
+        payload.quickAction = opt.quickAction;
+      }
+      if (bridge.supportsCountdown && typeof opt.countdownTo === 'number' && opt.countdownTo > 0) {
+        payload.countdownTo = opt.countdownTo;
+        if (opt.onFinish) payload.onFinish = opt.onFinish;
+        if (opt.onFinishBubble) payload.onFinishBubble = opt.onFinishBubble;
+        if (opt.onFinishNext) payload.onFinishNext = opt.onFinishNext;
+      }
       try {
-        bridge.dock.set(payload);
+        var res = bridge.dock.set(payload);
+        if (res && typeof res.catch === 'function') res.catch(function () {});
         bridge.lastDockKey = key;
         return true;
       } catch (e) {
@@ -263,12 +367,21 @@
     },
     clear: function () {
       bridge.lastDockKey = '';
+      bridge.lastProgressBucket = -1;
       if (!bridge.dock) return;
       try {
-        bridge.dock.clear();
+        var res = bridge.dock.clear();
+        if (res && typeof res.catch === 'function') res.catch(function () {});
       } catch (e) {}
     },
   };
+
+  function clearStretchTimer() {
+    if (state.stretchTimer) {
+      clearTimeout(state.stretchTimer);
+      state.stretchTimer = null;
+    }
+  }
 
   function petRemind(text) {
     if (window.KuroSkill && window.KuroSkill.pet && typeof window.KuroSkill.pet.remind === 'function') {
@@ -284,23 +397,121 @@
     if (!said) petRemind(text);
   }
 
+  function buildFocusFinishBubble(nextRounds, nextMinutes) {
+    if (!state.bridgeBubble) return undefined;
+    var zh = state.lang === 'zh';
+    return {
+      title: zh ? '这一轮结束啦' : 'Round complete',
+      sub:
+        (zh ? '今天第 ' + nextRounds + ' 轮 · 已专注 ' : 'Round ' + nextRounds + ' today · ') +
+        Math.round(nextMinutes) +
+        (zh ? ' 分钟' : ' min'),
+      icon: '🍅',
+      actionLabel: zh ? '查看休息' : 'View break',
+      accent: 'rose',
+      ttlMs: 12000,
+    };
+  }
+
+  function buildBreakFinishBubble(nextStreak) {
+    if (!state.bridgeBubble) return undefined;
+    var zh = state.lang === 'zh';
+    return {
+      title: zh ? '休息结束，回来继续吧' : 'Break over',
+      sub: zh ? '连续专注 ' + Math.max(1, nextStreak) + ' 天' : 'Streak ' + Math.max(1, nextStreak) + ' days',
+      icon: '☕',
+      accent: 'lime',
+      ttlMs: 10000,
+    };
+  }
+
+  function buildQuickAction(mode) {
+    if (!bridge.supportsQuickAction) return undefined;
+    var zh = state.lang === 'zh';
+    if (mode === 'focus') {
+      return {
+        id: 'pause',
+        label: '⏸',
+        tooltip: zh ? '暂停番茄钟' : 'Pause timer',
+        reaction: state.bridgeReact ? 'slow_blink' : undefined,
+        sfx: state.bridgeReact ? 'click' : undefined,
+      };
+    }
+    if (mode === 'paused') {
+      return {
+        id: 'resume',
+        label: '▶',
+        tooltip: zh ? '继续番茄钟' : 'Resume timer',
+        reaction: state.bridgeReact ? 'happy' : undefined,
+        sfx: state.bridgeReact ? 'chime' : undefined,
+      };
+    }
+    if (mode === 'break') {
+      return {
+        id: 'skip-break',
+        label: '⏭',
+        tooltip: zh ? '结束休息' : 'End break',
+        reaction: state.bridgeReact ? 'wave' : undefined,
+        sfx: state.bridgeReact ? 'notice' : undefined,
+      };
+    }
+    return undefined;
+  }
+
   function updateDock(force) {
     var now = Date.now();
-    if (!force && now - bridge.lastDockAt < 1000) return;
     if (state.mode === 'idle') {
       bridge.clear();
       return;
     }
+    var prog = currentProgress();
+    var progBucket = Math.floor(prog * 20);
+    if (!force && bridge.supportsCountdown && (state.mode === 'focus' || state.mode === 'break')) {
+      if (!bridge.supportsProgress || progBucket === bridge.lastProgressBucket) {
+        return;
+      }
+    }
+    if (!force && now - bridge.lastDockAt < 500) return;
     bridge.lastDockAt = now;
+    bridge.lastProgressBucket = progBucket;
     var t = d();
+    var zh = state.lang === 'zh';
     var label = state.mode === 'break' ? t.restIdle : state.mode === 'paused' ? t.paused : t.focus;
-    bridge.slot({
+    var slotOpt = {
       value: fmt(state.remain),
-      unit: state.lang === 'zh' ? '剩' : 'left',
+      unit: zh ? '剩' : 'left',
       badge: label,
       accent: state.mode === 'break' ? 'lime' : 'violet',
-      tooltip: state.lang === 'zh' ? '点击回到番茄钟' : 'Click to reopen the timer',
-    });
+      tooltip: zh ? '点击回到番茄钟' : 'Click to reopen the timer',
+      progress: prog,
+      quickAction: buildQuickAction(state.mode),
+    };
+    if (bridge.supportsCountdown && state.endAt > now) {
+      if (state.mode === 'focus') {
+        var nextRounds = state.rounds + 1;
+        var nextMinutes = state.minutes + state.duration;
+        var nextStreak = Math.max(1, state.streak);
+        slotOpt.countdownTo = state.endAt;
+        slotOpt.onFinishBubble = buildFocusFinishBubble(nextRounds, nextMinutes);
+        slotOpt.onFinishNext = {
+          value: fmt(BREAK_MIN * 60),
+          unit: zh ? '剩' : 'left',
+          badge: t.restIdle,
+          accent: 'lime',
+          tooltip: zh ? '休息中 · 点击回到番茄钟' : 'On break · Click to reopen',
+          progress: 0,
+          quickAction: buildQuickAction('break'),
+          countdownTo: state.endAt + BREAK_MIN * 60 * 1000,
+          onFinish: 'clear',
+          onFinishBubble: buildBreakFinishBubble(nextStreak),
+        };
+      } else if (state.mode === 'break') {
+        slotOpt.countdownTo = state.endAt;
+        slotOpt.onFinish = 'clear';
+        slotOpt.onFinishBubble = buildBreakFinishBubble(Math.max(1, state.streak));
+      }
+    }
+    bridge.slot(slotOpt);
   }
 
   function stopTimer() {
@@ -313,15 +524,18 @@
   function startTimer() {
     stopTimer();
     state.tickAt = Date.now();
-    state.timer = setInterval(tick, 1000);
+    state.endAt = state.tickAt + Math.max(0, state.remain) * 1000;
+    state.timer = setInterval(tick, 500);
   }
 
   function tick() {
     const now = Date.now();
-    const diff = Math.floor((now - state.tickAt) / 1000);
-    if (diff <= 0) return;
-    state.tickAt += diff * 1000;
-    state.remain = Math.max(0, state.remain - diff);
+    const nextRemain = state.endAt > 0
+      ? Math.max(0, Math.ceil((state.endAt - now) / 1000))
+      : Math.max(0, state.remain - Math.floor((now - state.tickAt) / 1000));
+    if (nextRemain === state.remain) return;
+    state.tickAt = now;
+    state.remain = nextRemain;
     if (state.remain <= 0) {
       finishSegment();
       return;
@@ -332,71 +546,137 @@
 
   function finishSegment() {
     stopTimer();
+    clearStretchTimer();
     const t = d();
     const zh = state.lang === 'zh';
     if (state.mode === 'focus') {
       state.rounds += 1;
       state.minutes += state.duration;
+      if (state.streak < 1) state.streak = 1;
       state.mode = 'break';
       state.remain = BREAK_MIN * 60;
+      startTimer();
       persist();
       render();
+      bridge.react('cheer', 3200);
+      bridge.sfx('meow');
+      state.stretchTimer = setTimeout(function () {
+        state.stretchTimer = null;
+        if (state.mode === 'break') {
+          bridge.react('stretch', 2400);
+        }
+      }, 3600);
       notify(t.done, {
         title: zh ? '这一轮结束啦' : 'Round complete',
         sub: (zh ? '今天第 ' + state.rounds + ' 轮 · 已专注 ' : 'Round ' + state.rounds + ' today · ') + Math.round(state.minutes) + (zh ? ' 分钟' : ' min'),
         icon: '🍅',
-        actionLabel: zh ? '开始休息' : 'Take a break',
+        actionLabel: zh ? '查看休息' : 'View break',
         accent: 'rose',
         ttlMs: 12000,
       });
-      startTimer();
       updateDock(true);
     } else if (state.mode === 'break') {
       state.mode = 'idle';
+      state.endAt = 0;
       state.remain = state.duration * 60;
+      persist();
       render();
+      bridge.react('wave', 2400);
+      bridge.sfx('notice');
       notify(t.restDone, {
         title: zh ? '休息结束，回来继续吧' : 'Break over',
-        sub: zh ? '连续专注 ' + state.streak + ' 天' : 'Streak ' + state.streak + ' days',
+        sub: zh ? '连续专注 ' + Math.max(1, state.streak) + ' 天' : 'Streak ' + Math.max(1, state.streak) + ' days',
         icon: '☕',
         accent: 'lime',
         ttlMs: 10000,
       });
       updateDock(true);
     } else {
+      state.endAt = 0;
       state.remain = state.duration * 60;
+      persist();
       render();
       updateDock(true);
+    }
+  }
+
+  function pauseFocus(silentReact) {
+    if (state.mode !== 'focus') return;
+    stopTimer();
+    clearStretchTimer();
+    state.mode = 'paused';
+    state.endAt = 0;
+    persist();
+    render();
+    updateDock(true);
+    if (!silentReact) {
+      bridge.react('slow_blink', 1600);
+      bridge.sfx('click');
+    }
+  }
+
+  function resumeFocus(silentReact) {
+    if (state.mode !== 'paused') return;
+    clearStretchTimer();
+    state.mode = 'focus';
+    startTimer();
+    persist();
+    render();
+    updateDock(true);
+    if (!silentReact) {
+      bridge.react('happy', 1800);
+      bridge.sfx('chime');
+    }
+  }
+
+  function skipBreak(silentReact) {
+    if (state.mode !== 'break') return;
+    stopTimer();
+    clearStretchTimer();
+    state.mode = 'idle';
+    state.endAt = 0;
+    state.remain = state.duration * 60;
+    persist();
+    render();
+    updateDock(true);
+    if (!silentReact) {
+      bridge.react('wave', 2000);
+      bridge.sfx('notice');
     }
   }
 
   function onStartClick() {
     rollDate();
     if (state.mode === 'focus') {
-      stopTimer();
-      state.mode = 'paused';
-      render();
-      updateDock(true);
+      pauseFocus(false);
       return;
     }
     if (state.mode === 'paused') {
-      state.mode = 'focus';
-      render();
-      startTimer();
-      updateDock(true);
+      resumeFocus(false);
       return;
     }
+    if (state.mode === 'break') {
+      skipBreak(false);
+      return;
+    }
+    clearStretchTimer();
     state.mode = 'focus';
     state.remain = state.duration * 60;
-    render();
     startTimer();
+    persist();
+    render();
     updateDock(true);
+    bridge.react('curious', 2000);
+    bridge.sfx('chime');
   }
 
   function onResetClick() {
     stopTimer();
+    clearStretchTimer();
     state.mode = 'idle';
+    state.endAt = 0;
     state.remain = state.duration * 60;
+    persist();
     render();
     updateDock(true);
   }
@@ -406,11 +686,37 @@
     const m = parseInt(btn.getAttribute('data-min'), 10);
     if (!m || m === state.duration) return;
     stopTimer();
+    clearStretchTimer();
     state.duration = m;
     state.mode = 'idle';
+    state.endAt = 0;
     state.remain = m * 60;
     persist();
     render();
+    updateDock(true);
+  }
+
+  function handleDockAction(payload) {
+    if (!payload || typeof payload !== 'object') return;
+    const actionId = typeof payload.actionId === 'string' ? payload.actionId : '';
+    if (!actionId) return;
+    const now = Date.now();
+    if (actionId === state.lastDockActionId && now - state.lastDockActionAt < 700) {
+      return;
+    }
+    if (!state.ready) {
+      state.pendingDockAction = actionId;
+      return;
+    }
+    state.lastDockActionId = actionId;
+    state.lastDockActionAt = now;
+    if (actionId === 'pause' && state.mode === 'focus') {
+      pauseFocus(true);
+    } else if (actionId === 'resume' && state.mode === 'paused') {
+      resumeFocus(true);
+    } else if (actionId === 'skip-break' && state.mode === 'break') {
+      skipBreak(true);
+    }
   }
 
   function loadCatImage() {
@@ -475,7 +781,8 @@
 
     ctx.fillStyle = '#8b7fa2';
     ctx.font = '400 20px sans-serif';
-    const who = state.catMeta && state.catMeta.catName ? t.cardWho + ' ' + state.catMeta.catName : t.sub;
+    const customName = resolveCatDisplayName();
+    const who = customName ? t.cardWho + ' ' + customName : t.sub;
     ctx.fillText(who, 76, 190);
 
     const catY = 226;
@@ -600,21 +907,77 @@
     state.streak = typeof saved.streak === 'number' ? saved.streak : 0;
     state.duration = typeof saved.duration === 'number' && saved.duration > 0 ? saved.duration : 25;
     state.remain = state.duration * 60;
+    state.mode = 'idle';
+    state.endAt = 0;
+    state.pendingNotice = null;
     rollDate();
+
+    const now = Date.now();
+    const savedMode = typeof saved.activeMode === 'string' ? saved.activeMode : 'idle';
+    const savedEndAt = typeof saved.endAt === 'number' && isFinite(saved.endAt) ? saved.endAt : 0;
+    const savedPaused = typeof saved.pausedRemain === 'number' && isFinite(saved.pausedRemain) ? saved.pausedRemain : 0;
+
+    if (savedMode === 'paused' && savedPaused > 0) {
+      state.mode = 'paused';
+      state.remain = Math.min(state.duration * 60, Math.max(1, Math.round(savedPaused)));
+    } else if (savedMode === 'focus' && savedEndAt > 0) {
+      if (savedEndAt > now) {
+        state.mode = 'focus';
+        state.endAt = savedEndAt;
+        state.remain = Math.max(1, Math.ceil((savedEndAt - now) / 1000));
+      } else {
+        // Focus finished while window was closed: credit the round cleanly
+        state.rounds += 1;
+        state.minutes += state.duration;
+        if (state.streak < 1) state.streak = 1;
+        const breakEndAt = savedEndAt + BREAK_MIN * 60 * 1000;
+        if (breakEndAt > now) {
+          state.mode = 'break';
+          state.endAt = breakEndAt;
+          state.remain = Math.max(1, Math.ceil((breakEndAt - now) / 1000));
+          state.pendingNotice = 'focusDone';
+        } else {
+          state.mode = 'idle';
+          state.endAt = 0;
+          state.remain = state.duration * 60;
+          state.pendingNotice = 'focusDone';
+        }
+      }
+    } else if (savedMode === 'break' && savedEndAt > 0) {
+      if (savedEndAt > now) {
+        state.mode = 'break';
+        state.endAt = savedEndAt;
+        state.remain = Math.max(1, Math.ceil((savedEndAt - now) / 1000));
+      } else {
+        state.mode = 'idle';
+        state.endAt = 0;
+        state.remain = state.duration * 60;
+        state.pendingNotice = 'breakDone';
+      }
+    }
   }
 
   function syncBridgeUI() {
     const b = $('toggle-bubble');
     const k = $('toggle-dock');
+    const r = $('toggle-react');
     if (b) b.className = 'mini' + (state.bridgeBubble ? ' is-on' : '');
     if (k) k.className = 'mini' + (state.bridgeDock ? ' is-on' : '');
+    if (r) r.className = 'mini' + (state.bridgeReact ? ' is-on' : '');
   }
 
   function saveBridge() {
     const api = window.KuroSkill;
     if (!api || !api.storage || typeof api.storage.set !== 'function') return;
     try {
-      api.storage.set('bridge', { bubble: !!state.bridgeBubble, dock: !!state.bridgeDock }).then(function () {}).catch(function () {});
+      api.storage
+        .set('bridge', {
+          bubble: !!state.bridgeBubble,
+          dock: !!state.bridgeDock,
+          react: !!state.bridgeReact,
+        })
+        .then(function () {})
+        .catch(function () {});
     } catch (e) {}
   }
 
@@ -630,6 +993,10 @@
         }
         syncBridgeUI();
         saveBridge();
+        if (bridge.supportsCountdown && (state.mode === 'focus' || state.mode === 'break')) {
+          bridge.lastDockKey = '';
+          updateDock(true);
+        }
       });
     }
     const k = $('toggle-dock');
@@ -640,6 +1007,22 @@
         syncBridgeUI();
         saveBridge();
         if (state.bridgeDock) updateDock(true);
+      });
+    }
+    const r = $('toggle-react');
+    if (r) {
+      r.addEventListener('click', function () {
+        state.bridgeReact = !state.bridgeReact;
+        syncBridgeUI();
+        saveBridge();
+        if (state.bridgeReact) {
+          bridge.react('happy', 1400);
+          bridge.sfx('click');
+        }
+        if (state.mode !== 'idle' && state.bridgeDock) {
+          bridge.lastDockKey = '';
+          updateDock(true);
+        }
       });
     }
     syncBridgeUI();
@@ -659,6 +1042,9 @@
     }
 
     bridge.init(api);
+    if (typeof api.on === 'function') {
+      api.on('dock-action', handleDockAction);
+    }
 
     try {
       if (typeof api.ready === 'function') {
@@ -685,6 +1071,7 @@
         if (ui && typeof ui === 'object') {
           if (ui.bubble === false) state.bridgeBubble = false;
           if (ui.dock === false) state.bridgeDock = false;
+          if (ui.react === false) state.bridgeReact = false;
           syncBridgeUI();
         }
       }
@@ -720,9 +1107,95 @@
 
     state.ready = true;
     applyLocale();
+    if (state.mode === 'focus' || state.mode === 'break') {
+      const targetEndAt = state.endAt;
+      startTimer();
+      if (targetEndAt > Date.now()) {
+        state.endAt = targetEndAt;
+      }
+    }
+    if (state.pendingNotice) {
+      const kind = state.pendingNotice;
+      state.pendingNotice = null;
+      persist();
+      const t = d();
+      if (kind === 'focusDone') {
+        showToast(t.done);
+        bridge.react('cheer', 2600);
+        bridge.sfx('chime');
+      } else if (kind === 'breakDone') {
+        showToast(t.restDone);
+        bridge.react('wave', 2000);
+      }
+    }
+    if (state.pendingDockAction) {
+      const act = state.pendingDockAction;
+      state.pendingDockAction = null;
+      handleDockAction({ actionId: act });
+    }
     render();
     updateDock(true);
   }
+
+  function fmtClockHM(ts) {
+    const dt = new Date(ts);
+    const p = (n) => (n < 10 ? '0' + n : '' + n);
+    return p(dt.getHours()) + ':' + p(dt.getMinutes());
+  }
+
+  function setClosedDock() {
+    if (!state.bridgeDock || !bridge.dock) return;
+    const t = d();
+    const zh = state.lang === 'zh';
+    if ((state.mode === 'focus' || state.mode === 'break') && state.endAt > Date.now()) {
+      const endHM = fmtClockHM(state.endAt);
+      const label = state.mode === 'break' ? t.restIdle : t.focus;
+      bridge.lastDockKey = '';
+      bridge.slot({
+        value: endHM,
+        unit: zh ? '结束' : 'ends',
+        badge: label,
+        accent: state.mode === 'break' ? 'lime' : 'violet',
+        tooltip: zh
+          ? '预计 ' + endHM + ' 结束 · 点击回到番茄钟'
+          : 'Ends at ' + endHM + ' · Click to reopen',
+      });
+      return;
+    }
+    if (state.mode === 'paused') {
+      bridge.lastDockKey = '';
+      bridge.slot({
+        value: fmt(state.remain),
+        unit: zh ? '剩' : 'left',
+        badge: t.paused,
+        accent: 'violet',
+        progress: currentProgress(),
+        quickAction: buildQuickAction('paused'),
+        tooltip: zh ? '已暂停 · 点击回到番茄钟' : 'Paused · Click to reopen',
+      });
+      return;
+    }
+    bridge.clear();
+  }
+
+  function handleWindowUnload() {
+    clearStretchTimer();
+    if (state.mode === 'focus' || state.mode === 'break') {
+      persist();
+      if (bridge.supportsCountdown) {
+        updateDock(true);
+      } else {
+        setClosedDock();
+      }
+    } else if (state.mode === 'paused') {
+      persist();
+      setClosedDock();
+    } else {
+      bridge.clear();
+    }
+  }
+  window.addEventListener('beforeunload', handleWindowUnload);
+  window.addEventListener('pagehide', handleWindowUnload);
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

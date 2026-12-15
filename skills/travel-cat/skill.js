@@ -719,11 +719,23 @@
   var bridge = {
     bubble: null,
     dock: null,
+    pet: null,
+    supportsCountdown: false,
+    supportsProgress: false,
     lastDockKey: '',
+    lastProgressBucket: -1,
+    actLast: {},
+    actCount: 0,
+    actWindowAt: 0,
     init: function (api) {
       if (!api) return;
       if (api.bubble && typeof api.bubble.show === 'function') bridge.bubble = api.bubble;
-      if (api.dock && typeof api.dock.set === 'function') bridge.dock = api.dock;
+      if (api.dock && typeof api.dock.set === 'function') {
+        bridge.dock = api.dock;
+        bridge.supportsCountdown = !!api.dock.supportsCountdown;
+        bridge.supportsProgress = !!api.dock.supportsProgress;
+      }
+      if (api.pet) bridge.pet = api.pet;
     },
     clip: function (s, n) {
       s = String(s == null ? '' : s);
@@ -748,13 +760,30 @@
     },
     slot: function (opt) {
       if (!bridge.dock || !state.bridgeDock || !opt) return false;
-      var key = [opt.value, opt.unit || '', opt.badge || ''].join('|');
+      var progKey = typeof opt.progress === 'number' && isFinite(opt.progress) ? opt.progress.toFixed(2) : '';
+      var key = [
+        opt.value,
+        opt.unit || '',
+        opt.badge || '',
+        opt.countdownTo || '',
+        progKey,
+        opt.onFinishBubble ? opt.onFinishBubble.title : '',
+      ].join('|');
       if (key === bridge.lastDockKey) return true;
       var payload = { value: bridge.clip(opt.value, 16) };
       if (opt.unit) payload.unit = bridge.clip(opt.unit, 10);
       if (opt.badge) payload.badge = bridge.clip(opt.badge, 12);
       if (opt.tooltip) payload.tooltip = bridge.clip(opt.tooltip, 60);
       if (opt.accent) payload.accent = opt.accent;
+      if (bridge.supportsProgress && typeof opt.progress === 'number' && isFinite(opt.progress)) {
+        payload.progress = Math.max(0, Math.min(1, opt.progress));
+      }
+      if (bridge.supportsCountdown && typeof opt.countdownTo === 'number' && opt.countdownTo > 0) {
+        payload.countdownTo = opt.countdownTo;
+        if (opt.onFinish) payload.onFinish = opt.onFinish;
+        if (opt.onFinishBubble) payload.onFinishBubble = opt.onFinishBubble;
+        if (opt.onFinishNext) payload.onFinishNext = opt.onFinishNext;
+      }
       try {
         bridge.dock.set(payload);
         bridge.lastDockKey = key;
@@ -765,6 +794,7 @@
     },
     clear: function () {
       bridge.lastDockKey = '';
+      bridge.lastProgressBucket = -1;
       if (!bridge.dock) return;
       try {
         bridge.dock.clear();
@@ -778,6 +808,31 @@
         window.KuroSkill.pet.remind(text).then(function () {}).catch(function () {});
       } catch (e) {}
     }
+  }
+
+  // ---- 1.5.0：让猫真做动作 / 真叫（需 pet.react 权限；老客户端静默跳过）----
+  function hostAct(action, ms, sound) {
+    var pet = bridge.pet;
+    if (!pet) return;
+    try {
+      if (action && typeof pet.react === 'function') {
+        var now = Date.now();
+        if (now - bridge.actWindowAt > 60000) {
+          bridge.actWindowAt = now;
+          bridge.actCount = 0;
+        }
+        if (bridge.actCount < 4 && !(bridge.actLast[action] && now - bridge.actLast[action] < 2000)) {
+          bridge.actLast[action] = now;
+          bridge.actCount += 1;
+          var r = pet.react(action, { durationMs: ms || 2000 });
+          if (r && typeof r.catch === 'function') r.catch(function () {});
+        }
+      }
+      if (sound && state.sfx && typeof pet.playSfx === 'function') {
+        var s = pet.playSfx(sound);
+        if (s && typeof s.catch === 'function') s.catch(function () {});
+      }
+    } catch (e) {}
   }
 
   // ---------------- 音效（WebAudio 现场合成，无外链） ----------------
@@ -968,6 +1023,7 @@
     render();
     updateDock(true);
     showToast(useBento ? t().bentoSent : t().goSent);
+    hostAct(useBento ? 'knead' : 'wave', useBento ? 1800 : 1600, '');
   }
 
   function revealArrival(card) {
@@ -1037,6 +1093,10 @@
     sfx.chime(rare);
     if (!silent) {
       var palUp = pal && Number(store.palCount[pal]) === 3;
+      if (palUp) hostAct('purr', 3000, 'purr');
+      else if (rare === 'legend') hostAct('cheer', 3000, 'chime');
+      else if (rare === 'epic') hostAct('cheer', 2000, 'chime');
+      else hostAct('happy', 2000, '');
       var said = bridge.say({
         title: palUp ? (state.lang === 'zh' ? pal + ' 成了老朋友' : 'Old pal: ' + pal) : t().bubbleTitle,
         sub: palUp
@@ -1076,6 +1136,7 @@
     store.trip.boostTiles = (Number(store.trip.boostTiles) || 0) + 1;
     store.trip.returnAt -= TILE_MINUTES * 60000;
     sfx.tick();
+    hostAct('cheer', 1200, 'chime');
     var body = document.body;
     if (body) {
       body.classList.add('boosting');
@@ -1088,6 +1149,7 @@
       settleTrip(false, true);
     } else {
       render();
+      updateDock(true);
     }
     persist();
     return true;
@@ -2352,15 +2414,52 @@
     persist();
   }
 
-  function updateDock() {
+  function fmtClockHM(ts) {
+    var dt = new Date(ts);
+    var p = function (n) {
+      return n < 10 ? '0' + n : '' + n;
+    };
+    return p(dt.getHours()) + ':' + p(dt.getMinutes());
+  }
+
+  function updateDock(force) {
     if (isAway()) {
-      bridge.slot({
+      var zh = state.lang === 'zh';
+      var prog = tripProgress();
+      var progBucket = Math.floor(prog * 20);
+      if (!force && bridge.supportsCountdown && (!bridge.supportsProgress || progBucket === bridge.lastProgressBucket)) {
+        return;
+      }
+      bridge.lastProgressBucket = progBucket;
+      var opt = {
         value: fmtClock(tripRemainMs() / 1000),
-        unit: state.lang === 'zh' ? '剩' : 'left',
+        unit: zh ? '剩' : 'left',
         accent: 'lime',
-        tooltip: state.lang === 'zh' ? '点击回到旅行记' : 'Click to reopen',
-      });
+        tooltip: zh ? '点击回到旅行记' : 'Click to reopen',
+        progress: prog,
+      };
+      if (bridge.supportsCountdown && store.trip && store.trip.returnAt > Date.now()) {
+        opt.countdownTo = store.trip.returnAt;
+        if (state.bridgeBubble) {
+          opt.onFinishBubble = {
+            icon: '✉️',
+            title: t().bubbleTitle,
+            sub: zh ? '带回了一张新明信片，点开拆信吧' : 'Brought back a new postcard — click to open',
+            actionLabel: t().bubbleAction,
+            accent: 'lime',
+            ttlMs: 14000,
+          };
+        }
+        opt.onFinishNext = {
+          value: zh ? '到家啦' : 'Back!',
+          unit: zh ? '拆信' : 'open',
+          accent: 'amber',
+          tooltip: zh ? '猫猫回来啦 · 点击拆明信片' : 'Cat is back · Click to open postcard',
+        };
+      }
+      bridge.slot(opt);
     } else {
+      bridge.lastProgressBucket = -1;
       var todayFest = festivalToday();
       bridge.slot({
         value: String(obtainedCount()) + '/' + DEST.length,
@@ -2536,6 +2635,10 @@
         }
         syncBridgeUI();
         persist();
+        if (bridge.supportsCountdown && isAway()) {
+          bridge.lastDockKey = '';
+          updateDock(true);
+        }
       });
     }
     var td = $('toggle-dock');
@@ -2545,7 +2648,7 @@
         if (!state.bridgeDock) bridge.clear();
         syncBridgeUI();
         persist();
-        if (state.bridgeDock) updateDock();
+        if (state.bridgeDock) updateDock(true);
       });
     }
     var ts = $('toggle-sfx');
@@ -2748,6 +2851,27 @@
       render();
     });
   }
+
+  function handleWindowUnload() {
+    if (!state.bridgeDock || !bridge.dock) return;
+    if (isAway() && store.trip && store.trip.returnAt > Date.now()) {
+      if (bridge.supportsCountdown) {
+        updateDock(true);
+      } else {
+        var zh = state.lang === 'zh';
+        var hm = fmtClockHM(store.trip.returnAt);
+        bridge.lastDockKey = '';
+        bridge.slot({
+          value: hm,
+          unit: zh ? '到家' : 'back',
+          accent: 'lime',
+          tooltip: zh ? '预计 ' + hm + ' 回家 · 点击回到旅行记' : 'Back at ' + hm + ' · Click to reopen',
+        });
+      }
+    }
+  }
+  window.addEventListener('beforeunload', handleWindowUnload);
+  window.addEventListener('pagehide', handleWindowUnload);
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

@@ -23,6 +23,8 @@
     currency: '¥',
     decimals: 5,
     theme: 'lime',
+    bubbleMinutes: 60,
+    bubbleGift: true,
     wishlist: '一瓶可乐=3\n一个煎饼果子=8\n一杯奶茶=15\n一份猪脚饭=22\n一杯咖啡=30\n一张电影票=45\n一件T恤=79\n一顿火锅=120\n一双球鞋=399',
     quotes: '摸鱼不是偷懒，是在给老板省电。\n工资不多，但每一秒都在到账。\n上班是为了下班，下班是为了明天还能上班。\n今天的你，又为老板的新车贡献了一个轮毂。\n别慌，钱在路上，人在工位。\n带薪如厕，是打工人最后的倔强。\n再坚持一下，离下班又近了一秒。'
   };
@@ -35,7 +37,14 @@
     cfg: null,
     saved: false,
     timer: 0,
-    catPose: 'current'
+    catPose: 'current',
+    lastMilestone: 0,
+    lastBubbleSlot: 0,
+    wished: {},
+    dockAt: 0,
+    lastDockState: '',
+    lastRemindersKey: '',
+    bgRemindersActive: false
   };
 
   // ---------- 工具 ----------
@@ -310,7 +319,20 @@
     else if (snap.state === 'overtime') cd.textContent = '已加班 ' + formatCountdown(snap.overtimeSeconds);
     else cd.textContent = snap.state === 'restDay' ? '今天不用搬砖' : '今天已收工';
 
-    $('progress').style.width = Math.min(100, Math.max(0, snap.progress * 100)).toFixed(2) + '%';
+    var pct = Math.min(100, Math.max(0, snap.progress * 100));
+    // 让窗口标题栏也显示实时工资：拖动标题栏时它就是一张“工资条”
+    try {
+      document.title =
+        (cfg.currency || '¥') +
+        (Number.isFinite(snap.earned) ? snap.earned : 0).toFixed(2) +
+        ' · ' +
+        stateLabel(snap.state);
+    } catch (e) {
+      /* 标题不可写就忽略 */
+    }
+    $('progress').style.width = pct.toFixed(2) + '%';
+    var pctEl = $('progress-pct');
+    if (pctEl) pctEl.textContent = Math.round(pct) + '%';
 
     $('hourly').textContent = formatMoney(snap.hourlyPay, cfg.currency, 2);
     $('month').textContent = formatMoney(snap.monthEarned, cfg.currency, 2);
@@ -331,6 +353,527 @@
       quoteEl.hidden = false;
     } else {
       quoteEl.hidden = true;
+    }
+
+    // 刷新猫旁小条与里程碑气泡（老客户端会自动跳过）
+    syncDock(snap);
+    syncBubbles(snap);
+  }
+
+  function dockAccentFor(cfg, st) {
+    if (st === 'overtime' || st === 'lunch') return 'amber';
+    if (cfg.theme === 'violet') return 'violet';
+    if (cfg.theme === 'sunset') return 'amber';
+    return 'lime';
+  }
+
+  function buildLiveDockChain(cfg, nowDate, snap) {
+    var sc = getSchedule(cfg);
+    var currency = cfg.currency || '¥';
+    var dailyPay = dailyPayOf(cfg);
+    var paidSeconds = paidUntil(sc, DAY_SECONDS);
+    var rate = paidSeconds > 0 ? dailyPay / paidSeconds : 0;
+    var progRate = paidSeconds > 0 ? 1 / paidSeconds : 0;
+
+    var nowMs = nowDate.getTime();
+    var midnightMs = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate()).getTime();
+    var nextMidnightMs = midnightMs + DAY_SECONDS * 1000;
+    var atSec = function (sec) {
+      return midnightMs + Math.round(sec * 1000);
+    };
+    var t =
+      nowDate.getHours() * 3600 +
+      nowDate.getMinutes() * 60 +
+      nowDate.getSeconds() +
+      nowDate.getMilliseconds() / 1000;
+
+    var tomorrowIsWork = isWorkDay(cfg, new Date(nextMidnightMs + 3600000));
+    var nextDayStage = tomorrowIsWork
+      ? {
+          value: currency + '0.00',
+          unit: '待上班',
+          accent: dockAccentFor(cfg, 'beforeWork'),
+          progress: 0,
+          tooltip: '今日工资 · 新的一天待上班（点击同步）',
+          onFinish: 'keep',
+        }
+      : {
+          value: '休息',
+          unit: '',
+          accent: dockAccentFor(cfg, 'restDay'),
+          progress: 0,
+          tooltip: '今日工资 · 休息日',
+          onFinish: 'keep',
+        };
+
+    if (!isWorkDay(cfg, nowDate) || paidSeconds <= 0) {
+      return {
+        value: '休息',
+        unit: '',
+        accent: dockAccentFor(cfg, 'restDay'),
+        progress: 0,
+        tooltip: '今日工资 · 休息日',
+      };
+    }
+
+    var stages = [];
+
+    // Stage 1: beforeWork -> auto-starts earning at startTime
+    if (t < sc.start && atSec(sc.start) > nowMs) {
+      stages.push({
+        value: currency + '0.00',
+        unit: '待上班',
+        accent: dockAccentFor(cfg, 'beforeWork'),
+        progress: 0,
+        tooltip: '今日工资 · 待上班 · ' + cfg.startTime + ' 开工计薪',
+        liveRate: {
+          baseValue: 0,
+          ratePerSec: 0,
+          startedAt: nowMs,
+          endAt: atSec(sc.start),
+          prefix: currency,
+          decimals: 2,
+          minValue: 0,
+          maxValue: dailyPay,
+          progressBase: 0,
+          progressRatePerSec: 0,
+        },
+        onFinishBubble: {
+          icon: '💼',
+          title: '开工啦！今日工资开始计费',
+          sub: '今日目标 ' + currency + dailyPay.toFixed(2) + ' · 冲呀',
+          accent: 'lime',
+          ttlMs: 8000,
+        },
+      });
+    }
+
+    // Stage 2: Morning work + Lunch break (when lunch is enabled)
+    if (sc.hasLunch) {
+      var lunchStartMs = atSec(sc.lunchStart);
+      var lunchEndMs = atSec(sc.lunchEnd);
+      var lunchPaidSec = paidUntil(sc, sc.lunchStart);
+      var lunchEarned = rate * lunchPaidSec;
+      var lunchProg = paidSeconds > 0 ? lunchPaidSec / paidSeconds : 0;
+
+      if (t < sc.lunchStart && lunchStartMs > nowMs) {
+        var mStartSec = Math.max(t, sc.start);
+        var mStartMs = Math.max(nowMs, atSec(sc.start));
+        var mPaid = paidUntil(sc, mStartSec);
+        stages.push({
+          value: currency + (rate * mPaid).toFixed(2),
+          unit: '上班中',
+          accent: dockAccentFor(cfg, 'working'),
+          progress: mPaid / paidSeconds,
+          tooltip: '今日工资 · 上班中 · 午休 ' + cfg.lunchStart + ' / 下班 ' + cfg.endTime,
+          liveRate: {
+            baseValue: rate * mPaid,
+            ratePerSec: rate,
+            startedAt: mStartMs,
+            endAt: lunchStartMs,
+            prefix: currency,
+            decimals: 2,
+            minValue: 0,
+            maxValue: dailyPay,
+            progressBase: mPaid / paidSeconds,
+            progressRatePerSec: progRate,
+          },
+          onFinishBubble: {
+            icon: '🍱',
+            title: '午休时间到！',
+            sub: '上午已赚 ' + currency + lunchEarned.toFixed(2) + '，先好好干饭歇会',
+            accent: 'amber',
+            ttlMs: 8000,
+          },
+        });
+      }
+
+      if (t < sc.lunchEnd && lunchEndMs > nowMs) {
+        var lStartMs = Math.max(nowMs, lunchStartMs);
+        stages.push({
+          value: currency + lunchEarned.toFixed(2),
+          unit: '午休中',
+          accent: 'amber',
+          progress: lunchProg,
+          tooltip: '今日工资 · 午休中 · ' + cfg.lunchEnd + ' 继续计薪',
+          liveRate: {
+            baseValue: lunchEarned,
+            ratePerSec: 0,
+            startedAt: lStartMs,
+            endAt: lunchEndMs,
+            prefix: currency,
+            decimals: 2,
+            minValue: 0,
+            maxValue: dailyPay,
+            progressBase: lunchProg,
+            progressRatePerSec: 0,
+          },
+        });
+      }
+    }
+
+    // Stage 3: Afternoon work (or full day without lunch)
+    var endMs = atSec(sc.end);
+    if (t < sc.end && endMs > nowMs) {
+      var segStartSec = sc.hasLunch ? sc.lunchEnd : sc.start;
+      var aStartSec = Math.max(t, segStartSec);
+      var aStartMs = Math.max(nowMs, atSec(segStartSec));
+      var aPaid = paidUntil(sc, aStartSec);
+      stages.push({
+        value: currency + (rate * aPaid).toFixed(2),
+        unit: '上班中',
+        accent: dockAccentFor(cfg, 'working'),
+        progress: aPaid / paidSeconds,
+        tooltip: '今日工资 · 上班中 · 下班 ' + cfg.endTime,
+        liveRate: {
+          baseValue: rate * aPaid,
+          ratePerSec: rate,
+          startedAt: aStartMs,
+          endAt: endMs,
+          prefix: currency,
+          decimals: 2,
+          minValue: 0,
+          maxValue: dailyPay,
+          progressBase: aPaid / paidSeconds,
+          progressRatePerSec: progRate,
+        },
+        onFinishBubble: cfg.overtime
+          ? {
+              icon: '🌙',
+              title: '已到下班时间 · 加班计薪开启',
+              sub: '今日底薪 ' + currency + dailyPay.toFixed(2) + ' 到手，按 ' + cfg.overtimeRate + 'x 续计',
+              accent: 'amber',
+              ttlMs: 10000,
+            }
+          : {
+              icon: '🎉',
+              title: '下班啦！今日到手 ' + currency + dailyPay.toFixed(2),
+              sub: '辛苦一整天，准点收工！',
+              accent: 'lime',
+              ttlMs: 12000,
+            },
+      });
+    }
+
+    // Stage 4: Overtime or After-work hold until midnight
+    if (nextMidnightMs > nowMs) {
+      var postStartMs = Math.max(nowMs, endMs);
+      if (cfg.overtime) {
+        var otElapsed = Math.max(0, t - sc.end);
+        var otSpeed = rate * (cfg.overtimeRate || 1.5);
+        var otBase = dailyPay + otElapsed * otSpeed;
+        stages.push({
+          value: currency + otBase.toFixed(2),
+          unit: '加班中',
+          accent: 'amber',
+          progress: 1,
+          tooltip: '今日工资 · 加班中（' + (cfg.overtimeRate || 1.5) + 'x 计薪）',
+          liveRate: {
+            baseValue: otBase,
+            ratePerSec: otSpeed,
+            startedAt: postStartMs,
+            endAt: nextMidnightMs,
+            prefix: currency,
+            decimals: 2,
+            minValue: dailyPay,
+            progressBase: 1,
+            progressRatePerSec: 0,
+          },
+        });
+      } else {
+        stages.push({
+          value: currency + dailyPay.toFixed(2),
+          unit: '已下班',
+          accent: dockAccentFor(cfg, 'afterWork'),
+          progress: 1,
+          tooltip: '今日工资 · 已下班 · 今日到手 ' + currency + dailyPay.toFixed(2),
+          liveRate: {
+            baseValue: dailyPay,
+            ratePerSec: 0,
+            startedAt: postStartMs,
+            endAt: nextMidnightMs,
+            prefix: currency,
+            decimals: 2,
+            minValue: dailyPay,
+            maxValue: dailyPay,
+            progressBase: 1,
+            progressRatePerSec: 0,
+          },
+        });
+      }
+    }
+
+    stages.push(nextDayStage);
+
+    for (var i = stages.length - 2; i >= 0; i--) {
+      stages[i].onFinishNext = stages[i + 1];
+    }
+
+    // Preserve exact live tooltip on the active stage when opened
+    if (stages.length > 0 && snap && snap.state === 'working') {
+      stages[0].tooltip =
+        '今日工资 · 上班中 · 下班 ' + cfg.endTime + ' · 目标 ' + currency + dailyPay.toFixed(2);
+    }
+    return stages[0];
+  }
+
+  // ---------- 猫旁 Dock 小条（v5.2.4+ / 关窗托管 liveRate）----------
+  // 这是宿主提供的持久小条，挂在猫旁边，比我们自己开窗口稳得多。
+  function syncDock(snap, force) {
+    var dock = window.KuroSkill && window.KuroSkill.dock;
+    if (!dock || typeof dock.set !== 'function') return;
+
+    var now = Date.now();
+    var supportsLiveRate = Boolean(dock.supportsLiveRate);
+    var cfg = state.cfg;
+
+    if (supportsLiveRate) {
+      // 宿主已接管按秒累加与午休/下班自动切态：只需在首次、状态切换、配置变更或每 30 秒校准一次
+      var stateChanged = snap.state !== state.lastDockState;
+      if (!force && !stateChanged && now - state.dockAt < 30000) return;
+      state.dockAt = now;
+      state.lastDockState = snap.state;
+      try {
+        var livePayload = buildLiveDockChain(cfg, new Date(now), snap);
+        dock.set(livePayload);
+      } catch (e) {
+        /* 降级静默跳过 */
+      }
+      return;
+    }
+
+    // 兼容旧版宿主（v5.2.4 / v5.2.5）：1 秒推一次当前静态快照
+    if (!force && now - state.dockAt < 900) return;
+    state.dockAt = now;
+
+    var value;
+    if (snap.state === 'restDay') value = '休息';
+    else value = (cfg.currency || '¥') + snap.earned.toFixed(2);
+
+    var tip = '今日工资 · ' + stateLabel(snap.state);
+    if (snap.state === 'working') tip += ' · 距下班 ' + formatCountdown(snap.secondsToNext);
+    if (snap.progress > 0) tip += ' · 进度 ' + Math.round(snap.progress * 100) + '%';
+    else if (snap.state === 'overtime') tip += ' · 已加班 ' + formatCountdown(snap.overtimeSeconds);
+
+    // 5.2.5 / Skill API v2：铭牌支持原生 progress（0..1），直接渲染一条成长进度条。
+    // 5.2.4 / API v1：退回「▰▱ 字符条」放在 unit 里（窄窗口 badge 会被宿主隐藏）。
+    var apiV2 = !!(window.KuroSkill && window.KuroSkill.apiVersion >= 2);
+    var pct = Math.round(snap.progress * 100);
+    var BARS = 5;
+    var filled = Math.max(0, Math.min(BARS, Math.round((pct / 100) * BARS)));
+    var unit = '';
+    if (snap.state === 'restDay') unit = '';
+    else if (snap.state === 'beforeWork') unit = '待上班';
+    else if (apiV2) unit = stateLabel(snap.state);
+    else if (!apiV2) {
+      unit = '\u2009';
+      for (var bi = 0; bi < BARS; bi++) unit += bi < filled ? '\u25B0' : '\u25B1';
+    }
+
+    try {
+      var payload = {
+        value: value,
+        unit: unit,
+        tooltip: tip,
+        accent: dockAccentFor(cfg, snap.state),
+      };
+      if (apiV2) {
+        // 0..1，宿主自己画 2px 渐变进度条；不要在 unit 里再放字符条，否则会重复
+        payload.progress = Math.max(0, Math.min(1, snap.progress || 0));
+      } else {
+        payload.badge = '';
+      }
+      dock.set(payload);
+    } catch (e) {
+      /* 老客户端没有 dock，静默跳过 */
+    }
+  }
+
+  // ---------- 关窗后台提醒同步（Skill API v2 pet.reminder）----------
+  function syncBackgroundReminders(cfg, force) {
+    var rem = window.KuroSkill && window.KuroSkill.reminder;
+    if (!rem || typeof rem.set !== 'function' || typeof rem.clear !== 'function') return;
+
+    var key = JSON.stringify([
+      cfg.mode,
+      cfg.amount,
+      cfg.monthDays,
+      cfg.startTime,
+      cfg.endTime,
+      cfg.lunchEnabled,
+      cfg.lunchStart,
+      cfg.lunchEnd,
+      cfg.workDays,
+      cfg.bubbleMinutes,
+      cfg.bubbleGift,
+      cfg.wishlist,
+      cfg.currency,
+      cfg.theme,
+    ]);
+    if (!force && key === state.lastRemindersKey) return;
+    state.lastRemindersKey = key;
+
+    var sc = getSchedule(cfg);
+    var dailyPay = dailyPayOf(cfg);
+    var paidSeconds = paidUntil(sc, DAY_SECONDS);
+    var rate = paidSeconds > 0 ? dailyPay / paidSeconds : 0;
+    var currency = cfg.currency || '¥';
+    var isoDays = (cfg.workDays || []).map(function (d) {
+      return d === 0 ? 7 : d;
+    });
+
+    rem
+      .clear()
+      .then(function () {
+        var tasks = [];
+        var every = Math.max(0, parseInt(cfg.bubbleMinutes, 10) || 0);
+        if (every > 0 && isoDays.length > 0 && dailyPay > 0) {
+          tasks.push(
+            rem.set({
+              id: 'salary-ping',
+              kind: 'interval',
+              enabled: true,
+              intervalMinutes: every,
+              weekdays: isoDays,
+              quietStart: cfg.endTime,
+              quietEnd: cfg.startTime,
+              title: '今日工资持续到账中',
+              sub: '时薪 ' + currency + (rate * 3600).toFixed(2) + ' · 日薪目标 ' + currency + dailyPay.toFixed(2),
+              icon: '💰',
+              accent: dockAccentFor(cfg, 'working'),
+              actionLabel: '看工资条',
+              ttlMs: 9000,
+            })
+          );
+        }
+
+        if (cfg.bubbleGift !== false && isoDays.length > 0 && rate > 0) {
+          var items = parseWishlist(cfg.wishlist);
+          var now = new Date();
+          var nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+          var morningSec = sc.hasLunch ? sc.lunchStart - sc.start : paidSeconds;
+          var byMinute = {};
+          var scheduled = [];
+
+          for (var i = 0; i < items.length; i++) {
+            var item = items[i];
+            if (item.price <= 0 || item.price > dailyPay) continue;
+            var needPaid = item.price / rate;
+            var clockSec =
+              sc.hasLunch && needPaid > morningSec
+                ? sc.lunchEnd + (needPaid - morningSec)
+                : sc.start + needPaid;
+            if (clockSec >= DAY_SECONDS) continue;
+            var minsTotal = Math.min(23 * 60 + 59, Math.floor(clockSec / 60));
+            var hhmm = pad2(Math.floor(minsTotal / 60)) + ':' + pad2(minsTotal % 60);
+            byMinute[hhmm] = { item: item, hhmm: hhmm, clockSec: clockSec };
+          }
+
+          Object.keys(byMinute).forEach(function (k) {
+            scheduled.push(byMinute[k]);
+          });
+          scheduled.sort(function (a, b) {
+            var aUp = a.clockSec > nowSec ? 0 : 1;
+            var bUp = b.clockSec > nowSec ? 0 : 1;
+            if (aUp !== bUp) return aUp - bUp;
+            return a.clockSec - b.clockSec;
+          });
+
+          var maxWishes = Math.min(5, scheduled.length);
+          for (var j = 0; j < maxWishes; j++) {
+            var s = scheduled[j];
+            tasks.push(
+              rem.set({
+                id: 'salary-wish-' + j,
+                kind: 'daily',
+                enabled: true,
+                time: s.hhmm,
+                weekdays: isoDays,
+                title: '赚到了：' + s.item.name,
+                sub: currency + s.item.price + ' 到手，今天没白干',
+                icon: '✨',
+                accent: 'amber',
+                actionLabel: '看工资条',
+                ttlMs: 9000,
+                reaction: 'happy',
+                sfx: 'chime',
+              })
+            );
+          }
+        }
+
+        return Promise.all(tasks).then(function () {
+          state.bgRemindersActive = true;
+        });
+      })
+      .catch(function () {
+        state.bgRemindersActive = false;
+      });
+  }
+
+  // ---------- 猫头顶气泡：整百 / 心愿达成（v5.2.4+）----------
+  function syncBubbles(snap) {
+    var api = window.KuroSkill && window.KuroSkill.bubble;
+    if (!api || typeof api.show !== 'function') return;
+
+    var cfg = state.cfg;
+
+    // ① 按设置的小时级提醒（若已注册宿主后台提醒，则由宿主接管避免重复弹出）
+    var every = Math.max(0, parseInt(cfg.bubbleMinutes, 10) || 0);
+    if (!state.bgRemindersActive && every > 0 && snap.state !== 'restDay' && snap.state !== 'beforeWork') {
+      var slot = Math.floor(Date.now() / (every * 60000));
+      if (slot !== state.lastBubbleSlot) {
+        state.lastBubbleSlot = slot;
+        var tail = snap.secondsToNext > 0 ? ' · ' + formatCountdown(snap.secondsToNext) + ' 后下班' : '';
+        try {
+          api.show({
+            title: (cfg.currency || '¥') + snap.earned.toFixed(2) + ' · ' + stateLabel(snap.state),
+            sub: '今日进度 ' + Math.round(snap.progress * 100) + '%' + tail,
+            icon: '💰',
+            accent: 'lime',
+            ttlMs: 9000,
+          });
+        } catch (e) {}
+      }
+    }
+
+    if (snap.state !== 'working' && snap.state !== 'overtime' && snap.state !== 'lunch') return;
+
+    // 整百里程碑
+    var mark = Math.floor(snap.earned / 100) * 100;
+    if (mark > state.lastMilestone) {
+      state.lastMilestone = mark;
+      if (mark > 0) {
+        try {
+          api.show({
+            title: '今日已赚 ' + (cfg.currency || '¥') + mark,
+            sub: '再坚持一下，离下班又近了一点',
+            icon: '🎉',
+            accent: 'lime',
+            ttlMs: 9000,
+          });
+        } catch (e) {}
+        return;
+      }
+    }
+
+    // 心愿礼物达成（若已接入宿主后台每日提醒则由宿主按点弹出，避免重弹）
+    if (cfg.bubbleGift === false || state.bgRemindersActive) return;
+    var items = parseWishlist(cfg.wishlist);
+    for (var i = 0; i < items.length; i++) {
+      var w = items[i];
+      if (snap.earned < w.price || state.wished[w.name]) continue;
+      state.wished[w.name] = true;
+      try {
+        api.show({
+          title: '赚到了：' + w.name,
+          sub: w.price + ' 元到手，今天没白干',
+          icon: '✨',
+          accent: 'amber',
+          ttlMs: 8000,
+        });
+      } catch (e) {}
+      break;
     }
   }
 
@@ -381,6 +924,9 @@
     $('row-lunchend').classList.toggle('hidden', !cfg.lunchEnabled);
     $('sw-ot').setAttribute('aria-pressed', cfg.overtime ? 'true' : 'false');
     $('row-otrate').classList.toggle('hidden', !cfg.overtime);
+    var bm = $('in-bubblemins');
+    if (bm && document.activeElement !== bm) bm.value = String(cfg.bubbleMinutes == null ? 60 : cfg.bubbleMinutes);
+    $('sw-bubblegift').setAttribute('aria-pressed', cfg.bubbleGift === false ? 'false' : 'true');
 
     var textareas = {
       'in-wish': cfg.wishlist,
@@ -423,6 +969,9 @@
     cfg.endTime = time('in-end', cfg.endTime);
     cfg.lunchStart = time('in-lunchstart', cfg.lunchStart);
     cfg.lunchEnd = time('in-lunchend', cfg.lunchEnd);
+    var every = parseInt($('in-bubblemins').value, 10);
+    cfg.bubbleMinutes = [0, 30, 60, 120].indexOf(every) >= 0 ? every : 60;
+    cfg.bubbleGift = $('sw-bubblegift').getAttribute('aria-pressed') === 'true';
     cfg.wishlist = $('in-wish').value;
     cfg.quotes = $('in-quotes').value;
     return cfg;
@@ -473,6 +1022,10 @@
       state.cfg.overtime = !state.cfg.overtime;
       syncForm();
     });
+    $('sw-bubblegift').addEventListener('click', function () {
+      var on = $('sw-bubblegift').getAttribute('aria-pressed') !== 'true';
+      $('sw-bubblegift').setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
 
     $('btn-save').addEventListener('click', function () {
       var cfg = readForm();
@@ -482,6 +1035,10 @@
         showHint('已保存，参数立即生效。', true);
         $('empty').hidden = true;
         renderMeter();
+        try {
+          syncDock(computeSalary(cfg, new Date()), true);
+          syncBackgroundReminders(cfg, true);
+        } catch (err) {}
         setTimeout(function () { switchPane('meter'); }, 620);
       }).catch(function (err) {
         showHint('保存失败：' + (err && err.message ? err.message : err), false);
@@ -520,6 +1077,15 @@
         applyTheme(e.currentTarget.getAttribute('data-theme-pick'));
         if (window.KuroSkill && window.KuroSkill.storage && state.cfg) {
           window.KuroSkill.storage.set(STORAGE_KEY, state.cfg).catch(function () {});
+        }
+        // 换色后立刻把新配色推给宿主铭牌与后台提醒
+        try {
+          if (state.cfg) {
+            syncDock(computeSalary(state.cfg, new Date()), true);
+            syncBackgroundReminders(state.cfg, true);
+          }
+        } catch (err) {
+          /* 老客户端忽略 */
         }
       });
     }
@@ -596,9 +1162,19 @@
       showHint('第一次使用，填好参数点「保存」就行。', true);
     }
 
+    state.bgRemindersActive = Boolean(
+      window.KuroSkill &&
+        window.KuroSkill.reminder &&
+        typeof window.KuroSkill.reminder.set === 'function' &&
+        typeof window.KuroSkill.reminder.clear === 'function'
+    );
     applyTheme(state.cfg.theme);
     syncForm();
     renderMeter();
+    try {
+      syncDock(computeSalary(state.cfg, new Date()), true);
+      syncBackgroundReminders(state.cfg, true);
+    } catch (err) {}
     state.timer = setInterval(tick, 200);
 
     refreshCatCover();

@@ -154,6 +154,7 @@
     toastTimer: null,
     bridgeBubble: true,
     bridgeDock: true,
+    sfx: true,
   };
 
   var store = {
@@ -178,12 +179,45 @@
   var bridge = {
     bubble: null,
     dock: null,
+    pet: null,
+    supportsProgress: false,
     lastDockAt: 0,
     lastDockKey: '',
+    actLast: {},
+    actCount: 0,
+    actWindowAt: 0,
     init: function (api) {
       if (!api) return;
       if (api.bubble && typeof api.bubble.show === 'function') bridge.bubble = api.bubble;
-      if (api.dock && typeof api.dock.set === 'function') bridge.dock = api.dock;
+      if (api.dock && typeof api.dock.set === 'function') {
+        bridge.dock = api.dock;
+        bridge.supportsProgress = !!api.dock.supportsProgress;
+      }
+      if (api.pet) bridge.pet = api.pet;
+    },
+    // v5.2.5 起可让猫真做动作 / 真叫；老客户端没有 pet.react 时静默跳过
+    act: function (action, ms, sound) {
+      var pet = bridge.pet;
+      if (!pet) return;
+      try {
+        if (action && typeof pet.react === 'function') {
+          var now = Date.now();
+          if (now - bridge.actWindowAt > 60000) {
+            bridge.actWindowAt = now;
+            bridge.actCount = 0;
+          }
+          if (bridge.actCount < 4 && !(bridge.actLast[action] && now - bridge.actLast[action] < 2000)) {
+            bridge.actLast[action] = now;
+            bridge.actCount += 1;
+            var r = pet.react(action, { durationMs: ms || 2000 });
+            if (r && typeof r.catch === 'function') r.catch(function () {});
+          }
+        }
+        if (sound && state.sfx && typeof pet.playSfx === 'function') {
+          var s = pet.playSfx(sound);
+          if (s && typeof s.catch === 'function') s.catch(function () {});
+        }
+      } catch (e) {}
     },
     clip: function (s, n) {
       s = String(s == null ? '' : s);
@@ -201,7 +235,8 @@
       if (opt.actionLabel) payload.actionLabel = bridge.clip(opt.actionLabel, 16);
       if (opt.accent) payload.accent = opt.accent;
       try {
-        bridge.bubble.show(payload);
+        var r = bridge.bubble.show(payload);
+        if (r && typeof r.catch === 'function') r.catch(function () {});
         return true;
       } catch (e) {
         return false;
@@ -209,15 +244,20 @@
     },
     slot: function (opt) {
       if (!bridge.dock || !state.bridgeDock || !opt) return false;
-      var key = [opt.value, opt.unit || '', opt.badge || ''].join('|');
+      var progKey = typeof opt.progress === 'number' && isFinite(opt.progress) ? opt.progress.toFixed(2) : '';
+      var key = [opt.value, opt.unit || '', opt.badge || '', progKey].join('|');
       if (key === bridge.lastDockKey) return true;
       var payload = { value: bridge.clip(opt.value, 16) };
       if (opt.unit) payload.unit = bridge.clip(opt.unit, 10);
       if (opt.badge) payload.badge = bridge.clip(opt.badge, 12);
       if (opt.tooltip) payload.tooltip = bridge.clip(opt.tooltip, 60);
       if (opt.accent) payload.accent = opt.accent;
+      if (bridge.supportsProgress && typeof opt.progress === 'number' && isFinite(opt.progress)) {
+        payload.progress = Math.max(0, Math.min(1, opt.progress));
+      }
       try {
-        bridge.dock.set(payload);
+        var r = bridge.dock.set(payload);
+        if (r && typeof r.catch === 'function') r.catch(function () {});
         bridge.lastDockKey = key;
         return true;
       } catch (e) {
@@ -228,7 +268,8 @@
       bridge.lastDockKey = '';
       if (!bridge.dock) return;
       try {
-        bridge.dock.clear();
+        var r = bridge.dock.clear();
+        if (r && typeof r.catch === 'function') r.catch(function () {});
       } catch (e) {}
     },
   };
@@ -264,10 +305,12 @@
     var nb = nextKeyboardBadge();
     var badge;
     var accent = 'sky';
+    var progress = 1;
     if (nb) {
       var gap = Math.max(0, nb.target - state.todayKeys);
       badge = (state.lang === 'zh' ? '距' : 'to ') + tierLabel(nb.tier) + ' ' + num(gap);
       accent = accentOfTier(nb.tier);
+      progress = nb.target > 0 ? Math.max(0, Math.min(1, state.todayKeys / nb.target)) : 1;
     } else {
       badge = state.lang === 'zh' ? '键盘全解锁' : 'All unlocked';
       accent = 'violet';
@@ -277,6 +320,7 @@
       unit: state.lang === 'zh' ? '键' : 'keys',
       badge: badge,
       accent: accent,
+      progress: progress,
       tooltip: state.lang === 'zh' ? '点击回到徽章墙' : 'Click to reopen the wall',
     });
   }
@@ -696,6 +740,38 @@
     }
 
     var d = t();
+    // v5.2.5：解锁时让猫做动作 + 叫（每档不同）
+    var TIER_FX = {
+      iron: { a: 'happy', s: 'click', ms: 1500 },
+      bronze: { a: 'happy', s: 'click', ms: 1500 },
+      silver: { a: 'cheer', s: 'chime', ms: 2000 },
+      gold: { a: 'cheer', s: 'notice', ms: 2500 },
+      legend: { a: 'cheer', s: 'chime', ms: 3000 },
+    };
+    var tierRank = { iron: 0, bronze: 1, silver: 2, gold: 3, legend: 4 };
+    var topTier = null;
+    var hasHidden = false;
+    for (var hi = 0; hi < ids.length; hi++) if (String(ids[hi]).indexOf('hd-') === 0) hasHidden = true;
+    for (var li = 0; li < loud.length; li++) {
+      if (!topTier || (tierRank[loud[li].tier] || 0) > (tierRank[topTier] || 0)) topTier = loud[li].tier;
+    }
+    if (hasHidden) bridge.act('slow_blink', 2200, 'chime');
+    else if (topTier && TIER_FX[topTier]) bridge.act(TIER_FX[topTier].a, TIER_FX[topTier].ms, TIER_FX[topTier].s);
+
+    var wallTotal = BADGES.length + HIDDEN.length;
+    var wallGot = 0;
+    for (var wi = 0; wi < BADGES.length; wi++) if (store.unlocked[BADGES[wi].id]) wallGot += 1;
+    for (var wj = 0; wj < HIDDEN.length; wj++) if (store.unlocked[HIDDEN[wj].id]) wallGot += 1;
+    if (wallGot >= wallTotal && !store.flags.wallDone) {
+      store.flags.wallDone = 1;
+      scheduleSave();
+      bridge.act('purr', 3500, 'purr');
+    } else if (store.best && store.best.streak >= 90 && !store.flags.streak90) {
+      store.flags.streak90 = 1;
+      scheduleSave();
+      bridge.act('purr', 3500, 'purr');
+    }
+
     if (!loud.length) {
       if (quiet.length) showToast(badgeName(quiet[0]) + ' · ' + tierLabel(quiet[0].tier));
       return;
@@ -1342,13 +1418,18 @@
     if (k) k.className = 'mini' + (state.bridgeDock ? ' is-on' : '');
     if (b) b.textContent = state.lang === 'zh' ? '猫头顶气泡' : 'Pet bubble';
     if (k) k.textContent = state.lang === 'zh' ? '猫旁小条' : 'Side dock';
+    var s = $('toggle-sfx');
+    if (s) {
+      s.className = 'mini' + (state.sfx ? ' is-on' : '');
+      s.textContent = state.sfx ? (state.lang === 'zh' ? '技能音效' : 'Sound') : state.lang === 'zh' ? '已静音' : 'Muted';
+    }
   }
 
   function saveBridge() {
     var api = window.KuroSkill;
     if (!api || !api.storage || typeof api.storage.set !== 'function') return;
     try {
-      api.storage.set('bridge', { bubble: !!state.bridgeBubble, dock: !!state.bridgeDock }).then(function () {}).catch(function () {});
+      api.storage.set('bridge', { bubble: !!state.bridgeBubble, dock: !!state.bridgeDock, sfx: !!state.sfx }).then(function () {}).catch(function () {});
     } catch (e) {}
   }
 
@@ -1359,7 +1440,8 @@
         state.bridgeBubble = !state.bridgeBubble;
         if (!state.bridgeBubble && bridge.bubble) {
           try {
-            bridge.bubble.dismiss();
+            var r = bridge.bubble.dismiss();
+            if (r && typeof r.catch === 'function') r.catch(function () {});
           } catch (e) {}
         }
         syncBridgeUI();
@@ -1374,6 +1456,15 @@
         syncBridgeUI();
         saveBridge();
         if (state.bridgeDock) updateDock(true);
+      });
+    }
+    var s = $('toggle-sfx');
+    if (s) {
+      s.addEventListener('click', function () {
+        state.sfx = !state.sfx;
+        syncBridgeUI();
+        saveBridge();
+        if (state.sfx) bridge.act('slow_blink', 1200, 'click');
       });
     }
     syncBridgeUI();
@@ -1439,6 +1530,7 @@
           if (ui && typeof ui === 'object') {
             if (ui.bubble === false) state.bridgeBubble = false;
             if (ui.dock === false) state.bridgeDock = false;
+            if (ui.sfx === false) state.sfx = false;
           }
           syncBridgeUI();
         }).catch(function () {});

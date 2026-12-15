@@ -51,6 +51,13 @@
       viewing: '正在看这天',
       backToday: '回到今天',
       drewToday: '今日已求得',
+      sfxOn: '🔊 音效',
+      sfxOff: '🔇 静音',
+      bubbleTitle: '今天的签：{grade}',
+      bubbleNone: '今天还没摇签',
+      dockDrawn: '今日已抽',
+      dockTodo: '未抽',
+      dockBest: '最好{grade}',
     },
     en: {
       title: 'Lucky Paw Draw',
@@ -71,6 +78,13 @@
       viewing: 'Viewing this day',
       backToday: 'Back to today',
       drewToday: 'Already drawn today',
+      sfxOn: '🔊 Sound',
+      sfxOff: '🔇 Muted',
+      bubbleTitle: 'Today: {grade}',
+      bubbleNone: 'Not drawn yet',
+      dockDrawn: 'drawn',
+      dockTodo: 'not yet',
+      dockBest: 'best {grade}',
     },
   };
 
@@ -82,6 +96,7 @@
     shaking: false,
     catSnap: null,
     catMeta: null,
+    sfx: true,
     toastTimer: null,
   };
 
@@ -156,6 +171,86 @@
     state.toastTimer = setTimeout(function () {
       el.hidden = true;
     }, 2800);
+  }
+
+  // ---- 1.1.0：宿主联动（pet.react / playSfx / bubble / dock）----
+  const hostFx = { last: {}, count: 0, windowAt: 0 };
+
+  function react(action, ms) {
+    try {
+      const api = window.KuroSkill;
+      if (!api || !api.pet || typeof api.pet.react !== 'function') return;
+      const now = Date.now();
+      if (now - hostFx.windowAt > 60000) {
+        hostFx.windowAt = now;
+        hostFx.count = 0;
+      }
+      if (hostFx.count >= 4) return;
+      if (hostFx.last[action] && now - hostFx.last[action] < 2000) return;
+      hostFx.last[action] = now;
+      hostFx.count += 1;
+      Promise.resolve(api.pet.react(action, { durationMs: ms || 2000 })).catch(function () {});
+    } catch (e) {}
+  }
+
+  function sfx(name) {
+    if (!state.sfx) return;
+    try {
+      const api = window.KuroSkill;
+      if (!api || !api.pet || typeof api.pet.playSfx !== 'function') return;
+      Promise.resolve(api.pet.playSfx(name)).catch(function () {});
+    } catch (e) {}
+  }
+
+  function bubble(payload) {
+    try {
+      const api = window.KuroSkill;
+      if (!api || !api.bubble || typeof api.bubble.show !== 'function') return;
+      Promise.resolve(api.bubble.show(payload)).catch(function () {});
+    } catch (e) {}
+  }
+
+  function dock(payload) {
+    try {
+      const api = window.KuroSkill;
+      if (!api || !api.dock) return;
+      if (payload === null) {
+        if (typeof api.dock.clear === 'function') api.dock.clear();
+        return;
+      }
+      if (typeof api.dock.set === 'function') api.dock.set(payload);
+    } catch (e) {}
+  }
+
+  const TIER_FX = {
+    5: { action: 'cheer', sound: 'chime', accent: 'violet', ms: 2500 },
+    4: { action: 'happy', sound: 'chime', accent: 'amber', ms: 2000 },
+    3: { action: 'curious', sound: 'click', accent: 'lime', ms: 1800 },
+    2: { action: 'tail_pat', sound: '', accent: 'sky', ms: 1800 },
+    1: { action: 'doze', sound: 'notice', accent: 'rose', ms: 2200 },
+  };
+
+  function updateDock() {
+    const todayLv = state.history[state.today];
+    const drawn = typeof todayLv === 'number';
+    const best = bestLevel();
+    const t = d();
+    dock({
+      value: drawn ? gradeText(todayLv) : t.dockTodo,
+      unit: state.lang === 'zh' ? '签' : '',
+      badge: best ? fmtBest(t.dockBest, best) : '',
+      accent: drawn ? (TIER_FX[todayLv] || TIER_FX[3]).accent : 'violet',
+      tooltip: drawn ? (state.lang === 'zh' ? '今天这一签已收进相册' : 'Today slip saved') : t.idle,
+    });
+  }
+
+  function fmtBest(tpl, lv) {
+    return String(tpl).replace('{grade}', gradeText(lv));
+  }
+
+  function renderSfx() {
+    const btn = $('btn-sfx');
+    if (btn) btn.textContent = state.sfx ? d().sfxOn : d().sfxOff;
   }
 
   function renderSlip(item, isIdle) {
@@ -302,13 +397,14 @@
     renderAlbum();
     renderStats();
     renderButton();
+    renderSfx();
   }
 
   function persist() {
     if (!window.KuroSkill || !window.KuroSkill.storage) return;
     try {
       window.KuroSkill.storage
-        .set('lucky', { history: state.history })
+        .set('lucky', { history: state.history, sfx: state.sfx })
         .then(function () {})
         .catch(function () {});
     } catch (e) {}
@@ -325,6 +421,7 @@
   function shake() {
     if (state.shaking) return;
     state.shaking = true;
+    react('curious', 1500);
     const slipEl = $('slip');
     if (slipEl) slipEl.classList.add('is-shaking');
     let n = 0;
@@ -353,6 +450,18 @@
         trimHistory();
         persist();
         render();
+        const drawn = FORTUNES[idx];
+        const fx = TIER_FX[drawn.lv] || TIER_FX[3];
+        react(fx.action, fx.ms);
+        if (fx.sound) sfx(fx.sound);
+        bubble({
+          title: fmtBest(d().bubbleTitle, drawn.lv),
+          sub: state.lang === 'zh' ? drawn.zh : drawn.en,
+          icon: '🎋',
+          accent: fx.accent,
+          ttlMs: 12000,
+        });
+        updateDock();
       }
     }, 70);
   }
@@ -521,6 +630,14 @@
     if (btn) btn.addEventListener('click', shake);
     const png = $('btn-png');
     if (png) png.addEventListener('click', onSave);
+    const sfxBtn = $('btn-sfx');
+    if (sfxBtn)
+      sfxBtn.addEventListener('click', function () {
+        state.sfx = !state.sfx;
+        renderSfx();
+        persist();
+        if (state.sfx) sfx('click');
+      });
   }
 
   async function syncSnapshot() {
@@ -582,6 +699,7 @@
           }
           state.history = clean;
         }
+        if (typeof saved.sfx === 'boolean') state.sfx = saved.sfx;
       }
     } catch (e) {}
 
@@ -607,6 +725,7 @@
 
     await syncSnapshot();
     render();
+    updateDock();
   }
 
   if (document.readyState === 'loading') {

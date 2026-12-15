@@ -186,16 +186,23 @@
     }, 2800);
   }
 
-  // ---- v5.2.4+ 桌面桥接：猫头顶气泡 / 猫旁小条。老客户端没有这两个对象时全部静默跳过 ----
+  // ---- v5.2.4 / v5.2.5+ 桌面桥接：猫头顶气泡 / 猫旁小条（含原生关窗倒数与进度条） ----
   const bridge = {
     bubble: null,
     dock: null,
+    supportsCountdown: false,
+    supportsProgress: false,
     lastDockAt: 0,
     lastDockKey: '',
+    lastProgressBucket: -1,
     init: function (api) {
       if (!api) return;
       if (api.bubble && typeof api.bubble.show === 'function') bridge.bubble = api.bubble;
-      if (api.dock && typeof api.dock.set === 'function') bridge.dock = api.dock;
+      if (api.dock && typeof api.dock.set === 'function') {
+        bridge.dock = api.dock;
+        bridge.supportsCountdown = !!api.dock.supportsCountdown;
+        bridge.supportsProgress = !!api.dock.supportsProgress;
+      }
     },
     clip: function (s, n) {
       s = String(s == null ? '' : s);
@@ -213,7 +220,8 @@
       if (opt.actionLabel) payload.actionLabel = bridge.clip(opt.actionLabel, 16);
       if (opt.accent) payload.accent = opt.accent;
       try {
-        bridge.bubble.show(payload);
+        const res = bridge.bubble.show(payload);
+        if (res && typeof res.catch === 'function') res.catch(function () {});
         return true;
       } catch (e) {
         return false;
@@ -221,15 +229,33 @@
     },
     slot: function (opt) {
       if (!bridge.dock || !state.bridgeDock || !opt) return false;
-      const key = [opt.value, opt.unit || '', opt.badge || ''].join('|');
+      const progKey = typeof opt.progress === 'number' && isFinite(opt.progress) ? opt.progress.toFixed(2) : '';
+      const key = [
+        opt.value,
+        opt.unit || '',
+        opt.badge || '',
+        opt.countdownTo || '',
+        progKey,
+        opt.onFinishBubble ? opt.onFinishBubble.title : '',
+      ].join('|');
       if (key === bridge.lastDockKey) return true;
       const payload = { value: bridge.clip(opt.value, 16) };
       if (opt.unit) payload.unit = bridge.clip(opt.unit, 10);
       if (opt.badge) payload.badge = bridge.clip(opt.badge, 12);
       if (opt.tooltip) payload.tooltip = bridge.clip(opt.tooltip, 60);
       if (opt.accent) payload.accent = opt.accent;
+      if (bridge.supportsProgress && typeof opt.progress === 'number' && isFinite(opt.progress)) {
+        payload.progress = Math.max(0, Math.min(1, opt.progress));
+      }
+      if (bridge.supportsCountdown && typeof opt.countdownTo === 'number' && opt.countdownTo > 0) {
+        payload.countdownTo = opt.countdownTo;
+        if (opt.onFinish) payload.onFinish = opt.onFinish;
+        if (opt.onFinishBubble) payload.onFinishBubble = opt.onFinishBubble;
+        if (opt.onFinishNext) payload.onFinishNext = opt.onFinishNext;
+      }
       try {
-        bridge.dock.set(payload);
+        const res = bridge.dock.set(payload);
+        if (res && typeof res.catch === 'function') res.catch(function () {});
         bridge.lastDockKey = key;
         return true;
       } catch (e) {
@@ -238,9 +264,11 @@
     },
     clear: function () {
       bridge.lastDockKey = '';
+      bridge.lastProgressBucket = -1;
       if (!bridge.dock) return;
       try {
-        bridge.dock.clear();
+        const res = bridge.dock.clear();
+        if (res && typeof res.catch === 'function') res.catch(function () {});
       } catch (e) {}
     },
   };
@@ -279,24 +307,112 @@
     return '有点忙';
   }
 
+  function buildOffBubble() {
+    if (!state.bridgeBubble) return undefined;
+    const zh = state.lang === 'zh';
+    const fullPay = Number(state.salary) || 0;
+    return {
+      title: zh ? '到点下班啦' : 'Clock-out time',
+      sub: fullPay > 0
+        ? (zh ? '今天日薪落袋 ¥' : 'Earned today ¥') + fullPay.toFixed(2)
+        : (zh ? '今日工时已走完，早点收工吧' : 'Shift complete — time to head home'),
+      icon: '🐟',
+      actionLabel: zh ? '看战报' : 'Report',
+      accent: 'lime',
+      ttlMs: 30000,
+    };
+  }
+
   function updateDock(force) {
     const now = Date.now();
+    const phase = shiftPhase();
+    const zh = state.lang === 'zh';
+    const prog = workProgress();
+    const progBucket = Math.floor(prog * 20);
+    const idx = slackIndex();
+    const earned = earnedMoney();
+    const fullSalary = Number(state.salary) || 0;
+
+    if (bridge.supportsCountdown) {
+      if (!force && phase === 'work' && now - bridge.lastDockAt < 10000 && progBucket === bridge.lastProgressBucket) {
+        return;
+      }
+      bridge.lastDockAt = now;
+      bridge.lastProgressBucket = progBucket;
+      const offTs = offDate().getTime();
+      const startTs = startDate().getTime();
+      const offNextSlot = {
+        value: zh ? '已下班' : 'Off work',
+        badge: fullSalary > 0 ? '¥' + fullSalary.toFixed(0) : (zh ? '收工' : 'Done'),
+        accent: 'lime',
+        progress: 1,
+        tooltip: zh ? '今日已到点收工 · 点击导出摸鱼战报' : 'Shift done · Click for report',
+      };
+      if (phase === 'before' && startTs > now) {
+        bridge.slot({
+          value: state.startTime || '09:00',
+          unit: zh ? '上班' : 'start',
+          badge: zh ? '待上班' : 'Soon',
+          accent: 'violet',
+          progress: 0,
+          countdownTo: startTs,
+          tooltip: zh ? '今天 ' + (state.startTime || '09:00') + ' 上班 · ' + (state.offTime || '18:00') + ' 下班' : 'Starts ' + (state.startTime || '09:00'),
+          onFinishNext: {
+            value: state.offTime || '18:00',
+            unit: zh ? '下班' : 'left',
+            badge: fullSalary > 0 ? '¥0' : dockBadgeFor(idx),
+            accent: 'amber',
+            progress: 0,
+            countdownTo: offTs,
+            onFinish: 'keep',
+            onFinishBubble: buildOffBubble(),
+            tooltip: zh ? '距下班倒计时 · 点击打开摸鱼倒计时' : 'Clock-out countdown · Click to open',
+          },
+        });
+        return;
+      }
+      if (phase === 'work' && offTs > now) {
+        const cd = $('countdown');
+        const left = cd && cd.textContent ? cd.textContent : '';
+        bridge.slot({
+          value: left || (state.offTime || '18:00'),
+          unit: zh ? '下班' : 'left',
+          badge: fullSalary > 0 ? '¥' + earned.toFixed(0) : dockBadgeFor(idx),
+          accent: idx >= 60 ? 'lime' : 'amber',
+          progress: prog,
+          countdownTo: offTs,
+          onFinishBubble: buildOffBubble(),
+          onFinishNext: offNextSlot,
+          tooltip:
+            (zh ? '今日已挣 ¥' : 'Earned ¥') +
+            earned.toFixed(2) +
+            ' · ' +
+            dockBadgeFor(idx) +
+            ' · ' +
+            Math.round(prog * 100) +
+            '%',
+        });
+        return;
+      }
+      bridge.slot(offNextSlot);
+      return;
+    }
+
     if (!force && now - bridge.lastDockAt < 10000) return;
     bridge.lastDockAt = now;
-    const phase = shiftPhase();
     if (phase !== 'work') {
       bridge.clear();
       return;
     }
-    const idx = slackIndex();
     const cd = $('countdown');
     const left = cd && cd.textContent ? cd.textContent : '';
     bridge.slot({
-      value: '¥' + earnedMoney().toFixed(2),
-      unit: state.lang === 'zh' ? '已挣' : 'earned',
+      value: '¥' + earned.toFixed(2),
+      unit: zh ? '已挣' : 'earned',
       badge: dockBadgeFor(idx),
       accent: idx >= 60 ? 'lime' : 'amber',
-      tooltip: (state.lang === 'zh' ? '距下班 ' : 'Until clock-out ') + left,
+      progress: prog,
+      tooltip: (zh ? '距下班 ' : 'Until clock-out ') + left,
     });
   }
 
@@ -318,7 +434,8 @@
           accent: 'lime',
           ttlMs: 30000,
         });
-        bridge.clear();
+        if (bridge.supportsCountdown) updateDock(true);
+        else bridge.clear();
       }
       return;
     }
@@ -454,6 +571,10 @@
         }
         syncBridgeUI();
         saveBridge();
+        if (bridge.supportsCountdown) {
+          bridge.lastDockKey = '';
+          updateDock(true);
+        }
       });
     }
     const k = $('toggle-dock');
@@ -463,7 +584,10 @@
         if (!state.bridgeDock) bridge.clear();
         syncBridgeUI();
         saveBridge();
-        if (state.bridgeDock) updateDock(true);
+        if (state.bridgeDock) {
+          bridge.lastDockKey = '';
+          updateDock(true);
+        }
       });
     }
     syncBridgeUI();
@@ -506,6 +630,7 @@
     state.offTime = v;
     persist();
     render();
+    updateDock(true);
   }
 
   function onStartInput() {
@@ -516,6 +641,7 @@
     state.startTime = v;
     persist();
     render();
+    updateDock(true);
   }
 
   function onSalaryInput() {
@@ -526,6 +652,7 @@
     state.salary = Math.round(v * 100) / 100;
     persist();
     render();
+    updateDock(true);
   }
 
   function onSalaryChip(ev) {
@@ -536,6 +663,7 @@
     if (inp) inp.value = String(v);
     persist();
     render();
+    updateDock(true);
   }
 
   function onChip(ev) {
@@ -546,6 +674,7 @@
     if (inp) inp.value = v;
     persist();
     render();
+    updateDock(true);
   }
 
   function loadCatImage() {
@@ -862,6 +991,28 @@
       }
     } catch (e) {}
   }
+
+  function handleWindowUnload() {
+    if (!state.bridgeDock || !bridge.dock) return;
+    if (bridge.supportsCountdown) {
+      updateDock(true);
+      return;
+    }
+    const phase = shiftPhase();
+    const zh = state.lang === 'zh';
+    if (phase === 'work') {
+      bridge.lastDockKey = '';
+      bridge.slot({
+        value: state.offTime || '18:00',
+        unit: zh ? '下班' : 'off',
+        badge: Number(state.salary) > 0 ? '¥' + earnedMoney().toFixed(0) : dockBadgeFor(slackIndex()),
+        accent: 'amber',
+        tooltip: zh ? '预计 ' + (state.offTime || '18:00') + ' 下班 · 点击打开' : 'Clock-out ' + (state.offTime || '18:00'),
+      });
+    }
+  }
+  window.addEventListener('beforeunload', handleWindowUnload);
+  window.addEventListener('pagehide', handleWindowUnload);
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

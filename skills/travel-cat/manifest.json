@@ -2,15 +2,19 @@
   "schemaVersion": 1,
   "id": "travel-cat",
   "code": "KCS-TRAVEL-CAT",
-  "version": "1.4.0",
-  "apiVersion": 1,
-  "minClientVersion": "5.2.3",
+  "version": "1.5.0",
+  "apiVersion": 2,
+  "minClientVersion": "5.2.5",
   "author": "半夏",
   "license": "MIT",
   "official": false,
   "featured": false,
   "category": "lifestyle",
-  "platforms": ["windows", "macos", "linux"],
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
   "offlineOnly": true,
   "permissions": [
     "pet.snapshot",
@@ -18,9 +22,10 @@
     "storage.local",
     "activity.daily_stats",
     "image.export",
-    "pet.reminder"
+    "pet.reminder",
+    "pet.react"
   ],
-  "sourceUrl": "https://cnb.cool/kurocat/KuroCat-Skills/-/tree/main/skills/travel-cat",
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/travel-cat",
   "window": {
     "width": 520,
     "height": 780,

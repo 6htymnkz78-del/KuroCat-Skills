@@ -2,25 +2,30 @@
   "schemaVersion": 1,
   "id": "key-badges",
   "code": "KCS-KEY-BADGES",
-  "version": "2.1.0",
-  "apiVersion": 1,
-  "minClientVersion": "5.2.3",
+  "version": "2.2.0",
+  "apiVersion": 2,
+  "minClientVersion": "5.2.5",
   "author": "半夏",
   "license": "MIT",
   "official": false,
   "featured": false,
   "category": "productivity",
-  "platforms": ["windows", "macos", "linux"],
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
   "offlineOnly": true,
   "permissions": [
     "activity.daily_stats",
     "pet.snapshot",
     "pet.meta",
+    "pet.react",
+    "pet.reminder",
     "storage.local",
-    "image.export",
-    "pet.reminder"
+    "image.export"
   ],
-  "sourceUrl": "https://cnb.cool/kurocat/KuroCat/-/tree/skills-mirror/skills/key-badges",
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/key-badges",
   "window": {
     "width": 560,
     "height": 780,

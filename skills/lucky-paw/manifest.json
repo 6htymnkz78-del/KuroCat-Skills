@@ -2,23 +2,28 @@
   "schemaVersion": 1,
   "id": "lucky-paw",
   "code": "KCS-LUCKY-PAW",
-  "version": "1.0.0",
-  "apiVersion": 1,
-  "minClientVersion": "5.2.3",
+  "version": "1.1.0",
+  "apiVersion": 2,
+  "minClientVersion": "5.2.5",
   "author": "半夏",
   "license": "MIT",
   "official": false,
   "featured": false,
   "category": "companion",
-  "platforms": ["windows", "macos", "linux"],
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
   "offlineOnly": true,
   "permissions": [
     "pet.snapshot",
     "pet.meta",
+    "pet.react",
     "storage.local",
     "image.export"
   ],
-  "sourceUrl": "https://cnb.cool/kurocat/KuroCat-Skills/-/tree/main/skills/lucky-paw",
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/lucky-paw",
   "window": {
     "width": 470,
     "height": 720,

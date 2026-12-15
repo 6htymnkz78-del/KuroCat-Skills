@@ -126,6 +126,28 @@
         chest: '🎁 水晶宝箱!',
         orbitUp: '🪐 星环进化 Lv.{tier}!',
       },
+      hud: {
+        dockUnit: '分',
+        dockFever: '🔥 狂热×2',
+        dockCompanion: '✨ 伴随',
+        dockManual: '🎯 手动',
+        dockTip: '星轨弹珠台 2.0 · 最高 {high} · ⭐×{gold} · 🪐Lv.{orbit}',
+        hudOn: '📌 已开启贴猫状态条与战报气泡',
+        hudOff: '📌 已关闭贴猫状态条与战报气泡',
+        hudToggleTitle: '切换贴猫状态条与头顶战报气泡',
+        actionView: '打开星盘',
+        bRecordTitle: '🏆 刷新星轨最高分：{score}！',
+        bRecordSub: '{pet} 连击 {combo}x · 累计 {total}',
+        bOrbitTitle: '🪐 星环进化至 Lv.{tier}！',
+        bOrbitSub: '{pet} 解锁更璀璨的守护星环光晕',
+        bThemeTitle: '🎨 解锁新星珠主题：{theme}',
+        bThemeSub: '点击打开星轨弹珠台立即换装体验',
+        bRelicNewTitle: '✨ 发现新遗物：{relic}',
+        bRelicMaxTitle: '✨ 遗物满级：{relic} Lv.3',
+        bRelicSub: '已收录图鉴 ({count}/8) · 弹珠威力升级',
+        bGoldTitle: '⭐ 黄金星珠已充能满格 ({gold}/5)',
+        bGoldSub: '继续打字或点击即可释放 ×2 黄金连发',
+      },
     },
     'zh-TW': {
       title: '星軌彈珠台 2.0',
@@ -207,6 +229,28 @@
         save: '⚡ 肉墊救球!',
         chest: '🎁 水晶寶箱!',
         orbitUp: '🪐 星環進化 Lv.{tier}!',
+      },
+      hud: {
+        dockUnit: '分',
+        dockFever: '🔥 狂熱×2',
+        dockCompanion: '✨ 伴隨',
+        dockManual: '🎯 手動',
+        dockTip: '星軌彈珠台 2.0 · 最高 {high} · ⭐×{gold} · 🪐Lv.{orbit}',
+        hudOn: '📌 已開啟貼貓狀態條與戰報氣泡',
+        hudOff: '📌 已關閉貼貓狀態條與戰報氣泡',
+        hudToggleTitle: '切換貼貓狀態條與頭頂戰報氣泡',
+        actionView: '開啟星盤',
+        bRecordTitle: '🏆 刷新星軌最高分：{score}！',
+        bRecordSub: '{pet} 連擊 {combo}x · 累計 {total}',
+        bOrbitTitle: '🪐 星環進化至 Lv.{tier}！',
+        bOrbitSub: '{pet} 解鎖更璀璨的守護星環光暈',
+        bThemeTitle: '🎨 解鎖新星珠主題：{theme}',
+        bThemeSub: '點擊開啟星軌彈珠台立即換裝體驗',
+        bRelicNewTitle: '✨ 發現新遺物：{relic}',
+        bRelicMaxTitle: '✨ 遺物滿級：{relic} Lv.3',
+        bRelicSub: '已收錄圖鑑 ({count}/8) · 彈珠威力升級',
+        bGoldTitle: '⭐ 黃金星珠已充能滿格 ({gold}/5)',
+        bGoldSub: '繼續打字或點擊即可釋放 ×2 黃金連發',
       },
     },
     'en-US': {
@@ -290,6 +334,28 @@
         chest: '🎁 CHEST!',
         orbitUp: '🪐 ORBIT LV.{tier}!',
       },
+      hud: {
+        dockUnit: 'pts',
+        dockFever: '🔥 FEVER',
+        dockCompanion: '✨ AUTO',
+        dockManual: '🎯 AIM',
+        dockTip: 'Starlight Pinball · Best {high} · ⭐×{gold} · 🪐Lv.{orbit}',
+        hudOn: '📌 Pet Dock & Bubbles enabled',
+        hudOff: '📌 Pet Dock & Bubbles paused',
+        hudToggleTitle: 'Toggle Pet Dock & Overhead Bubbles',
+        actionView: 'Open Arena',
+        bRecordTitle: '🏆 New Pinball Record: {score}!',
+        bRecordSub: '{pet} · {combo}x combo · Total {total}',
+        bOrbitTitle: '🪐 Starlight Orbit Lv.{tier}!',
+        bOrbitSub: '{pet} evolved a brighter guardian halo',
+        bThemeTitle: '🎨 New Theme Unlocked: {theme}',
+        bThemeSub: 'Open Starlight Pinball to equip it now',
+        bRelicNewTitle: '✨ Relic Discovered: {relic}',
+        bRelicMaxTitle: '✨ Relic Maxed: {relic} Lv.3',
+        bRelicSub: 'Codex {count}/8 · Pinball power upgraded',
+        bGoldTitle: '⭐ Gold Marbles Full ({gold}/5)',
+        bGoldSub: 'Keep typing or clicking for ×2 golden bursts',
+      },
     },
     'ja-JP': {
       title: 'スターライト・ピンボール 2.0',
@@ -371,6 +437,28 @@
         save: '⚡ セーブ!',
         chest: '🎁 宝箱!',
         orbitUp: '🪐 オービット Lv.{tier}!',
+      },
+      hud: {
+        dockUnit: '点',
+        dockFever: '🔥 フィーバー',
+        dockCompanion: '✨ オート',
+        dockManual: '🎯 手動',
+        dockTip: 'スターライト・ピンボール · 最高 {high} · ⭐×{gold} · 🪐Lv.{orbit}',
+        hudOn: '📌 猫横ドック＆吹き出しを有効化',
+        hudOff: '📌 猫横ドック＆吹き出しをオフ',
+        hudToggleTitle: '猫横ドックと頭上バブルを切替',
+        actionView: '開く',
+        bRecordTitle: '🏆 ピンボール新記録：{score}！',
+        bRecordSub: '{pet} · {combo}x コンボ · 累計 {total}',
+        bOrbitTitle: '🪐 星環オービット Lv.{tier} 進化！',
+        bOrbitSub: '{pet} の守護オーラがさらに輝きました',
+        bThemeTitle: '🎨 新テーマ解放：{theme}',
+        bThemeSub: 'ピンボールを開いてテーマを切り替えよう',
+        bRelicNewTitle: '✨ 新レリック発見：{relic}',
+        bRelicMaxTitle: '✨ レリック最大：{relic} Lv.3',
+        bRelicSub: '図鑑 {count}/8 · ボール性能アップ',
+        bGoldTitle: '⭐ 黄金ボール満タン ({gold}/5)',
+        bGoldSub: '入力やクリックで ×2 ゴールド発射可能',
       },
     },
     'ko-KR': {
@@ -454,6 +542,28 @@
         chest: '🎁 보물상자!',
         orbitUp: '🪐 오빗 Lv.{tier}!',
       },
+      hud: {
+        dockUnit: '점',
+        dockFever: '🔥 피버×2',
+        dockCompanion: '✨ 자동',
+        dockManual: '🎯 수동',
+        dockTip: '별빛 핀볼 2.0 · 최고 {high} · ⭐×{gold} · 🪐Lv.{orbit}',
+        hudOn: '📌 펫 옆 독 및 알림 말풍선 켜짐',
+        hudOff: '📌 펫 옆 독 및 알림 말풍선 꺼짐',
+        hudToggleTitle: '펫 독 및 머리 위 말풍선 전환',
+        actionView: '열기',
+        bRecordTitle: '🏆 핀볼 최고 기록 경신: {score}!',
+        bRecordSub: '{pet} · {combo}x 콤보 · 누적 {total}',
+        bOrbitTitle: '🪐 별빛 오빗 Lv.{tier} 진화!',
+        bOrbitSub: '{pet}의 수호 오빗이 더욱 빛납니다',
+        bThemeTitle: '🎨 새 테마 해금: {theme}',
+        bThemeSub: '별빛 핀볼을 열어 바로 적용해 보세요',
+        bRelicNewTitle: '✨ 신규 유물 발견: {relic}',
+        bRelicMaxTitle: '✨ 유물 최대 강화: {relic} Lv.3',
+        bRelicSub: '도감 {count}/8 · 핀볼 능력 강화',
+        bGoldTitle: '⭐ 황금 구슬 충전 완료 ({gold}/5)',
+        bGoldSub: '타이핑·클릭 시 ×2 황금 구슬 발사 준비',
+      },
     },
     'es-ES': {
       title: 'Pinball Estelar 2.0',
@@ -535,6 +645,28 @@
         save: '⚡ ¡SALVADA!',
         chest: '🎁 ¡COFRE!',
         orbitUp: '🪐 ÓRBITA NV.{tier}!',
+      },
+      hud: {
+        dockUnit: 'pts',
+        dockFever: '🔥 FIEBRE',
+        dockCompanion: '✨ AUTO',
+        dockManual: '🎯 MANUAL',
+        dockTip: 'Pinball Estelar · Récord {high} · ⭐×{gold} · 🪐Nv.{orbit}',
+        hudOn: '📌 Barra lateral y burbujas activadas',
+        hudOff: '📌 Barra lateral y burbujas pausadas',
+        hudToggleTitle: 'Alternar barra de mascota y burbujas',
+        actionView: 'Abrir',
+        bRecordTitle: '🏆 ¡Nuevo récord estelar: {score}!',
+        bRecordSub: '{pet} · Combo {combo}x · Total {total}',
+        bOrbitTitle: '🪐 ¡Órbita Estelar Nv.{tier}!',
+        bOrbitSub: '{pet} desbloqueó un halo más brillante',
+        bThemeTitle: '🎨 Nuevo tema desbloqueado: {theme}',
+        bThemeSub: 'Abre Pinball Estelar para equiparlo',
+        bRelicNewTitle: '✨ Nueva reliquia: {relic}',
+        bRelicMaxTitle: '✨ Reliquia al máximo: {relic} Nv.3',
+        bRelicSub: 'Códice {count}/8 · Poder mejorado',
+        bGoldTitle: '⭐ Bolas doradas llenas ({gold}/5)',
+        bGoldSub: 'Listas para disparar ráfagas ×2 doradas',
       },
     },
     'pt-BR': {
@@ -618,6 +750,28 @@
         chest: '🎁 BAÚ!',
         orbitUp: '🪐 ÓRBITA NV.{tier}!',
       },
+      hud: {
+        dockUnit: 'pts',
+        dockFever: '🔥 FEBRE',
+        dockCompanion: '✨ AUTO',
+        dockManual: '🎯 MANUAL',
+        dockTip: 'Pinball Estelar · Recorde {high} · ⭐×{gold} · 🪐Nv.{orbit}',
+        hudOn: '📌 Dock do pet e bolhas ativados',
+        hudOff: '📌 Dock do pet e bolhas pausados',
+        hudToggleTitle: 'Alternar Dock do pet e bolhas',
+        actionView: 'Abrir',
+        bRecordTitle: '🏆 Novo recorde estelar: {score}!',
+        bRecordSub: '{pet} · Combo {combo}x · Total {total}',
+        bOrbitTitle: '🪐 Órbita Estelar Nv.{tier}!',
+        bOrbitSub: '{pet} evoluiu um halo mais brilhante',
+        bThemeTitle: '🎨 Novo tema liberado: {theme}',
+        bThemeSub: 'Abra o Pinball Estelar para equipar',
+        bRelicNewTitle: '✨ Relíquia descoberta: {relic}',
+        bRelicMaxTitle: '✨ Relíquia no máximo: {relic} Nv.3',
+        bRelicSub: 'Coleção {count}/8 · Poder aumentado',
+        bGoldTitle: '⭐ Bolas douradas cheias ({gold}/5)',
+        bGoldSub: 'Prontas para disparos dourados ×2',
+      },
     },
     'ru-RU': {
       title: 'Звёздный Пинбол 2.0',
@@ -700,6 +854,28 @@
         chest: '🎁 СУНДУК!',
         orbitUp: '🪐 ОРБИТА УР.{tier}!',
       },
+      hud: {
+        dockUnit: 'очк',
+        dockFever: '🔥 ЖАР×2',
+        dockCompanion: '✨ АВТО',
+        dockManual: '🎯 РУЧН',
+        dockTip: 'Звёздный Пинбол · Рекорд {high} · ⭐×{gold} · 🪐Ур.{orbit}',
+        hudOn: '📌 Панель у кота и облачка включены',
+        hudOff: '📌 Панель у кота и облачка скрыты',
+        hudToggleTitle: 'Переключить панель у кота и облачка',
+        actionView: 'Открыть',
+        bRecordTitle: '🏆 Новый рекорд пинбола: {score}!',
+        bRecordSub: '{pet} · Комбо {combo}x · Всего {total}',
+        bOrbitTitle: '🪐 Звёздная Орбита Ур.{tier}!',
+        bOrbitSub: '{pet} усилил сияние защитной орбиты',
+        bThemeTitle: '🎨 Открыта новая тема: {theme}',
+        bThemeSub: 'Откройте Пинбол, чтобы примерить её',
+        bRelicNewTitle: '✨ Новая реликвия: {relic}',
+        bRelicMaxTitle: '✨ Макс. реликвия: {relic} Ур.3',
+        bRelicSub: 'Коллекция {count}/8 · Сила усилена',
+        bGoldTitle: '⭐ Золотые шары заряжены ({gold}/5)',
+        bGoldSub: 'Готовы к двойным золотым залпам ×2',
+      },
     },
     'de-DE': {
       title: 'Sternenlicht-Flipper 2.0',
@@ -781,6 +957,28 @@
         save: '⚡ SAVE!',
         chest: '🎁 TRUHE!',
         orbitUp: '🪐 ORBIT LV.{tier}!',
+      },
+      hud: {
+        dockUnit: 'Pkt',
+        dockFever: '🔥 FIEBER',
+        dockCompanion: '✨ AUTO',
+        dockManual: '🎯 ZIELEN',
+        dockTip: 'Sternenlicht-Flipper · Best {high} · ⭐×{gold} · 🪐Lv.{orbit}',
+        hudOn: '📌 Pet-Dock & Sprechblasen aktiv',
+        hudOff: '📌 Pet-Dock & Sprechblasen pausiert',
+        hudToggleTitle: 'Pet-Dock & Sprechblasen umschalten',
+        actionView: 'Öffnen',
+        bRecordTitle: '🏆 Neuer Flipper-Rekord: {score}!',
+        bRecordSub: '{pet} · {combo}x Kombo · Gesamt {total}',
+        bOrbitTitle: '🪐 Sternenorbit Lv.{tier}!',
+        bOrbitSub: '{pet} hat einen helleren Halo entwickelt',
+        bThemeTitle: '🎨 Neues Design frei: {theme}',
+        bThemeSub: 'Öffne den Flipper zum Ausprobieren',
+        bRelicNewTitle: '✨ Neues Relikt: {relic}',
+        bRelicMaxTitle: '✨ Relikt auf Max: {relic} Lv.3',
+        bRelicSub: 'Sammlung {count}/8 · Power verstärkt',
+        bGoldTitle: '⭐ Goldkugeln voll geladen ({gold}/5)',
+        bGoldSub: 'Bereit für doppelte ×2 Gold-Salven',
       },
     },
   };
@@ -943,6 +1141,7 @@
       boardId: 'archway',
       themeId: 'skin_sync',
       muted: false,
+      desktopHud: true,
       highScore: 0,
       bestCombo: 0,
       bestSingleBall: 0,
@@ -974,6 +1173,7 @@
       if (BOARDS[bi].id === raw.boardId) base.boardId = raw.boardId;
     }
     base.muted = Boolean(raw.muted);
+    base.desktopHud = raw.desktopHud !== false;
     base.highScore = clampScore(raw.highScore);
     base.bestCombo = nonNegInt(raw.bestCombo, 0, 9999);
     base.bestSingleBall = clampScore(raw.bestSingleBall);
@@ -1530,7 +1730,7 @@
       rebuildBoard(targetBoard);
       if (sim.playMode === 'companion' && hadPendingClear) {
         var picked = autoPickCompanionRelic();
-        if (picked) events.push({ type: 'auto_relic', relicId: picked.id, level: picked.level });
+        if (picked) events.push({ type: 'auto_relic', relicId: picked.id, level: picked.level, isNew: picked.isNew });
       }
       resetCombo();
       return events;
@@ -1804,13 +2004,14 @@
       if (eligible.length === 0) return null;
       var sp = eligible[Math.floor(Math.random() * eligible.length)];
       var nextLv = Math.min(3, getRelicLv(sp.id) + 1);
+      var isNew = persisted.discoveredRelics.indexOf(sp.id) < 0;
       sim.activeRelics[sp.id] = nextLv;
-      if (persisted.discoveredRelics.indexOf(sp.id) < 0) persisted.discoveredRelics.push(sp.id);
+      if (isNew) persisted.discoveredRelics.push(sp.id);
       var hyper = getRelicLv('hyper_bumper');
       sim.headBumperR = Math.round(Math.min(sim.width, sim.height) * (hyper > 0 ? 0.125 + hyper * 0.01 : 0.112));
       sim.headBumperY = sim.headHaloTopY + sim.headBumperR;
       if (sp.id === 'midas_touch') applyMidas(3, true);
-      return { id: sp.id, level: nextLv };
+      return { id: sp.id, level: nextLv, isNew: isNew };
     }
 
     function scorePegHit(peg, marble, events, bonusFactor, allowTwin, allowBolt) {
@@ -1917,7 +2118,10 @@
       if (sim.chest.hitCooldown > 0) sim.chest.hitCooldown = Math.max(0, sim.chest.hitCooldown - dt);
       if (sim.catcherFlash > 0) sim.catcherFlash = Math.max(0, sim.catcherFlash - dt * 2.6);
       if (sim.gateFlash > 0) sim.gateFlash = Math.max(0, sim.gateFlash - dt * 2.4);
-      if (sim.feverTimer > 0) sim.feverTimer = Math.max(0, sim.feverTimer - dt);
+      if (sim.feverTimer > 0) {
+        sim.feverTimer = Math.max(0, sim.feverTimer - dt);
+        if (sim.feverTimer === 0) events.push({ type: 'fever_end' });
+      }
       if (sim.shakeTimer > 0) sim.shakeTimer = Math.max(0, sim.shakeTimer - dt);
       if (sim.petHappyTimer > 0) sim.petHappyTimer = Math.max(0, sim.petHappyTimer - dt);
 
@@ -2245,7 +2449,7 @@
         if (liveMilestone > sim.companionPegMilestone) {
           sim.companionPegMilestone = liveMilestone;
           var livePicked = autoPickCompanionRelic();
-          if (livePicked) events.push({ type: 'auto_relic', relicId: livePicked.id, level: livePicked.level });
+          if (livePicked) events.push({ type: 'auto_relic', relicId: livePicked.id, level: livePicked.level, isNew: livePicked.isNew });
         }
       }
 
@@ -2261,7 +2465,7 @@
           if (sim.pendingBoardClear || milestone > sim.companionPegMilestone) {
             sim.companionPegMilestone = milestone;
             var picked = autoPickCompanionRelic();
-            if (picked) events.push({ type: 'auto_relic', relicId: picked.id, level: picked.level });
+            if (picked) events.push({ type: 'auto_relic', relicId: picked.id, level: picked.level, isNew: picked.isNew });
           }
           if (sim.pendingBoardId) {
             var nextB = sim.pendingBoardId;
@@ -2340,6 +2544,14 @@
   var lastFrameMs = 0;
   var idleQuietSec = 0;
   var draggingAim = false;
+  var hasBootstrapped = false;
+  var dockThrottleTimer = null;
+  var lastDockSentAt = 0;
+  var lastDockSig = '';
+  var dockHasPublished = false;
+  var lastBubbleAt = 0;
+  var lastBubblePriority = 0;
+  var bubbleKindLastAt = {};
 
   var engine = createSimulation();
   var audio = createAudio();
@@ -2402,6 +2614,200 @@
     }, 900);
   }
 
+  function fmtTpl(tpl, vars) {
+    var out = String(tpl || '');
+    for (var k in vars) {
+      if (Object.prototype.hasOwnProperty.call(vars, k)) {
+        out = out.split('{' + k + '}').join(String(vars[k]));
+      }
+    }
+    return out;
+  }
+
+  function hasDockBridge() {
+    var api = window.KuroSkill;
+    return Boolean(api && api.dock && typeof api.dock.set === 'function');
+  }
+
+  function hasBubbleBridge() {
+    var api = window.KuroSkill;
+    return Boolean(api && api.bubble && typeof api.bubble.show === 'function');
+  }
+
+  function clearDesktopDock(force) {
+    if (dockThrottleTimer !== null) {
+      clearTimeout(dockThrottleTimer);
+      dockThrottleTimer = null;
+    }
+    lastDockSig = '';
+    if (!dockHasPublished && !force) return;
+    dockHasPublished = false;
+    var api = window.KuroSkill;
+    if (api && api.dock && typeof api.dock.clear === 'function') {
+      try {
+        var res = api.dock.clear();
+        if (res && typeof res.catch === 'function') res.catch(function () {});
+      } catch (e) {}
+    }
+  }
+
+  function dismissDesktopBubble() {
+    var api = window.KuroSkill;
+    if (api && api.bubble && typeof api.bubble.dismiss === 'function') {
+      try {
+        var res = api.bubble.dismiss();
+        if (res && typeof res.catch === 'function') res.catch(function () {});
+      } catch (e) {}
+    }
+  }
+
+  function buildDesktopDockPayload() {
+    var s = engine.state;
+    var hud = tObj().hud;
+    var liveScore = s.score > 0 ? s.score : persisted.highScore;
+    var val = formatScore(liveScore, localeKey).slice(0, 24);
+    var unit = String(hud.dockUnit || '★').slice(0, 10);
+    var badge =
+      s.feverTimer > 0
+        ? hud.dockFever
+        : persisted.chargedGoldMarbles > 0
+          ? '⭐×' + persisted.chargedGoldMarbles
+          : persisted.starOrbitTier > 0
+            ? '🪐 Lv.' + persisted.starOrbitTier
+            : persisted.playMode === 'companion'
+              ? hud.dockCompanion
+              : hud.dockManual;
+    var accent =
+      s.feverTimer > 0 || persisted.chargedGoldMarbles > 0
+        ? 'amber'
+        : persisted.playMode === 'companion'
+          ? 'violet'
+          : 'lime';
+    var tip = fmtTpl(hud.dockTip, {
+      high: formatScore(Math.max(persisted.highScore, s.score), localeKey),
+      gold: persisted.chargedGoldMarbles,
+      orbit: persisted.starOrbitTier,
+    }).slice(0, 96);
+    return {
+      value: val,
+      unit: unit,
+      badge: String(badge || '').slice(0, 12),
+      tooltip: tip,
+      accent: accent,
+    };
+  }
+
+  function flushDesktopDockNow() {
+    if (dockThrottleTimer !== null) {
+      clearTimeout(dockThrottleTimer);
+      dockThrottleTimer = null;
+    }
+    if (!hasDockBridge()) return;
+    if (!persisted.desktopHud) {
+      clearDesktopDock(true);
+      return;
+    }
+    var payload = buildDesktopDockPayload();
+    var sig = payload.value + '|' + payload.unit + '|' + payload.badge + '|' + payload.accent + '|' + payload.tooltip;
+    if (dockHasPublished && sig === lastDockSig) return;
+    lastDockSig = sig;
+    lastDockSentAt = Date.now();
+    dockHasPublished = true;
+    try {
+      var res = window.KuroSkill.dock.set(payload);
+      if (res && typeof res.catch === 'function') res.catch(function () {});
+    } catch (e) {}
+  }
+
+  function syncDesktopDock(force) {
+    if (!hasDockBridge()) return;
+    if (!persisted.desktopHud) {
+      if (dockHasPublished || force) clearDesktopDock(Boolean(force));
+      return;
+    }
+    if (force) {
+      flushDesktopDockNow();
+      return;
+    }
+    var elapsed = Date.now() - lastDockSentAt;
+    if (elapsed >= 650) {
+      flushDesktopDockNow();
+      return;
+    }
+    if (dockThrottleTimer === null) {
+      dockThrottleTimer = setTimeout(function () {
+        dockThrottleTimer = null;
+        flushDesktopDockNow();
+      }, 650 - elapsed);
+    }
+  }
+
+  function emitDesktopBubble(kind, priority, opts) {
+    if (!hasBootstrapped || !persisted.desktopHud || !hasBubbleBridge()) return;
+    var now = Date.now();
+    var kindCooldowns = { record: 18000, gold_full: 45000, relic: 6000, orbit: 0, theme: 0 };
+    var cd = kindCooldowns[kind] || 0;
+    if (cd > 0 && now - (bubbleKindLastAt[kind] || 0) < cd) return;
+    if (now - lastBubbleAt < 3500 && priority <= lastBubblePriority) return;
+
+    var title = String(opts.title || '').replace(/\s+/g, ' ').trim().slice(0, 72);
+    if (!title) return;
+    var sub = String(opts.sub || '').replace(/\s+/g, ' ').trim().slice(0, 84);
+    var icon = String(opts.icon || '✨').trim().slice(0, 6);
+    var actionLabel = String(opts.actionLabel || tObj().hud.actionView || '').trim().slice(0, 18);
+    var accent = opts.accent || 'violet';
+    var ttlMs = Math.max(2500, Math.min(60000, Math.round(opts.ttlMs || 8500)));
+
+    lastBubbleAt = now;
+    lastBubblePriority = priority;
+    bubbleKindLastAt[kind] = now;
+    try {
+      var res = window.KuroSkill.bubble.show({
+        title: title,
+        sub: sub,
+        icon: icon,
+        actionLabel: actionLabel,
+        accent: accent,
+        ttlMs: ttlMs,
+      });
+      if (res && typeof res.catch === 'function') res.catch(function () {});
+    } catch (e) {}
+  }
+
+  function notifyRelicMilestone(relicId, level, isNew) {
+    if (!isNew && level < 3) return;
+    var txt = tObj();
+    var hud = txt.hud;
+    var rName = txt.relicNames[relicId] || relicId;
+    var rIcon = '✨';
+    for (var i = 0; i < RELICS.length; i++) {
+      if (RELICS[i].id === relicId) {
+        rIcon = RELICS[i].icon;
+        break;
+      }
+    }
+    emitDesktopBubble('relic', 2, {
+      icon: rIcon,
+      title: fmtTpl(level >= 3 ? hud.bRelicMaxTitle : hud.bRelicNewTitle, { relic: rName }),
+      sub: fmtTpl(hud.bRelicSub, { count: persisted.discoveredRelics.length }),
+      accent: 'violet',
+      ttlMs: 8000,
+    });
+  }
+
+  function notifyGoldFullMilestone(prevGold) {
+    if (prevGold < MAX_CHARGED_GOLD_MARBLES && persisted.chargedGoldMarbles >= MAX_CHARGED_GOLD_MARBLES) {
+      var hud = tObj().hud;
+      emitDesktopBubble('gold_full', 1, {
+        icon: '⭐',
+        title: fmtTpl(hud.bGoldTitle, { gold: persisted.chargedGoldMarbles }),
+        sub: hud.bGoldSub,
+        accent: 'lime',
+        ttlMs: 6500,
+      });
+    }
+  }
+
   function checkOrbitUpgrade() {
     var prev = persisted.starOrbitTier;
     var next = computeStarOrbitTier(
@@ -2418,6 +2824,14 @@
       var txt = tObj().fx.orbitUp.replace('{tier}', String(next));
       engine.addFloat(engine.state.width * 0.5, Math.max(60, engine.state.headHaloTopY - 12), txt, '#fde047', 1.15, 1.5);
       showToast(txt);
+      var hud = tObj().hud;
+      emitDesktopBubble('orbit', 5, {
+        icon: '🪐',
+        title: fmtTpl(hud.bOrbitTitle, { tier: next }),
+        sub: fmtTpl(hud.bOrbitSub, { pet: petMeta.name }),
+        accent: 'sky',
+        ttlMs: 10000,
+      });
     }
   }
 
@@ -2435,6 +2849,7 @@
     if (!isRoundCommit && dScore === 0 && dPegs === 0 && dClears === 0 && !hasNewRelic) return false;
 
     var prevHigh = persisted.highScore;
+    var prevThemes = persisted.unlockedThemes.slice();
     committedScore = s.score;
     committedPegs = s.pegsHitInRun;
     committedClears = s.boardsClearedInRun;
@@ -2443,7 +2858,8 @@
     persisted.totalScore = addScore(persisted.totalScore, dScore);
     persisted.totalPegsHit += dPegs;
     persisted.boardsCleared += dClears;
-    if (isRoundCommit) lastRunWasNewRecord = s.score > 0 && s.score > prevHigh;
+    var beatHigh = s.score > 0 && s.score > prevHigh;
+    if (isRoundCommit) lastRunWasNewRecord = beatHigh;
     if (s.score > persisted.highScore) persisted.highScore = s.score;
     if (s.bestRunCombo > persisted.bestCombo) persisted.bestCombo = s.bestRunCombo;
     if (s.bestRunBallScore > persisted.bestSingleBall) persisted.bestSingleBall = s.bestRunBallScore;
@@ -2453,8 +2869,40 @@
       }
     }
     persisted.unlockedThemes = computeUnlockedThemes(persisted.totalScore, persisted.bestCombo, persisted.unlockedThemes);
+    var newlyUnlockedTheme = null;
+    for (var ti = 0; ti < persisted.unlockedThemes.length; ti++) {
+      if (prevThemes.indexOf(persisted.unlockedThemes[ti]) < 0) {
+        newlyUnlockedTheme = persisted.unlockedThemes[ti];
+      }
+    }
     checkOrbitUpgrade();
+    if (newlyUnlockedTheme) {
+      var hudT = tObj().hud;
+      var rawThemeLabel = (tObj().themes[newlyUnlockedTheme] || newlyUnlockedTheme).split(' (')[0];
+      emitDesktopBubble('theme', 4, {
+        icon: '🎨',
+        title: fmtTpl(hudT.bThemeTitle, { theme: rawThemeLabel }),
+        sub: hudT.bThemeSub,
+        accent: 'rose',
+        ttlMs: 9000,
+      });
+    }
+    if (beatHigh && s.score >= 200 && (isRoundCommit || prevHigh === 0 || s.score >= prevHigh + 150)) {
+      var hudR = tObj().hud;
+      emitDesktopBubble('record', 3, {
+        icon: '🏆',
+        title: fmtTpl(hudR.bRecordTitle, { score: formatScore(s.score, localeKey) }),
+        sub: fmtTpl(hudR.bRecordSub, {
+          pet: petMeta.name,
+          combo: Math.max(s.bestRunCombo, persisted.bestCombo),
+          total: formatScore(persisted.totalScore, localeKey),
+        }),
+        accent: 'amber',
+        ttlMs: 9000,
+      });
+    }
     schedulePersist();
+    syncDesktopDock(Boolean(isRoundCommit));
     return true;
   }
 
@@ -2532,19 +2980,23 @@
 
   function handleSimEvents(events) {
     var dirty = false;
+    var scoreMoved = false;
     for (var i = 0; i < events.length; i++) {
       var ev = events[i];
-      if (ev.type === 'peg_hit') audio.peg(ev.combo, false);
-      else if (ev.type === 'gold_hit') audio.peg(ev.combo, true);
-      else if (ev.type === 'head_bonk') audio.bonk();
-      else if (ev.type === 'flipper_save') audio.peg(3, false);
+      if (ev.type === 'peg_hit') { audio.peg(ev.combo, false); scoreMoved = true; }
+      else if (ev.type === 'gold_hit') { audio.peg(ev.combo, true); scoreMoved = true; }
+      else if (ev.type === 'head_bonk') { audio.bonk(); scoreMoved = true; }
+      else if (ev.type === 'flipper_save') { audio.peg(3, false); scoreMoved = true; }
       else if (ev.type === 'tail_whip') audio.freeBall();
       else if (ev.type === 'fever') { audio.celebrate(); dirty = true; }
+      else if (ev.type === 'fever_end') dirty = true;
       else if (ev.type === 'chest_cracked') {
         audio.celebrate();
+        var prevGoldC = persisted.chargedGoldMarbles;
         persisted.chestsCracked += 1;
         persisted.chargedGoldMarbles = Math.min(MAX_CHARGED_GOLD_MARBLES, persisted.chargedGoldMarbles + 1);
         syncGoldEligibility();
+        notifyGoldFullMilestone(prevGoldC);
         if (persisted.playMode === 'companion') flushProgress(false);
         dirty = true;
       } else if (ev.type === 'board_clear') {
@@ -2557,9 +3009,14 @@
         if (persisted.ruleMode === 'focus') persisted.focusMarbles = Math.min(999, persisted.focusMarbles + 1);
         dirty = true;
       } else if (ev.type === 'auto_relic') {
-        if (persisted.discoveredRelics.indexOf(ev.relicId) < 0) persisted.discoveredRelics.push(ev.relicId);
+        var wasNewRelic = Boolean(ev.isNew);
+        if (persisted.discoveredRelics.indexOf(ev.relicId) < 0) {
+          persisted.discoveredRelics.push(ev.relicId);
+          wasNewRelic = true;
+        }
         var rName = tObj().relicNames[ev.relicId] || ev.relicId;
         engine.addFloat(engine.state.width * 0.5, Math.max(66, engine.state.headHaloTopY - 12), '✨ ' + rName + ' Lv.' + ev.level, '#c4b5fd', 1.0, 1.3);
+        notifyRelicMilestone(ev.relicId, ev.level, wasNewRelic);
         if (persisted.playMode === 'companion') flushProgress(false);
         dirty = true;
       } else if (ev.type === 'draft_ready') {
@@ -2573,6 +3030,7 @@
       }
     }
     if (dirty) syncUi();
+    else if (scoreMoved) syncDesktopDock(false);
   }
 
   function applyActivityDelta(weighted, keyDelta, clickDelta) {
@@ -2585,6 +3043,7 @@
       if (engine.state.phase === 'round_over') renderModal();
     }
 
+    var prevGoldA = persisted.chargedGoldMarbles;
     var gProg = persisted.goldChargeProgress + weighted;
     if (persisted.chargedGoldMarbles < MAX_CHARGED_GOLD_MARBLES && gProg >= KEYS_PER_GOLD_CHARGE) {
       var rawG = Math.floor(gProg / KEYS_PER_GOLD_CHARGE);
@@ -2618,6 +3077,8 @@
       }
       wakeLoop();
     }
+    syncGoldEligibility();
+    notifyGoldFullMilestone(prevGoldA);
     schedulePersist();
     syncUi();
   }
@@ -3282,7 +3743,13 @@
           desc.textContent = txt.relicDescs[opt.spec.id] || '';
           b.append(ico, nm, lv, desc);
           b.addEventListener('click', function () {
-            engine.chooseRelic(opt.spec.id);
+            var wasNew = persisted.discoveredRelics.indexOf(opt.spec.id) < 0;
+            if (engine.chooseRelic(opt.spec.id)) {
+              if (wasNew && persisted.discoveredRelics.indexOf(opt.spec.id) < 0) {
+                persisted.discoveredRelics.push(opt.spec.id);
+              }
+              notifyRelicMilestone(opt.spec.id, opt.nextLevel, wasNew);
+            }
             audio.freeBall();
             schedulePersist();
             renderModal();
@@ -3387,6 +3854,15 @@
       byId('btn-mute').textContent = persisted.muted ? '🔇' : '🔊';
       byId('btn-mute').setAttribute('aria-pressed', persisted.muted ? 'true' : 'false');
     }
+    var dockBtn = byId('btn-dock-toggle');
+    if (dockBtn) {
+      var supportsHud = hasDockBridge() || hasBubbleBridge();
+      dockBtn.classList.toggle('hidden', !supportsHud);
+      dockBtn.classList.toggle('is-on', persisted.desktopHud);
+      dockBtn.classList.toggle('is-off', !persisted.desktopHud);
+      dockBtn.setAttribute('aria-pressed', persisted.desktopHud ? 'true' : 'false');
+      dockBtn.title = txt.hud.hudToggleTitle;
+    }
     if (byId('lbl-high')) byId('lbl-high').textContent = txt.high;
     if (byId('lbl-total')) byId('lbl-total').textContent = txt.total;
     if (byId('lbl-combo')) byId('lbl-combo').textContent = txt.combo;
@@ -3402,6 +3878,7 @@
     if (byId('val-relics')) byId('val-relics').textContent = persisted.discoveredRelics.length + '/' + RELICS.length;
     if (byId('val-today')) byId('val-today').textContent = formatScore(todayKeys, localeKey) + '/' + formatScore(todayClicks, localeKey);
     renderBoardsAndThemes();
+    if (hasBootstrapped) syncDesktopDock(false);
   }
 
   /* ---- 960x640 Trophy Card PNG Export ---- */
@@ -3635,6 +4112,21 @@
       });
     }
     if (byId('btn-reset')) byId('btn-reset').addEventListener('click', beginFreshRun);
+    if (byId('btn-dock-toggle')) {
+      byId('btn-dock-toggle').addEventListener('click', function () {
+        persisted.desktopHud = !persisted.desktopHud;
+        if (persisted.desktopHud) {
+          syncDesktopDock(true);
+          showToast(tObj().hud.hudOn);
+        } else {
+          clearDesktopDock(true);
+          dismissDesktopBubble();
+          showToast(tObj().hud.hudOff);
+        }
+        schedulePersist();
+        syncUi();
+      });
+    }
     if (byId('btn-mute')) {
       byId('btn-mute').addEventListener('click', function () {
         persisted.muted = !persisted.muted;
@@ -3729,9 +4221,11 @@
 
     window.addEventListener('resize', resizeCanvas);
     window.addEventListener('beforeunload', function () {
+      if (!hasBootstrapped) return;
       engine.settlePendingEchoes();
       flushProgress(false);
       persistNow();
+      syncDesktopDock(true);
     });
   }
 
@@ -3791,6 +4285,9 @@
         api.activity.getDay().then(ingestActivitySnapshot).catch(function () {});
       }, 1500);
     }
+
+    hasBootstrapped = true;
+    syncDesktopDock(true);
 
     if (api && typeof api.on === 'function') {
       api.on('activity-tick', function (payload) {
