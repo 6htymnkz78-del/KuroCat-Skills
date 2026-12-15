@@ -95,7 +95,7 @@
     1800: ['mile30', '半小时']
   };
 
-  // state 只放运行期数据；落盘字段见 STORE_KEY 的结构（storage.local 上限 64 KB）
+  // state 只放运行期数据；落盘字段见 STORE_KEY 的结构（storage.local 上限 512 KB，KuroCat v5.2.5+）
   var api = window.KuroSkill || null;
   var STORE_KEY = 'potty.v1';
   var state = {
@@ -108,6 +108,8 @@
     // 所以这一条跟着存档一起落盘
     busyPrev: ''
   };
+  // 宿主托管提醒（KuroCat v5.2.5+ / Skill API v2）的同步状态
+  var hostRem = { sig: '', active: false, count: 0, fired: {} };
 
   // —— 日期 ——
   // 内存里记录用「距今天 N 天」(day) 渲染，落盘换成绝对日期 YYYY-MM-DD，
@@ -136,8 +138,9 @@
   }
 
   // —— 持久化 ——
-  // 宿主给这个技能的空间只有 64 KB，一条记录大概 70 字节，所以最多留 500 条（约 35 KB），
-  // 更早的逐日明细会被丢掉，但「共蹲多少次、一共多久」是单独存的，不会少。
+  // 宿主给这个技能的空间是 512 KB（KuroCat v5.2.5+；旧客户端仍为 64 KB）。
+  // 一条记录大概 70 字节，所以最多留 500 条（约 35 KB），更早的逐日明细会被丢掉，
+  // 但「共蹲多少次、一共多久」是单独存的，不会少。
   var MAX_RECS = 500;
   function recPayload() {
     var t = todayISO();
@@ -160,16 +163,12 @@
     if (!api || !api.storage) return;
     if (state.records.length > MAX_RECS) state.records = state.records.slice(state.records.length - MAX_RECS);
     var payload = recPayload();
-    // 猫照缩略图和记录共用这 64 KB：记录优先，照片塞不下就这次不带（照片下次抓拍还会有）
-    try {
-      if (payload.shot && JSON.stringify(payload).length > 58000) payload.shot = null;
-    } catch (e) {}
     var wrote;
     try { wrote = api.storage.set(STORE_KEY, payload); } catch (e) { return; }
     if (wrote && typeof wrote.catch === 'function') {
       wrote.catch(function () {
-        // 真的撞到 64 KB 上限了：砍到 150 条再写一次，别让后面的记录悄悄存不进去
-        state.records = state.records.slice(Math.max(0, state.records.length - 150));
+        // 极端情况（例如旧客户端仍是 64 KB 配额）：先去掉猫照缩略图再写一次，不砍记录
+        if (!payload.shot) return;
         var slim = recPayload();
         slim.shot = null;
         try { api.storage.set(STORE_KEY, slim).catch(function () {}); } catch (e) {}
@@ -703,7 +702,7 @@
   }
   // —— 猫照落盘 ——
   // 宿主每次开窗才加载技能，内存里的抓拍图活不过关窗。所以把「上屏用的那张」
-  // 压成 200px 高的 webp 存进技能自己的存储（64 KB 额度里只占 8~16 KB），
+  // 压成 200px 高的 webp 存进技能自己的存储（512 KB 额度里只占 8~16 KB），
   // 下次开窗直接从存档铺上——不用再经历一轮「正在拍你家猫…」。
   function compressShot(url) {
     return new Promise(function (resolve) {
@@ -1314,23 +1313,154 @@
     var opts;
     if (state.running) {
       // 蹲着只留秒表：今日进度蹲的过程中不会变（收票才 +1），闲着时再显示
+      // 进度条指向下一个 5 分钟里程碑（和头顶「叮」的节拍同一个刻度）
+      var nextMs = (Math.floor(state.sec / 300) + 1) * 300;
       opts = {
         value: clock(state.sec),
         accent: 'amber',
+        progress: Math.round(Math.max(0, Math.min(1, state.sec / nextMs)) * 1000) / 1000,
         tooltip: '猫猫蹲坑搭子 · 第 ' + (state.today + 1) + ' 趟，蹲着'
       };
     } else {
       opts = {
         value: state.today + '/' + state.goal,
         accent: 'lime',
+        progress: Math.round(Math.max(0, Math.min(1, state.goal > 0 ? state.today / state.goal : 0)) * 1000) / 1000,
         tooltip: '今日 ' + state.today + ' 次 · 目标 ' + state.goal + ' 次 · 一起蹲过 ' + hhmmCN(state.lifeSec)
       };
     }
     // 内容没变就不写宿主；蹲着时秒表每秒都变，本来就该每秒推一次
-    var key = opts.value + '|' + (opts.badge || '');
+    var key = opts.value + '|' + (opts.badge || '') + '|' + opts.progress;
     if (!force && key === dockKey) return;
     dockKey = key;
     try { api.dock.set(opts); } catch (e) {}
+  }
+
+  /* ---------- 宿主托管到点提醒（Skill API v2，KuroCat v5.2.5+） ---------- */
+
+  function remApi() {
+    if (!api || !api.reminder || typeof api.reminder.set !== 'function') return null;
+    return api.reminder;
+  }
+
+  function petReact(action, ms) {
+    if (!api || !api.pet || typeof api.pet.react !== 'function') return;
+    try {
+      var p = api.pet.react(action, { durationMs: ms || 2200 });
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    } catch (e) {}
+  }
+
+  function hostSfx(name) {
+    if (!api || !api.pet || typeof api.pet.playSfx !== 'function') return;
+    try {
+      var p = api.pet.playSfx(name);
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    } catch (e) {}
+  }
+
+  // ISO 星期：1 = 周一 … 7 = 周日（宿主 weekdays 的口径）
+  function isoWeekdayOf(iso) {
+    var p = String(iso).split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    var w = d.getDay();
+    return w === 0 ? 7 : w;
+  }
+
+  // 每个蹲坑时刻对应一条宿主 daily 规则。
+  // 「今天已经蹲过这一槽」时把今天的星期几从 weekdays 里摘掉 —— 宿主 daily 规则没有单日跳过能力，
+  // 这是不改规则时间/不删规则的前提下唯一能做到「今天不响、以后照常」的表达；
+  // 只要下一次打开技能窗（或跨天）就会自动同步回 7 天。
+  function slotRules() {
+    var t = todayISO();
+    var wd = isoWeekdayOf(t);
+    var doneToday = state.slotDay === t;
+    var out = [];
+    var limit = Math.min(state.slots.length, 8);
+    for (var i = 0; i < limit; i++) {
+      // 正在蹲的这一趟也算「今天的这个时段已满足」：窗口里 checkSlots 蹲着时不催，
+      // 宿主规则也要保持一致，别在蹲到一半时从桌宠头顶再响一次
+      var skipToday = (doneToday && !!state.slotDone[i]) || state.running;
+      var days = [];
+      for (var d = 1; d <= 7; d++) {
+        if (!(skipToday && d === wd)) days.push(d);
+      }
+      var rule = {
+        id: 'slot-' + i,
+        kind: 'daily',
+        enabled: true,
+        time: state.slots[i],
+        weekdays: days,
+        title: '该蹲坑啦',
+        sub: state.slots[i] + ' 到点了 · 今天第 ' + (state.today + 1) + ' 趟',
+        icon: '⏰',
+        accent: 'amber',
+        actionLabel: '去蹲坑',
+        ttlMs: 30000,
+        reaction: 'curious'
+      };
+      if (state.sound) rule.sfx = 'alert';
+      out.push(rule);
+    }
+    return out;
+  }
+
+  function syncSlotReminders() {
+    var rem = remApi();
+    if (!rem) { hostRem.active = false; return; }
+    var rules = slotRules();
+    var sig;
+    try { sig = JSON.stringify(rules); } catch (e) { return; }
+    if (sig === hostRem.sig) return;
+    hostRem.sig = sig;
+    try {
+      // 目标次数调小后，把多出来的槽位规则删掉
+      for (var j = rules.length; j < 6; j++) {
+        var gone = rem.remove('slot-' + j);
+        if (gone && typeof gone.catch === 'function') gone.catch(function () {});
+      }
+      var ok = 0;
+      for (var i = 0; i < rules.length; i++) {
+        var p = rem.set(rules[i]);
+        if (p && typeof p.catch === 'function') {
+          p.catch(function () {
+            hostRem.sig = '';
+            hostRem.active = false;
+          });
+        }
+        ok++;
+      }
+      hostRem.count = rules.length;
+      hostRem.active = ok > 0;
+    } catch (e) {
+      hostRem.sig = '';
+      hostRem.active = false;
+    }
+  }
+
+  // 桌宠联动：宿主触发过的槽位记下 lastFiredAt，窗口内只做自己的动画，不重复响铃
+  function refreshSlotFired() {
+    var rem = remApi();
+    if (!rem || typeof rem.list !== 'function') { hostRem.active = false; return; }
+    try {
+      var p = rem.list();
+      if (!p || typeof p.then !== 'function') return;
+      p.then(function (rules) {
+        if (!Array.isArray(rules)) return;
+        var any = false;
+        for (var i = 0; i < rules.length; i++) {
+          var r = rules[i];
+          if (!r || typeof r.id !== 'string' || r.id.indexOf('slot-') !== 0) continue;
+          any = true;
+          var at = Number(r.lastFiredAt) || 0;
+          if (at > 0) hostRem.fired[r.id] = at;
+        }
+        if (!any && hostRem.active) {
+          hostRem.active = false;
+          hostRem.sig = '';
+        }
+      }).catch(function () {});
+    } catch (e) {}
   }
 
   // ---- 蹲坑时刻：个数 = 每日目标，到点卡片开着就催 ----
@@ -1428,6 +1558,7 @@
     state.slotDone[i] = 0;
     renderSlots();
     persist();
+    syncSlotReminders();
     toast('第 ' + (i + 1) + ' 个提醒改到 ' + t);
     return true;
   }
@@ -1439,18 +1570,29 @@
       state.slotDone.push(0);
     }
     renderSlots();
+    syncSlotReminders();
   }
   function toMin(hm) {
     var a = String(hm).split(':');
     return (parseInt(a[0], 10) || 0) * 60 + (parseInt(a[1], 10) || 0);
   }
   function checkSlots() {
+    refreshSlotFired();
+    syncSlotReminders();
     if (state.running) return;
     if (receipt.classList.contains('on')) return;
     if (document.getElementById('ov-set').classList.contains('on')) return;
     if (document.getElementById('ov-scroll').classList.contains('on')) return;
     var t = todayISO();
     if (slotFiredDay !== t) { slotFired = {}; slotFiredDay = t; } // 去重表按天清空，不然同一个点第二天永远不响
+    // 窗口开着跨过零点：槽位完成状态与宿主规则一起归位（以前只有重开窗口才会重置）
+    if (state.slotDay !== t) {
+      state.slotDay = t;
+      for (var z = 0; z < state.slotDone.length; z++) state.slotDone[z] = 0;
+      persist();
+      renderSlots();
+      syncSlotReminders();
+    }
     var nowS = hmNow();
     var nowMin = toMin(nowS);
     renderNext(); // 脚注跟着时间走：过了点之后自动从"17:30 提醒你蹲"换成"17:30 早过了，还没蹲"
@@ -1471,10 +1613,14 @@
         var key = i + '@' + nowS;
         if (slotFired[key]) continue;
         slotFired[key] = 1;
-        sfx.remind();
-        // 第三参 loud：同时推到桌宠气泡——到点提醒多半发生在技能窗口没开的时候，
-        // 只写窗口内气泡等于白喊
-        bubble(pick('sl', CAT.slot), pick('sls', CAT.slotSub).replace('N', state.today + 1), true, null, 60000);
+        // 宿主规则接管到点那一次：头顶气泡、提示音与猫反应都由宿主出，
+        // 窗口这边只冒卡片内气泡，避免同一分钟响两遍
+        var hostOn = !!(remApi() && hostRem.active);
+        if (!hostOn) {
+          sfx.remind();
+          if (state.sound && !sfx.outputReady()) hostSfx('alert');
+        }
+        bubble(pick('sl', CAT.slot), pick('sls', CAT.slotSub).replace('N', state.today + 1), !hostOn, null, 60000);
         return;
       }
       // 追加提醒：到点没蹲，每 5 分钟催一次。自动停的条件都在上面了——
@@ -1484,6 +1630,7 @@
         if (slotFired[k2]) continue;
         slotFired[k2] = 1;
         sfx.remind();
+        if (state.sound && !sfx.outputReady()) hostSfx('alert');
         var r = off / 5;
         var line = r <= CAT.nag.length ? CAT.nag[r - 1] : pick('ng', CAT.nag);
         bubble(line.replace('N', off), state.slots[i] + ' 那一趟还欠着', true, '⏰', 60000);
@@ -1493,6 +1640,8 @@
   }
   function armSlots() {
     clearInterval(slotTimer);
+    syncSlotReminders();
+    refreshSlotFired();
     slotTimer = setInterval(checkSlots, 15000);
   }
 
@@ -1579,6 +1728,8 @@
     }
     return {
       warm: function () { ensure(); },
+      // 本机 Web Audio 是否真在出声（沙箱自动播放策略可能把 ctx 挂起，此时用宿主音效兜底）
+      outputReady: function () { return !!(ctx && ctx.state === 'running'); },
       // 开蹲：轻快上行双音（猫跳上器具的动作配个起跑发令声）；兼作音效开关试音
       start: function () { tone(420, 0.08, 'sine', 0.04); tone(560, 0.1, 'sine', 0.035, 0.06); },
       record: function () { tone(523.25, 0.12, 'triangle', 0.07); tone(659.25, 0.12, 'triangle', 0.07, 0.1); tone(783.99, 0.2, 'triangle', 0.08, 0.2); },
@@ -1628,6 +1779,8 @@
     state.sec = Math.max(0, Math.round(resumeSec || 0));
     state.startAt = Date.now() - state.sec * 1000;
     state.seatRun = state.seat;
+    syncSlotReminders();
+    if (!resumeSec) petReact('curious', 1800);
     receipt.classList.remove('on', 'gone');
     scrim.classList.remove('on');
     pinWrap.classList.add('hide');
@@ -1661,6 +1814,8 @@
       if (MILESTONES[state.sec]) {
         var mk = MILESTONES[state.sec];
         sfx.chime();
+        if (state.sound && !sfx.outputReady()) hostSfx('chime');
+        petReact('stretch', 2000);
         bubble(mk[1], pick(mk[0], CAT[mk[0]]), true);
       }
     }, 1000);
@@ -1802,6 +1957,7 @@
     state.records.push({ t: t, d: sec, seat: state.seatRun, size: state.size, day: 0 });
     recalcToday();
     persist();
+    syncSlotReminders();
     renderHeader();
     syncDock(true);
 
@@ -1868,6 +2024,7 @@
       receipt.classList.remove('on', 'gone', 'record');
       pinWrap.classList.remove('hide');
       reset();
+      petReact(maxed ? 'cheer' : 'happy', 2400);
       if (maxed) { sfx.record(); bubble('新纪录 ' + durCN(sec), pick('rec', CAT.record) + ' 上次 ' + durCN(before)); }
       else if (hitGoal) { bubble('今天 ' + state.today + '/' + state.goal, pick('goal', CAT.goal)); }
       else toast('收进票夹了');
@@ -1886,6 +2043,8 @@
     for (var i = state.slotDone.length - 1; i >= 0; i--) {
       if (state.slotDone[i]) { state.slotDone[i] = 0; break; }
     }
+    persist();
+    syncSlotReminders();
     renderHeader();
     syncDock(true);
     receipt.classList.add('gone');
@@ -3124,194 +3283,67 @@
     };
   }
 
-  // —— 备份存折图：把 JSON 备份编进 PNG 像素里 ——
-  // 宿主给技能的落盘命令只有存图（skill_save_png，内部还用 image 库真解码，纯 JSON 塞不进去），
-  // 所以导出走存图通道：数据按 RGB 三字节一像素铺进画面下方数据区，PNG 无损，导入时再从像素还原。
-  var BK_MAGIC = [80, 66, 75, 49]; // "PBK1"
-  var BK_W = 300;    // 数据区固定宽（像素）
-  var BK_TOP = 120;  // 数据区起始 y（上面画票据卡头，不承载数据）
-  function utf8Bytes(str) {
-    if (window.TextEncoder) return new TextEncoder().encode(str);
-    var out = [];
-    for (var i = 0; i < str.length; i++) {
-      var c = str.charCodeAt(i);
-      if (c < 128) out.push(c);
-      else if (c < 2048) out.push(192 | (c >> 6), 128 | (c & 63));
-      else { out.push(224 | (c >> 12), 128 | ((c >> 6) & 63), 128 | (c & 63)); }
-    }
-    return new Uint8Array(out);
-  }
-  function backupBytes(payload) {
-    var json = utf8Bytes(payload);
-    var len = json.length;
-    var sum = 2166136261; // FNV-1a，防像素被截断/改动后还原出垃圾
-    for (var i = 0; i < len; i++) { sum ^= json[i]; sum = (sum * 16777619) >>> 0; }
-    var total = 4 + 4 + len + 4;
-    var out = new Uint8Array(total);
-    out.set(BK_MAGIC, 0);
-    out[4] = (len >>> 24) & 255; out[5] = (len >>> 16) & 255; out[6] = (len >>> 8) & 255; out[7] = len & 255;
-    out.set(json, 8);
-    out[total - 4] = (sum >>> 24) & 255; out[total - 3] = (sum >>> 16) & 255; out[total - 2] = (sum >>> 8) & 255; out[total - 1] = sum & 255;
-    return out;
-  }
-  function backupPngUrl(payload, dateText) {
-    var bytes = backupBytes(payload);
-    var rows = Math.ceil(bytes.length / (BK_W * 3));
-    var c = newCanvas(BK_W, BK_TOP + rows + 2);
-    var ctx = c.getContext('2d');
-    // 卡头：一眼看得出这是干嘛的图（数据区从 y=120 开始）
-    ctx.fillStyle = '#F7F1E3'; ctx.fillRect(0, 0, BK_W, BK_TOP + rows + 2);
-    ctx.fillStyle = '#6E6759';
-    ctx.font = '700 17px ui-monospace,monospace';
-    ctx.fillText('猫猫蹲坑搭子 · 备份存折', 16, 34);
-    ctx.font = '12px ui-monospace,monospace';
-    ctx.fillStyle = '#9A8F7A';
-    ctx.fillText(dateText, 16, 56);
-    ctx.fillText('导入时选这张图，账本自动还原', 16, 76);
-    ctx.fillText('（别裁剪、别改格式，像素就是数据）', 16, 96);
-    // 数据区：RGB 三字节一像素，alpha 恒 255（避免预乘精度坑）
-    var img = ctx.createImageData(BK_W, rows);
-    var d = img.data;
-    for (var i = 0, p = 0; i < bytes.length; i += 3, p += 4) {
-      d[p] = bytes[i];
-      d[p + 1] = i + 1 < bytes.length ? bytes[i + 1] : 0;
-      d[p + 2] = i + 2 < bytes.length ? bytes[i + 2] : 0;
-      d[p + 3] = 255;
-    }
-    ctx.putImageData(img, 0, BK_TOP);
-    return c.toDataURL('image/png');
-  }
-  function decodeBackupPng(url) {
-    return new Promise(function (resolve) {
-      var img = new Image();
-      img.onload = function () {
-        try {
-          var rows = img.naturalHeight - BK_TOP;
-          if (img.naturalWidth < BK_W || rows <= 0) { resolve(null); return; }
-          var c = newCanvas(BK_W, rows);
-          var ctx = c.getContext('2d');
-          // 只把数据区画进画布：整图上移 BK_TOP，读的时候从 0 开始
-          ctx.drawImage(img, 0, -BK_TOP);
-          var d = ctx.getImageData(0, 0, BK_W, rows).data;
-          var bytes = [];
-          for (var p = 0; p + 2 < d.length; p += 4) bytes.push(d[p], d[p + 1], d[p + 2]);
-          if (bytes[0] !== BK_MAGIC[0] || bytes[1] !== BK_MAGIC[1] || bytes[2] !== BK_MAGIC[2] || bytes[3] !== BK_MAGIC[3]) { resolve(null); return; }
-          var len = ((bytes[4] << 24) | (bytes[5] << 16) | (bytes[6] << 8) | bytes[7]) >>> 0;
-          if (!len || len > bytes.length - 12) { resolve(null); return; }
-          var sum = 2166136261;
-          for (var i = 0; i < len; i++) { sum ^= bytes[8 + i]; sum = (sum * 16777619) >>> 0; }
-          var want = ((bytes[8 + len] << 24) | (bytes[9 + len] << 16) | (bytes[10 + len] << 8) | bytes[11 + len]) >>> 0;
-          if (sum !== want) { resolve(null); return; }
-          var arr = new Uint8Array(len);
-          for (var j = 0; j < len; j++) arr[j] = bytes[8 + j];
-          resolve(window.TextDecoder ? new TextDecoder('utf-8').decode(arr) : utf8Decode(arr));
-        } catch (e) { resolve(null); }
-      };
-      img.onerror = function () { resolve(null); };
-      img.src = url;
-    });
-  }
-  function utf8Decode(arr) {
-    var s = '', i = 0;
-    while (i < arr.length) {
-      var c = arr[i];
-      if (c < 128) { s += String.fromCharCode(c); i++; }
-      else if (c < 224) { s += String.fromCharCode(((c & 31) << 6) | (arr[i + 1] & 63)); i += 2; }
-      else if (c < 240) { s += String.fromCharCode(((c & 15) << 12) | ((arr[i + 1] & 63) << 6) | (arr[i + 2] & 63)); i += 3; }
-      else {
-        // 4 字节（emoji 等增补平面字符）→ 代理对
-        var cp = ((c & 7) << 18) | ((arr[i + 1] & 63) << 12) | ((arr[i + 2] & 63) << 6) | (arr[i + 3] & 63);
-        cp -= 0x10000;
-        s += String.fromCharCode(0xD800 + (cp >> 10), 0xDC00 + (cp & 1023));
-        i += 4;
-      }
-    }
-    return s;
-  }
-
-  // 导出：真机走存图通道落一张「备份存折图」到桌面；浏览器预览再试保存框，最后退回复制
+  // 导出：优先走宿主 file.local 原生保存框，直接存 .json；浏览器预览等无宿主环境退回复制文本
   document.getElementById('btn-data-out').addEventListener('click', function () {
     var payload = JSON.stringify(exportPayload(), null, 1);
     var dNow = new Date();
     var stamp = dNow.getFullYear() + pad2(dNow.getMonth() + 1) + pad2(dNow.getDate()) + '-' + pad2(dNow.getHours()) + pad2(dNow.getMinutes()) + pad2(dNow.getSeconds());
     var fname = 'KuroCat-Potty-Backup-' + stamp + '.json';
-    if (api && api.image && typeof api.image.savePng === 'function') {
-      var pngName = 'KuroCat-Potty-Backup-' + stamp + '.png';
+    if (api && api.file && typeof api.file.saveText === 'function') {
+      var saving = null;
       try {
-        var url = backupPngUrl(payload, todayISO());
-        api.image.savePng(url, pngName).then(function (res) {
-          toast(res && res.path ? '备份图存在桌面了 · 导入选这张图' : '备份图已存到桌面 · 导入选这张图');
-        }).catch(function () { copyOut(payload, fname); });
-      } catch (e) { copyOut(payload, fname); }
-      return;
-    }
-    var picked = false;
-    try {
-      if (typeof window.showSaveFilePicker === 'function') {
-        picked = true;
-        window.showSaveFilePicker({
-          suggestedName: fname,
-          types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }]
-        }).then(function (h) {
-          return h.createWritable().then(function (w) {
-            return w.write(new Blob([payload], { type: 'application/json' })).then(function () { return w.close(); });
-          });
-        }).then(function () {
-          toast('备份已保存 · ' + fname);
-        }).catch(function (e) {
-          if (e && e.name === 'AbortError') return; // 用户点了取消，别打扰
-          copyOut(payload, fname);
+        saving = api.file.saveText({
+          title: '保存猫猫蹲坑搭子备份',
+          defaultName: fname,
+          extensions: ['json'],
+          content: payload
         });
-      }
-    } catch (e) { picked = false; }
-    if (!picked) copyOut(payload, fname);
-
-    function copyOut(text, name) {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-      document.body.removeChild(ta);
-      toast(ok ? '备份已复制 · 自己存成 ' + name : '没复制成，再点一次');
-    }
-  });
-  // 导入：直接弹文件选择框，选完就读；环境不支持时退回手动粘贴框
-  document.getElementById('btn-data-in').addEventListener('click', function () {
-    var inp = document.getElementById('file-in');
-    if (!inp) {
-      dataBox.value = '';
-      dataTip.textContent = '把备份粘到下面，点「导入这段」会覆盖现有记录。';
-      ovData.classList.add('on');
-      dataBox.focus();
-      return;
-    }
-    try { inp.value = ''; } catch (e) {}
-    inp.click();
-  });
-  document.getElementById('file-in').addEventListener('change', function () {
-    var f = this.files && this.files[0];
-    if (!f) return;
-    var isPng = /image\/png/i.test(f.type || '') || /\.png$/i.test(f.name || '');
-    var rd = new FileReader();
-    rd.onload = function () {
-      if (isPng) {
-        // 备份存折图：从像素还原 JSON
-        toast('正在读这张备份图……');
-        decodeBackupPng(String(rd.result || '')).then(function (json) {
-          if (!json) { toast('图里没有有效备份'); return; }
-          importRaw(json);
+      } catch (e) { saving = null; }
+      if (saving && typeof saving.then === 'function') {
+        saving.then(function (res) {
+          if (!res || res.cancelled) return; // 用户点了取消，不打扰
+          toast(res.name ? '备份已保存 · ' + res.name : '备份已保存');
+        }).catch(function (err) {
+          toast('没存成：' + ((err && err.message) || '写入文件失败'));
         });
         return;
       }
-      importRaw(String(rd.result || ''));
-    };
-    rd.onerror = function () { toast('文件读不出来'); };
-    if (isPng) rd.readAsDataURL(f); else rd.readAsText(f);
+    }
+    var ta = document.createElement('textarea');
+    ta.value = payload;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? '备份已复制 · 自己存成 ' + fname : '没复制成，再点一次');
+  });
+
+  // 导入：优先走宿主 file.local 原生选择框（仅 .json）；无宿主环境退回粘贴框
+  document.getElementById('btn-data-in').addEventListener('click', function () {
+    if (api && api.file && typeof api.file.pickText === 'function') {
+      var picking = null;
+      try {
+        picking = api.file.pickText({ title: '选择猫猫蹲坑搭子备份', extensions: ['json'] });
+      } catch (e) { picking = null; }
+      if (picking && typeof picking.then === 'function') {
+        picking.then(function (res) {
+          if (!res || res.cancelled) return; // 取消静默
+          if (!res.content) { toast('文件是空的'); return; }
+          importRaw(res.content);
+        }).catch(function (err) {
+          toast('读不出来：' + ((err && err.message) || '文件读取失败'));
+        });
+        return;
+      }
+    }
+    dataBox.value = '';
+    dataTip.textContent = '把备份 JSON 粘到下面，点「导入这段」会覆盖现有记录。';
+    ovData.classList.add('on');
+    try { dataBox.focus(); } catch (e) {}
   });
   function importRaw(raw) {
     raw = (raw || '').trim();
@@ -3329,7 +3361,9 @@
     renderSlots();
     renderStamps();
     renderLedger();
+    renderSet();
     syncDock();
+    syncSlotReminders();
     ovData.classList.remove('on');
     toast('导入好了 · 共 ' + state.total + ' 次');
   }
@@ -3404,6 +3438,7 @@
     var bs = this.querySelectorAll('button');
     for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i] === b);
     persist();
+    syncSlotReminders();
     if (state.sound) sfx.start();
     toast(state.sound ? '音效开 · 开蹲会有声了' : '音效关 · 世界安静了');
   });
@@ -3462,6 +3497,7 @@
     state.slotDone = state.slotDone.map(function () { return 0; });
     recalcToday();
     persist();
+    syncSlotReminders();
     // 浮层里肉眼可见的都要当场刷新：提醒槽的「已蹲」、票夹、目标卡、场景猫，
     // 还有开始面板的「猫砂盆·第 N 次」（它在 renderSeats 里，上次漏了它）
     renderHeader(); renderSeats(); renderSlots(); renderLedger(); renderStamps();
@@ -3495,6 +3531,7 @@
     state.slotDone[i] = 0;
     renderSlots();
     persist();
+    syncSlotReminders();
     toast('第 ' + (i + 1) + ' 个提醒改到 ' + state.slots[i]);
   });
   document.getElementById('slot-pop').addEventListener('click', function (e) {
@@ -3515,6 +3552,7 @@
     state.slotDone[i] = 0;
     renderSlots();
     persist();
+    syncSlotReminders();
     closeSlotPop(); // 先取序号再收弹层，closeSlotPop 会把 popSlot 重置
     toast('第 ' + (i + 1) + ' 个提醒改到 ' + state.slots[i]);
   });

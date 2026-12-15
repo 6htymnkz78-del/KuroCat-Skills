@@ -311,9 +311,9 @@
       "schemaVersion": 1,
       "id": "potty-buddy",
       "code": "KCS-POTTY-BUDDY",
-      "version": "1.0.0",
-      "apiVersion": 1,
-      "minClientVersion": "5.2.4",
+      "version": "1.1.0",
+      "apiVersion": 2,
+      "minClientVersion": "5.2.5",
       "author": "玉帅",
       "authorUrl": "https://github.com/yushuaige",
       "license": "MIT",
@@ -329,7 +329,10 @@
       "permissions": [
         "pet.snapshot",
         "storage.local",
-        "image.export"
+        "image.export",
+        "pet.reminder",
+        "file.local",
+        "pet.react"
       ],
       "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/potty-buddy",
       "window": {
@@ -373,20 +376,20 @@
         "de-DE": "Mach die Kabine zu einer kleinen Szene, die druckt: Beim Start spuckt der Thermodrucker an der Wand jede Minute eine Zeile aus, während deine Katze dabei ist und deinen Taubheits-Index zählt. Beim Aufstehen kommt ein Bon im 58-mm-Stil mit Dauer, Ergebnis (💨 bis 💩💩💩), verdientem Geld, Taubheits-Index und Rangfortschritt — ein neuer Rekord bekommt einen Goldrand. Den Bon kannst du in der Mappe behalten, als Bild kopieren, als PNG speichern oder wegwerfen. Die Mappe zeigt 7-Tage-Balken, Gesamtzeit zusammen, einen Toiletten-Fonds (Stundenlohn in Espressos und Hotpot), Tageseinträge (einzeln löschbar, als Bon zu öffnen) und einen Schrank für ältere Tage. Dazu 7 Ränge, 9 Abzeichen (inklusive eines versteckten für alle drei Sitze an einem Tag), Tagesziel-Karte, Erinnerungen zur richtigen Zeit mit Sprechblase über dem Desktop-Pet und einem Dock mit Zähler und Timer, eine automatische Freitags-Zusammenfassung und ein 1080 breites Jahresjournal. Die Katze in der Szene ist deine aktuelle (Live-3D/2D-Aufnahme). Rein lokal, kein Netzwerk."
       },
       "privacyNote": {
-        "zh-CN": "100% 纯本地离线运行：只申请抓拍猫咪、本机存储与图片导出三项权限，猫名与语种取自启动握手，不接触任何按键内容、窗口标题或屏幕截图；所有蹲坑记录存在技能隔离存储（上限 64 KB），零网络请求。提醒由卡片内的本地定时器触发，关窗即停止，气泡与 Dock 数值不落盘。",
-        "zh-TW": "100% 純本機離線執行：只申請抓拍貓咪、本機儲存與圖片匯出三項權限，貓名與語種取自啟動握手，不接觸任何按鍵內容、視窗標題或螢幕截圖；所有蹲坑紀錄存在技能隔離儲存（上限 64 KB），零網路請求。提醒由卡片內的本地計時器觸發，關窗即停止，氣泡與 Dock 數值不落盤。",
-        "en-US": "100% local & offline: only three permissions are requested (capture your cat, local storage, image export); the cat name and locale come from the launch handshake. No keystrokes, window titles or screenshots are ever touched. All records live in the skill's isolated 64 KB storage with zero network requests. Reminders come from an in-card timer and stop when the card closes; bubble and Dock values are not persisted.",
-        "ja-JP": "完全ローカル・オフライン：権限は猫の撮影・ローカル保存・画像書き出しの3つのみ（猫名とロケールは起動時の情報から）。キー入力、ウィンドウタイトル、画面キャプチャには一切触れません。記録はスキル専用の64KBストレージにのみ保存され、通信はゼロです。リマインダーはカード内タイマーで動作し、閉じると停止。気泡とDockの数値は保存されません。",
-        "ko-KR": "100% 로컬 오프라인: 고양이 캡처·로컬 저장·이미지 내보내기 세 가지 권한(이름과 로캘은 시작 시 정보)만 요청합니다. 키 입력, 창 제목, 화면 캡처는 전혀 건드리지 않습니다. 모든 기록은 스킬 전용 64KB 저장소에만 있고 네트워크 요청은 없습니다. 알림은 카드 내부 타이머로 동작하며 창을 닫으면 멈추고, 말풍선과 Dock 값은 저장되지 않습니다.",
-        "es-ES": "100% local y sin conexión: solo se piden tres permisos (capturar tu gato, almacenamiento local y exportar imágenes); el nombre y el idioma vienen del saludo inicial. Nunca se tocan pulsaciones, títulos de ventana ni capturas de pantalla. Los registros viven en el almacén aislado de 64 KB de la skill, sin red. Los avisos usan un temporizador interno y se detienen al cerrar; el globo y el Dock no se guardan.",
-        "pt-BR": "100% local e offline: apenas três permissões (capturar seu gato, armazenamento local e exportar imagens); o nome e o idioma vêm do handshake inicial. Nunca toca teclas, títulos de janela ou capturas de tela. Os registros ficam no armazenamento isolado de 64 KB da skill, sem rede. Os lembretes usam um temporizador interno e param ao fechar; balão e Dock não são salvos.",
-        "ru-RU": "100% локально и офлайн: запрашиваются только три разрешения (снимок кота, локальное хранилище, экспорт изображений); имя и язык берутся из стартового рукопожатия. Ввод, заголовки окон и снимки экрана не читаются. Все записи — в изолированном хранилище навыка (64 КБ), без сетевых запросов. Напоминания работают на таймере внутри карточки и останавливаются при закрытии; пузырь и Dock не сохраняются.",
-        "de-DE": "100% lokal & offline: nur drei Berechtigungen (Katze aufnehmen, lokaler Speicher, Bildexport); Name und Sprache kommen aus dem Start-Handshake. Tastatureingaben, Fenstertitel und Bildschirmfotos werden nie berührt. Alle Einträge liegen im isolierten 64-KB-Speicher des Skills, ohne Netzwerkanfragen. Erinnerungen laufen über einen Timer in der Karte und enden beim Schließen; Sprechblase und Dock werden nicht gespeichert."
+        "zh-CN": "100% 纯本地离线运行：共申请 6 项权限——抓拍猫咪、本机存储（上限 512 KB）、图片导出、后台提醒（pet.reminder）、本地文本文件读写（file.local，仅在你点导出/导入时弹原生对话框选择 .json，不接触其他文件）与桌宠反应（pet.react）；猫名与语种取自启动握手，不接触任何按键内容、窗口标题或屏幕截图；所有蹲坑记录存在技能隔离存储，零网络请求。宿主提醒在关窗后也会按时段在桌宠头顶冒气泡；pet.reminder 会让客户端开启仅计数的聚合活跃度统计（不读取按键内容、窗口标题或输入文本）。",
+        "zh-TW": "100% 純本機離線執行：共申請 6 項權限——抓拍貓咪、本機儲存（上限 512 KB）、圖片匯出、背景提醒（pet.reminder）、本機文字檔讀寫（file.local，僅在你點匯出／匯入時彈原生對話框選擇 .json，不接觸其他檔案）與桌寵反應（pet.react）；貓名與語種取自啟動握手，不接觸任何按鍵內容、視窗標題或螢幕截圖；所有蹲坑紀錄存在技能隔離儲存，零網路請求。宿主提醒在關窗後也會按時段在桌寵頭頂冒氣泡；pet.reminder 會讓用戶端開啟僅計數的彙總活躍度統計（不讀取按鍵內容、視窗標題或輸入文字）。",
+        "en-US": "100% local & offline: six permissions are requested (capture your cat, local storage up to 512 KB, image export, background reminders via pet.reminder, local text files via file.local — only a native .json dialog when you tap export/import, no other files — and pet reactions via pet.react). The cat name and locale come from the launch handshake; no keystrokes, window titles or screenshots are ever touched. All records live in the skill's isolated storage with zero network requests. Host reminders keep popping a bubble over the desktop pet even after the card closes; pet.reminder turns on the client's count-only aggregate activity stats (never key contents, window titles or typed text).",
+        "ja-JP": "完全ローカル・オフライン：権限は6つ（猫の撮影、ローカル保存 512 KB まで、画像書き出し、pet.reminder によるバックグラウンド通知、file.local によるローカルテキスト読み書き——エクスポート/インポート時に .json を選ぶネイティブダイアログのみで他のファイルには触れません——、pet.react によるペットの反応）。猫名とロケールは起動時の情報から。キー入力、ウィンドウタイトル、画面キャプチャには一切触れません。記録はスキル専用ストレージに保存され通信はゼロ。カードを閉じてもホストがデスクトップ猫の頭上に通知を出します。pet.reminder によりクライアントの集計のみのアクティビティ統計が有効になります（入力内容・ウィンドウタイトル・入力テキストは読みません）。",
+        "ko-KR": "100% 로컬 오프라인: 권한은 6개(고양이 캡처, 로컬 저장 최대 512KB, 이미지 내보내기, pet.reminder 백그라운드 알림, file.local 로컬 텍스트 읽기/쓰기 — 내보내기/가져오기 시 .json을 고르는 네이티브 대화상자만 사용하며 다른 파일은 건드리지 않음 —, pet.react 펫 반응)만 요청합니다. 이름과 로캘은 시작 시 정보에서 가져오며 키 입력, 창 제목, 화면 캡처는 전혀 건드리지 않습니다. 모든 기록은 스킬 전용 저장소에 있고 네트워크 요청은 없습니다. 창을 닫아도 호스트가 데스크톱 고양이 머리 위에 알림을 계속 띄웁니다. pet.reminder는 클라이언트의 집계 전용 활동 통계를 켭니다(입력 내용·창 제목·입력 텍스트는 읽지 않음).",
+        "es-ES": "100% local y sin conexión: se piden seis permisos (capturar tu gato, almacenamiento local hasta 512 KB, exportar imágenes, avisos en segundo plano con pet.reminder, archivos de texto locales con file.local — solo un diálogo nativo .json al exportar/importar, sin tocar otros archivos — y reacciones de la mascota con pet.react). El nombre y el idioma vienen del saludo inicial; nunca se tocan pulsaciones, títulos de ventana ni capturas. Los registros viven en el almacén aislado de la skill, sin red. Los avisos del anfitrión siguen apareciendo sobre la mascota aunque cierres la tarjeta; pet.reminder activa las estadísticas agregadas de actividad del cliente (solo conteos, nunca teclas, títulos ni texto escrito).",
+        "pt-BR": "100% local e offline: seis permissões (capturar seu gato, armazenamento local até 512 KB, exportar imagens, lembretes em segundo plano via pet.reminder, arquivos de texto locais via file.local — apenas um diálogo nativo .json ao exportar/importar, sem tocar outros arquivos — e reações do pet via pet.react). Nome e idioma vêm do handshake inicial; nunca toca teclas, títulos de janela ou capturas de tela. Os registros ficam no armazenamento isolado da skill, sem rede. Os lembretes do host continuam aparecendo sobre o pet mesmo com o cartão fechado; pet.reminder ativa as estatísticas agregadas de atividade do cliente (só contagens, nunca teclas, títulos ou texto digitado).",
+        "ru-RU": "100% локально и офлайн: запрашиваются шесть разрешений (снимок кота, локальное хранилище до 512 КБ, экспорт изображений, фоновые напоминания через pet.reminder, локальные текстовые файлы через file.local — только нативный диалог .json при экспорте/импорте, другие файлы не затрагиваются — и реакции питомца через pet.react). Имя и язык берутся из стартового рукопожатия; ввод, заголовки окон и снимки экрана не читаются. Все записи — в изолированном хранилище навыка, без сетевых запросов. Напоминания хоста продолжают появляться над питомцем даже после закрытия карточки; pet.reminder включает агрегированную статистику активности клиента (только счётчики — без содержимого клавиш, заголовков окон и введённого текста).",
+        "de-DE": "100% lokal & offline: sechs Berechtigungen (Katze aufnehmen, lokaler Speicher bis 512 KB, Bildexport, Hintergrund-Erinnerungen über pet.reminder, lokale Textdateien über file.local — nur ein nativer .json-Dialog beim Export/Import, keine anderen Dateien — und Pet-Reaktionen über pet.react). Name und Sprache kommen aus dem Start-Handshake; Tastatureingaben, Fenstertitel und Bildschirmfotos werden nie berührt. Alle Einträge liegen im isolierten Speicher des Skills, ohne Netzwerkanfragen. Host-Erinnerungen erscheinen weiterhin über dem Desktop-Pet, auch wenn die Karte geschlossen ist; pet.reminder aktiviert die aggregierte Aktivitätszählung des Clients (nur Zähler — nie Tasteninhalte, Fenstertitel oder eingegebener Text)."
       },
       "sourcePath": "skills/potty-buddy",
-      "packFile": "packs/potty-buddy@1.0.0.kcskill.json",
-      "packSha256": "6fc66ff5412014827ad54f2f6291a52c0633ca59698fdaf572538c10d20d8f64",
-      "packBytes": 270103,
+      "packFile": "packs/potty-buddy@1.1.0.kcskill.json",
+      "packSha256": "a9204df7b91cff5b0e9345b0747ac19bfba0d7836124d0a53063fe1c905ae72f",
+      "packBytes": 273323,
       "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M6.6 3.8h10.8v13.4l-1.8 1.3-1.8-1.3-1.8 1.3-1.8-1.3-1.8 1.3-1.8-1.3z\" fill=\"rgba(194,80,60,0.14)\"/>\n  <path d=\"M9.4 8.5 8.6 6.2l2.4.9M14.6 8.5l.8-2.3-2.4.9\"/>\n  <path d=\"M9.4 12.4h5.2M9.4 15.2h3.2\"/>\n</svg>"
     },
     {

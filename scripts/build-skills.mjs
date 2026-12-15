@@ -19,9 +19,13 @@ const ALLOWED_PERMISSIONS = new Set([
   'activity.daily_stats',
   'pet.snapshot',
   'pet.meta',
+  'pet.memory',
+  'pet.react',
   'storage.local',
   'image.export',
   'pet.reminder',
+  'system.status',
+  'file.local',
 ]);
 
 const FORBIDDEN_PATTERNS = [
@@ -39,7 +43,21 @@ const FORBIDDEN_PATTERNS = [
   { name: 'external script/link http(s)', re: /<(?:script|link|iframe|object|embed)\b[^>]*(?:src|href)\s*=\s*["']https?:/i },
 ];
 
-const MAX_PACK_BYTES = 512 * 1024; // 512 KB cap per skill package
+// 单包上限：KuroCat v5.2.5 起 Skill API v2 放宽到 2 MB（v5.2.4 及更早为 512 KB）
+const MAX_PACK_BYTES = 2 * 1024 * 1024;
+const MAX_API_VERSION = 2;
+// Skill API v2 从 KuroCat v5.2.5 开始提供
+const MIN_CLIENT_FOR_API_V2 = '5.2.5';
+
+function cmpSemver(a, b) {
+  const pa = String(a).split('.').map((x) => parseInt(x, 10) || 0);
+  const pb = String(b).split('.').map((x) => parseInt(x, 10) || 0);
+  for (let i = 0; i < 3; i++) {
+    const d = (pa[i] || 0) - (pb[i] || 0);
+    if (d !== 0) return d < 0 ? -1 : 1;
+  }
+  return 0;
+}
 
 function sha256Hex(str) {
   return crypto.createHash('sha256').update(str, 'utf8').digest('hex');
@@ -102,12 +120,22 @@ function main() {
 
     const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
     assert(manifest.schemaVersion === 1, `${dirName}: schemaVersion must be 1`);
-    assert(manifest.apiVersion === 1, `${dirName}: apiVersion must be 1`);
+    assert(manifest.apiVersion === 1 || manifest.apiVersion === 2, `${dirName}: apiVersion must be 1 or 2`);
     assert(manifest.id === dirName, `${dirName}: manifest.id must match folder name`);
     assert(/^[a-z0-9][a-z0-9-]{2,48}$/.test(manifest.id), `${dirName}: invalid skill id`);
     assert(/^KCS-[A-Z0-9-]{3,32}$/.test(manifest.code), `${dirName}: invalid skill code "${manifest.code}"`);
     assert(/^\d+\.\d+\.\d+$/.test(manifest.version), `${dirName}: invalid semver "${manifest.version}"`);
     assert(/^\d+\.\d+\.\d+$/.test(manifest.minClientVersion), `${dirName}: invalid minClientVersion`);
+    assert(
+      manifest.apiVersion <= MAX_API_VERSION,
+      `${dirName}: apiVersion ${manifest.apiVersion} is newer than supported (${MAX_API_VERSION})`
+    );
+    if (manifest.apiVersion >= 2) {
+      assert(
+        cmpSemver(manifest.minClientVersion, MIN_CLIENT_FOR_API_V2) >= 0,
+        `${dirName}: apiVersion 2 requires minClientVersion >= ${MIN_CLIENT_FOR_API_V2}`
+      );
+    }
     assert(!seenIds.has(manifest.id), `Duplicate skill id: ${manifest.id}`);
     assert(!seenCodes.has(manifest.code), `Duplicate skill code: ${manifest.code}`);
     seenIds.add(manifest.id);

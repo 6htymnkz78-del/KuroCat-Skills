@@ -241,7 +241,7 @@
       </div>
     </div>
     <div class="foot">
-      <span>纯本地 · 不联网 · 关窗即停（官方接口限制）</span>
+      <span>纯本地 · 不联网 · 关窗后由宿主继续提醒</span>
       <span id="foot-note">已记录 12 次</span>
     </div>
 
@@ -391,7 +391,7 @@
           <div class="set-row"><span class="set-k">数据</span>
             <div class="set-v"><button class="ghost-btn" id="btn-data-out">导出</button><button class="ghost-btn" id="btn-data-in">导入</button><button class="danger" id="btn-clear">清空全部记录</button></div>
           </div>
-          <div class="set-tip">想留底就先导出；清空不可恢复。</div>
+          <div class="set-tip">导出整包账本为 .json 文件；导入选回同一份即可恢复。</div>
         </div>
         <div class="set-card">
           <div class="set-row"><span class="set-k">搭子</span>
@@ -409,7 +409,6 @@
       </div>
     </div>
 
-    <input type="file" id="file-in" accept=".json,.png,application/json,image/png" hidden>
     <div class="overlay" id="ov-data">
       <div class="ov-bar">
         <button class="ov-back" id="data-close">‹</button>
@@ -417,7 +416,7 @@
       </div>
       <div class="scroll">
         <div class="set-card">
-          <div class="set-tip" id="data-tip">全部记录都在下面，复制走存哪儿都行。</div>
+          <div class="set-tip" id="data-tip">把备份 JSON 粘到下面，点「导入这段」会覆盖现有记录。</div>
           <textarea id="data-box" class="data-box" spellcheck="false"></textarea>
           <div class="data-acts">
             <button type="button" class="tk-act" id="data-copy"><span>复制全部</span></button>
