@@ -154,6 +154,7 @@
     toastTimer: null,
     bridgeBubble: true,
     bridgeDock: true,
+    sfx: true,
   };
 
   var store = {
@@ -178,9 +179,13 @@
   var bridge = {
     bubble: null,
     dock: null,
+    pet: null,
     supportsProgress: false,
     lastDockAt: 0,
     lastDockKey: '',
+    actLast: {},
+    actCount: 0,
+    actWindowAt: 0,
     init: function (api) {
       if (!api) return;
       if (api.bubble && typeof api.bubble.show === 'function') bridge.bubble = api.bubble;
@@ -188,6 +193,31 @@
         bridge.dock = api.dock;
         bridge.supportsProgress = !!api.dock.supportsProgress;
       }
+      if (api.pet) bridge.pet = api.pet;
+    },
+    // v5.2.5 起可让猫真做动作 / 真叫；老客户端没有 pet.react 时静默跳过
+    act: function (action, ms, sound) {
+      var pet = bridge.pet;
+      if (!pet) return;
+      try {
+        if (action && typeof pet.react === 'function') {
+          var now = Date.now();
+          if (now - bridge.actWindowAt > 60000) {
+            bridge.actWindowAt = now;
+            bridge.actCount = 0;
+          }
+          if (bridge.actCount < 4 && !(bridge.actLast[action] && now - bridge.actLast[action] < 2000)) {
+            bridge.actLast[action] = now;
+            bridge.actCount += 1;
+            var r = pet.react(action, { durationMs: ms || 2000 });
+            if (r && typeof r.catch === 'function') r.catch(function () {});
+          }
+        }
+        if (sound && state.sfx && typeof pet.playSfx === 'function') {
+          var s = pet.playSfx(sound);
+          if (s && typeof s.catch === 'function') s.catch(function () {});
+        }
+      } catch (e) {}
     },
     clip: function (s, n) {
       s = String(s == null ? '' : s);
@@ -710,6 +740,38 @@
     }
 
     var d = t();
+    // v5.2.5：解锁时让猫做动作 + 叫（每档不同）
+    var TIER_FX = {
+      iron: { a: 'happy', s: 'click', ms: 1500 },
+      bronze: { a: 'happy', s: 'click', ms: 1500 },
+      silver: { a: 'cheer', s: 'chime', ms: 2000 },
+      gold: { a: 'cheer', s: 'notice', ms: 2500 },
+      legend: { a: 'cheer', s: 'chime', ms: 3000 },
+    };
+    var tierRank = { iron: 0, bronze: 1, silver: 2, gold: 3, legend: 4 };
+    var topTier = null;
+    var hasHidden = false;
+    for (var hi = 0; hi < ids.length; hi++) if (String(ids[hi]).indexOf('hd-') === 0) hasHidden = true;
+    for (var li = 0; li < loud.length; li++) {
+      if (!topTier || (tierRank[loud[li].tier] || 0) > (tierRank[topTier] || 0)) topTier = loud[li].tier;
+    }
+    if (hasHidden) bridge.act('slow_blink', 2200, 'chime');
+    else if (topTier && TIER_FX[topTier]) bridge.act(TIER_FX[topTier].a, TIER_FX[topTier].ms, TIER_FX[topTier].s);
+
+    var wallTotal = BADGES.length + HIDDEN.length;
+    var wallGot = 0;
+    for (var wi = 0; wi < BADGES.length; wi++) if (store.unlocked[BADGES[wi].id]) wallGot += 1;
+    for (var wj = 0; wj < HIDDEN.length; wj++) if (store.unlocked[HIDDEN[wj].id]) wallGot += 1;
+    if (wallGot >= wallTotal && !store.flags.wallDone) {
+      store.flags.wallDone = 1;
+      scheduleSave();
+      bridge.act('purr', 3500, 'purr');
+    } else if (store.best && store.best.streak >= 90 && !store.flags.streak90) {
+      store.flags.streak90 = 1;
+      scheduleSave();
+      bridge.act('purr', 3500, 'purr');
+    }
+
     if (!loud.length) {
       if (quiet.length) showToast(badgeName(quiet[0]) + ' · ' + tierLabel(quiet[0].tier));
       return;
@@ -1356,13 +1418,18 @@
     if (k) k.className = 'mini' + (state.bridgeDock ? ' is-on' : '');
     if (b) b.textContent = state.lang === 'zh' ? '猫头顶气泡' : 'Pet bubble';
     if (k) k.textContent = state.lang === 'zh' ? '猫旁小条' : 'Side dock';
+    var s = $('toggle-sfx');
+    if (s) {
+      s.className = 'mini' + (state.sfx ? ' is-on' : '');
+      s.textContent = state.sfx ? (state.lang === 'zh' ? '技能音效' : 'Sound') : state.lang === 'zh' ? '已静音' : 'Muted';
+    }
   }
 
   function saveBridge() {
     var api = window.KuroSkill;
     if (!api || !api.storage || typeof api.storage.set !== 'function') return;
     try {
-      api.storage.set('bridge', { bubble: !!state.bridgeBubble, dock: !!state.bridgeDock }).then(function () {}).catch(function () {});
+      api.storage.set('bridge', { bubble: !!state.bridgeBubble, dock: !!state.bridgeDock, sfx: !!state.sfx }).then(function () {}).catch(function () {});
     } catch (e) {}
   }
 
@@ -1389,6 +1456,15 @@
         syncBridgeUI();
         saveBridge();
         if (state.bridgeDock) updateDock(true);
+      });
+    }
+    var s = $('toggle-sfx');
+    if (s) {
+      s.addEventListener('click', function () {
+        state.sfx = !state.sfx;
+        syncBridgeUI();
+        saveBridge();
+        if (state.sfx) bridge.act('slow_blink', 1200, 'click');
       });
     }
     syncBridgeUI();
@@ -1454,6 +1530,7 @@
           if (ui && typeof ui === 'object') {
             if (ui.bubble === false) state.bridgeBubble = false;
             if (ui.dock === false) state.bridgeDock = false;
+            if (ui.sfx === false) state.sfx = false;
           }
           syncBridgeUI();
         }).catch(function () {});

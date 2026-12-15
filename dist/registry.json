@@ -89,9 +89,9 @@
       "schemaVersion": 1,
       "id": "cat-vitals",
       "code": "KCS-CAT-VITALS",
-      "version": "1.0.0",
-      "apiVersion": 1,
-      "minClientVersion": "5.2.3",
+      "version": "1.1.0",
+      "apiVersion": 2,
+      "minClientVersion": "5.2.5",
       "author": "半夏",
       "license": "MIT",
       "official": false,
@@ -108,9 +108,10 @@
         "pet.snapshot",
         "pet.meta",
         "storage.local",
-        "image.export"
+        "image.export",
+        "pet.react"
       ],
-      "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/cat-vitals",
+      "sourceUrl": "https://cnb.cool/kurocat/KuroCat-Skills/-/tree/main/skills/cat-vitals",
       "window": {
         "width": 480,
         "height": 720,
@@ -163,9 +164,9 @@
         "de-DE": "100% lokal & offline: kein Netzwerk, keine Tastatureingaben, nur die heutigen Gesamtzahlen."
       },
       "sourcePath": "skills/cat-vitals",
-      "packFile": "packs/cat-vitals@1.0.0.kcskill.json",
-      "packSha256": "65a2ac59d538c1352d8b3a5957f9bf4836900c7acc89b5a728e90dad4b7d15f5",
-      "packBytes": 43755,
+      "packFile": "packs/cat-vitals@1.1.0.kcskill.json",
+      "packSha256": "00accd917acea0f08e5f5366ab562b5d112dac326536fcd3a518a28f4c65ad14",
+      "packBytes": 46864,
       "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\r\n  <path d=\"M6.5 5.2 6.2 2.4l2.6 1.5\" />\r\n  <path d=\"M17.5 5.2l.3-2.8-2.6 1.5\" />\r\n  <path d=\"M5 6.6h14v12.2a2.2 2.2 0 0 1-2.2 2.2H7.2A2.2 2.2 0 0 1 5 18.8V6.6z\" fill=\"rgba(245,184,108,0.14)\" />\r\n  <path d=\"M8.2 10.4h7.6\" stroke=\"rgba(224,104,138,0.95)\" />\r\n  <path d=\"M8.2 13.8h5.4\" stroke=\"rgba(90,168,220,0.95)\" />\r\n  <path d=\"M8.2 17.2h6.6\" stroke=\"rgba(74,169,138,0.95)\" />\r\n  <circle cx=\"16.2\" cy=\"13.8\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\" />\r\n  <circle cx=\"16.6\" cy=\"17.2\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\" />\r\n</svg>"
     },
     {
@@ -312,9 +313,9 @@
       "schemaVersion": 1,
       "id": "key-badges",
       "code": "KCS-KEY-BADGES",
-      "version": "2.1.0",
-      "apiVersion": 1,
-      "minClientVersion": "5.2.3",
+      "version": "2.2.0",
+      "apiVersion": 2,
+      "minClientVersion": "5.2.5",
       "author": "半夏",
       "license": "MIT",
       "official": false,
@@ -330,11 +331,12 @@
         "activity.daily_stats",
         "pet.snapshot",
         "pet.meta",
+        "pet.react",
+        "pet.reminder",
         "storage.local",
-        "image.export",
-        "pet.reminder"
+        "image.export"
       ],
-      "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/key-badges",
+      "sourceUrl": "https://cnb.cool/kurocat/KuroCat/-/tree/skills-mirror/skills/key-badges",
       "window": {
         "width": 560,
         "height": 780,
@@ -387,10 +389,93 @@
         "de-DE": "100% lokal & offline: nur Summenwerte und Stundenverteilung, niemals Inhalte, kein Netzwerk."
       },
       "sourcePath": "skills/key-badges",
-      "packFile": "packs/key-badges@2.1.0.kcskill.json",
-      "packSha256": "ca7213cb64c078b0a0a61cfe52d084f440eb7b0088b39be4da0728ee6b8be6d5",
-      "packBytes": 86759,
+      "packFile": "packs/key-badges@2.2.0.kcskill.json",
+      "packSha256": "7ddf9867df429521c79eba084672e24e53c5d5907cec72f07576ab03048fc569",
+      "packBytes": 89097,
       "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" width=\"512\" height=\"512\" role=\"img\" aria-label=\"Typing badge wall\">\r\n  <defs>\r\n    <linearGradient id=\"metal\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n      <stop offset=\"0\" stop-color=\"#f7e3a8\"/>\r\n      <stop offset=\"0.28\" stop-color=\"#d8a53c\"/>\r\n      <stop offset=\"0.5\" stop-color=\"#8f5f1c\"/>\r\n      <stop offset=\"0.72\" stop-color=\"#e8bf5c\"/>\r\n      <stop offset=\"1\" stop-color=\"#b3801f\"/>\r\n    </linearGradient>\r\n    <linearGradient id=\"inner\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\r\n      <stop offset=\"0\" stop-color=\"#fffaf0\"/>\r\n      <stop offset=\"1\" stop-color=\"#f4e6c8\"/>\r\n    </linearGradient>\r\n    <linearGradient id=\"tier\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\r\n      <stop offset=\"0\" stop-color=\"#8f98a4\"/>\r\n      <stop offset=\"0.25\" stop-color=\"#c98b52\"/>\r\n      <stop offset=\"0.5\" stop-color=\"#e8eef5\"/>\r\n      <stop offset=\"0.75\" stop-color=\"#f2cc63\"/>\r\n      <stop offset=\"1\" stop-color=\"#c78bff\"/>\r\n    </linearGradient>\r\n  </defs>\r\n  <circle cx=\"256\" cy=\"256\" r=\"196\" fill=\"url(#metal)\"/>\r\n  <circle cx=\"256\" cy=\"256\" r=\"170\" fill=\"url(#inner)\"/>\r\n  <circle cx=\"256\" cy=\"256\" r=\"170\" fill=\"none\" stroke=\"#c8952f\" stroke-opacity=\"0.35\" stroke-width=\"2\"/>\r\n  <g fill=\"#8a6524\">\r\n    <circle cx=\"212\" cy=\"196\" r=\"21\"/>\r\n    <circle cx=\"256\" cy=\"182\" r=\"22\"/>\r\n    <circle cx=\"300\" cy=\"196\" r=\"21\"/>\r\n    <circle cx=\"188\" cy=\"228\" r=\"17\"/>\r\n    <circle cx=\"324\" cy=\"228\" r=\"17\"/>\r\n    <path d=\"M256 228c-46 0-84 34-84 78 0 30 24 50 52 50 16 0 24-8 32-8s16 8 32 8c28 0 52-20 52-50 0-44-38-78-84-78z\"/>\r\n  </g>\r\n  <rect x=\"128\" y=\"368\" width=\"256\" height=\"14\" rx=\"7\" fill=\"url(#tier)\"/>\r\n  <g fill=\"url(#metal)\">\r\n    <rect x=\"136\" y=\"392\" width=\"40\" height=\"10\" rx=\"5\"/>\r\n    <rect x=\"192\" y=\"392\" width=\"40\" height=\"10\" rx=\"5\"/>\r\n    <rect x=\"248\" y=\"392\" width=\"40\" height=\"10\" rx=\"5\"/>\r\n    <rect x=\"304\" y=\"392\" width=\"40\" height=\"10\" rx=\"5\"/>\r\n    <rect x=\"360\" y=\"392\" width=\"40\" height=\"10\" rx=\"5\"/>\r\n  </g>\r\n</svg>"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "lucky-paw",
+      "code": "KCS-LUCKY-PAW",
+      "version": "1.1.0",
+      "apiVersion": 2,
+      "minClientVersion": "5.2.5",
+      "author": "半夏",
+      "license": "MIT",
+      "official": false,
+      "featured": false,
+      "category": "companion",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "offlineOnly": true,
+      "permissions": [
+        "pet.snapshot",
+        "pet.meta",
+        "pet.react",
+        "storage.local",
+        "image.export"
+      ],
+      "sourceUrl": "https://cnb.cool/kurocat/KuroCat-Skills/-/tree/main/skills/lucky-paw",
+      "window": {
+        "width": 470,
+        "height": 720,
+        "resizable": true,
+        "minWidth": 400,
+        "minHeight": 600
+      },
+      "name": {
+        "zh-CN": "猫猫签筒",
+        "zh-TW": "貓貓籤筒",
+        "en-US": "Lucky Paw Draw",
+        "ja-JP": "ねこみくじ",
+        "ko-KR": "고양이 뽑기",
+        "es-ES": "Sorteo de la Pata",
+        "pt-BR": "Sorteio da Pata",
+        "ru-RU": "Кошачья лотерея",
+        "de-DE": "Katzen-Orakel"
+      },
+      "tagline": {
+        "zh-CN": "摇一摇猫爪，抽今天这一签，把每天的运气收进小相册",
+        "zh-TW": "搖一搖貓爪，抽今天這一籤，把每天的運氣收進小相簿",
+        "en-US": "Shake the paw, draw one slip a day, and keep every day's luck in a little album",
+        "ja-JP": "猫の手を振って今日のおみくじを引く、日々の運気を小さなアルバムに",
+        "ko-KR": "고양이 발을 흔들어 오늘의 뽑기를 뽑고, 매일의 행운을 작은 앨범에",
+        "es-ES": "Agita la pata, saca una papeleta al día y guarda la suerte en un pequeño álbum",
+        "pt-BR": "Balance a pata, tire uma papeleta por dia e guarde a sorte num álbum pequeno",
+        "ru-RU": "Встряхните лапу, вытяните билет на день и храните удачу в маленьком альбоме",
+        "de-DE": "Pfote schütteln, täglich ein Los ziehen und das Glück in einem kleinen Album sammeln"
+      },
+      "description": {
+        "zh-CN": "一个纯玩的抽签小盒子。点一下猫爪，签筒会抖动几下，落出一张今天的签：签文带吉凶等级和一句劝告，你的猫就坐在签卡旁边。同一天打开看到的是同一签，想换可以再摇并覆盖当天记录。每天求一次就收进「运气相册」，最近十二格一眼看到这半个月的吉凶分布，点格子能翻看当天签文；还会给你记累计求签天数与连续天数。能把这天的签卡导出成 PNG 分享，签面、日期与猫一起印在卡上。全部本地离线，签库写在代码里，不联网、不读按键、不上传任何东西。",
+        "zh-TW": "一個純玩的抽籤小盒子。點一下貓爪，籤筒會抖動幾下，落出一張今天的籤：籤文帶吉凶等級和一句勸告，你的貓就坐在籤卡旁邊。同一天打開看到的是同一籤，想換可以再搖並覆蓋當天紀錄。每天求一次就收進「運氣相簿」，最近十二格一眼看到這半個月的吉凶分布，點格子能翻看當天籤文；還會幫你記累計求籤天數與連續天數。能把這天的籤卡匯出成 PNG 分享，籤面、日期與貓一起印在卡上。全部本機離線，籤庫寫在程式裡，不連網、不讀按鍵、不上傳任何東西。",
+        "en-US": "A tiny draw-your-luck box. Tap the paw and the fortune tube rattles a few times before a slip for today pops out: a fortune level, a line of advice, and your own cat sitting right beside the slip. The same day always shows the same slip, though you can shake again to overwrite it. Every draw lands in a small luck album — the last twelve cells show at a glance how this fortnight went, and tapping a cell reopens that day's fortune. It also counts total draws and your streak. Export the day's slip as a PNG with the fortune, the date and your cat on it. Fully local: the fortune library lives in the code, nothing is fetched, nothing is read from your keyboard, nothing is uploaded.",
+        "ja-JP": "ただ遊ぶための小さなおみくじ箱。猫の手を押すと筒が数回ゆれて、今日のおみくじが落ちてきます。吉凶の等級と一言の助言、そして飼っている猫が隣に座ります。同じ日は同じおみくじで、引き直すとその日の記録を上書きできます。引いた日は「運気アルバム」に入り、直近12マスでこの半月の吉凶が見えるほか、マスを押すとその日の内容を開けます。累計回数と連続日数も数えます。その日のカードは PNG で書き出せ、おみくじ・日付・猫が一緒に載ります。すべてローカル、籤の内容はコード内にあり、通信も入力読み取りもアップロードもしません。",
+        "ko-KR": "그냥 재미로 뽑는 작은 통. 고양이 발을 누르면 통이 몇 번 흔들리고 오늘의 뽑기가 나옵니다. 길흉 등급과 한 줄 조언, 그리고 키우는 고양이가 옆에 앉습니다. 같은 날은 같은 뽑기가 나오고, 다시 뽑으면 그날 기록을 덮어씁니다. 뽑은 날은 '행운 앨범'에 쌓여 최근 12칸으로 이 보름의 길흉을 한눈에 보고, 칸을 누르면 그날 내용을 다시 봅니다. 누적 횟수와 연속 일수도 기록합니다. 그날의 카드는 PNG로 내보낼 수 있고 뽑기·날짜·고양이가 함께 담깁니다. 모두 로컬, 내용은 코드 안에 있으며 네트워크·입력·업로드는 없습니다.",
+        "es-ES": "Una pequeña caja de suerte. Toca la pata, el tubo se agita unas veces y sale la papeleta del día: nivel de suerte, un consejo y tu propio gato al lado. El mismo día muestra la misma papeleta, aunque puedes volver a agitar y sobreescribirla. Cada tirada cae en un pequeño álbum: las últimas doce casillas muestran de un vistazo cómo fue la quincena y al tocar una se reabre esa papeleta. También cuenta tiradas totales y racha. Exporta la papeleta del día en PNG con suerte, fecha y gato. Todo local: la biblioteca vive en el código, sin red, sin leer el teclado y sin subir nada.",
+        "pt-BR": "Uma caixinha de sorteio. Toque na pata, o tubo balança algumas vezes e sai a papeleta do dia: nível de sorte, um conselho e o seu gato ao lado. O mesmo dia mostra a mesma papeleta, mas você pode sacudir de novo e sobrescrevê-la. Cada sorteio vai para um álbum: as últimas doze casas mostram de relance como foi a quinzena e, ao tocar numa casa, aquela papeleta reabre. Também conta sorteios totais e sequência. Exporte a papeleta do dia em PNG com sorte, data e gato. Tudo local: a biblioteca fica no código, sem rede, sem ler o teclado e sem enviar nada.",
+        "ru-RU": "Маленькая коробочка удачи. Нажмите на лапу, трубка несколько раз встряхнётся и выпадет билет на сегодня: уровень удачи, строка совета и ваш кот рядом. В один день билет всегда один и тот же, но можно встряхнуть снова и перезаписать его. Каждый билет попадает в альбом: последние двенадцать клеток сразу показывают, как прошла половина месяца, а по нажатию открывается тот день. Считаются всего билетов и серия дней. Билет дня можно выгрузить в PNG вместе с удачей, датой и котом. Всё локально: тексты лежат в коде, без сети, без чтения клавиатуры и без отправки данных.",
+        "de-DE": "Eine kleine Glücksbox. Tippe auf die Pfote, die Röhre rasselt ein paar Mal und das Los des Tages fällt heraus: Glücksstufe, ein Satz Rat und deine eigene Katze daneben. Am selben Tag erscheint dasselbe Los, du kannst aber erneut schütteln und es überschreiben. Jedes Los landet in einem kleinen Album: die letzten zwölf Felder zeigen auf einen Blick, wie die halbe Monatshälfte lief, und ein Klick öffnet das Los jenes Tages. Gezählt werden außerdem Gesamtzahl und Serie. Das Tageslos lässt sich als PNG exportieren, mit Glück, Datum und Katze. Alles lokal: die Lose stehen im Code, kein Netz, kein Tastaturlesen, kein Upload."
+      },
+      "privacyNote": {
+        "zh-CN": "100% 本地离线：签库写在代码里，不联网、不记录按键内容，签历只存在本机隔离存储。",
+        "zh-TW": "100% 本機離線：籤庫寫在程式裡，不連網、不記錄按鍵內容，籤歷只存在本機隔離儲存。",
+        "en-US": "100% local and offline: the fortune library is in the code, no network, no keystrokes, the album stays in local storage.",
+        "ja-JP": "完全ローカル・オフライン：おみくじはコード内にあり、通信なし、入力内容の記録なし、履歴はローカル保存のみ。",
+        "ko-KR": "100% 로컬 오프라인: 뽑기 내용은 코드 안에 있고, 네트워크·입력 기록 없이, 기록은 로컬 저장소에만 남습니다.",
+        "es-ES": "100% local y sin conexión: las papeletas están en el código, sin red, sin pulsaciones, el álbum solo en local.",
+        "pt-BR": "100% local e offline: as papeletas ficam no código, sem rede, sem registrar teclas, o álbum só no armazenamento local.",
+        "ru-RU": "100% локально и офлайн: билеты лежат в коде, без сети, без записи ввода, альбом только в локальном хранилище.",
+        "de-DE": "100% lokal & offline: die Lose stehen im Code, kein Netzwerk, keine Eingaben, das Album bleibt lokal."
+      },
+      "sourcePath": "skills/lucky-paw",
+      "packFile": "packs/lucky-paw@1.1.0.kcskill.json",
+      "packSha256": "86f11594260ea8d0d1d3adbf09231d4ec8f0a3e0eeb25e543407272d895ccc3e",
+      "packBytes": 46183,
+      "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"Lucky Paw\">\n  <rect x=\"14\" y=\"24\" width=\"36\" height=\"30\" rx=\"10\" fill=\"#fff8ea\" stroke=\"#e2c789\" stroke-width=\"2.4\"/>\n  <rect x=\"22\" y=\"10\" width=\"6\" height=\"20\" rx=\"3\" fill=\"#f2d79b\" stroke=\"#d9b56b\" stroke-width=\"1.6\"/>\n  <rect x=\"29\" y=\"6\" width=\"6\" height=\"24\" rx=\"3\" fill=\"#f7e6b8\" stroke=\"#d9b56b\" stroke-width=\"1.6\"/>\n  <rect x=\"36\" y=\"12\" width=\"6\" height=\"18\" rx=\"3\" fill=\"#f2d79b\" stroke=\"#d9b56b\" stroke-width=\"1.6\"/>\n  <circle cx=\"32\" cy=\"41\" r=\"4.2\" fill=\"#e7a87e\"/>\n  <circle cx=\"25\" cy=\"37.6\" r=\"2.7\" fill=\"#e7a87e\"/>\n  <circle cx=\"32\" cy=\"35\" r=\"2.7\" fill=\"#e7a87e\"/>\n  <circle cx=\"39\" cy=\"37.6\" r=\"2.7\" fill=\"#e7a87e\"/>\n</svg>"
     },
     {
       "schemaVersion": 1,
@@ -710,9 +795,9 @@
       "schemaVersion": 1,
       "id": "travel-cat",
       "code": "KCS-TRAVEL-CAT",
-      "version": "1.4.0",
-      "apiVersion": 1,
-      "minClientVersion": "5.2.3",
+      "version": "1.5.0",
+      "apiVersion": 2,
+      "minClientVersion": "5.2.5",
       "author": "半夏",
       "license": "MIT",
       "official": false,
@@ -730,9 +815,10 @@
         "storage.local",
         "activity.daily_stats",
         "image.export",
-        "pet.reminder"
+        "pet.reminder",
+        "pet.react"
       ],
-      "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/travel-cat",
+      "sourceUrl": "https://cnb.cool/kurocat/KuroCat-Skills/-/tree/main/skills/travel-cat",
       "window": {
         "width": 520,
         "height": 780,
@@ -785,9 +871,9 @@
         "de-DE": "100% lokal & offline: alle Postkarten werden im Canvas gezeichnet, keine externen Dateien, kein Netzwerk. Eingaben werden nie aufgezeichnet."
       },
       "sourcePath": "skills/travel-cat",
-      "packFile": "packs/travel-cat@1.4.0.kcskill.json",
-      "packSha256": "ddec75e3d7f8d45cc27c5607ac4c6b7361334649357a5aeb6c9b28f7c26e62b3",
-      "packBytes": 174576,
+      "packFile": "packs/travel-cat@1.5.0.kcskill.json",
+      "packSha256": "a003772a99486d208abdcfc2d3b6d7a657bf9b7a69eea9b0215a32ad55abb337",
+      "packBytes": 173494,
       "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\r\n  <rect x=\"3.2\" y=\"6.4\" width=\"17.6\" height=\"12.4\" rx=\"2.4\" fill=\"rgba(45,74,99,0.1)\" />\r\n  <path d=\"M3.2 10.2h17.6\" />\r\n  <path d=\"M9.6 6.4V4.6c0-.7.6-1.3 1.3-1.3h2.2c.7 0 1.3.6 1.3 1.3v1.8\" />\r\n  <circle cx=\"9\" cy=\"14.6\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\" />\r\n  <circle cx=\"15\" cy=\"14.6\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\" />\r\n  <path d=\"M10.8 17.2c.7.7 1.7.7 2.4 0\" />\r\n  <path d=\"M15.4 20.4l2.6 2.2-2.6 2.2\" opacity=\"0\" />\r\n</svg>"
     },
     {
@@ -872,6 +958,87 @@
       "packSha256": "8dd33422a544be3fd95856dc3310bf0fea3906626402b8e427412cf61add8c15",
       "packBytes": 161867,
       "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 3.2c2.9 3.4 5.6 6.4 5.6 9.7A5.6 5.6 0 0 1 12 18.5a5.6 5.6 0 0 1-5.6-5.6C6.4 9.6 9.1 6.6 12 3.2z\" fill=\"rgba(63,169,224,0.18)\"/>\n  <path d=\"M8.6 7.1 7.4 4.6l3 1.1M15.4 7.1l1.2-2.5-3 1.1\"/>\n  <path d=\"M9.7 19.4h4.6a1.9 1.9 0 0 0 1.9-1.9v-2.1H7.8v2.1a1.9 1.9 0 0 0 1.9 1.9z\"/>\n  <path d=\"M7.8 16.6h8.4\"/>\n</svg>"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "word-tower",
+      "code": "KCS-WORD-TOWER",
+      "version": "1.0.0",
+      "apiVersion": 2,
+      "minClientVersion": "5.2.5",
+      "author": "半夏",
+      "license": "MIT",
+      "official": false,
+      "featured": false,
+      "category": "companion",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "offlineOnly": true,
+      "permissions": [
+        "pet.snapshot",
+        "pet.react",
+        "storage.local"
+      ],
+      "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/word-tower",
+      "window": {
+        "width": 560,
+        "height": 800,
+        "resizable": true,
+        "minWidth": 480,
+        "minHeight": 680
+      },
+      "name": {
+        "zh-CN": "猫猫守家",
+        "zh-TW": "貓貓守家",
+        "en-US": "Paw Tower",
+        "ja-JP": "ねこタワー",
+        "ko-KR": "고양이 타워",
+        "es-ES": "Torre Gatuna",
+        "pt-BR": "Torre Felina",
+        "ru-RU": "Кошачья башня",
+        "de-DE": "Katzenturm"
+      },
+      "tagline": {
+        "zh-CN": "猫坐在正中，四面爬来的虫子身上写着单词，打字就是拍它们",
+        "zh-TW": "貓坐在正中，四面爬來的蟲子身上寫著單詞，打字就是拍牠們",
+        "en-US": "Your cat sits in the middle; bugs crawl in wearing words, and typing is how you swat them",
+        "ja-JP": "猫が真ん中に座り、周りから単語を背負った虫が来る。タイピングが一発パンチ",
+        "ko-KR": "고양이가 가운데 앉아 있고, 사방에서 단어를 단 벌레가 기어 옵니다. 타이핑이 곧 툭",
+        "es-ES": "Tu gato se sienta en el centro; los bichos llegan con palabras encima y teclear es darles un zarpazo",
+        "pt-BR": "Seu gato senta no centro; os bichos chegam com palavras e digitar é dar patada",
+        "ru-RU": "Кот сидит в центре, а к нему ползут жуки со словами — печатай, чтобы дать лапой",
+        "de-DE": "Deine Katze sitzt in der Mitte, Käfer mit Wörtern kriechen heran, Tippen ist der Tatzenhieb"
+      },
+      "description": {
+        "zh-CN": "一款给小朋友练键盘的打字塔防。猫坐在圆形场地正中，老鼠和虫子从四面八方往里爬，每只身上顶着一个英文单词——输入字母就是朝它拍一下爪子，打错按退格再来，不扣分也不炸屏。输入时会自动锁定离猫最近的那一只，孩子不用在「该打谁」上犹豫。三档难度，默认「轻松」是为刚学键盘的小朋友准备的，掉光心也不会被赶出去，原地喘口气本波重来。12 波算通关，之后可以进无尽接着打。每 3 波白送一张三选一升级卡（爪力 / 节奏 / 猫窝），局内鱼干可以在底部随时点着买同样的三项。局外毛球永久解锁词库：颜色、数字、动物、食物、汽车、家人、身体、学校、天气共九类各六十词，再加一个混合模式；已解锁的可以退毛球换别的。地上偶尔会掉下写着 fish 的鱼干和写着 catnip 的猫薄荷，得自己打出来才捡得到，猫薄荷直接把场上清空。全部本地离线，不联网、不读取任何系统按键内容，只在技能自己的窗口里接收输入。",
+        "zh-TW": "一款給小朋友練鍵盤的打字塔防。貓坐在圓形場地正中，老鼠和蟲子從四面八方往裡爬，每隻身上頂著一個英文單詞——輸入字母就是朝牠拍一下爪子，打錯按退格再來，不扣分也不炸屏。輸入時會自動鎖定離貓最近的那一隻，孩子不用在「該打誰」上猶豫。三檔難度，預設「輕鬆」是為剛學鍵盤的小朋友準備的，掉光心也不會被趕出去，原地喘口氣本波重來。12 波算通關，之後可以進無盡接著打。每 3 波白送一張三選一升級卡（爪力 / 節奏 / 貓窩），局內魚乾可以在底部隨時點著買同樣的三項。局外毛球永久解鎖詞庫：顏色、數字、動物、食物、汽車、家人、身體、學校、天氣共九類各六十詞，再加一個混合模式；已解鎖的可以退毛球換別的。地上偶爾會掉下寫著 fish 的魚乾和寫著 catnip 的貓薄荷，得自己打出來才撿得到，貓薄荷直接把場上清空。全部本機離線，不連網、不讀取任何系統按鍵內容，只在技能自己的視窗裡接收輸入。",
+        "en-US": "A typing tower defence made for kids learning the keyboard. The cat sits at the centre of a round arena while mice and bugs crawl in from every side, each carrying an English word: typing a letter is a paw swipe at that one, and a wrong key just means backspace, no penalty and no explosion. Typing auto-locks onto whichever enemy is closest to the cat, so a child never has to decide whom to hit. Three difficulties; the default Relaxed is meant for small hands and never kicks you out — lose every heart and you catch your breath, then the wave restarts. Twelve waves clears a run, after which endless mode keeps going. Every third wave hands you a free pick-one-of-three upgrade (claw, rhythm, nest), while in-run fish can buy the same three from the bottom bar any time. Yarn earned outside a run permanently unlocks word packs — colours, numbers, animals, food, vehicles, family, body, school and weather, sixty words each, plus a mixed mode; unlocked packs can be refunded for yarn. Occasionally a fish or a catnip drops on the floor with its own word, and you have to type it to collect it — catnip clears the whole arena. Fully local and offline: no network, no reading of system keystrokes, input only inside the skill's own window.",
+        "ja-JP": "キーボードを覚えたての子ども向けタイピング・タワーディフェンス。円形アリーナの真ん中に猫が座り、四方からネズミや虫が這ってきます。それぞれが英単語を背負っていて、文字を打つとその一匹へ猫パンチ。打ち間違えてもバックスペースで戻すだけで、減点も爆発もありません。入力すると猫に一番近い敵へ自動でロックするので、「どれを打つか」で迷いません。難易度は三つ、初期設定の「のんびり」はキーボード初心者の子ども向けで、ハートが尽きても追い出されず、その場で一息ついてそのウェーブをやり直します。12ウェーブでクリア、その後はエンドレスへ。3ウェーブごとに三択の強化カード（爪・リズム・巣）が無料で一枚、ラン中の魚は下のバーからいつでも同じ三つを買えます。ラン外の毛玉で言葉パックを永久解放——色・数字・動物・食べ物・乗り物・家族・体・学校・天気の九種類が各六十語、加えてミックスモード。解放済みは毛玉に戻せます。床に fish や catnip と書かれた拾い物が落ちることがあり、自分で打たないと拾えません。catnip は場を一掃します。すべてローカル・オフラインで、通信も OS のキー入力読み取りもせず、入力はこのウィンドウ内だけ。",
+        "ko-KR": "키보드를 배우는 아이를 위한 타이핑 타워 디펜스. 둥근 경기장 한가운데 고양이가 앉아 있고, 사방에서 쥐와 벌레가 기어 옵니다. 각자 영어 단어를 이고 있는데, 글자를 치면 그쪽으로 앞발을 휘두르는 셈입니다. 틀려도 백스페이스로 되돌리면 그만이고, 감점도 폭발도 없습니다. 입력하면 고양이에게 가장 가까운 적을 자동으로 잠그므로 '누구를 칠까' 고민할 필요가 없습니다. 난이도는 세 가지, 기본 '느긋함'은 키보드가 처음인 아이를 위한 설정이라 하트를 다 잃어도 쫓겨나지 않고, 그 자리에서 한숨 돌린 뒤 그 웨이브를 다시 시작합니다. 12 웨이브가 클리어, 그 뒤로는 무한 모드. 3 웨이브마다 세 가지 중 하나를 고르는 강화 카드를 무료로 주고, 판 안의 물고기는 아래 막대에서 언제든 같은 세 가지를 살 수 있습니다. 판 밖 실타래로 단어 팩을 영구 해금 — 색깔, 숫자, 동물, 음식, 탈것, 가족, 몸, 학교, 날씨 아홉 종류 각 60단어에 믹스 모드까지. 해금한 팩은 실타래로 되돌릴 수 있습니다. 바닥에 fish 나 catnip 이 적힌 아이템이 떨어지기도 하는데, 직접 쳐야 주울 수 있고 catnip 은 경기장을 통째로 비웁니다. 전부 로컬 오프라인이며, 네트워크도 OS 키 입력 읽기도 없고 입력은 이 창 안에서만 받습니다.",
+        "es-ES": "Una torre de defensa de mecanografía pensada para niños que están aprendiendo el teclado. El gato se sienta en el centro de una arena redonda y los ratones y bichos llegan por todos lados, cada uno cargando una palabra en inglés: teclear una letra es un zarpazo contra ese, y equivocarse solo significa retroceso, sin penalización ni explosión. Al teclear se fija automáticamente el enemigo más cercano al gato, así el niño nunca duda a quién golpear. Tres dificultades; la opción por defecto, Relajado, está pensada para manos pequeñas y nunca te echa: si pierdes todos los corazones recuperas el aliento y la oleada vuelve a empezar. Doce oleadas completan una partida y luego sigue el modo infinito. Cada tercera oleada regala una carta de mejora a elegir entre tres (garra, ritmo, nido), y los peces de la partida compran esas mismas tres desde la barra inferior en cualquier momento. El ovillo ganado fuera de la partida desbloquea para siempre los paquetes de palabras: colores, números, animales, comida, vehículos, familia, cuerpo, colegio y clima, sesenta palabras cada uno, más un modo mixto; los paquetes ya desbloqueados se pueden devolver por ovillo. De vez en cuando cae al suelo un pez o una hierbagato con su propia palabra y hay que teclearla para recogerlo: la hierbagato barre toda la arena. Todo local y sin conexión: sin red, sin leer pulsaciones del sistema, la entrada solo dentro de esta ventana.",
+        "pt-BR": "Uma torre de defesa de digitação feita para crianças aprendendo o teclado. O gato senta no centro de uma arena redonda e ratos e insetos chegam de todos os lados, cada um carregando uma palavra em inglês: digitar uma letra é uma patada naquele ali, e errar só significa backspace, sem penalidade e sem explosão. Ao digitar, o alvo mais próximo do gato é travado automaticamente, então a criança nunca precisa decidir quem bater. Três dificuldades; o padrão, Relaxado, foi feito para mãos pequenas e nunca expulsa: se perder todos os corações, você respira e a onda recomeça. Doze ondas completam uma partida e depois vem o modo infinito. A cada três ondas você ganha uma carta de melhoria entre três (garra, ritmo, ninho), e os peixes da partida compram essas mesmas três na barra de baixo a qualquer momento. O novelo ganho fora da partida desbloqueia para sempre os pacotes de palavras: cores, números, animais, comida, veículos, família, corpo, escola e clima, sessenta palavras cada, mais um modo misto; pacotes já abertos podem ser devolvidos por novelo. De vez em quando cai no chão um peixe ou uma erva-gato com a própria palavra e é preciso digitá-la para pegar: a erva-gato limpa a arena inteira. Tudo local e offline: sem rede, sem ler teclas do sistema, a entrada só nesta janela.",
+        "ru-RU": "Башня обороны на печати для детей, которые только учат клавиатуру. Кот сидит в центре круглой арены, а мыши и жуки ползут со всех сторон, каждый несёт английское слово: напечатал букву — значит ударил лапой по нему, а ошибся так просто сотри, без штрафов и взрывов. При вводе автоматически захватывается ближайший к коту враг, так что ребёнку не нужно решать, кого бить. Три сложности; по умолчанию «спокойная» сделана для маленьких рук и никогда не выгоняет: потерял все сердца — перевёл дух, и волна начинается заново. Двенадцать волн — прохождение, дальше бесконечный режим. Каждую третью волну дают бесплатную карту улучшения из трёх (лапа, ритм, гнездо), а рыбки внутри забега покупают те же три в нижней панели в любой момент. Клубок, заработанный вне забега, навсегда открывает наборы слов: цвета, цифры, животные, еда, транспорт, семья, тело, школа и погода — по шестьдесят слов, плюс смешанный режим; открытые наборы можно вернуть за клубок. Иногда на пол падает рыбка или кошачья мята со своим словом, и её надо напечатать, чтобы подобрать: мята выметает всю арену. Всё локально и офлайн: без сети, без чтения системных нажатий, ввод только в этом окне.",
+        "de-DE": "Ein Tipp-Tower-Defence für Kinder, die die Tastatur lernen. Die Katze sitzt in der Mitte einer runden Arena, Mäuse und Käfer krabbeln von allen Seiten heran, jeder trägt ein englisches Wort: eine Taste tippen heißt ein Tatzenhieb auf genau den, ein Fehler bedeutet nur Rückschritt, keine Strafe, keine Explosion. Beim Tippen wird automatisch der nächste Gegner an der Katze fixiert, das Kind muss nie überlegen, wen es schlagen soll. Drei Schwierigkeiten; die Voreinstellung »Entspannt« ist für kleine Hände gedacht und wirft nie raus: alle Herzen weg, einmal durchatmen, die Welle beginnt neu. Zwölf Wellen sind ein Durchlauf, danach geht der Endlosmodus weiter. Jede dritte Welle schenkt eine Karte zur Auswahl aus drei (Kralle, Rhythmus, Nest), und Fische aus dem Lauf kaufen dieselben drei jederzeit unten. Wolle von außerhalb schaltet Wortpakete dauerhaft frei — Farben, Zahlen, Tiere, Essen, Fahrzeuge, Familie, Körper, Schule und Wetter, je sechzig Wörter, dazu ein Mischmodus; freigeschaltete Pakete lassen sich gegen Wolle zurückgeben. Manchmal fällt ein Fisch oder Katzenminze mit eigenem Wort auf den Boden, das muss man tippen, um es aufzuheben — Katzenminze räumt die ganze Arena. Alles lokal und offline: kein Netz, kein Lesen von Systemtasten, Eingabe nur in diesem Fenster."
+      },
+      "privacyNote": {
+        "zh-CN": "100% 本地离线：词库写在代码里，不联网、不读取任何系统按键内容，进度只存在本机隔离存储。",
+        "zh-TW": "100% 本機離線：詞庫寫在程式裡，不連網、不讀取任何系統按鍵內容，進度只存在本機隔離儲存。",
+        "en-US": "100% local and offline: word packs live in the code, no network, no reading of system keystrokes, progress stays in local storage.",
+        "ja-JP": "完全ローカル・オフライン：単語はコード内にあり、通信なし、OS のキー入力は読み取らず、進行はローカル保存のみ。",
+        "ko-KR": "100% 로컬 오프라인: 단어는 코드 안에 있고, 네트워크·OS 키 입력 읽기가 없으며, 진행은 로컬 저장소에만 남습니다.",
+        "es-ES": "100% local y sin conexión: las palabras están en el código, sin red, sin leer pulsaciones del sistema, el progreso solo en local.",
+        "pt-BR": "100% local e offline: as palavras ficam no código, sem rede, sem ler teclas do sistema, o progresso só no armazenamento local.",
+        "ru-RU": "100% локально и офлайн: слова лежат в коде, без сети, без чтения системных нажатий, прогресс только в локальном хранилище.",
+        "de-DE": "100% lokal & offline: die Wörter stehen im Code, kein Netzwerk, kein Lesen von Systemtasten, Fortschritt bleibt lokal."
+      },
+      "sourcePath": "skills/word-tower",
+      "packFile": "packs/word-tower@1.0.0.kcskill.json",
+      "packSha256": "af303c73a19e31c6027c7331fc1e206140a2d713eb752cd341ac4cd808ba98b5",
+      "packBytes": 146432,
+      "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\">\n  <rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#FBF7F1\"/>\n  <circle cx=\"32\" cy=\"32\" r=\"24\" fill=\"#FDF0E1\" stroke=\"#EADCC6\" stroke-width=\"1\"/>\n  <circle cx=\"32\" cy=\"32\" r=\"15\" fill=\"none\" stroke=\"#EFE4D2\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/>\n  <circle cx=\"32\" cy=\"11\" r=\"2\" fill=\"#C8C0B4\"/>\n  <circle cx=\"52\" cy=\"26\" r=\"2.4\" fill=\"#B4A894\"/>\n  <circle cx=\"47\" cy=\"47\" r=\"2\" fill=\"#E17B6A\"/>\n  <circle cx=\"18\" cy=\"47\" r=\"2\" fill=\"#C8C0B4\"/>\n  <circle cx=\"12\" cy=\"26\" r=\"2\" fill=\"#B4A894\"/>\n  <path d=\"M26.5 28 L24.5 21 L30.5 24.5 Z\" fill=\"#F2A65A\"/>\n  <path d=\"M37.5 28 L39.5 21 L33.5 24.5 Z\" fill=\"#F2A65A\"/>\n  <circle cx=\"32\" cy=\"32.5\" r=\"9\" fill=\"#FFFFFF\" stroke=\"#F2A65A\" stroke-width=\"1.8\"/>\n  <circle cx=\"28.8\" cy=\"31\" r=\"1.3\" fill=\"#3B3532\"/>\n  <circle cx=\"35.2\" cy=\"31\" r=\"1.3\" fill=\"#3B3532\"/>\n  <path d=\"M30.3 35.2 Q32 36.8 33.7 35.2\" stroke=\"#3B3532\" stroke-width=\"1.2\" stroke-linecap=\"round\" fill=\"none\"/>\n</svg>"
     },
     {
       "schemaVersion": 1,

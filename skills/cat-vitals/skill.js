@@ -44,6 +44,10 @@
     timer: null,
     pollAt: 0,
     ready: false,
+    sfx: true,
+    lowHunger: false,
+    lowEnergy: false,
+    moodDip: false,
   };
 
   const TEXT = {
@@ -149,6 +153,40 @@
     return 0;
   }
 
+  // ---- 1.1.0：宿主联动，让猫真做动作 / 真叫（需要 pet.react 权限，apiVersion 2）----
+  const fxGate = { last: {}, count: 0, windowAt: 0 };
+
+  function react(action, ms) {
+    try {
+      const api = window.KuroSkill;
+      if (!api || !api.pet || typeof api.pet.react !== 'function') return;
+      const now = Date.now();
+      if (now - fxGate.windowAt > 60000) {
+        fxGate.windowAt = now;
+        fxGate.count = 0;
+      }
+      if (fxGate.count >= 4) return;
+      if (fxGate.last[action] && now - fxGate.last[action] < 2000) return;
+      fxGate.last[action] = now;
+      fxGate.count += 1;
+      Promise.resolve(api.pet.react(action, { durationMs: ms || 2000 })).catch(function () {});
+    } catch (e) {}
+  }
+
+  function sfx(name) {
+    if (!state.sfx) return;
+    try {
+      const api = window.KuroSkill;
+      if (!api || !api.pet || typeof api.pet.playSfx !== 'function') return;
+      Promise.resolve(api.pet.playSfx(name)).catch(function () {});
+    } catch (e) {}
+  }
+
+  function renderSfx() {
+    const btn = $('btn-sfx');
+    if (btn) btn.textContent = state.sfx ? (state.lang === 'zh' ? '🔊 音效' : '🔊 Sound') : state.lang === 'zh' ? '🔇 静音' : '🔇 Muted';
+  }
+
   function isNight(ts) {
     const h = new Date(ts).getHours();
     return h >= 0 && h < 7;
@@ -240,6 +278,7 @@
     if (patted) patted.textContent = state.patted;
     const keys = $('keys');
     if (keys) keys.textContent = state.lastKeys;
+    renderSfx();
     renderCurve();
   }
 
@@ -336,6 +375,7 @@
       history: state.history.slice(-24),
       lastSample: state.lastSample,
       food: state.food,
+      sfx: state.sfx,
     };
     try {
       state.api.storage.set(KEY, payload);
@@ -363,6 +403,7 @@
     state.history = Array.isArray(saved.history) ? saved.history.slice(-24) : [];
     state.lastSample = typeof saved.lastSample === 'number' ? saved.lastSample : 0;
     state.food = typeof saved.food === 'string' && FOODS[saved.food] ? saved.food : 'fish';
+    if (saved.sfx === false) state.sfx = false;
     rollDay();
   }
 
@@ -376,11 +417,20 @@
     }
   }
 
+  const FOOD_FX = {
+    fish: { action: 'groom', sound: 'meow', ms: 2500 },
+    can: { action: 'knead', sound: 'click', ms: 2500 },
+    pudding: { action: 'happy', sound: 'chime', ms: 2000 },
+  };
+
   function feed(foodKey) {
     const food = FOODS[foodKey] || FOODS.fish;
     state.hunger = clamp(state.hunger + food.hunger, 0, 100);
     state.mood = clamp(state.mood + food.mood, 0, 100);
     state.fed += 1;
+    const fx = FOOD_FX[foodKey] || FOOD_FX.fish;
+    react(fx.action, fx.ms);
+    sfx(fx.sound);
     showToast((state.lang === 'zh' ? '吃到' : 'Had ') + (state.lang === 'zh' ? food.name : food.nameEn) + (state.lang === 'zh' ? '了，真香' : ''));
     render();
     persist();
@@ -390,6 +440,8 @@
     state.mood = clamp(state.mood + 6, 0, 100);
     state.energy = clamp(state.energy + 1, 0, 100);
     state.patted += 1;
+    react('purr', 3000);
+    sfx('purr');
     showToast(t().petted);
     render();
     persist();
@@ -406,7 +458,39 @@
       state.pollAt = now;
       pullActivity(now);
     }
+    checkVitals();
     render();
+  }
+
+  // 状态首破阈值 / 从低谷回暖时，让猫做一个对应的小动作
+  function checkVitals() {
+    if (state.hunger < 25) {
+      if (!state.lowHunger) {
+        state.lowHunger = true;
+        react('doze', 3000);
+        sfx('meow');
+      }
+    } else if (state.hunger >= 40) {
+      state.lowHunger = false;
+    }
+
+    if (state.energy < 20) {
+      if (!state.lowEnergy) {
+        state.lowEnergy = true;
+        react('yawn', 2500);
+        sfx('click');
+      }
+    } else if (state.energy >= 35) {
+      state.lowEnergy = false;
+    }
+
+    if (state.mood < 30) {
+      state.moodDip = true;
+    } else if (state.mood >= 90 && state.moodDip) {
+      state.moodDip = false;
+      react('slow_blink', 2000);
+      sfx('purr');
+    }
   }
 
   function pullActivity(now) {
@@ -442,6 +526,14 @@
     if (saveBtn) saveBtn.addEventListener('click', onSave);
     const copyBtn = $('btn-copy');
     if (copyBtn) copyBtn.addEventListener('click', onCopy);
+    const sfxBtn = $('btn-sfx');
+    if (sfxBtn)
+      sfxBtn.addEventListener('click', function () {
+        state.sfx = !state.sfx;
+        renderSfx();
+        persist();
+        if (state.sfx) sfx('click');
+      });
   }
 
   function roundRect(ctx, x, y, w, h, r) {

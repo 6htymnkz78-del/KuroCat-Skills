@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "lucky-paw",
+  "code": "KCS-LUCKY-PAW",
+  "version": "1.1.0",
+  "apiVersion": 2,
+  "minClientVersion": "5.2.5",
+  "author": "半夏",
+  "license": "MIT",
+  "official": false,
+  "featured": false,
+  "category": "companion",
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "offlineOnly": true,
+  "permissions": [
+    "pet.snapshot",
+    "pet.meta",
+    "pet.react",
+    "storage.local",
+    "image.export"
+  ],
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/lucky-paw",
+  "window": {
+    "width": 470,
+    "height": 720,
+    "resizable": true,
+    "minWidth": 400,
+    "minHeight": 600
+  },
+  "name": {
+    "zh-CN": "猫猫签筒",
+    "zh-TW": "貓貓籤筒",
+    "en-US": "Lucky Paw Draw",
+    "ja-JP": "ねこみくじ",
+    "ko-KR": "고양이 뽑기",
+    "es-ES": "Sorteo de la Pata",
+    "pt-BR": "Sorteio da Pata",
+    "ru-RU": "Кошачья лотерея",
+    "de-DE": "Katzen-Orakel"
+  },
+  "tagline": {
+    "zh-CN": "摇一摇猫爪，抽今天这一签，把每天的运气收进小相册",
+    "zh-TW": "搖一搖貓爪，抽今天這一籤，把每天的運氣收進小相簿",
+    "en-US": "Shake the paw, draw one slip a day, and keep every day's luck in a little album",
+    "ja-JP": "猫の手を振って今日のおみくじを引く、日々の運気を小さなアルバムに",
+    "ko-KR": "고양이 발을 흔들어 오늘의 뽑기를 뽑고, 매일의 행운을 작은 앨범에",
+    "es-ES": "Agita la pata, saca una papeleta al día y guarda la suerte en un pequeño álbum",
+    "pt-BR": "Balance a pata, tire uma papeleta por dia e guarde a sorte num álbum pequeno",
+    "ru-RU": "Встряхните лапу, вытяните билет на день и храните удачу в маленьком альбоме",
+    "de-DE": "Pfote schütteln, täglich ein Los ziehen und das Glück in einem kleinen Album sammeln"
+  },
+  "description": {
+    "zh-CN": "一个纯玩的抽签小盒子。点一下猫爪，签筒会抖动几下，落出一张今天的签：签文带吉凶等级和一句劝告，你的猫就坐在签卡旁边。同一天打开看到的是同一签，想换可以再摇并覆盖当天记录。每天求一次就收进「运气相册」，最近十二格一眼看到这半个月的吉凶分布，点格子能翻看当天签文；还会给你记累计求签天数与连续天数。能把这天的签卡导出成 PNG 分享，签面、日期与猫一起印在卡上。全部本地离线，签库写在代码里，不联网、不读按键、不上传任何东西。",
+    "zh-TW": "一個純玩的抽籤小盒子。點一下貓爪，籤筒會抖動幾下，落出一張今天的籤：籤文帶吉凶等級和一句勸告，你的貓就坐在籤卡旁邊。同一天打開看到的是同一籤，想換可以再搖並覆蓋當天紀錄。每天求一次就收進「運氣相簿」，最近十二格一眼看到這半個月的吉凶分布，點格子能翻看當天籤文；還會幫你記累計求籤天數與連續天數。能把這天的籤卡匯出成 PNG 分享，籤面、日期與貓一起印在卡上。全部本機離線，籤庫寫在程式裡，不連網、不讀按鍵、不上傳任何東西。",
+    "en-US": "A tiny draw-your-luck box. Tap the paw and the fortune tube rattles a few times before a slip for today pops out: a fortune level, a line of advice, and your own cat sitting right beside the slip. The same day always shows the same slip, though you can shake again to overwrite it. Every draw lands in a small luck album — the last twelve cells show at a glance how this fortnight went, and tapping a cell reopens that day's fortune. It also counts total draws and your streak. Export the day's slip as a PNG with the fortune, the date and your cat on it. Fully local: the fortune library lives in the code, nothing is fetched, nothing is read from your keyboard, nothing is uploaded.",
+    "ja-JP": "ただ遊ぶための小さなおみくじ箱。猫の手を押すと筒が数回ゆれて、今日のおみくじが落ちてきます。吉凶の等級と一言の助言、そして飼っている猫が隣に座ります。同じ日は同じおみくじで、引き直すとその日の記録を上書きできます。引いた日は「運気アルバム」に入り、直近12マスでこの半月の吉凶が見えるほか、マスを押すとその日の内容を開けます。累計回数と連続日数も数えます。その日のカードは PNG で書き出せ、おみくじ・日付・猫が一緒に載ります。すべてローカル、籤の内容はコード内にあり、通信も入力読み取りもアップロードもしません。",
+    "ko-KR": "그냥 재미로 뽑는 작은 통. 고양이 발을 누르면 통이 몇 번 흔들리고 오늘의 뽑기가 나옵니다. 길흉 등급과 한 줄 조언, 그리고 키우는 고양이가 옆에 앉습니다. 같은 날은 같은 뽑기가 나오고, 다시 뽑으면 그날 기록을 덮어씁니다. 뽑은 날은 '행운 앨범'에 쌓여 최근 12칸으로 이 보름의 길흉을 한눈에 보고, 칸을 누르면 그날 내용을 다시 봅니다. 누적 횟수와 연속 일수도 기록합니다. 그날의 카드는 PNG로 내보낼 수 있고 뽑기·날짜·고양이가 함께 담깁니다. 모두 로컬, 내용은 코드 안에 있으며 네트워크·입력·업로드는 없습니다.",
+    "es-ES": "Una pequeña caja de suerte. Toca la pata, el tubo se agita unas veces y sale la papeleta del día: nivel de suerte, un consejo y tu propio gato al lado. El mismo día muestra la misma papeleta, aunque puedes volver a agitar y sobreescribirla. Cada tirada cae en un pequeño álbum: las últimas doce casillas muestran de un vistazo cómo fue la quincena y al tocar una se reabre esa papeleta. También cuenta tiradas totales y racha. Exporta la papeleta del día en PNG con suerte, fecha y gato. Todo local: la biblioteca vive en el código, sin red, sin leer el teclado y sin subir nada.",
+    "pt-BR": "Uma caixinha de sorteio. Toque na pata, o tubo balança algumas vezes e sai a papeleta do dia: nível de sorte, um conselho e o seu gato ao lado. O mesmo dia mostra a mesma papeleta, mas você pode sacudir de novo e sobrescrevê-la. Cada sorteio vai para um álbum: as últimas doze casas mostram de relance como foi a quinzena e, ao tocar numa casa, aquela papeleta reabre. Também conta sorteios totais e sequência. Exporte a papeleta do dia em PNG com sorte, data e gato. Tudo local: a biblioteca fica no código, sem rede, sem ler o teclado e sem enviar nada.",
+    "ru-RU": "Маленькая коробочка удачи. Нажмите на лапу, трубка несколько раз встряхнётся и выпадет билет на сегодня: уровень удачи, строка совета и ваш кот рядом. В один день билет всегда один и тот же, но можно встряхнуть снова и перезаписать его. Каждый билет попадает в альбом: последние двенадцать клеток сразу показывают, как прошла половина месяца, а по нажатию открывается тот день. Считаются всего билетов и серия дней. Билет дня можно выгрузить в PNG вместе с удачей, датой и котом. Всё локально: тексты лежат в коде, без сети, без чтения клавиатуры и без отправки данных.",
+    "de-DE": "Eine kleine Glücksbox. Tippe auf die Pfote, die Röhre rasselt ein paar Mal und das Los des Tages fällt heraus: Glücksstufe, ein Satz Rat und deine eigene Katze daneben. Am selben Tag erscheint dasselbe Los, du kannst aber erneut schütteln und es überschreiben. Jedes Los landet in einem kleinen Album: die letzten zwölf Felder zeigen auf einen Blick, wie die halbe Monatshälfte lief, und ein Klick öffnet das Los jenes Tages. Gezählt werden außerdem Gesamtzahl und Serie. Das Tageslos lässt sich als PNG exportieren, mit Glück, Datum und Katze. Alles lokal: die Lose stehen im Code, kein Netz, kein Tastaturlesen, kein Upload."
+  },
+  "privacyNote": {
+    "zh-CN": "100% 本地离线：签库写在代码里，不联网、不记录按键内容，签历只存在本机隔离存储。",
+    "zh-TW": "100% 本機離線：籤庫寫在程式裡，不連網、不記錄按鍵內容，籤歷只存在本機隔離儲存。",
+    "en-US": "100% local and offline: the fortune library is in the code, no network, no keystrokes, the album stays in local storage.",
+    "ja-JP": "完全ローカル・オフライン：おみくじはコード内にあり、通信なし、入力内容の記録なし、履歴はローカル保存のみ。",
+    "ko-KR": "100% 로컬 오프라인: 뽑기 내용은 코드 안에 있고, 네트워크·입력 기록 없이, 기록은 로컬 저장소에만 남습니다.",
+    "es-ES": "100% local y sin conexión: las papeletas están en el código, sin red, sin pulsaciones, el álbum solo en local.",
+    "pt-BR": "100% local e offline: as papeletas ficam no código, sem rede, sem registrar teclas, o álbum só no armazenamento local.",
+    "ru-RU": "100% локально и офлайн: билеты лежат в коде, без сети, без записи ввода, альбом только в локальном хранилище.",
+    "de-DE": "100% lokal & offline: die Lose stehen im Code, kein Netzwerk, keine Eingaben, das Album bleibt lokal."
+  }
+}

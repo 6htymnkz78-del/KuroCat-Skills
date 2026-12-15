@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "word-tower",
+  "code": "KCS-WORD-TOWER",
+  "version": "1.0.0",
+  "apiVersion": 2,
+  "minClientVersion": "5.2.5",
+  "author": "半夏",
+  "license": "MIT",
+  "official": false,
+  "featured": false,
+  "category": "companion",
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "offlineOnly": true,
+  "permissions": [
+    "pet.snapshot",
+    "pet.react",
+    "storage.local"
+  ],
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/word-tower",
+  "window": {
+    "width": 560,
+    "height": 800,
+    "resizable": true,
+    "minWidth": 480,
+    "minHeight": 680
+  },
+  "name": {
+    "zh-CN": "猫猫守家",
+    "zh-TW": "貓貓守家",
+    "en-US": "Paw Tower",
+    "ja-JP": "ねこタワー",
+    "ko-KR": "고양이 타워",
+    "es-ES": "Torre Gatuna",
+    "pt-BR": "Torre Felina",
+    "ru-RU": "Кошачья башня",
+    "de-DE": "Katzenturm"
+  },
+  "tagline": {
+    "zh-CN": "猫坐在正中，四面爬来的虫子身上写着单词，打字就是拍它们",
+    "zh-TW": "貓坐在正中，四面爬來的蟲子身上寫著單詞，打字就是拍牠們",
+    "en-US": "Your cat sits in the middle; bugs crawl in wearing words, and typing is how you swat them",
+    "ja-JP": "猫が真ん中に座り、周りから単語を背負った虫が来る。タイピングが一発パンチ",
+    "ko-KR": "고양이가 가운데 앉아 있고, 사방에서 단어를 단 벌레가 기어 옵니다. 타이핑이 곧 툭",
+    "es-ES": "Tu gato se sienta en el centro; los bichos llegan con palabras encima y teclear es darles un zarpazo",
+    "pt-BR": "Seu gato senta no centro; os bichos chegam com palavras e digitar é dar patada",
+    "ru-RU": "Кот сидит в центре, а к нему ползут жуки со словами — печатай, чтобы дать лапой",
+    "de-DE": "Deine Katze sitzt in der Mitte, Käfer mit Wörtern kriechen heran, Tippen ist der Tatzenhieb"
+  },
+  "description": {
+    "zh-CN": "一款给小朋友练键盘的打字塔防。猫坐在圆形场地正中，老鼠和虫子从四面八方往里爬，每只身上顶着一个英文单词——输入字母就是朝它拍一下爪子，打错按退格再来，不扣分也不炸屏。输入时会自动锁定离猫最近的那一只，孩子不用在「该打谁」上犹豫。三档难度，默认「轻松」是为刚学键盘的小朋友准备的，掉光心也不会被赶出去，原地喘口气本波重来。12 波算通关，之后可以进无尽接着打。每 3 波白送一张三选一升级卡（爪力 / 节奏 / 猫窝），局内鱼干可以在底部随时点着买同样的三项。局外毛球永久解锁词库：颜色、数字、动物、食物、汽车、家人、身体、学校、天气共九类各六十词，再加一个混合模式；已解锁的可以退毛球换别的。地上偶尔会掉下写着 fish 的鱼干和写着 catnip 的猫薄荷，得自己打出来才捡得到，猫薄荷直接把场上清空。全部本地离线，不联网、不读取任何系统按键内容，只在技能自己的窗口里接收输入。",
+    "zh-TW": "一款給小朋友練鍵盤的打字塔防。貓坐在圓形場地正中，老鼠和蟲子從四面八方往裡爬，每隻身上頂著一個英文單詞——輸入字母就是朝牠拍一下爪子，打錯按退格再來，不扣分也不炸屏。輸入時會自動鎖定離貓最近的那一隻，孩子不用在「該打誰」上猶豫。三檔難度，預設「輕鬆」是為剛學鍵盤的小朋友準備的，掉光心也不會被趕出去，原地喘口氣本波重來。12 波算通關，之後可以進無盡接著打。每 3 波白送一張三選一升級卡（爪力 / 節奏 / 貓窩），局內魚乾可以在底部隨時點著買同樣的三項。局外毛球永久解鎖詞庫：顏色、數字、動物、食物、汽車、家人、身體、學校、天氣共九類各六十詞，再加一個混合模式；已解鎖的可以退毛球換別的。地上偶爾會掉下寫著 fish 的魚乾和寫著 catnip 的貓薄荷，得自己打出來才撿得到，貓薄荷直接把場上清空。全部本機離線，不連網、不讀取任何系統按鍵內容，只在技能自己的視窗裡接收輸入。",
+    "en-US": "A typing tower defence made for kids learning the keyboard. The cat sits at the centre of a round arena while mice and bugs crawl in from every side, each carrying an English word: typing a letter is a paw swipe at that one, and a wrong key just means backspace, no penalty and no explosion. Typing auto-locks onto whichever enemy is closest to the cat, so a child never has to decide whom to hit. Three difficulties; the default Relaxed is meant for small hands and never kicks you out — lose every heart and you catch your breath, then the wave restarts. Twelve waves clears a run, after which endless mode keeps going. Every third wave hands you a free pick-one-of-three upgrade (claw, rhythm, nest), while in-run fish can buy the same three from the bottom bar any time. Yarn earned outside a run permanently unlocks word packs — colours, numbers, animals, food, vehicles, family, body, school and weather, sixty words each, plus a mixed mode; unlocked packs can be refunded for yarn. Occasionally a fish or a catnip drops on the floor with its own word, and you have to type it to collect it — catnip clears the whole arena. Fully local and offline: no network, no reading of system keystrokes, input only inside the skill's own window.",
+    "ja-JP": "キーボードを覚えたての子ども向けタイピング・タワーディフェンス。円形アリーナの真ん中に猫が座り、四方からネズミや虫が這ってきます。それぞれが英単語を背負っていて、文字を打つとその一匹へ猫パンチ。打ち間違えてもバックスペースで戻すだけで、減点も爆発もありません。入力すると猫に一番近い敵へ自動でロックするので、「どれを打つか」で迷いません。難易度は三つ、初期設定の「のんびり」はキーボード初心者の子ども向けで、ハートが尽きても追い出されず、その場で一息ついてそのウェーブをやり直します。12ウェーブでクリア、その後はエンドレスへ。3ウェーブごとに三択の強化カード（爪・リズム・巣）が無料で一枚、ラン中の魚は下のバーからいつでも同じ三つを買えます。ラン外の毛玉で言葉パックを永久解放——色・数字・動物・食べ物・乗り物・家族・体・学校・天気の九種類が各六十語、加えてミックスモード。解放済みは毛玉に戻せます。床に fish や catnip と書かれた拾い物が落ちることがあり、自分で打たないと拾えません。catnip は場を一掃します。すべてローカル・オフラインで、通信も OS のキー入力読み取りもせず、入力はこのウィンドウ内だけ。",
+    "ko-KR": "키보드를 배우는 아이를 위한 타이핑 타워 디펜스. 둥근 경기장 한가운데 고양이가 앉아 있고, 사방에서 쥐와 벌레가 기어 옵니다. 각자 영어 단어를 이고 있는데, 글자를 치면 그쪽으로 앞발을 휘두르는 셈입니다. 틀려도 백스페이스로 되돌리면 그만이고, 감점도 폭발도 없습니다. 입력하면 고양이에게 가장 가까운 적을 자동으로 잠그므로 '누구를 칠까' 고민할 필요가 없습니다. 난이도는 세 가지, 기본 '느긋함'은 키보드가 처음인 아이를 위한 설정이라 하트를 다 잃어도 쫓겨나지 않고, 그 자리에서 한숨 돌린 뒤 그 웨이브를 다시 시작합니다. 12 웨이브가 클리어, 그 뒤로는 무한 모드. 3 웨이브마다 세 가지 중 하나를 고르는 강화 카드를 무료로 주고, 판 안의 물고기는 아래 막대에서 언제든 같은 세 가지를 살 수 있습니다. 판 밖 실타래로 단어 팩을 영구 해금 — 색깔, 숫자, 동물, 음식, 탈것, 가족, 몸, 학교, 날씨 아홉 종류 각 60단어에 믹스 모드까지. 해금한 팩은 실타래로 되돌릴 수 있습니다. 바닥에 fish 나 catnip 이 적힌 아이템이 떨어지기도 하는데, 직접 쳐야 주울 수 있고 catnip 은 경기장을 통째로 비웁니다. 전부 로컬 오프라인이며, 네트워크도 OS 키 입력 읽기도 없고 입력은 이 창 안에서만 받습니다.",
+    "es-ES": "Una torre de defensa de mecanografía pensada para niños que están aprendiendo el teclado. El gato se sienta en el centro de una arena redonda y los ratones y bichos llegan por todos lados, cada uno cargando una palabra en inglés: teclear una letra es un zarpazo contra ese, y equivocarse solo significa retroceso, sin penalización ni explosión. Al teclear se fija automáticamente el enemigo más cercano al gato, así el niño nunca duda a quién golpear. Tres dificultades; la opción por defecto, Relajado, está pensada para manos pequeñas y nunca te echa: si pierdes todos los corazones recuperas el aliento y la oleada vuelve a empezar. Doce oleadas completan una partida y luego sigue el modo infinito. Cada tercera oleada regala una carta de mejora a elegir entre tres (garra, ritmo, nido), y los peces de la partida compran esas mismas tres desde la barra inferior en cualquier momento. El ovillo ganado fuera de la partida desbloquea para siempre los paquetes de palabras: colores, números, animales, comida, vehículos, familia, cuerpo, colegio y clima, sesenta palabras cada uno, más un modo mixto; los paquetes ya desbloqueados se pueden devolver por ovillo. De vez en cuando cae al suelo un pez o una hierbagato con su propia palabra y hay que teclearla para recogerlo: la hierbagato barre toda la arena. Todo local y sin conexión: sin red, sin leer pulsaciones del sistema, la entrada solo dentro de esta ventana.",
+    "pt-BR": "Uma torre de defesa de digitação feita para crianças aprendendo o teclado. O gato senta no centro de uma arena redonda e ratos e insetos chegam de todos os lados, cada um carregando uma palavra em inglês: digitar uma letra é uma patada naquele ali, e errar só significa backspace, sem penalidade e sem explosão. Ao digitar, o alvo mais próximo do gato é travado automaticamente, então a criança nunca precisa decidir quem bater. Três dificuldades; o padrão, Relaxado, foi feito para mãos pequenas e nunca expulsa: se perder todos os corações, você respira e a onda recomeça. Doze ondas completam uma partida e depois vem o modo infinito. A cada três ondas você ganha uma carta de melhoria entre três (garra, ritmo, ninho), e os peixes da partida compram essas mesmas três na barra de baixo a qualquer momento. O novelo ganho fora da partida desbloqueia para sempre os pacotes de palavras: cores, números, animais, comida, veículos, família, corpo, escola e clima, sessenta palavras cada, mais um modo misto; pacotes já abertos podem ser devolvidos por novelo. De vez em quando cai no chão um peixe ou uma erva-gato com a própria palavra e é preciso digitá-la para pegar: a erva-gato limpa a arena inteira. Tudo local e offline: sem rede, sem ler teclas do sistema, a entrada só nesta janela.",
+    "ru-RU": "Башня обороны на печати для детей, которые только учат клавиатуру. Кот сидит в центре круглой арены, а мыши и жуки ползут со всех сторон, каждый несёт английское слово: напечатал букву — значит ударил лапой по нему, а ошибся так просто сотри, без штрафов и взрывов. При вводе автоматически захватывается ближайший к коту враг, так что ребёнку не нужно решать, кого бить. Три сложности; по умолчанию «спокойная» сделана для маленьких рук и никогда не выгоняет: потерял все сердца — перевёл дух, и волна начинается заново. Двенадцать волн — прохождение, дальше бесконечный режим. Каждую третью волну дают бесплатную карту улучшения из трёх (лапа, ритм, гнездо), а рыбки внутри забега покупают те же три в нижней панели в любой момент. Клубок, заработанный вне забега, навсегда открывает наборы слов: цвета, цифры, животные, еда, транспорт, семья, тело, школа и погода — по шестьдесят слов, плюс смешанный режим; открытые наборы можно вернуть за клубок. Иногда на пол падает рыбка или кошачья мята со своим словом, и её надо напечатать, чтобы подобрать: мята выметает всю арену. Всё локально и офлайн: без сети, без чтения системных нажатий, ввод только в этом окне.",
+    "de-DE": "Ein Tipp-Tower-Defence für Kinder, die die Tastatur lernen. Die Katze sitzt in der Mitte einer runden Arena, Mäuse und Käfer krabbeln von allen Seiten heran, jeder trägt ein englisches Wort: eine Taste tippen heißt ein Tatzenhieb auf genau den, ein Fehler bedeutet nur Rückschritt, keine Strafe, keine Explosion. Beim Tippen wird automatisch der nächste Gegner an der Katze fixiert, das Kind muss nie überlegen, wen es schlagen soll. Drei Schwierigkeiten; die Voreinstellung »Entspannt« ist für kleine Hände gedacht und wirft nie raus: alle Herzen weg, einmal durchatmen, die Welle beginnt neu. Zwölf Wellen sind ein Durchlauf, danach geht der Endlosmodus weiter. Jede dritte Welle schenkt eine Karte zur Auswahl aus drei (Kralle, Rhythmus, Nest), und Fische aus dem Lauf kaufen dieselben drei jederzeit unten. Wolle von außerhalb schaltet Wortpakete dauerhaft frei — Farben, Zahlen, Tiere, Essen, Fahrzeuge, Familie, Körper, Schule und Wetter, je sechzig Wörter, dazu ein Mischmodus; freigeschaltete Pakete lassen sich gegen Wolle zurückgeben. Manchmal fällt ein Fisch oder Katzenminze mit eigenem Wort auf den Boden, das muss man tippen, um es aufzuheben — Katzenminze räumt die ganze Arena. Alles lokal und offline: kein Netz, kein Lesen von Systemtasten, Eingabe nur in diesem Fenster."
+  },
+  "privacyNote": {
+    "zh-CN": "100% 本地离线：词库写在代码里，不联网、不读取任何系统按键内容，进度只存在本机隔离存储。",
+    "zh-TW": "100% 本機離線：詞庫寫在程式裡，不連網、不讀取任何系統按鍵內容，進度只存在本機隔離儲存。",
+    "en-US": "100% local and offline: word packs live in the code, no network, no reading of system keystrokes, progress stays in local storage.",
+    "ja-JP": "完全ローカル・オフライン：単語はコード内にあり、通信なし、OS のキー入力は読み取らず、進行はローカル保存のみ。",
+    "ko-KR": "100% 로컬 오프라인: 단어는 코드 안에 있고, 네트워크·OS 키 입력 읽기가 없으며, 진행은 로컬 저장소에만 남습니다.",
+    "es-ES": "100% local y sin conexión: las palabras están en el código, sin red, sin leer pulsaciones del sistema, el progreso solo en local.",
+    "pt-BR": "100% local e offline: as palavras ficam no código, sem rede, sem ler teclas do sistema, o progresso só no armazenamento local.",
+    "ru-RU": "100% локально и офлайн: слова лежат в коде, без сети, без чтения системных нажатий, прогресс только в локальном хранилище.",
+    "de-DE": "100% lokal & offline: die Wörter stehen im Code, kein Netzwerk, kein Lesen von Systemtasten, Fortschritt bleibt lokal."
+  }
+}
