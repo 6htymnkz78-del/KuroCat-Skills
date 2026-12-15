@@ -1550,6 +1550,7 @@
 
   // Host integration caches
   var lastDockSig = '';
+  var lastCondenserDockBucket = -1;
   var dockPublished = false;
   var dockSyncTimer = null;
   var lastBubbleAt = 0;
@@ -1833,6 +1834,7 @@
       dockSyncTimer = null;
     }
     lastDockSig = '';
+    lastCondenserDockBucket = -1;
     if (!dockPublished) return;
     dockPublished = false;
     var api = window.KuroSkill;
@@ -1903,10 +1905,12 @@
       }).slice(0, 96),
       accent: condensing ? 'violet' : st.wonderCount > 0 ? 'amber' : 'lime',
     };
+    var progressBucket = -1;
     if (api.dock.supportsProgress !== false) {
       payload.progress = condensing
         ? Math.max(0, Math.min(1, 1 - (persisted.condenserEndAt - now) / (persisted.condenserDurationMs || 1500000)))
         : Math.max(0, Math.min(1, st.tilesCount / 36));
+      progressBucket = Math.round(payload.progress * 100);
     }
     if (api.dock.supportsQuickAction !== false) {
       payload.quickAction = quickAction;
@@ -1924,10 +1928,11 @@
       };
     }
 
-    var sig = isle.id + '|' + payload.value + '|' + payload.badge + '|' + st.tilesCount + '|' + st.wonderCount + '|' + (condensing ? persisted.condenserEndAt : 0) + '|' + (persisted.reactEnabled ? 1 : 0) + '|' + (persisted.muted ? 1 : 0) + '|' + localeKey;
+    var sig = isle.id + '|' + payload.value + '|' + payload.badge + '|' + st.tilesCount + '|' + st.wonderCount + '|' + (condensing ? persisted.condenserEndAt : 0) + '|' + progressBucket + '|' + (persisted.reactEnabled ? 1 : 0) + '|' + (persisted.muted ? 1 : 0) + '|' + localeKey;
     if (dockPublished && sig === lastDockSig) return;
     lastDockSig = sig;
     dockPublished = true;
+    lastCondenserDockBucket = condensing ? progressBucket : -1;
     try {
       var res = api.dock.set(payload);
       if (res && typeof res.catch === 'function') res.catch(function () {});
@@ -4161,11 +4166,25 @@
   function startCondenserDomTick() {
     if (condenserDomTimer !== null) return;
     condenserDomTimer = setInterval(function () {
-      if (document.hidden || persisted.condenserEndAt <= 0) return;
-      checkCondenserCompletion();
-      var condBtn = document.getElementById('btn-condenser');
-      if (condBtn && persisted.condenserEndAt > Date.now()) {
-        condBtn.textContent = fmtTpl(tObj().condenseRun, { time: formatMmSs(persisted.condenserEndAt - Date.now()) });
+      if (persisted.condenserEndAt <= 0) {
+        stopCondenserDomTick();
+        return;
+      }
+      if (!document.hidden) {
+        checkCondenserCompletion();
+        var nowVis = Date.now();
+        var condBtn = document.getElementById('btn-condenser');
+        if (condBtn && persisted.condenserEndAt > nowVis) {
+          condBtn.textContent = fmtTpl(tObj().condenseRun, { time: formatMmSs(persisted.condenserEndAt - nowVis) });
+        }
+      }
+      var now = Date.now();
+      if (persisted.desktopHud && persisted.condenserEndAt > now) {
+        var dur = persisted.condenserDurationMs || 1500000;
+        var bucket = Math.round(Math.max(0, Math.min(1, 1 - (persisted.condenserEndAt - now) / dur)) * 100);
+        if (bucket !== lastCondenserDockBucket) {
+          scheduleDockSync(false);
+        }
       }
     }, 1000);
   }
@@ -4580,6 +4599,9 @@
         audio.suspend();
       } else {
         checkCondenserCompletion();
+        if (persisted.desktopHud && persisted.condenserEndAt > Date.now()) {
+          scheduleDockSync(true);
+        }
         void reconcileDockDewCounter();
         if (anim.particles.length || anim.floats.length || anim.shockwaves.length || anim.drops.length) {
           wakeAnim(420);
@@ -4721,6 +4743,7 @@
       openPlaqueModal: openPlaqueModal,
       renderPosterCard: buildPosterDataUrl,
       buildMarkdownJournal: buildMarkdownJournal,
+      flushDockNow: flushDockNow,
     };
   }
 
