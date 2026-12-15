@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "skyweave-isles",
+  "code": "KCS-SKYWEAVE-ISLES",
+  "version": "1.0.0",
+  "apiVersion": 2,
+  "minClientVersion": "5.2.5",
+  "author": "NanamiAshimato (nix18)",
+  "authorUrl": "https://github.com/nix18",
+  "license": "MIT",
+  "official": false,
+  "featured": false,
+  "category": "companion",
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "offlineOnly": true,
+  "permissions": [
+    "activity.daily_stats",
+    "pet.meta",
+    "pet.snapshot",
+    "pet.react",
+    "pet.reminder",
+    "system.status",
+    "storage.local",
+    "image.export",
+    "file.local"
+  ],
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/skyweave-isles",
+  "window": {
+    "width": 500,
+    "height": 760,
+    "resizable": true,
+    "minWidth": 400,
+    "minHeight": 620
+  },
+  "name": {
+    "zh-CN": "浮空筑梦岛",
+    "zh-TW": "浮空築夢島",
+    "en-US": "Skyweave Isles",
+    "ja-JP": "スカイウィーブ浮島",
+    "ko-KR": "스카이위브 하늘섬",
+    "es-ES": "Islas CelestiTejidas",
+    "pt-BR": "Ilhas Tecelãs",
+    "ru-RU": "Небесные Острова",
+    "de-DE": "Wolkenweb-Inseln"
+  },
+  "tagline": {
+    "zh-CN": "键鼠×专注×小憩三元共筑 2.5D 六角浮空岛 · 6 大奇观合成 × 里程碑铭牌与编年史导出",
+    "zh-TW": "鍵鼠×專注×小憩三元共築 2.5D 六角浮空島 · 6 大奇觀合成 × 里程碑銘牌與編年史匯出",
+    "en-US": "Typing, focus & breaks weave 2.5D hex sky-islands · 6 tri-element Wonders, milestone plaques & chronicle export",
+    "ja-JP": "入力×集中×小休憩で織りなす2.5D六角浮島 · 6大奇観合成＆マイルストーン銘板・日誌書き出し",
+    "ko-KR": "타이핑·집중·휴식으로 빚는 2.5D 육각 하늘섬 · 6대 경이 합성, 기념 명판 및 연대기 내보내기",
+    "es-ES": "Tecleo, enfoque y pausas tejen islas hexagonales 2.5D · 6 Maravillas, placas de hitos y crónica",
+    "pt-BR": "Digitação, foco e pausas tecem ilhas hexagonais 2.5D · 6 Maravilhas, placas de marcos e crônica",
+    "ru-RU": "Ввод, фокус и перерывы ткут 2.5D гекс-острова · 6 Чудес, таблички вех и экспорт хроники",
+    "de-DE": "Tippen, Fokus & Pausen weben 2.5D-Hex-Inseln · 6 Weltwunder, Meilenstein-Tafeln & Chronik-Export"
+  },
+  "description": {
+    "zh-CN": "把每日的敲键律动、专注凝晶与健康小憩化为一座亲手规划的 2.5D 等距六角浮空群岛！内置 37 格六角云端基座与真实 6 边契合度旋转策略（右键/滚轮/R 键旋转 60°）：键鼠活跃锻造「🔨 匠心砖」，专注凝晶（含关窗宿主原生倒计时）凝结「💎 星晶砖」，而下班小憩或完成专注后轻点猫旁 Skill Dock 一键「💧 收露」则会降下甘霖凝结「🌿 甘霖砖」——唯有打字、专注与休息三元平衡相连，才能在岛上合成《云隐听瀑山庄》《星穹哲人学院》等 6 座终极三元奇观！你当前养的真实猫咪/皮肤广场角色（3D/2D）会坐镇岛屿中央广场并自动提取同色系建筑釉彩，合成奇观时桌上的真猫还会同步欢呼、踩奶或伸懒腰，并在头顶弹出里程碑气泡；点击任意奇观或建筑即可镌刻「今日完成目标」里程碑铭牌，支持随时切换「🌿 心流筑岛」与「🎨 自由沙盒」、管理多达 12 座浮空群岛编年史、导出 960×640《建筑师纪念海报 PNG》与 Obsidian/Notion 兼容的 Markdown《心流筑岛编年史》。采用严格按需唤醒渲染（静止状态严格 0 FPS，关闭窗口即销毁 WebView 仅由宿主轻量化托管）。",
+    "zh-TW": "將每日敲鍵律動、專注凝晶與健康小憩化作親手規劃的 2.5D 等距六角浮空群島！內建 37 格六角雲端基座與 6 邊契合旋轉策略：鍵鼠活躍鍛造「🔨 匠心磚」，專注凝晶（關窗由宿主原生倒數）凝結「💎 星晶磚」，而適時小憩或點擊貓旁 Dock 一鍵「💧 收露」則凝結「🌿 甘霖磚」——唯有三元平衡相連，方能合成 6 座終極奇觀！你養的桌寵會坐鎮中央廣場並同步抽出專屬色盤，合成奇觀時桌面真貓同步歡呼、伸懶腰與冒出氣泡；點擊建築可鐫刻里程碑銘牌，支援 12 座群島編年史、960×640 海報 PNG 與 Markdown 日誌匯出，靜止時嚴格 0 FPS 零負擔。",
+    "en-US": "Transform everyday typing flow, focus sessions, and healthy breaks into a living 2.5D isometric hexagonal sky-island! Spin and snap 37 hex tiles with directional edge matching (right-click, wheel, or R rotates 60°): typing & tablet strokes forge Craft tiles, Focus Crystal Condensers (with closed-window native Skill Dock countdowns) distill Astral tiles, and real rest breaks—or tapping the cat-side Dock QuickAction—gather Verdant Dew tiles. Only balancing all three rhythms unlocks the 6 Mythic Tri-Element Wonders! Your captured KuroCat or Skin Plaza companion lives on the Heartstone Plaza, drives Skin-Sync architecture colors, and reacts live via KuroSkill v2 pet actions, sound effects, overhead bubbles, and host-managed focus-streak rest reminders. Inscribe personal milestone plaques on Wonders, curate up to 12 islands in the Archipelago Atlas, switch freely between Flow and Sandbox modes, export a 960×640 PNG Architect Poster or Markdown Chronicle, and enjoy strict 0-FPS idle sleep with zero closed-window overhead.",
+    "ja-JP": "毎日のタイピング、集中セッション、そして健やかな小休憩を2.5Dアイソメトリック六角浮島に紡ごう！37マスの空島で6方向の辺マッチングと回転戦略を楽しみつつ、入力で「匠心」、集中コンデンサー（ウィンドウを閉じても猫のそばでカウントダウン継続）で「星晶」、休憩や猫横Dockのワンクリック「露」回収で「甘霖」タイルを生成。三元素の調和で6大奇観が誕生し、実写キャプチャした愛猫が中央広場に鎮座してリアクション＆祝福バブルを表示。記念銘板の刻印、最大12島のアトラス管理、960×640ポスターPNG・Markdown日誌書き出しに対応し、待機時は完全0-FPS省電力で動作します。",
+    "ko-KR": "매일의 타이핑 리듬, 집중 세션, 건강한 휴식을 나만의 2.5D 아이소메트릭 육각 하늘섬으로 빚어 보세요! 37칸 하늘섬에서 6방향 모서리 매칭과 60° 회전 전략을 즐기며, 입력으로 '장인', 집중 응축기(창을 닫아도 고양이 옆 Dock에서 카운트다운 지속)로 '별수정', 휴식과 펫 옆 원클릭 이슬 버튼으로 '단비' 타일을 모읍니다. 세 리듬이 조화를 이룰 때만 6대 신화 경이가 탄생하며, 캡처한 내 고양이/스킨 캐릭터가 중앙 광장을 지키며 실시간 모션·말풍선·휴식 알림으로 호흡합니다. 기념 명판 각인, 12개 섬 연대기 관리, 960×640 포스터 PNG 및 Markdown 일지 내보내기를 지원하며 정지 시 0 FPS로 동작합니다.",
+    "es-ES": "Convierte tu ritmo diario de escritura, bloques de enfoque y descansos saludables en archipiélagos hexagonales isométricos 2.5D. Coloca y gira 37 losetas con afinidades direccionales: el tecleo forja Arreglo, los Condensadores de Enfoque (con cuenta regresiva nativa junto al gato al cerrar) destilan Astral, y las pausas saludables o el botón rápido del Dock reúnen Rocío Verde. Solo equilibrando los tres surgen las 6 Maravillas Tri-Elemento, con reacciones reales de tu mascota, placas de hitos grabables, atlas de 12 islas, modo Sandbox, exportación PNG 960×640 y diario Markdown, todo a 0 FPS en reposo.",
+    "pt-BR": "Transforme digitação diária, sessões de foco e pausas saudáveis em arquipélagos hexagonais isométricos 2.5D! Combine e gire 37 blocos com encaixe de bordas: o trabalho forja Ofício, o Condensador de Foco (que continua no Dock do gato mesmo com a janela fechada) cria Astral, e pausas reais ou o botão rápido no Dock colhem Orvalho Verde. Equilibrando os três ritmos nascem as 6 Maravilhas Tri-Elemento, com reações vivas do seu pet, placas de marcos, atlas de 12 ilhas, modo Sandbox, pôster PNG 960×640 e crônica Markdown, com 0 FPS em repouso.",
+    "ru-RU": "Превратите ритм печати, фокус-сессии и полезные перерывы в парящий 2.5D гексагональный архипелаг! Вращайте и стыкуйте 37 гексов по 6 граням: ввод куёт Ремесло, Фокус-конденсатор (с нативным таймером у кота после закрытия окна) рождает Астрал, а перерывы или быстрая кнопка Dock собирают Росу. Только баланс всех трёх стихий открывает 6 триединых Чудес с живыми реакциями питомца, памятными табличками, атласом на 12 островов, песочницей, экспортом постера 960×640 PNG и хроники Markdown при строгих 0 FPS в покое.",
+    "de-DE": "Verwandle tägliches Tippen, Fokusphasen und gesunde Pausen in 2.5D-Hexagon-Himmelsinseln! Drehe und verbinde 37 Kacheln per Kanten-Harmonie: Eingaben schmieden Handwerk, Fokus-Kondensatoren (mit geschlossenem nativem Dock-Countdown) destillieren Astral und echte Pausen oder der schnelle Dock-Klick sammeln Taugrün. Nur die Balance aller drei erweckt die 6 Tri-Element-Weltwunder – samt echten Haustier-Reaktionen, Meilenstein-Tafeln, 12-Insel-Atlas, Sandbox-Modus, 960×640 PNG-Poster & Markdown-Chronik bei echten 0 FPS im Leerlauf."
+  },
+  "privacyNote": {
+    "zh-CN": "100% 本地离线沙箱运行（connect-src 'none'）：仅读取宿主脱敏的键鼠汇总计数、专注秒数与硬件忙闲状态，绝不读取任何按键字符或窗口标题；文件导出仅在您亲手点击并确认系统文件框时写入 Markdown/JSON，隔离存储严格控制在本地。",
+    "zh-TW": "100% 本機離線沙盒運行（connect-src 'none'）：僅讀取宿主去識別化的鍵鼠彙總計數、專注秒數與硬體狀態，絕不讀取按鍵字元或視窗標題；匯出僅在您主動選擇檔案時執行，所有存檔皆保留於本機隔離空間。",
+    "en-US": "100% local & offline (connect-src 'none'): reads only desensitized aggregate activity counts, focus seconds, and hardware idle/tablet status—never key characters or window titles. File export/import runs solely via user-confirmed native file dialogs; all island data stays inside sandboxed local storage.",
+    "ja-JP": "100% ローカル・オフライン動作（connect-src 'none'）：匿名化された集計回数・集中秒数・タブレット／待機状態のみを参照し、入力文字やウィンドウ名は一切読み取りません。ファイル入出力はユーザー操作時のみ実行されます。",
+    "ko-KR": "100% 로컬 오프라인 실행(connect-src 'none'): 익명화된 활동 합계·집중 시간·태블릿/유휴 상태만 읽으며 키 문자나 창 제목은 절대 읽지 않습니다. 파일 입출력은 사용자 확인 시에만 실행됩니다.",
+    "es-ES": "100 % local y sin conexión (connect-src 'none'): solo lee conteos agregados anónimos, segundos de enfoque y estado de tableta/reposo; nunca teclas ni títulos de ventana. La exportación ocurre solo tras diálogo confirmado por el usuario.",
+    "pt-BR": "100% local e offline (connect-src 'none'): lê apenas contagens agregadas anônimas, segundos de foco e estado de mesa/ócio; nunca teclas ou títulos de janela. Exportações ocorrem só com confirmação no seletor nativo.",
+    "ru-RU": "100% локально и офлайн (connect-src 'none'): читает только обезличенные счётчики активности, секунды фокуса и статус простоя/планшета; без символов и заголовков окон. Экспорт выполняется только по выбору пользователя.",
+    "de-DE": "100 % lokal & offline (connect-src 'none'): liest nur anonymisierte Zähler, Fokussekunden und Tablet-/Ruhestatus – niemals Tastenzeichen oder Fenstertitel. Dateiexport erfolgt nur nach ausdrücklicher Nutzerwahl."
+  }
+}
