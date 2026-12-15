@@ -229,7 +229,7 @@
       "schemaVersion": 1,
       "id": "key-badges",
       "code": "KCS-KEY-BADGES",
-      "version": "1.0.0",
+      "version": "2.1.0",
       "apiVersion": 1,
       "minClientVersion": "5.2.3",
       "author": "半夏",
@@ -248,15 +248,16 @@
         "pet.snapshot",
         "pet.meta",
         "storage.local",
-        "image.export"
+        "image.export",
+        "pet.reminder"
       ],
       "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/key-badges",
       "window": {
-        "width": 520,
-        "height": 740,
+        "width": 560,
+        "height": 780,
         "resizable": true,
-        "minWidth": 430,
-        "minHeight": 620
+        "minWidth": 460,
+        "minHeight": 660
       },
       "name": {
         "zh-CN": "敲键成就徽章墙",
@@ -270,43 +271,43 @@
         "de-DE": "Tipp-Abzeichenwand"
       },
       "tagline": {
-        "zh-CN": "把今天的键鼠次数换成徽章，一枚一枚挂到墙上",
-        "zh-TW": "把今天的鍵鼠次數換成徽章，一枚一枚掛到牆上",
-        "en-US": "Turn today's keystrokes and clicks into badges on a wall",
-        "ja-JP": "今日のキー入力とクリックをバッジに変えて壁に飾ろう",
-        "ko-KR": "오늘의 키 입력과 클릭을 배지로 바꿔 벽에 걸어요",
-        "es-ES": "Convierte tus pulsaciones y clics de hoy en insignias",
-        "pt-BR": "Transforme suas teclas e cliques de hoje em distintivos",
-        "ru-RU": "Превратите сегодняшние нажатия и клики в значки",
-        "de-DE": "Mach aus heutigen Anschlägen und Klicks Abzeichen"
+        "zh-CN": "铁铜银金传说，三十二枚徽章等你挂满整面墙",
+        "zh-TW": "鐵銅銀金傳說，三十二枚徽章等你掛滿整面牆",
+        "en-US": "Iron to Legend, thirty-two badges to fill a whole wall",
+        "ja-JP": "鉄・銅・銀・金・伝説、32枚のバッジを壁いっぱいに",
+        "ko-KR": "철·구리·은·금·전설, 32개 배지를 벽에 가득",
+        "es-ES": "Hierro a Leyenda, treinta y dos insignias para el muro",
+        "pt-BR": "Ferro a Lenda, trinta e dois distintivos para o mural",
+        "ru-RU": "От железа до легенды — тридцать два значка на всю стену",
+        "de-DE": "Von Eisen bis Legende, zweiunddreißig Abzeichen für die Wand"
       },
       "description": {
-        "zh-CN": "读取宿主本地统计的今日键鼠总次数与最近 90 天历史，自动换算成 8 枚成就徽章：百键起步、千键手速、五千耐力、万键之王、鼠标狂人、七日连击、十万累计、周末打工。已解锁的徽章彩色点亮，未解锁的保持灰色并显示进度。徽章墙可以导出成 PNG 分享，也能看到你此刻养的猫站在墙前。只使用汇总数字，不读取任何按键内容，100% 本地离线。",
-        "zh-TW": "讀取宿主本機統計的今日鍵鼠總次數與最近 90 天歷史，自動換算成 8 枚成就徽章：百鍵起步、千鍵手速、五千耐力、萬鍵之王、滑鼠狂人、七日連擊、十萬累計、週末打工。已解鎖的徽章彩色點亮，未解鎖的保持灰色並顯示進度。徽章牆可以匯出成 PNG 分享，也能看到你此刻養的貓站在牆前。只使用彙總數字，不讀取任何按鍵內容，100% 本機離線。",
-        "en-US": "Reads the host's local daily keystroke and click totals plus the last 90 days of history, then converts them into 8 badges: first hundred, thousand-keys, five-thousand grind, ten-thousand king, click maniac, seven-day streak, hundred-thousand total, weekend worker. Unlocked badges light up in colour while locked ones stay grey with a progress hint. The wall exports as a PNG, with your own cat standing in front of it. Only aggregated numbers are used, never key contents, fully local and offline.",
-        "ja-JP": "ホストがローカル集計した今日のキー入力・クリック合計と直近90日の履歴から、8つの実績バッジに変換します：百回達成、千回、五千回、一万回の王、クリック中毒、七日連続、累計十万、週末出勤。解除済みはカラー、未解除はグレーで進捗表示。壁はPNG書き出しでき、いま飼っている猫が壁の前に立ちます。使うのは合計値のみで、入力内容は一切読みません。",
-        "ko-KR": "호스트가 로컬에서 집계한 오늘의 키 입력·클릭 합계와 최근 90일 기록을 8개 업적 배지로 바꿉니다: 백 번, 천 번, 오천 번, 만 번의 왕, 클릭 중독, 7일 연속, 누적 10만, 주말 근무. 해금된 배지는 색으로 빛나고 잠긴 배지는 회색으로 진행률을 보여 줍니다. 벽은 PNG로 내보낼 수 있고 지금 키우는 고양이가 벽 앞에 섭니다. 합계 값만 사용하며 입력 내용은 읽지 않습니다.",
-        "es-ES": "Lee los totales diarios de pulsaciones y clics que cuenta el host y el historial de 90 días, y los convierte en 8 insignias: primer centenar, mil teclas, cinco mil, rey de diez mil, maníaco del clic, racha de 7 días, cien mil acumuladas, fin de semana. Las desbloqueadas se encienden en color y las pendientes quedan en gris con su progreso. El muro se exporta en PNG con tu gato delante. Solo se usan cifras agregadas, nunca el contenido.",
-        "pt-BR": "Lê os totais diários de teclas e cliques contados pelo host e o histórico de 90 dias, convertendo tudo em 8 distintivos: primeira centena, mil teclas, cinco mil, rei dos dez mil, viciado em cliques, sequência de 7 dias, cem mil acumuladas e fim de semana. Os conquistados acendem em cor, os pendentes ficam cinza com progresso. O mural é exportado em PNG com o seu gato na frente. Apenas números agregados, nunca o conteúdo.",
-        "ru-RU": "Берёт локальные суточные суммы нажатий и кликов и историю за 90 дней, превращая их в 8 значков: первая сотня, тысяча, пять тысяч, король десяти тысяч, кликоман, серия семь дней, сто тысяч всего, работа в выходные. Полученные значки цветные, остальные серые с прогрессом. Стену можно сохранить в PNG, а перед ней стоит ваш кот. Используются только суммы, без содержимого ввода.",
-        "de-DE": "Liest die lokal gezählten Tageswerte für Anschläge und Klicks sowie 90 Tage Verlauf und macht daraus 8 Abzeichen: erste hundert, tausend Tasten, fünftausend, König der zehntausend, Klick-Fanatiker, sieben Tage Serie, hunderttausend gesamt, Wochenendarbeit. Freigeschaltete leuchten farbig, gesperrte bleiben grau mit Fortschritt. Die Wand lässt sich als PNG exportieren, deine Katze steht davor. Nur Summen, niemals Inhalte."
+        "zh-CN": "把宿主本地统计的键鼠次数换成一面分级徽章墙：键盘、鼠标、坚持、累计四个系列，每系列铁、铜、银、金、传说五档共 20 枚，另有 12 枚隐藏成就，条件不公开、解锁后才揭晓。解锁瞬间猫会在屏幕角落弹一句提醒（银以上才打扰你），同一分钟连开多枚合并成一条。内置 90 天打卡日历与徽章图鉴，点开单枚能看到解锁日期与达成轨迹；长期数据按月聚合存进隔离存储，跨过 90 天也不会丢失。徽章用金属渐变描边区分等级，传说档带彩虹光环。整面墙可导出 1080×1440 分享图。只读汇总数字，绝不记录按键内容，100% 本地离线。客户端 5.2.4 起，猫旁会常驻一条「今日击键 + 距离下一档还差多少」的小条，解锁银、金、传说徽章时猫头顶直接冒泡报喜（单条合并、单日上限不变），两处都能在窗口底部关掉。",
+        "zh-TW": "把宿主本機統計的鍵鼠次數換成一面分級徽章牆：鍵盤、滑鼠、堅持、累計四個系列，每系列鐵、銅、銀、金、傳說五檔共 20 枚，另有 12 枚隱藏成就，條件不公開、解鎖後才揭曉。解鎖瞬間貓會在螢幕角落彈一句提醒（銀以上才打擾你），同一分鐘連開多枚合併成一條。內建 90 天打卡日曆與徽章圖鑑，點開單枚能看到解鎖日期與達成軌跡；長期數據按月聚合存進隔離儲存，跨過 90 天也不會遺失。徽章用金屬漸變描邊區分等級，傳說檔帶彩虹光環。整面牆可匯出 1080×1440 分享圖。只讀彙總數字，絕不記錄按鍵內容，100% 本機離線。",
+        "en-US": "Turns the host's local keystroke and click counts into a tiered badge wall: keyboard, mouse, streak and lifetime series, each with five tiers — iron, bronze, silver, gold, legend — for 20 badges, plus 12 hidden achievements whose conditions stay secret until you unlock them. When you unlock one, your cat pops a short line in the corner of the screen (only silver and above are worth interrupting you for), and several unlocks in the same minute merge into one message. A 90-day check-in calendar and a badge codex are built in: tap a badge to see when you earned it and how you got there. Long-term figures roll into monthly aggregates in isolated storage so nothing is lost past the 90-day window. Tiers are drawn with metallic gradient borders and the legend tier carries a rainbow halo. The whole wall exports as a 1080×1440 share card. Aggregate numbers only, never key contents, fully local and offline. On client 5.2.4 and newer a small dock next to the cat keeps showing today's keystrokes plus how far you are from the next tier, and the cat bubbles above its head when a silver, gold or legend badge unlocks (merged per minute, same daily cap); both can be switched off at the bottom of the window.",
+        "ja-JP": "ホストがローカル集計したキー入力・クリック回数を、階層化されたバッジの壁に変えます。キーボード・マウス・継続・累計の4シリーズ、各シリーズに鉄・銅・銀・金・伝説の5段階で計20枚、さらに条件非公開の隠し実績12枚。解除の瞬間、猫が画面の隅で一言知らせます（銀以上のみ邪魔します）。同じ1分間に複数解除された場合は1件にまとめます。90日分のチェックインカレンダーと図鑑を内蔵し、バッジを押すと解除日と到達の軌跡が見えます。長期データは月単位の集計として分離ストレージに保存され、90日を超えても失われません。等級は金属グラデーションの縁取りで表現し、伝説は虹色の光をまといます。壁全体は1080×1440の共有画像に書き出せます。使うのは合計値のみ、入力内容は一切読みません。完全ローカル・オフライン。",
+        "ko-KR": "호스트가 로컬에서 집계한 키 입력·클릭 횟수를 등급별 배지 벽으로 바꿉니다. 키보드·마우스·연속·누적 네 시리즈, 각 시리즈에 철·구리·은·금·전설 다섯 단계로 총 20개, 여기에 조건이 공개되지 않는 숨은 업적 12개가 더해집니다. 해금 순간 고양이가 화면 한쪽에 짧게 알려 주며(은 등급 이상만 알림), 같은 1분 안에 여러 개가 열리면 하나로 합칩니다. 90일 출석 달력과 도감이 들어 있어 배지를 눌러 해금 날짜와 도달 과정을 볼 수 있습니다. 장기 데이터는 월 단위 집계로 격리 저장소에 보관되어 90일이 지나도 사라지지 않습니다. 등급은 금속 그라데이션 테두리로 구분하고 전설 등급에는 무지개 광채가 붙습니다. 벽 전체는 1080×1440 공유 이미지로 내보낼 수 있습니다. 합계 값만 사용하며 입력 내용은 저장하지 않습니다. 완전 로컬·오프라인.",
+        "es-ES": "Convierte los conteos locales de pulsaciones y clics en un muro de insignias por niveles: series de teclado, ratón, constancia y acumulado, cada una con cinco niveles — hierro, bronce, plata, oro, leyenda — para 20 insignias, más 12 logros ocultos cuyas condiciones permanecen secretas hasta desbloquearlos. Al desbloquear uno, tu gato dice una frase breve en una esquina de la pantalla (solo plata y superiores interrumpen), y varios desbloqueos en el mismo minuto se unen en un aviso. Incluye un calendario de 90 días y un códice: toca una insignia para ver cuándo la conseguiste y cómo llegaste. Los datos a largo plazo se guardan como agregados mensuales en el almacenamiento aislado, así nada se pierde pasados 90 días. Los niveles usan bordes con degradado metálico y la leyenda lleva un halo arcoíris. El muro completo se exporta como imagen 1080×1440. Solo cifras agregadas, nunca el contenido, 100% local y sin conexión.",
+        "pt-BR": "Transforma as contagens locais de teclas e cliques em um mural de distintivos por níveis: séries de teclado, mouse, constância e acumulado, cada uma com cinco níveis — ferro, bronze, prata, ouro, lenda — somando 20 distintivos, mais 12 conquistas ocultas cujas condições ficam em segredo até serem desbloqueadas. Ao desbloquear, seu gato diz uma frase curta no canto da tela (apenas prata e acima interrompem), e vários desbloqueios no mesmo minuto viram um único aviso. Há um calendário de 90 dias e um codex: toque em um distintivo para ver quando o conquistou e como chegou lá. Os dados de longo prazo são guardados como agregados mensais no armazenamento isolado, então nada se perde depois de 90 dias. Os níveis usam bordas com gradiente metálico e a lenda tem um halo arco-íris. O mural inteiro é exportado como imagem 1080×1440. Apenas números agregados, nunca o conteúdo, 100% local e offline.",
+        "ru-RU": "Превращает локальные счётчики нажатий и кликов в стену значков с уровнями: серии «клавиатура», «мышь», «серия дней» и «всего», по пять уровней в каждой — железо, бронза, серебро, золото, легенда — итого 20 значков, плюс 12 скрытых достижений, условия которых не раскрываются до получения. В момент получения кот говорит короткую фразу в углу экрана (беспокоят только серебро и выше), а несколько получений в одну минуту объединяются в одно сообщение. Внутри — календарь 90 дней и кодекс: нажмите на значок, чтобы увидеть дату получения и путь к нему. Долгосрочные данные сохраняются месячными агрегатами в изолированном хранилище, поэтому ничего не теряется после 90 дней. Уровни различаются металлическим градиентом рамки, у легенды — радужный ореол. Вся стена экспортируется как картинка 1080×1440. Только суммы, без содержимого ввода, полностью локально и офлайн.",
+        "de-DE": "Macht aus lokal gezählten Anschlägen und Klicks eine Wand aus gestuften Abzeichen: Serien für Tastatur, Maus, Serie und Gesamt, je fünf Stufen — Eisen, Bronze, Silber, Gold, Legende — also 20 Abzeichen, dazu 12 versteckte Erfolge, deren Bedingungen bis zum Freischalten geheim bleiben. Beim Freischalten sagt deine Katze einen kurzen Satz in der Bildschirmecke (erst ab Silber wird gestört), und mehrere Freischaltungen in derselben Minute werden zu einer Meldung zusammengefasst. Ein 90-Tage-Kalender und ein Abzeichen-Kodex sind eingebaut: Tippe auf ein Abzeichen und sieh, wann du es holtest und wie du dahin kamst. Langfristige Werte werden als Monatsaggregate im isolierten Speicher abgelegt, damit nach 90 Tagen nichts verloren geht. Die Stufen erkennt man an metallischen Verlaufsrahmen, die Legende trägt einen Regenbogen-Schein. Die ganze Wand lässt sich als 1080×1440-Bild exportieren. Nur Summenwerte, niemals Inhalte, vollständig lokal und offline."
       },
       "privacyNote": {
-        "zh-CN": "100% 本地离线：只读取宿主统计的键鼠总次数，绝不记录按键内容，零网络请求。",
-        "zh-TW": "100% 本機離線：只讀取宿主統計的鍵鼠總次數，絕不記錄按鍵內容，零網路請求。",
-        "en-US": "100% local and offline: only aggregated counts from the host, never key contents, zero network.",
-        "ja-JP": "完全ローカル・オフライン：ホストの合計値のみ読み、入力内容は記録しません。通信ゼロ。",
-        "ko-KR": "100% 로컬 오프라인: 호스트의 합계 값만 읽고 입력 내용은 저장하지 않습니다. 네트워크 없음.",
-        "es-ES": "100% local y sin conexión: solo totales agregados, nunca el contenido, cero red.",
-        "pt-BR": "100% local e offline: apenas totais agregados, nunca o conteúdo, sem rede.",
-        "ru-RU": "100% локально и офлайн: только суммы, без содержимого, без сети.",
-        "de-DE": "100% lokal & offline: nur Summenwerte, niemals Inhalte, kein Netzwerk."
+        "zh-CN": "100% 本地离线：只读取宿主统计的键鼠总次数与小时分布，绝不记录按键内容，零网络请求。",
+        "zh-TW": "100% 本機離線：只讀取宿主統計的鍵鼠總次數與小時分布，絕不記錄按鍵內容，零網路請求。",
+        "en-US": "100% local and offline: only aggregated counts and hourly distribution from the host, never key contents, zero network.",
+        "ja-JP": "完全ローカル・オフライン：ホストの合計値と時間帯分布のみを読み、入力内容は記録しません。通信ゼロ。",
+        "ko-KR": "100% 로컬 오프라인: 호스트의 합계 값과 시간대 분포만 읽고 입력 내용은 저장하지 않습니다. 네트워크 없음.",
+        "es-ES": "100% local y sin conexión: solo totales agregados y distribución horaria, nunca el contenido, cero red.",
+        "pt-BR": "100% local e offline: apenas totais agregados e distribuição por hora, nunca o conteúdo, sem rede.",
+        "ru-RU": "100% локально и офлайн: только суммы и почасовое распределение, без содержимого ввода, без сети.",
+        "de-DE": "100% lokal & offline: nur Summenwerte und Stundenverteilung, niemals Inhalte, kein Netzwerk."
       },
       "sourcePath": "skills/key-badges",
-      "packFile": "packs/key-badges@1.0.0.kcskill.json",
-      "packSha256": "788016b76fa2d29870830940525fceb85e98ace9b50fbfa5b28b3a515dd4d2c4",
-      "packBytes": 33107,
-      "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"9.6\" r=\"5.6\" fill=\"rgba(240,198,116,0.24)\" />\n  <path d=\"M12 6.2l1.1 2.2 2.4.35-1.75 1.7.42 2.4-2.17-1.14-2.17 1.14.42-2.4-1.75-1.7 2.4-.35z\" />\n  <path d=\"M8.4 14.6L7 21l5-2.4 5 2.4-1.4-6.4\" />\n</svg>"
+      "packFile": "packs/key-badges@2.1.0.kcskill.json",
+      "packSha256": "ca7213cb64c078b0a0a61cfe52d084f440eb7b0088b39be4da0728ee6b8be6d5",
+      "packBytes": 86759,
+      "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" width=\"512\" height=\"512\" role=\"img\" aria-label=\"Typing badge wall\">\r\n  <defs>\r\n    <linearGradient id=\"metal\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n      <stop offset=\"0\" stop-color=\"#f7e3a8\"/>\r\n      <stop offset=\"0.28\" stop-color=\"#d8a53c\"/>\r\n      <stop offset=\"0.5\" stop-color=\"#8f5f1c\"/>\r\n      <stop offset=\"0.72\" stop-color=\"#e8bf5c\"/>\r\n      <stop offset=\"1\" stop-color=\"#b3801f\"/>\r\n    </linearGradient>\r\n    <linearGradient id=\"inner\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\r\n      <stop offset=\"0\" stop-color=\"#fffaf0\"/>\r\n      <stop offset=\"1\" stop-color=\"#f4e6c8\"/>\r\n    </linearGradient>\r\n    <linearGradient id=\"tier\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\r\n      <stop offset=\"0\" stop-color=\"#8f98a4\"/>\r\n      <stop offset=\"0.25\" stop-color=\"#c98b52\"/>\r\n      <stop offset=\"0.5\" stop-color=\"#e8eef5\"/>\r\n      <stop offset=\"0.75\" stop-color=\"#f2cc63\"/>\r\n      <stop offset=\"1\" stop-color=\"#c78bff\"/>\r\n    </linearGradient>\r\n  </defs>\r\n  <circle cx=\"256\" cy=\"256\" r=\"196\" fill=\"url(#metal)\"/>\r\n  <circle cx=\"256\" cy=\"256\" r=\"170\" fill=\"url(#inner)\"/>\r\n  <circle cx=\"256\" cy=\"256\" r=\"170\" fill=\"none\" stroke=\"#c8952f\" stroke-opacity=\"0.35\" stroke-width=\"2\"/>\r\n  <g fill=\"#8a6524\">\r\n    <circle cx=\"212\" cy=\"196\" r=\"21\"/>\r\n    <circle cx=\"256\" cy=\"182\" r=\"22\"/>\r\n    <circle cx=\"300\" cy=\"196\" r=\"21\"/>\r\n    <circle cx=\"188\" cy=\"228\" r=\"17\"/>\r\n    <circle cx=\"324\" cy=\"228\" r=\"17\"/>\r\n    <path d=\"M256 228c-46 0-84 34-84 78 0 30 24 50 52 50 16 0 24-8 32-8s16 8 32 8c28 0 52-20 52-50 0-44-38-78-84-78z\"/>\r\n  </g>\r\n  <rect x=\"128\" y=\"368\" width=\"256\" height=\"14\" rx=\"7\" fill=\"url(#tier)\"/>\r\n  <g fill=\"url(#metal)\">\r\n    <rect x=\"136\" y=\"392\" width=\"40\" height=\"10\" rx=\"5\"/>\r\n    <rect x=\"192\" y=\"392\" width=\"40\" height=\"10\" rx=\"5\"/>\r\n    <rect x=\"248\" y=\"392\" width=\"40\" height=\"10\" rx=\"5\"/>\r\n    <rect x=\"304\" y=\"392\" width=\"40\" height=\"10\" rx=\"5\"/>\r\n    <rect x=\"360\" y=\"392\" width=\"40\" height=\"10\" rx=\"5\"/>\r\n  </g>\r\n</svg>"
     },
     {
       "schemaVersion": 1,

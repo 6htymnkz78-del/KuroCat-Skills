@@ -1,76 +1,332 @@
 (function () {
-  const TEXT = {
+  'use strict';
+
+  var TEXT = {
     zh: {
       title: '敲键成就徽章墙',
-      sub: '今天的每一次敲击，都算一枚勋章',
+      sub: '铁铜银金传说，三十二枚徽章等你挂满整面墙',
       keys: '今日击键',
       clicks: '今日点击',
-      unlocked: '已解锁',
+      streak: '连续天数',
+      lifetime: '累计击键',
       next: '下一枚',
-      noneNext: '全部解锁，收下这面墙',
+      noneNext: '本组已满，换一组看看',
       saved: '徽章墙已保存',
       copied: '已复制到剪贴板',
       fail: '保存失败，请重试',
       note: '100% 本地离线 · 只读汇总次数 · 不记录你打了什么字',
       cardTitle: '键鼠成就徽章墙',
+      tabKeyboard: '键盘',
+      tabMouse: '鼠标',
+      tabStreak: '坚持',
+      tabLifetime: '累计',
+      tabHidden: '隐藏',
+      calendarTitle: '最近 90 天打卡',
+      calendarEmpty: '没有记录',
+      calendarFull: '有输入',
+      calendarBest: '最长连续',
+      detailValue: '当前数值',
+      detailTarget: '目标',
+      detailDate: '解锁于',
+      detailClue: '线索',
+      detailLocked: '尚未解锁',
+      days: '天',
+      announceOne: '解锁「{name}」{tier}！',
+      announceMulti: '连开 {n} 枚：{list}',
+      tierIron: '铁',
+      tierBronze: '铜',
+      tierSilver: '银',
+      tierGold: '金',
+      tierLegend: '传说',
+      unknown: '？？？',
+      unitKey: '今日击键',
+      unitClick: '今日点击',
+      unitDay: '连续天数',
+      unitTotal: '累计击键',
     },
     en: {
       title: 'Typing Badge Wall',
-      sub: 'Every keystroke today earns a medal',
+      sub: 'Iron to Legend, thirty-two badges to fill a whole wall',
       keys: 'Keys today',
       clicks: 'Clicks today',
-      unlocked: 'Unlocked',
-      next: 'Next badge',
-      noneNext: 'Full house, take the wall with you',
+      streak: 'Day streak',
+      lifetime: 'Lifetime keys',
+      next: 'Next up',
+      noneNext: 'This shelf is full — try another',
       saved: 'Badge wall saved',
       copied: 'Copied to clipboard',
       fail: 'Save failed, try again',
       note: '100% local and offline · aggregate counts only · never records what you type',
       cardTitle: 'Keyboard Badge Wall',
+      tabKeyboard: 'Keyboard',
+      tabMouse: 'Mouse',
+      tabStreak: 'Streak',
+      tabLifetime: 'Lifetime',
+      tabHidden: 'Hidden',
+      calendarTitle: 'Last 90 days',
+      calendarEmpty: 'No input',
+      calendarFull: 'Active',
+      calendarBest: 'Best run',
+      detailValue: 'Current',
+      detailTarget: 'Target',
+      detailDate: 'Unlocked',
+      detailClue: 'Clue',
+      detailLocked: 'Still locked',
+      days: 'days',
+      announceOne: 'Unlocked {tier} “{name}”!',
+      announceMulti: '{n} unlocked: {list}',
+      tierIron: 'Iron',
+      tierBronze: 'Bronze',
+      tierSilver: 'Silver',
+      tierGold: 'Gold',
+      tierLegend: 'Legend',
+      unknown: '???',
+      unitKey: 'keys today',
+      unitClick: 'clicks today',
+      unitDay: 'days in a row',
+      unitTotal: 'lifetime keys',
     },
   };
 
-  const BADGES = [
-    { id: 'hundred', ico: '🐾', zh: '百键起步', en: 'First Hundred', noteZh: '今日击键满 100', noteEn: '100 keys today', target: 100, pick: 'todayKeys' },
-    { id: 'thousand', ico: '⌨️', zh: '千键手速', en: 'Thousand Keys', noteZh: '今日击键满 1,000', noteEn: '1,000 keys today', target: 1000, pick: 'todayKeys' },
-    { id: 'grind', ico: '⚡', zh: '五千耐力', en: 'Five Thousand', noteZh: '今日击键满 5,000', noteEn: '5,000 keys today', target: 5000, pick: 'todayKeys' },
-    { id: 'king', ico: '👑', zh: '万键之王', en: 'Ten-K King', noteZh: '今日击键满 10,000', noteEn: '10,000 keys today', target: 10000, pick: 'todayKeys' },
-    { id: 'clicker', ico: '🖱️', zh: '鼠标狂人', en: 'Click Maniac', noteZh: '今日点击满 1,000', noteEn: '1,000 clicks today', target: 1000, pick: 'todayClicks' },
-    { id: 'streak7', ico: '🔥', zh: '七日连击', en: 'Seven-Day Streak', noteZh: '连续 7 天有输入记录', noteEn: '7 days in a row', target: 7, pick: 'streakDays' },
-    { id: 'total', ico: '🏆', zh: '十万累计', en: 'Hundred-K Total', noteZh: '累计击键满 100,000', noteEn: '100,000 lifetime keys', target: 100000, pick: 'totalKeys' },
-    { id: 'weekend', ico: '☕', zh: '周末打工', en: 'Weekend Shift', noteZh: '最近 30 天有周末记录', noteEn: 'A weekend entry in 30 days', target: 1, pick: 'weekendDays' },
+  var GROUPS = [
+    { id: 'keyboard', ico: '⌨️' },
+    { id: 'mouse', ico: '🖱️' },
+    { id: 'streak', ico: '🔥' },
+    { id: 'lifetime', ico: '🏆' },
+    { id: 'hidden', ico: '🕵️' },
   ];
 
-  const state = {
+  var BADGES = [
+    { id: 'kb-iron', g: 'keyboard', tier: 'iron', ico: '🐾', target: 500, pick: 'todayKeys', zh: '指尖初动', en: 'First Touch' },
+    { id: 'kb-bronze', g: 'keyboard', tier: 'bronze', ico: '⌨️', target: 2000, pick: 'todayKeys', zh: '键盘热身', en: 'Warming Up' },
+    { id: 'kb-silver', g: 'keyboard', tier: 'silver', ico: '⚡', target: 6000, pick: 'todayKeys', zh: '六千耐力', en: 'Six-K Grind' },
+    { id: 'kb-gold', g: 'keyboard', tier: 'gold', ico: '👑', target: 12000, pick: 'todayKeys', zh: '万二之手', en: 'Twelve-K Hand' },
+    { id: 'kb-legend', g: 'keyboard', tier: 'legend', ico: '🌌', target: 25000, pick: 'todayKeys', zh: '无我之境', en: 'No-Self Zone' },
+
+    { id: 'ms-iron', g: 'mouse', tier: 'iron', ico: '🖱️', target: 100, pick: 'todayClicks', zh: '轻点一下', en: 'First Click' },
+    { id: 'ms-bronze', g: 'mouse', tier: 'bronze', ico: '👆', target: 800, pick: 'todayClicks', zh: '点击上手', en: 'Click Ready' },
+    { id: 'ms-silver', g: 'mouse', tier: 'silver', ico: '🎯', target: 3000, pick: 'todayClicks', zh: '三千点阵', en: 'Three-K Clicks' },
+    { id: 'ms-gold', g: 'mouse', tier: 'gold', ico: '🧿', target: 6000, pick: 'todayClicks', zh: '点阵大师', en: 'Click Master' },
+    { id: 'ms-legend', g: 'mouse', tier: 'legend', ico: '🪄', target: 12000, pick: 'todayClicks', zh: '鼠标幻术', en: 'Mouse Sorcery' },
+
+    { id: 'st-iron', g: 'streak', tier: 'iron', ico: '🌱', target: 3, pick: 'streakDays', zh: '三天不辍', en: 'Three Days' },
+    { id: 'st-bronze', g: 'streak', tier: 'bronze', ico: '🔥', target: 7, pick: 'streakDays', zh: '七日连击', en: 'Seven-Day Streak' },
+    { id: 'st-silver', g: 'streak', tier: 'silver', ico: '🌟', target: 30, pick: 'streakDays', zh: '满月不歇', en: 'Full Month' },
+    { id: 'st-gold', g: 'streak', tier: 'gold', ico: '🏅', target: 100, pick: 'streakDays', zh: '百日光阴', en: 'Hundred Days' },
+    { id: 'st-legend', g: 'streak', tier: 'legend', ico: '🗓️', target: 365, pick: 'streakDays', zh: '一年之约', en: 'A Whole Year' },
+
+    { id: 'lt-iron', g: 'lifetime', tier: 'iron', ico: '🌰', target: 50000, pick: 'lifetimeKeys', zh: '五万起步', en: 'Fifty-K Start' },
+    { id: 'lt-bronze', g: 'lifetime', tier: 'bronze', ico: '🥉', target: 500000, pick: 'lifetimeKeys', zh: '半百万程', en: 'Half a Million' },
+    { id: 'lt-silver', g: 'lifetime', tier: 'silver', ico: '🥈', target: 2000000, pick: 'lifetimeKeys', zh: '两百万迹', en: 'Two Million' },
+    { id: 'lt-gold', g: 'lifetime', tier: 'gold', ico: '🥇', target: 8000000, pick: 'lifetimeKeys', zh: '八百万行', en: 'Eight Million' },
+    { id: 'lt-legend', g: 'lifetime', tier: 'legend', ico: '🏆', target: 20000000, pick: 'lifetimeKeys', zh: '两千万碑', en: 'Twenty Million' },
+  ];
+
+  var HIDDEN = [
+    { id: 'hd-night', tier: 'silver', ico: '🌙', zh: '夜猫子', en: 'Night Cat', clueZh: '在别人都睡着的时刻……', clueEn: 'While everyone else sleeps…' },
+    { id: 'hd-early', tier: 'silver', ico: '🌅', zh: '早鸟', en: 'Early Bird', clueZh: '太阳还没醒，你已经开始了', clueEn: 'The sun is still asleep and you already started' },
+    { id: 'hd-dual', tier: 'silver', ico: '🤝', zh: '左右双修', en: 'Both Hands', clueZh: '两只手都不肯闲着', clueEn: 'Neither hand takes a break' },
+    { id: 'hd-weekend', tier: 'silver', ico: '🎉', zh: '周末双杀', en: 'Weekend Double', clueZh: '周六周日，一天都没歇', clueEn: 'Saturday and Sunday, both busy' },
+    { id: 'hd-perpetual', tier: 'gold', ico: '⚙️', zh: '永动机', en: 'Perpetual Motion', clueZh: '一天里几乎每个小时都在动', clueEn: 'Almost every hour of the day moved' },
+    { id: 'hd-smoke', tier: 'gold', ico: '🔥', zh: '键盘冒烟', en: 'Keyboard Smoking', clueZh: '键盘快要冒烟了', clueEn: 'The keyboard is about to smoke' },
+    { id: 'hd-clicker', tier: 'gold', ico: '🖱️', zh: '鼠标杀手', en: 'Click Killer', clueZh: '鼠标也撑不住了', clueEn: 'Even the mouse gave up' },
+    { id: 'hd-silence', tier: 'gold', ico: '🌫️', zh: '沉默', en: 'Silence', clueZh: '什么都没做，也是一种成就', clueEn: 'Doing nothing is also an achievement' },
+    { id: 'hd-apart', tier: 'legend', ico: '🕯️', zh: '放下', en: 'Letting Go', clueZh: '你把桌面让给别的猫了？', clueEn: 'Did you hand the desk to another cat?' },
+    { id: 'hd-comeback', tier: 'legend', ico: '🔁', zh: '屡败屡战', en: 'Try Again', clueZh: '断过几次，还在坚持', clueEn: 'Broke the chain a few times, still here' },
+    { id: 'hd-firework', tier: 'legend', ico: '✨', zh: '烟火', en: 'Firework', clueZh: '一分钟里的烟花', clueEn: 'Fireworks within a minute' },
+    { id: 'hd-debut', tier: 'legend', ico: '🎊', zh: '开门红', en: 'Grand Debut', clueZh: '第一天就闪亮登场', clueEn: 'Shining on day one' },
+  ];
+
+  var state = {
     lang: 'zh',
+    group: 'keyboard',
     todayKeys: 0,
     todayClicks: 0,
     streakDays: 0,
-    totalKeys: 0,
-    weekendDays: 0,
+    lifetimeKeys: 0,
     history: [],
+    hourly: [],
     catSnap: null,
     catMeta: null,
-    live: false,
+    recentUnlock: [],
+    silent: true,
+    current: null,
+    toastTimer: null,
+    bridgeBubble: true,
+    bridgeDock: true,
   };
 
-  function d() {
+  var store = {
+    v: 2,
+    days: {},
+    months: {},
+    best: { streak: 0, day: 0, dayDate: '' },
+    first: '',
+    flags: {},
+    unlocked: {},
+    seen: {},
+    notifyDay: '',
+    notifyCount: 0,
+    dayGain: { d: '', n: 0 },
+  };
+
+  function t() {
     return TEXT[state.lang] || TEXT.zh;
+  }
+
+  // ---- v5.2.4+ 桌面桥接：猫头顶气泡 / 猫旁小条。老客户端没有这两个对象时全部静默跳过 ----
+  var bridge = {
+    bubble: null,
+    dock: null,
+    supportsProgress: false,
+    lastDockAt: 0,
+    lastDockKey: '',
+    init: function (api) {
+      if (!api) return;
+      if (api.bubble && typeof api.bubble.show === 'function') bridge.bubble = api.bubble;
+      if (api.dock && typeof api.dock.set === 'function') {
+        bridge.dock = api.dock;
+        bridge.supportsProgress = !!api.dock.supportsProgress;
+      }
+    },
+    clip: function (s, n) {
+      s = String(s == null ? '' : s);
+      if (s.length <= n) return s;
+      return s.slice(0, n - 1) + '…';
+    },
+    say: function (opt) {
+      if (!bridge.bubble || !state.bridgeBubble || !opt) return false;
+      var ttl = Math.round(Number(opt.ttlMs) || 12000);
+      if (!isFinite(ttl) || ttl < 2500) ttl = 2500;
+      if (ttl > 60000) ttl = 60000;
+      var payload = { title: bridge.clip(opt.title, 72), ttlMs: ttl };
+      if (opt.sub) payload.sub = bridge.clip(opt.sub, 84);
+      if (opt.icon) payload.icon = opt.icon;
+      if (opt.actionLabel) payload.actionLabel = bridge.clip(opt.actionLabel, 16);
+      if (opt.accent) payload.accent = opt.accent;
+      try {
+        var r = bridge.bubble.show(payload);
+        if (r && typeof r.catch === 'function') r.catch(function () {});
+        return true;
+      } catch (e) {
+        return false;
+      }
+    },
+    slot: function (opt) {
+      if (!bridge.dock || !state.bridgeDock || !opt) return false;
+      var progKey = typeof opt.progress === 'number' && isFinite(opt.progress) ? opt.progress.toFixed(2) : '';
+      var key = [opt.value, opt.unit || '', opt.badge || '', progKey].join('|');
+      if (key === bridge.lastDockKey) return true;
+      var payload = { value: bridge.clip(opt.value, 16) };
+      if (opt.unit) payload.unit = bridge.clip(opt.unit, 10);
+      if (opt.badge) payload.badge = bridge.clip(opt.badge, 12);
+      if (opt.tooltip) payload.tooltip = bridge.clip(opt.tooltip, 60);
+      if (opt.accent) payload.accent = opt.accent;
+      if (bridge.supportsProgress && typeof opt.progress === 'number' && isFinite(opt.progress)) {
+        payload.progress = Math.max(0, Math.min(1, opt.progress));
+      }
+      try {
+        var r = bridge.dock.set(payload);
+        if (r && typeof r.catch === 'function') r.catch(function () {});
+        bridge.lastDockKey = key;
+        return true;
+      } catch (e) {
+        return false;
+      }
+    },
+    clear: function () {
+      bridge.lastDockKey = '';
+      if (!bridge.dock) return;
+      try {
+        var r = bridge.dock.clear();
+        if (r && typeof r.catch === 'function') r.catch(function () {});
+      } catch (e) {}
+    },
+  };
+
+  function petRemind(text) {
+    if (window.KuroSkill && window.KuroSkill.pet && typeof window.KuroSkill.pet.remind === 'function') {
+      try {
+        window.KuroSkill.pet.remind(text).then(function () {}).catch(function () {});
+      } catch (e) {}
+    }
+  }
+
+  function accentOfTier(tier) {
+    if (tier === 'legend') return 'violet';
+    if (tier === 'gold') return 'amber';
+    if (tier === 'silver') return 'sky';
+    if (tier === 'copper') return 'amber';
+    return 'rose';
+  }
+
+  function nextKeyboardBadge() {
+    for (var i = 0; i < BADGES.length; i++) {
+      if (BADGES[i].g !== 'keyboard') continue;
+      if (!store.unlocked[BADGES[i].id]) return BADGES[i];
+    }
+    return null;
+  }
+
+  function updateDock(force) {
+    var now = Date.now();
+    if (!force && now - bridge.lastDockAt < 60000) return;
+    bridge.lastDockAt = now;
+    var nb = nextKeyboardBadge();
+    var badge;
+    var accent = 'sky';
+    var progress = 1;
+    if (nb) {
+      var gap = Math.max(0, nb.target - state.todayKeys);
+      badge = (state.lang === 'zh' ? '距' : 'to ') + tierLabel(nb.tier) + ' ' + num(gap);
+      accent = accentOfTier(nb.tier);
+      progress = nb.target > 0 ? Math.max(0, Math.min(1, state.todayKeys / nb.target)) : 1;
+    } else {
+      badge = state.lang === 'zh' ? '键盘全解锁' : 'All unlocked';
+      accent = 'violet';
+    }
+    bridge.slot({
+      value: num(state.todayKeys),
+      unit: state.lang === 'zh' ? '键' : 'keys',
+      badge: badge,
+      accent: accent,
+      progress: progress,
+      tooltip: state.lang === 'zh' ? '点击回到徽章墙' : 'Click to reopen the wall',
+    });
   }
 
   function $(id) {
     return document.getElementById(id);
   }
 
+  function pad(n) {
+    return n < 10 ? '0' + n : '' + n;
+  }
+
+  function isoOf(dt) {
+    return dt.getFullYear() + '-' + pad(dt.getMonth() + 1) + '-' + pad(dt.getDate());
+  }
+
   function todayIso() {
-    const now = new Date();
-    const p = (n) => (n < 10 ? '0' + n : '' + n);
-    return now.getFullYear() + '-' + p(now.getMonth() + 1) + '-' + p(now.getDate());
+    return isoOf(new Date());
+  }
+
+  function addDays(dt, n) {
+    var d = new Date(dt.getTime());
+    d.setDate(d.getDate() + n);
+    return d;
   }
 
   function num(n) {
-    const v = Math.max(0, Math.round(n || 0));
+    var v = Math.max(0, Math.round(n || 0));
     return v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function shortNum(n) {
+    var v = Math.max(0, Math.round(n || 0));
+    if (v >= 100000000) return (v / 100000000).toFixed(1).replace(/\.0$/, '') + '亿';
+    if (v >= 10000) return (v / 10000).toFixed(1).replace(/\.0$/, '') + '万';
+    return num(v);
   }
 
   function dayKeys(item) {
@@ -87,27 +343,132 @@
     return 0;
   }
 
-  function isoOf(dt) {
-    const p = (n) => (n < 10 ? '0' + n : '' + n);
-    return dt.getFullYear() + '-' + p(dt.getMonth() + 1) + '-' + p(dt.getDate());
+  function tierLabel(tier) {
+    var d = t();
+    var map = {
+      iron: d.tierIron,
+      bronze: d.tierBronze,
+      silver: d.tierSilver,
+      gold: d.tierGold,
+      legend: d.tierLegend,
+    };
+    return map[tier] || tier;
   }
 
-  function computeStreak(history) {
-    const map = {};
-    if (Array.isArray(history)) {
-      for (let i = 0; i < history.length; i++) {
-        const h = history[i];
-        if (h && h.date) map[h.date] = dayKeys(h);
+  function groupLabel(id) {
+    var d = t();
+    var map = {
+      keyboard: d.tabKeyboard,
+      mouse: d.tabMouse,
+      streak: d.tabStreak,
+      lifetime: d.tabLifetime,
+      hidden: d.tabHidden,
+    };
+    return map[id] || id;
+  }
+
+  function unitOf(badge) {
+    var d = t();
+    if (badge.pick === 'todayClicks') return d.unitClick;
+    if (badge.pick === 'streakDays') return d.unitDay;
+    if (badge.pick === 'lifetimeKeys') return d.unitTotal;
+    return d.unitKey;
+  }
+
+  function badgeValue(badge) {
+    var v = state[badge.pick];
+    return typeof v === 'number' ? v : 0;
+  }
+
+  function saveStore() {
+    if (!window.KuroSkill || !window.KuroSkill.storage) return;
+    try {
+      window.KuroSkill.storage.set('board', store).then(function () {}).catch(function () {});
+    } catch (e) {}
+  }
+
+  function scheduleSave() {
+    if (state.saveTimer) clearTimeout(state.saveTimer);
+    state.saveTimer = setTimeout(saveStore, 1200);
+  }
+
+  function normalizeStore(raw) {
+    if (!raw || typeof raw !== 'object') return;
+    if (raw.days && typeof raw.days === 'object') store.days = raw.days;
+    if (raw.months && typeof raw.months === 'object') store.months = raw.months;
+    if (raw.best && typeof raw.best === 'object') {
+      store.best.streak = Number(raw.best.streak) || 0;
+      store.best.day = Number(raw.best.day) || 0;
+      store.best.dayDate = typeof raw.best.dayDate === 'string' ? raw.best.dayDate : '';
+    }
+    if (typeof raw.first === 'string') store.first = raw.first;
+    if (raw.flags && typeof raw.flags === 'object') store.flags = raw.flags;
+    if (raw.unlocked && typeof raw.unlocked === 'object') store.unlocked = raw.unlocked;
+    if (raw.seen && typeof raw.seen === 'object') store.seen = raw.seen;
+    if (typeof raw.notifyDay === 'string') store.notifyDay = raw.notifyDay;
+    store.notifyCount = Number(raw.notifyCount) || 0;
+    if (raw.dayGain && typeof raw.dayGain === 'object') {
+      store.dayGain = { d: String(raw.dayGain.d || ''), n: Number(raw.dayGain.n) || 0 };
+    }
+  }
+
+  function ingestHistory(hist) {
+    var today = todayIso();
+    for (var i = 0; i < hist.length; i++) {
+      var h = hist[i];
+      if (!h || !h.date) continue;
+      var k = dayKeys(h);
+      var c = dayClicks(h);
+      var prev = store.days[h.date];
+      if (!prev) {
+        store.days[h.date] = [k, c];
+      } else {
+        if (k > prev[0]) prev[0] = k;
+        if (c > prev[1]) prev[1] = c;
       }
     }
-    map[todayIso()] = Math.max(map[todayIso()] || 0, state.todayKeys);
-    let streak = 0;
-    const cursor = new Date(todayIso() + 'T00:00:00');
-    for (let i = 0; i < 400; i++) {
-      const iso = isoOf(cursor);
-      if ((map[iso] || 0) > 0) {
+    var cur = store.days[today];
+    if (!cur) store.days[today] = [state.todayKeys, state.todayClicks];
+    else {
+      cur[0] = Math.max(cur[0], state.todayKeys);
+      cur[1] = Math.max(cur[1], state.todayClicks);
+    }
+  }
+
+  function rollForward() {
+    var cutoff = isoOf(addDays(new Date(todayIso() + 'T00:00:00'), -89));
+    var dates = Object.keys(store.days);
+    for (var i = 0; i < dates.length; i++) {
+      var iso = dates[i];
+      if (iso >= cutoff) continue;
+      var pair = store.days[iso] || [0, 0];
+      var key = iso.slice(0, 7);
+      var mo = store.months[key];
+      if (!mo || typeof mo !== 'object') mo = { k: 0, c: 0, n: 0, m: 0 };
+      mo.k = (Number(mo.k) || 0) + (Number(pair[0]) || 0);
+      mo.c = (Number(mo.c) || 0) + (Number(pair[1]) || 0);
+      mo.n = (Number(mo.n) || 0) + 1;
+      mo.m = Math.max(Number(mo.m) || 0, Number(pair[0]) || 0);
+      store.months[key] = mo;
+      delete store.days[iso];
+    }
+  }
+
+  function seriesKeys(iso) {
+    var pair = store.days[iso];
+    if (pair) return Number(pair[0]) || 0;
+    return 0;
+  }
+
+  function computeStreak() {
+    var streak = 0;
+    var cursor = new Date(todayIso() + 'T00:00:00');
+    for (var i = 0; i < 400; i++) {
+      var iso = isoOf(cursor);
+      var v = seriesKeys(iso);
+      if (v > 0) {
         streak += 1;
-        cursor.setDate(cursor.getDate() - 1);
+        cursor = addDays(cursor, -1);
       } else {
         break;
       }
@@ -115,137 +476,532 @@
     return streak;
   }
 
-  function computeWeekend(history) {
-    if (!Array.isArray(history)) return 0;
-    let count = 0;
-    for (let i = 0; i < history.length; i++) {
-      const iso = String((history[i] && history[i].date) || '');
-      if (!iso) continue;
-      const dt = new Date(iso + 'T00:00:00');
-      const wd = dt.getDay();
-      if ((wd === 0 || wd === 6) && dayKeys(history[i]) > 0) count += 1;
-    }
-    return count;
+  function computeLifetime() {
+    var total = 0;
+    var keys = Object.keys(store.days);
+    for (var i = 0; i < keys.length; i++) total += Number(store.days[keys[i]][0]) || 0;
+    var mkeys = Object.keys(store.months);
+    for (var j = 0; j < mkeys.length; j++) total += Number(store.months[mkeys[j]].k) || 0;
+    return total;
   }
 
-  function computeTotal(history) {
-    let sum = state.todayKeys;
-    for (let i = 0; i < history.length; i++) {
-      const iso = String((history[i] && history[i].date) || '');
-      if (iso === todayIso()) continue;
-      sum += dayKeys(history[i]);
+  function windowSeries(n) {
+    var base = new Date(todayIso() + 'T00:00:00');
+    if (store.first) {
+      var firstDt = new Date(store.first + 'T00:00:00');
+      var span = Math.round((base.getTime() - firstDt.getTime()) / 86400000);
+      if (span >= 0 && span + 1 < n) n = span + 1;
     }
-    return sum;
+    var out = [];
+    for (var i = n - 1; i >= 0; i--) {
+      var iso = isoOf(addDays(base, -i));
+      out.push({ iso: iso, v: seriesKeys(iso) });
+    }
+    return out;
   }
 
-  function valueOf(b) {
-    return state[b.pick] || 0;
+  function longestRun(series) {
+    var best = 0;
+    var run = 0;
+    var bestEnd = -1;
+    for (var i = 0; i < series.length; i++) {
+      if (series[i].v > 0) {
+        run += 1;
+        if (run > best) {
+          best = run;
+          bestEnd = i;
+        }
+      } else {
+        run = 0;
+      }
+    }
+    return { len: best, end: bestEnd };
+  }
+
+  var HIDDEN_TEST = {
+    'hd-night': function (ctx) {
+      for (var i = 0; i <= 4; i++) if ((ctx.hourly[i] || 0) > 0) return true;
+      return false;
+    },
+    'hd-early': function (ctx) {
+      for (var i = 5; i <= 7; i++) if ((ctx.hourly[i] || 0) > 0) return true;
+      return false;
+    },
+    'hd-dual': function (ctx) {
+      return ctx.todayKeys >= 6000 && ctx.todayClicks >= 3000;
+    },
+    'hd-weekend': function (ctx) {
+      var sat = false;
+      var sun = false;
+      for (var i = 0; i < ctx.series.length; i++) {
+        var iso = ctx.series[i].iso;
+        var wd = new Date(iso + 'T00:00:00').getDay();
+        if (ctx.series[i].v >= 3000) {
+          if (wd === 6) sat = true;
+          if (wd === 0) sun = true;
+        }
+      }
+      return sat && sun;
+    },
+    'hd-perpetual': function (ctx) {
+      var active = 0;
+      for (var i = 0; i < 24; i++) if ((ctx.hourly[i] || 0) > 0) active += 1;
+      return active >= 20;
+    },
+    'hd-smoke': function (ctx) {
+      return ctx.todayKeys >= 20000;
+    },
+    'hd-clicker': function (ctx) {
+      return ctx.todayClicks >= 10000;
+    },
+    'hd-silence': function (ctx) {
+      var series = ctx.series;
+      for (var i = 3; i < series.length; i++) {
+        if (series[i].v > 0 && series[i - 1].v === 0 && series[i - 2].v === 0 && series[i - 3].v === 0) return true;
+      }
+      return false;
+    },
+    'hd-apart': function (ctx) {
+      var series = ctx.series;
+      var run = 0;
+      for (var i = series.length - 1; i >= 0; i--) {
+        if (series[i].v === 0) run += 1;
+        else break;
+      }
+      if (run >= 30) return true;
+      var longest = 0;
+      var cur = 0;
+      for (var j = 0; j < series.length; j++) {
+        if (series[j].v === 0) {
+          cur += 1;
+          if (cur > longest) longest = cur;
+        } else {
+          cur = 0;
+        }
+      }
+      return longest >= 30;
+    },
+    'hd-comeback': function (ctx) {
+      var gaps = 0;
+      for (var i = 1; i < ctx.series.length; i++) {
+        if (ctx.series[i].v > 0 && ctx.series[i - 1].v === 0) gaps += 1;
+      }
+      return gaps >= 5;
+    },
+    'hd-firework': function () {
+      return false;
+    },
+    'hd-debut': function () {
+      return false;
+    },
+  };
+
+  function badgeById(id) {
+    for (var i = 0; i < BADGES.length; i++) if (BADGES[i].id === id) return BADGES[i];
+    for (var j = 0; j < HIDDEN.length; j++) if (HIDDEN[j].id === id) return HIDDEN[j];
+    return null;
+  }
+
+  function unlockedToday(id) {
+    var v = store.unlocked[id];
+    return typeof v === 'string' ? v : '';
+  }
+
+  function isLocked(id) {
+    return !store.unlocked[id];
+  }
+
+  function refresh(silent) {
+    state.todayKeys = state.todayKeys || 0;
+    ingestHistory(state.history || []);
+    rollForward();
+    state.streakDays = computeStreak();
+    state.lifetimeKeys = computeLifetime();
+    if (state.streakDays > (Number(store.best.streak) || 0)) store.best.streak = state.streakDays;
+    if (state.todayKeys > (Number(store.best.day) || 0)) {
+      store.best.day = state.todayKeys;
+      store.best.dayDate = todayIso();
+    }
+    if (!store.first) store.first = todayIso();
+
+    var ctx = {
+      todayKeys: state.todayKeys,
+      todayClicks: state.todayClicks,
+      hourly: state.hourly || [],
+      series: windowSeries(90),
+      today: todayIso(),
+    };
+
+    var fresh = [];
+    for (var i = 0; i < BADGES.length; i++) {
+      var b = BADGES[i];
+      if (!store.unlocked[b.id] && badgeValue(b) >= b.target) {
+        store.unlocked[b.id] = todayIso();
+        fresh.push(b.id);
+      }
+    }
+    for (var j = 0; j < HIDDEN.length; j++) {
+      var hb = HIDDEN[j];
+      if (store.unlocked[hb.id]) continue;
+      var test = HIDDEN_TEST[hb.id];
+      if (!test) continue;
+      var ok = false;
+      try {
+        ok = test(ctx);
+      } catch (e) {
+        ok = false;
+      }
+      if (ok) {
+        store.unlocked[hb.id] = todayIso();
+        fresh.push(hb.id);
+      }
+    }
+
+    if (fresh.length && !silent) {
+      var today = todayIso();
+      var now = Date.now();
+      var extra = [];
+      if (store.first === today) {
+        if (!store.dayGain || store.dayGain.d !== today) store.dayGain = { d: today, n: 0 };
+        store.dayGain.n += fresh.length;
+        if (store.dayGain.n >= 3 && !store.unlocked['hd-debut']) {
+          store.unlocked['hd-debut'] = today;
+          extra.push('hd-debut');
+        }
+      }
+      state.recentUnlock = state.recentUnlock.filter(function (item) {
+        return now - item < 60000;
+      });
+      for (var m = 0; m < fresh.length; m++) state.recentUnlock.push(now);
+      if (state.recentUnlock.length >= 3 && !store.unlocked['hd-firework']) {
+        store.unlocked['hd-firework'] = today;
+        extra.push('hd-firework');
+      }
+      for (var e = 0; e < extra.length; e++) fresh.push(extra[e]);
+    }
+
+    renderAll();
+    scheduleSave();
+    updateDock(fresh.length > 0);
+
+    if (fresh.length && !silent) announce(fresh);
+    state.silent = false;
+  }
+
+  function announce(ids) {
+    if (!ids.length) return;
+    var today = todayIso();
+    if (store.notifyDay !== today) {
+      store.notifyDay = today;
+      store.notifyCount = 0;
+    }
+    if (store.notifyCount >= 6) return;
+
+    var loud = [];
+    var quiet = [];
+    for (var i = 0; i < ids.length; i++) {
+      var id = ids[i];
+      var b = badgeById(id);
+      if (!b) continue;
+      if (store.seen[id]) continue;
+      store.seen[id] = 1;
+      if (b.tier === 'silver' || b.tier === 'gold' || b.tier === 'legend') loud.push(b);
+      else quiet.push(b);
+    }
+
+    var d = t();
+    if (!loud.length) {
+      if (quiet.length) showToast(badgeName(quiet[0]) + ' · ' + tierLabel(quiet[0].tier));
+      return;
+    }
+    store.notifyCount += 1;
+    var text;
+    if (loud.length === 1) {
+      text = d.announceOne
+        .replace('{name}', badgeName(loud[0]))
+        .replace('{tier}', tierLabel(loud[0].tier));
+    } else {
+      var list = [];
+      var tally = {};
+      for (var k = 0; k < loud.length; k++) {
+        var key = tierLabel(loud[k].tier);
+        tally[key] = (tally[key] || 0) + 1;
+      }
+      var keys = Object.keys(tally);
+      for (var q = 0; q < keys.length; q++) list.push(keys[q] + '×' + tally[keys[q]]);
+      text = d.announceMulti.replace('{n}', String(loud.length)).replace('{list}', list.join(' · '));
+    }
+    var who = state.catMeta && state.catMeta.catName ? state.catMeta.catName + ' ' : '';
+    showToast(who + text);
+
+    var said = false;
+    if (loud.length === 1) {
+      var one = loud[0];
+      said = bridge.say({
+        title: (state.lang === 'zh' ? '解锁 ' : 'Unlocked ') + badgeName(one),
+        sub: tierLabel(one.tier) + ' · ' + (store.unlocked[one.id] || ''),
+        icon: one.ico,
+        actionLabel: state.lang === 'zh' ? '看徽章墙' : 'Open wall',
+        accent: accentOfTier(one.tier),
+        ttlMs: one.tier === 'legend' ? 20000 : 14000,
+      });
+    } else {
+      var names = [];
+      for (var n = 0; n < loud.length && names.length < 3; n++) names.push(badgeName(loud[n]));
+      said = bridge.say({
+        title: state.lang === 'zh' ? '一次解锁 ' + loud.length + ' 枚徽章' : loud.length + ' badges unlocked',
+        sub: names.join(' · '),
+        icon: '✨',
+        actionLabel: state.lang === 'zh' ? '看徽章墙' : 'Open wall',
+        accent: 'violet',
+        ttlMs: 16000,
+      });
+    }
+    if (!said) petRemind(text);
+  }
+
+  function badgeName(b) {
+    if (!b) return '';
+    if (b.g === 'hidden' || !b.g) {
+      if (isLocked(b.id)) return t().unknown;
+    }
+    return state.lang === 'zh' ? b.zh : b.en;
+  }
+
+  function badgeNote(b) {
+    if (!b) return '';
+    if (b.g === 'hidden') {
+      if (!store.unlocked[b.id]) return state.lang === 'zh' ? b.clueZh : b.clueEn;
+      return (state.lang === 'zh' ? '已解锁 · ' : 'Unlocked · ') + store.unlocked[b.id];
+    }
+    return num(b.target) + ' · ' + unitOf(b);
+  }
+
+  function groupBadges(group) {
+    var out = [];
+    if (group === 'hidden') {
+      return HIDDEN.map(function (h) {
+        return {
+          id: h.id,
+          g: 'hidden',
+          tier: h.tier,
+          ico: h.ico,
+          zh: h.zh,
+          en: h.en,
+          clueZh: h.clueZh,
+          clueEn: h.clueEn,
+          target: 1,
+        };
+      });
+    }
+    for (var i = 0; i < BADGES.length; i++) if (BADGES[i].g === group) out.push(BADGES[i]);
+    return out;
+  }
+
+  function groupUnlocked(group) {
+    var list = groupBadges(group);
+    var n = 0;
+    for (var i = 0; i < list.length; i++) if (store.unlocked[list[i].id]) n += 1;
+    return n;
+  }
+
+  function renderStats() {
+    var d = t();
+    var kEl = $('today-keys');
+    var cEl = $('today-clicks');
+    var sEl = $('streak-value');
+    var lEl = $('lifetime-value');
+    if (kEl) kEl.textContent = num(state.todayKeys);
+    if (cEl) cEl.textContent = num(state.todayClicks);
+    if (sEl) sEl.textContent = String(state.streakDays);
+    if (lEl) lEl.textContent = shortNum(state.lifetimeKeys);
+    var lb = document.querySelectorAll('.today .cell span');
+    if (lb.length >= 4) {
+      lb[0].textContent = d.keys;
+      lb[1].textContent = d.clicks;
+      lb[2].textContent = d.streak;
+      lb[3].textContent = d.lifetime;
+    }
+  }
+
+  function renderTabs() {
+    var d = t();
+    var nameMap = {
+      keyboard: d.tabKeyboard,
+      mouse: d.tabMouse,
+      streak: d.tabStreak,
+      lifetime: d.tabLifetime,
+      hidden: d.tabHidden,
+    };
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var g = tabs[i].getAttribute('data-group');
+      tabs[i].className = 'tab' + (g === state.group ? ' on' : '');
+      var nm = tabs[i].querySelector('.tab-name');
+      if (nm) nm.textContent = nameMap[g] || g;
+      var ct = tabs[i].querySelector('.tab-count');
+      if (ct) {
+        var total = groupBadges(g).length;
+        ct.textContent = groupUnlocked(g) + '/' + total;
+      }
+    }
   }
 
   function renderWall() {
-    const wall = $('wall');
+    var wall = $('wall');
     if (!wall) return;
     wall.innerHTML = '';
-    let unlocked = 0;
-    for (let i = 0; i < BADGES.length; i++) {
-      const b = BADGES[i];
-      const val = valueOf(b);
-      const on = val >= b.target;
-      if (on) unlocked += 1;
-      const card = document.createElement('div');
+    var list = groupBadges(state.group);
+    wall.className = 'wall' + (state.group === 'hidden' ? '' : '');
+    for (var i = 0; i < list.length; i++) {
+      var b = list[i];
+      var on = !!store.unlocked[b.id];
+      var card = document.createElement('button');
+      card.type = 'button';
       card.className = 'badge ' + (on ? 'on' : 'off');
+      card.setAttribute('data-tier', b.tier);
+      card.setAttribute('data-id', b.id);
 
-      const top = document.createElement('div');
+      var top = document.createElement('div');
       top.className = 'badge-top';
-      const ico = document.createElement('span');
+      var ico = document.createElement('span');
       ico.className = 'badge-ico';
-      ico.textContent = b.ico;
-      const name = document.createElement('span');
+      ico.textContent = on || !b.g ? b.ico : '🔒';
+      var name = document.createElement('span');
       name.className = 'badge-name';
-      name.textContent = state.lang === 'zh' ? b.zh : b.en;
-      top.append(ico, name);
+      name.textContent = badgeName(b);
+      var tag = document.createElement('span');
+      tag.className = 'tier-tag';
+      tag.setAttribute('data-tier', b.tier);
+      tag.textContent = tierLabel(b.tier);
+      top.append(ico, name, tag);
 
-      const note = document.createElement('p');
+      var note = document.createElement('p');
       note.className = 'badge-note';
-      note.textContent = state.lang === 'zh' ? b.noteZh : b.noteEn;
+      note.textContent = badgeNote(b);
 
-      const bar = document.createElement('div');
+      var bar = document.createElement('div');
       bar.className = 'badge-bar';
-      const fill = document.createElement('i');
-      const pct = Math.max(0, Math.min(1, val / b.target)) * 100;
+      var fill = document.createElement('i');
+      var pct = 100;
+      if (b.g !== 'hidden') {
+        pct = Math.max(0, Math.min(1, badgeValue(b) / b.target)) * 100;
+      } else {
+        pct = on ? 100 : 0;
+      }
       fill.style.width = pct.toFixed(1) + '%';
       bar.appendChild(fill);
 
       card.append(top, note, bar);
+      card.addEventListener('click', makeDetailHandler(b));
       wall.appendChild(card);
     }
+  }
 
-    const uEl = $('unlocked-count');
-    if (uEl) uEl.textContent = unlocked + '/' + BADGES.length;
+  function renderCalendar() {
+    var box = $('calendar');
+    var grid = $('calendar-grid');
+    if (!box || !grid) return;
+    if (state.group !== 'streak') {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    var d = t();
+    var head = $('lbl-calendar');
+    if (head) head.textContent = d.calendarTitle;
+    var emptyLb = $('lbl-empty');
+    var fullLb = $('lbl-full');
+    var bestLb = $('lbl-best');
+    if (emptyLb) emptyLb.textContent = d.calendarEmpty;
+    if (fullLb) fullLb.textContent = d.calendarFull;
+    if (bestLb) bestLb.textContent = d.calendarBest;
+
+    var series = windowSeries(90);
+    var run = longestRun(series);
+    var bestIso = {};
+    if (run.len > 0 && run.end >= 0) {
+      for (var i = run.end - run.len + 1; i <= run.end; i++) bestIso[series[i].iso] = 1;
+    }
+    var active = 0;
+    for (var j = 0; j < series.length; j++) if (series[j].v > 0) active += 1;
+    var sumEl = $('calendar-sum');
+    if (sumEl) sumEl.textContent = active + '/' + series.length + ' · ' + d.days;
+
+    grid.innerHTML = '';
+    var today = todayIso();
+    for (var k = 0; k < series.length; k++) {
+      var cell = document.createElement('div');
+      var cls = 'day';
+      if (series[k].v > 0) cls += ' on';
+      if (bestIso[series[k].iso]) cls += ' best';
+      if (series[k].iso === today) cls += ' today';
+      cell.className = cls;
+      cell.title = series[k].iso;
+      grid.appendChild(cell);
+    }
   }
 
   function renderProgress() {
-    const t = d();
-    const nextEl = $('next-text');
-    const fillEl = $('bar-fill');
-    let best = null;
-    for (let i = 0; i < BADGES.length; i++) {
-      const b = BADGES[i];
-      const val = valueOf(b);
-      if (val >= b.target) continue;
-      const ratio = val / b.target;
+    var d = t();
+    var list = groupBadges(state.group);
+    var best = null;
+    for (var i = 0; i < list.length; i++) {
+      var b = list[i];
+      if (store.unlocked[b.id]) continue;
+      if (b.g === 'hidden') continue;
+      var val = badgeValue(b);
+      var ratio = val / b.target;
       if (!best || ratio > best.ratio) best = { b: b, val: val, ratio: ratio };
     }
+    var nextEl = $('next-text');
+    var fillEl = $('bar-fill');
+    var lbl = $('lbl-next');
+    if (lbl) lbl.textContent = state.group === 'hidden' ? (state.lang === 'zh' ? '收集进度' : 'Collected') : d.next;
+    if (state.group === 'hidden') {
+      var hn = groupUnlocked('hidden');
+      if (nextEl) nextEl.textContent = d.tabHidden + ' ' + hn + '/' + HIDDEN.length;
+      if (fillEl) fillEl.style.width = ((hn / HIDDEN.length) * 100).toFixed(1) + '%';
+      return;
+    }
     if (!best) {
-      if (nextEl) nextEl.textContent = t.noneNext;
+      if (nextEl) nextEl.textContent = d.noneNext;
       if (fillEl) fillEl.style.width = '100%';
       return;
     }
     if (nextEl) {
-      const name = state.lang === 'zh' ? best.b.zh : best.b.en;
+      var name = state.lang === 'zh' ? best.b.zh : best.b.en;
       nextEl.textContent = name + ' · ' + num(best.val) + ' / ' + num(best.b.target);
     }
     if (fillEl) fillEl.style.width = (best.ratio * 100).toFixed(1) + '%';
   }
 
-  function render() {
-    const t = d();
-    const keysEl = $('today-keys');
-    const clicksEl = $('today-clicks');
-    if (keysEl) keysEl.textContent = num(state.todayKeys);
-    if (clicksEl) clicksEl.textContent = num(state.todayClicks);
-
-    const labels = document.querySelectorAll('.cell span');
-    if (labels.length >= 2) {
-      labels[0].textContent = t.keys;
-      labels[1].textContent = t.clicks;
-    }
-    const ul = $('lbl-unlocked');
-    if (ul) ul.textContent = t.unlocked;
-    const nextLb = $('lbl-next');
-    if (nextLb) nextLb.textContent = t.next;
-
-    const titleEl = $('title');
+  function renderAll() {
+    var d = t();
+    var titleEl = $('title');
     if (titleEl) {
       titleEl.textContent = state.catMeta && state.catMeta.catName
         ? (state.lang === 'zh' ? state.catMeta.catName + ' 的徽章墙' : state.catMeta.catName + "'s Badge Wall")
-        : t.title;
+        : d.title;
     }
-    const subEl = $('sub');
-    if (subEl) subEl.textContent = t.sub;
-    const noteEl = document.querySelector('.note');
-    if (noteEl) noteEl.textContent = t.note;
-    const pngBtn = $('btn-png');
+    var subEl = $('sub');
+    if (subEl) subEl.textContent = d.sub;
+    var noteEl = document.querySelector('.note');
+    if (noteEl) noteEl.textContent = d.note;
+    var pngBtn = $('btn-png');
     if (pngBtn) pngBtn.textContent = state.lang === 'zh' ? '保存徽章墙' : 'Save wall';
-    const copyBtn = $('btn-copy');
+    var copyBtn = $('btn-copy');
     if (copyBtn) copyBtn.textContent = state.lang === 'zh' ? '复制到剪贴板' : 'Copy image';
 
+    renderStats();
+    renderTabs();
     renderWall();
+    renderCalendar();
     renderProgress();
   }
 
   function showToast(msg) {
-    const el = $('toast');
+    var el = $('toast');
     if (!el) return;
     el.textContent = msg;
     el.hidden = false;
@@ -255,17 +1011,55 @@
     }, 2600);
   }
 
-  function loadCatImage() {
-    return new Promise(function (resolve) {
-      if (!state.catSnap) {
-        resolve(null);
-        return;
-      }
-      const img = new Image();
-      img.onload = function () { resolve(img); };
-      img.onerror = function () { resolve(null); };
-      img.src = state.catSnap;
-    });
+  function makeDetailHandler(b) {
+    return function () {
+      openDetail(b);
+    };
+  }
+
+  function openDetail(b) {
+    var d = t();
+    state.current = b.id;
+    var box = $('detail');
+    if (!box) return;
+    box.hidden = false;
+    var ico = $('detail-ico');
+    if (ico) ico.textContent = b.ico || '🏅';
+    var nm = $('detail-name');
+    if (nm) nm.textContent = badgeName(b);
+    var tag = $('detail-tier');
+    if (tag) {
+      tag.textContent = tierLabel(b.tier);
+      tag.setAttribute('data-tier', b.tier);
+    }
+    var on = !!store.unlocked[b.id];
+    var note = $('detail-note');
+    if (note) {
+      if (b.g === 'hidden') note.textContent = (state.lang === 'zh' ? b.clueZh : b.clueEn) + ' · ' + (on ? tierLabel(b.tier) : d.detailLocked);
+      else note.textContent = num(b.target) + ' · ' + unitOf(b);
+    }
+    var val = b.g === 'hidden' ? (on ? 1 : 0) : badgeValue(b);
+    var target = b.g === 'hidden' ? 1 : b.target;
+    var fill = $('detail-fill');
+    if (fill) fill.style.width = (Math.max(0, Math.min(1, val / target)) * 100).toFixed(1) + '%';
+    var vEl = $('detail-value');
+    if (vEl) vEl.textContent = b.g === 'hidden' ? (on ? '1' : '0') : num(val);
+    var tEl = $('detail-target');
+    if (tEl) tEl.textContent = b.g === 'hidden' ? '1' : num(target);
+    var dateEl = $('detail-date');
+    if (dateEl) dateEl.textContent = on ? store.unlocked[b.id] : d.detailLocked;
+    var lbV = $('lbl-detail-value');
+    if (lbV) lbV.textContent = d.detailValue;
+    var lbT = $('lbl-detail-target');
+    if (lbT) lbT.textContent = d.detailTarget;
+    var lbD = $('lbl-detail-date');
+    if (lbD) lbD.textContent = d.detailDate;
+  }
+
+  function closeDetail() {
+    var box = $('detail');
+    if (box) box.hidden = true;
+    state.current = null;
   }
 
   function roundRect(ctx, x, y, w, h, r) {
@@ -282,269 +1076,430 @@
     ctx.closePath();
   }
 
-  async function buildCard() {
-    const t = d();
-    const W = 860;
-    const H = 820;
-    const canvas = document.createElement('canvas');
+  function tierStroke(tier) {
+    if (tier === 'iron') return '#7f8a96';
+    if (tier === 'bronze') return '#b4773c';
+    if (tier === 'silver') return '#a9b7c4';
+    if (tier === 'gold') return '#c8952f';
+    return '#b07be0';
+  }
+
+  function buildCard() {
+    var d = t();
+    var W = 1080;
+    var H = 1620;
+    var canvas = document.createElement('canvas');
     canvas.width = W;
     canvas.height = H;
-    const ctx = canvas.getContext('2d');
+    var ctx = canvas.getContext('2d');
 
-    const bg = ctx.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, '#fffdf5');
-    bg.addColorStop(0.5, '#fdf6e6');
-    bg.addColorStop(1, '#f5e9d4');
+    var bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#fffdf6');
+    bg.addColorStop(0.5, '#fdf5e4');
+    bg.addColorStop(1, '#f3e6d0');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    ctx.fillStyle = 'rgba(255,255,255,0.92)';
-    roundRect(ctx, 36, 36, W - 72, H - 72, 32);
+    ctx.fillStyle = 'rgba(255,255,255,0.94)';
+    roundRect(ctx, 44, 44, W - 88, H - 88, 40);
     ctx.fill();
     ctx.strokeStyle = 'rgba(150,116,72,0.16)';
     ctx.lineWidth = 2;
     ctx.stroke();
 
     ctx.fillStyle = '#96752f';
-    ctx.font = '600 20px sans-serif';
-    ctx.fillText('KCS-KEY-BADGES', 72, 92);
+    ctx.font = '600 22px sans-serif';
+    ctx.fillText('KCS-KEY-BADGES', 84, 108);
 
     ctx.fillStyle = '#3a2c22';
-    ctx.font = '700 40px sans-serif';
-    ctx.fillText(t.cardTitle, 72, 146);
+    ctx.font = '700 46px sans-serif';
+    ctx.fillText(d.cardTitle, 84, 168);
 
+    var who = state.catMeta && state.catMeta.catName ? state.catMeta.catName : '';
     ctx.fillStyle = '#8b7a66';
-    ctx.font = '400 19px sans-serif';
-    const who = state.catMeta && state.catMeta.catName ? state.catMeta.catName : '';
-    ctx.fillText(who ? who + ' · ' + todayIso() : todayIso(), 72, 180);
+    ctx.font = '400 20px sans-serif';
+    ctx.fillText(who ? who + ' · ' + todayIso() : todayIso(), 84, 206);
 
-    const img = await loadCatImage();
+    var img = null;
+    if (state.catSnap) {
+      var cache = new Image();
+      cache.src = state.catSnap;
+      if (cache.complete && cache.naturalWidth) img = cache;
+    }
     if (img) {
-      const box = 190;
+      var box = 168;
       ctx.save();
-      roundRect(ctx, W - 72 - box, 96, box, box, 22);
+      roundRect(ctx, W - 84 - box, 78, box, box, 24);
       ctx.clip();
-      const scale = Math.min(box / img.width, box / img.height) * 0.92;
-      const w = img.width * scale;
-      const h = img.height * scale;
-      ctx.drawImage(img, W - 72 - box + (box - w) / 2, 96 + (box - h) / 2, w, h);
+      var sc = Math.min(box / img.width, box / img.height) * 0.92;
+      ctx.drawImage(img, W - 84 - box + (box - img.width * sc) / 2, 78 + (box - img.height * sc) / 2, img.width * sc, img.height * sc);
       ctx.restore();
-      ctx.strokeStyle = 'rgba(150,116,72,0.14)';
-      roundRect(ctx, W - 72 - box, 96, box, box, 22);
-      ctx.stroke();
     }
 
-    const stats = [
-      { label: t.keys, value: num(state.todayKeys) },
-      { label: t.clicks, value: num(state.todayClicks) },
-      { label: t.unlocked, value: countUnlocked() + '/' + BADGES.length },
+    var stats = [
+      { label: d.keys, value: num(state.todayKeys) },
+      { label: d.clicks, value: num(state.todayClicks) },
+      { label: d.streak, value: state.streakDays + ' ' + d.days },
+      { label: d.lifetime, value: shortNum(state.lifetimeKeys) },
     ];
-    for (let i = 0; i < stats.length; i++) {
-      const x = 72 + i * 210;
+    for (var i = 0; i < stats.length; i++) {
+      var x = 84 + i * 232;
       ctx.fillStyle = '#6b4a1e';
-      ctx.font = '700 34px sans-serif';
-      ctx.fillText(stats[i].value, x, 262);
+      ctx.font = '700 36px sans-serif';
+      ctx.fillText(stats[i].value, x, 280);
       ctx.fillStyle = '#8b7a66';
       ctx.font = '400 17px sans-serif';
-      ctx.fillText(stats[i].label, x, 292);
+      ctx.fillText(stats[i].label, x, 310);
     }
 
-    const gridX = 72;
-    const gridY = 330;
-    const cellW = 380;
-    const cellH = 118;
-    for (let i = 0; i < BADGES.length; i++) {
-      const b = BADGES[i];
-      const col = i % 2;
-      const row = Math.floor(i / 2);
-      const x = gridX + col * (cellW + 20);
-      const y = gridY + row * (cellH + 16);
-      const on = valueOf(b) >= b.target;
-
-      ctx.fillStyle = on ? '#fff4dc' : '#f4efe6';
-      roundRect(ctx, x, y, cellW, cellH, 18);
-      ctx.fill();
-      ctx.strokeStyle = on ? 'rgba(200,149,47,0.42)' : 'rgba(150,116,72,0.16)';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-
-      ctx.globalAlpha = on ? 1 : 0.55;
-      ctx.font = '700 30px sans-serif';
-      ctx.fillStyle = '#3a2c22';
-      ctx.fillText(b.ico, x + 18, y + 44);
-      ctx.font = '700 20px sans-serif';
-      ctx.fillText(state.lang === 'zh' ? b.zh : b.en, x + 60, y + 40);
-      ctx.font = '400 15px sans-serif';
+    var groups = ['keyboard', 'mouse', 'streak', 'lifetime'];
+    var gx = 84;
+    var gw = W - 168;
+    var cellW = (gw - 4 * 14) / 5;
+    var cellH = 104;
+    var gy = 348;
+    for (var g = 0; g < groups.length; g++) {
+      var gid = groups[g];
       ctx.fillStyle = '#8b7a66';
-      ctx.fillText(state.lang === 'zh' ? b.noteZh : b.noteEn, x + 60, y + 66);
-      ctx.globalAlpha = 1;
+      ctx.font = '600 18px sans-serif';
+      ctx.fillText(groupLabel(gid).toUpperCase(), gx, gy - 12);
+      var list = groupBadges(gid);
+      for (var c = 0; c < list.length; c++) {
+        var b = list[c];
+        var on = !!store.unlocked[b.id];
+        var bx = gx + c * (cellW + 14);
+        ctx.fillStyle = on ? '#fffaf0' : '#f4efe6';
+        roundRect(ctx, bx, gy, cellW, cellH, 16);
+        ctx.fill();
+        ctx.strokeStyle = on ? tierStroke(b.tier) : 'rgba(150,116,72,0.2)';
+        ctx.lineWidth = on ? 3 : 1.5;
+        ctx.stroke();
+        ctx.globalAlpha = on ? 1 : 0.55;
+        ctx.fillStyle = '#3a2c22';
+        ctx.font = '700 24px sans-serif';
+        ctx.fillText(b.ico, bx + 14, gy + 34);
+        ctx.font = '700 17px sans-serif';
+        ctx.fillText(badgeName(b), bx + 14, gy + 64);
+        ctx.fillStyle = '#8b7a66';
+        ctx.font = '400 14px sans-serif';
+        ctx.fillText(num(b.target), bx + 14, gy + 88);
+        ctx.globalAlpha = 1;
+      }
+      gy += cellH + 42;
+    }
 
-      const pct = Math.max(0, Math.min(1, valueOf(b) / b.target));
-      ctx.fillStyle = 'rgba(150,116,72,0.16)';
-      roundRect(ctx, x + 18, y + 86, cellW - 36, 8, 4);
+    ctx.fillStyle = '#8b7a66';
+    ctx.font = '600 18px sans-serif';
+    ctx.fillText(groupLabel('hidden').toUpperCase() + ' · ' + groupUnlocked('hidden') + '/' + HIDDEN.length, gx, gy - 12);
+    var hw = (gw - 2 * 14) / 3;
+    var hh = 62;
+    var hlist = groupBadges('hidden');
+    for (var h = 0; h < hlist.length; h++) {
+      var hb = hlist[h];
+      var hx = gx + (h % 3) * (hw + 14);
+      var hy = gy + Math.floor(h / 3) * (hh + 12);
+      var hon = !!store.unlocked[hb.id];
+      ctx.fillStyle = hon ? '#fffaf0' : '#f4efe6';
+      roundRect(ctx, hx, hy, hw, hh, 14);
       ctx.fill();
-      ctx.fillStyle = on ? '#c8952f' : '#c8b394';
-      roundRect(ctx, x + 18, y + 86, (cellW - 36) * pct, 8, 4);
+      ctx.strokeStyle = hon ? tierStroke(hb.tier) : 'rgba(150,116,72,0.18)';
+      ctx.lineWidth = hon ? 2.5 : 1.5;
+      ctx.stroke();
+      ctx.globalAlpha = hon ? 1 : 0.5;
+      ctx.fillStyle = '#3a2c22';
+      ctx.font = '700 20px sans-serif';
+      ctx.fillText(hon ? hb.ico : '🔒', hx + 14, hy + 30);
+      ctx.font = '400 15px sans-serif';
+      ctx.fillText(badgeName(hb), hx + 44, hy + 32);
+      ctx.globalAlpha = 1;
+    }
+
+    var calY = gy + 4 * (hh + 12) + 46;
+    ctx.fillStyle = '#8b7a66';
+    ctx.font = '600 18px sans-serif';
+    var series = windowSeries(90);
+    var run = longestRun(series);
+    var bestIso = {};
+    if (run.len > 0) for (var q = run.end - run.len + 1; q <= run.end; q++) bestIso[series[q].iso] = 1;
+    ctx.fillText(d.calendarTitle, gx, calY - 10);
+    var cs = 40;
+    var gap = 8;
+    for (var s = 0; s < series.length; s++) {
+      var col = s % 15;
+      var row = Math.floor(s / 15);
+      var cx = gx + col * (cs + gap);
+      var cy = calY + row * (cs + gap);
+      ctx.fillStyle = series[s].v > 0 ? '#d8a53c' : 'rgba(150,116,72,0.12)';
+      roundRect(ctx, cx, cy, cs, cs, 7);
       ctx.fill();
+      if (bestIso[series[s].iso]) {
+        ctx.strokeStyle = 'rgba(200,149,47,0.9)';
+        ctx.lineWidth = 3;
+        roundRect(ctx, cx, cy, cs, cs, 7);
+        ctx.stroke();
+      }
     }
 
     ctx.fillStyle = '#a2917a';
-    ctx.font = '400 15px sans-serif';
-    ctx.fillText(t.note, 72, H - 58);
+    ctx.font = '400 16px sans-serif';
+    ctx.fillText(d.note, 84, H - 74);
     ctx.textAlign = 'right';
-    ctx.fillText('KuroCat Skills · MIT', W - 72, H - 58);
+    ctx.fillText('KuroCat Skills · MIT', W - 84, H - 74);
     ctx.textAlign = 'left';
 
     return canvas.toDataURL('image/png');
-  }
-
-  function countUnlocked() {
-    let n = 0;
-    for (let i = 0; i < BADGES.length; i++) {
-      if (valueOf(BADGES[i]) >= BADGES[i].target) n += 1;
-    }
-    return n;
   }
 
   function fileName() {
     return 'kurocat-badges-' + todayIso() + '.png';
   }
 
-  async function onSave() {
-    const t = d();
+  function onSave() {
+    var d = t();
     try {
-      const dataUrl = await buildCard();
+      var dataUrl = buildCard();
       if (window.KuroSkill && window.KuroSkill.image && typeof window.KuroSkill.image.savePng === 'function') {
-        await window.KuroSkill.image.savePng(dataUrl, fileName());
+        window.KuroSkill.image.savePng(dataUrl, fileName()).then(function () {
+          showToast(d.saved);
+        }).catch(function () {
+          showToast(d.fail);
+        });
+      } else {
+        showToast(d.fail);
       }
-      showToast(t.saved);
     } catch (e) {
-      showToast(t.fail);
+      showToast(d.fail);
     }
   }
 
-  async function onCopy() {
-    const t = d();
+  function onCopy() {
+    var d = t();
     try {
-      const dataUrl = await buildCard();
+      var dataUrl = buildCard();
       if (window.KuroSkill && window.KuroSkill.image && typeof window.KuroSkill.image.copyPng === 'function') {
-        await window.KuroSkill.image.copyPng(dataUrl);
+        window.KuroSkill.image.copyPng(dataUrl).then(function () {
+          showToast(d.copied);
+        }).catch(function () {
+          showToast(d.fail);
+        });
+      } else {
+        showToast(d.fail);
       }
-      showToast(t.copied);
     } catch (e) {
-      showToast(t.fail);
+      showToast(d.fail);
     }
   }
 
-  function applyLiveDay(day) {
-    if (!day) return;
-    state.todayKeys = dayKeys(day);
-    state.todayClicks = dayClicks(day);
-    state.streakDays = computeStreak(state.history);
-    state.totalKeys = computeTotal(state.history);
-    state.weekendDays = computeWeekend(state.history);
-    render();
+  function demoHistory() {
+    var out = [];
+    var base = new Date(todayIso() + 'T00:00:00');
+    for (var i = 1; i <= 40; i++) {
+      if (i % 7 === 0) continue;
+      var iso = isoOf(addDays(base, -i));
+      out.push({ date: iso, totalKeys: 1200 + ((i * 371) % 4800), totalClicks: 180 + ((i * 97) % 900) });
+    }
+    return out;
   }
 
-  async function init() {
-    const api = window.KuroSkill;
-    const pngBtn = $('btn-png');
-    if (pngBtn) pngBtn.addEventListener('click', onSave);
-    const copyBtn = $('btn-copy');
-    if (copyBtn) copyBtn.addEventListener('click', onCopy);
+  function demoDay() {
+    var hourly = [];
+    for (var i = 0; i < 24; i++) hourly.push(i >= 9 && i <= 18 ? 200 + ((i * 53) % 380) : 0);
+    return { date: todayIso(), totalKeys: 6420, totalClicks: 3150, hourlyKeys: hourly };
+  }
 
-    if (!api) {
-      state.todayKeys = 4200;
-      state.todayClicks = 860;
-      state.streakDays = 5;
-      state.totalKeys = 92000;
-      state.weekendDays = 3;
-      state.history = [];
-      render();
-      return;
+  function bindTabs() {
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener('click', function (ev) {
+        var g = ev.currentTarget.getAttribute('data-group');
+        if (!g || g === state.group) return;
+        state.group = g;
+        renderTabs();
+        renderWall();
+        renderCalendar();
+        renderProgress();
+      });
     }
+    var close = $('detail-close');
+    if (close) close.addEventListener('click', closeDetail);
+    var mask = $('detail');
+    if (mask) {
+      mask.addEventListener('click', function (ev) {
+        if (ev.target === mask) closeDetail();
+      });
+    }
+  }
 
+  function syncSnapshot() {
+    var api = window.KuroSkill;
+    if (!api || !api.pet || typeof api.pet.captureSnapshot !== 'function') return;
     try {
-      if (typeof api.ready === 'function') {
-        const info = await api.ready();
-        if (info && typeof info.locale === 'string') {
-          state.lang = info.locale.toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
-        }
-        if (info && info.petMeta) state.catMeta = info.petMeta;
-      }
-    } catch (e) {}
-
-    try {
-      if (api.pet && typeof api.pet.getMeta === 'function') {
-        const meta = await api.pet.getMeta();
-        if (meta) {
-          state.catMeta = meta;
-          if (typeof meta.locale === 'string') {
-            state.lang = meta.locale.toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
-          }
-        }
-      }
-    } catch (e) {}
-
-    try {
-      if (api.pet && typeof api.pet.captureSnapshot === 'function') {
-        const snap = await api.pet.captureSnapshot();
+      api.pet.captureSnapshot().then(function (snap) {
         if (snap && snap.dataUrl) {
           state.catSnap = snap.dataUrl;
-          const img = $('cat-snap');
-          const fb = $('cat-fallback');
+          var img = $('cat-snap');
+          var fb = $('cat-fallback');
           if (img) {
             img.src = snap.dataUrl;
             img.hidden = false;
           }
           if (fb) fb.hidden = true;
         }
-      }
+      }).catch(function () {});
     } catch (e) {}
-
-    try {
-      if (api.activity) {
-        const day = typeof api.activity.getDay === 'function' ? await api.activity.getDay(todayIso()) : null;
-        const hist = typeof api.activity.getHistory === 'function' ? await api.activity.getHistory(90) : null;
-        if (Array.isArray(hist)) state.history = hist;
-        applyLiveDay(day || { date: todayIso(), totalKeys: 0, totalClicks: 0 });
-      }
-    } catch (e) {
-      applyLiveDay({ date: todayIso(), totalKeys: 0, totalClicks: 0 });
-    }
-
-    if (api.on) {
-      try {
-        api.on('activity-tick', function (liveDay) {
-          if (liveDay && (!liveDay.date || liveDay.date === todayIso())) {
-            applyLiveDay(liveDay);
-          }
-        });
-        api.on('pet-changed', function () {
-          syncSnapshot();
-        });
-      } catch (e) {}
-    }
-
-    render();
   }
 
-  async function syncSnapshot() {
-    const api = window.KuroSkill;
-    if (!api || !api.pet || typeof api.pet.captureSnapshot !== 'function') return;
+  function syncBridgeUI() {
+    var b = $('toggle-bubble');
+    var k = $('toggle-dock');
+    if (b) b.className = 'mini' + (state.bridgeBubble ? ' is-on' : '');
+    if (k) k.className = 'mini' + (state.bridgeDock ? ' is-on' : '');
+    if (b) b.textContent = state.lang === 'zh' ? '猫头顶气泡' : 'Pet bubble';
+    if (k) k.textContent = state.lang === 'zh' ? '猫旁小条' : 'Side dock';
+  }
+
+  function saveBridge() {
+    var api = window.KuroSkill;
+    if (!api || !api.storage || typeof api.storage.set !== 'function') return;
     try {
-      const snap = await api.pet.captureSnapshot();
-      if (snap && snap.dataUrl) {
-        state.catSnap = snap.dataUrl;
-        const img = $('cat-snap');
-        const fb = $('cat-fallback');
-        if (img) {
-          img.src = snap.dataUrl;
-          img.hidden = false;
-        }
-        if (fb) fb.hidden = true;
-      }
+      api.storage.set('bridge', { bubble: !!state.bridgeBubble, dock: !!state.bridgeDock }).then(function () {}).catch(function () {});
     } catch (e) {}
+  }
+
+  function bindBridge() {
+    var b = $('toggle-bubble');
+    if (b) {
+      b.addEventListener('click', function () {
+        state.bridgeBubble = !state.bridgeBubble;
+        if (!state.bridgeBubble && bridge.bubble) {
+          try {
+            var r = bridge.bubble.dismiss();
+            if (r && typeof r.catch === 'function') r.catch(function () {});
+          } catch (e) {}
+        }
+        syncBridgeUI();
+        saveBridge();
+      });
+    }
+    var k = $('toggle-dock');
+    if (k) {
+      k.addEventListener('click', function () {
+        state.bridgeDock = !state.bridgeDock;
+        if (!state.bridgeDock) bridge.clear();
+        syncBridgeUI();
+        saveBridge();
+        if (state.bridgeDock) updateDock(true);
+      });
+    }
+    syncBridgeUI();
+  }
+
+  function init() {
+    var api = window.KuroSkill;
+    var pngBtn = $('btn-png');
+    if (pngBtn) pngBtn.addEventListener('click', onSave);
+    var copyBtn = $('btn-copy');
+    if (copyBtn) copyBtn.addEventListener('click', onCopy);
+    bindTabs();
+    bindBridge();
+    bridge.init(api);
+
+    if (!api) {
+      state.lang = 'zh';
+      state.history = demoHistory();
+      var dd = demoDay();
+      state.todayKeys = dd.totalKeys;
+      state.todayClicks = dd.totalClicks;
+      state.hourly = dd.hourlyKeys;
+      store.first = isoOf(addDays(new Date(todayIso() + 'T00:00:00'), -40));
+      state.silent = true;
+      refresh(true);
+      return;
+    }
+
+    var ready = function () {
+      refresh(true);
+    };
+
+    var chain = Promise.resolve();
+
+    chain = chain.then(function () {
+      if (typeof api.ready !== 'function') return null;
+      return api.ready().catch(function () { return null; });
+    }).then(function (info) {
+      if (info && typeof info.locale === 'string') {
+        state.lang = info.locale.toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+      }
+      if (info && info.petMeta) state.catMeta = info.petMeta;
+      if (api.pet && typeof api.pet.getMeta === 'function') {
+        return api.pet.getMeta().catch(function () { return null; });
+      }
+      return null;
+    }).then(function (meta) {
+      if (meta) {
+        state.catMeta = meta;
+        if (typeof meta.locale === 'string') {
+          state.lang = meta.locale.toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+        }
+      }
+    }).then(function () {
+      if (api.storage && typeof api.storage.get === 'function') {
+        return api.storage.get('board').then(function (raw) {
+          normalizeStore(raw);
+        }).catch(function () {});
+      }
+    }).then(function () {
+      if (api.storage && typeof api.storage.get === 'function') {
+        return api.storage.get('bridge').then(function (ui) {
+          if (ui && typeof ui === 'object') {
+            if (ui.bubble === false) state.bridgeBubble = false;
+            if (ui.dock === false) state.bridgeDock = false;
+          }
+          syncBridgeUI();
+        }).catch(function () {});
+      }
+    }).then(function () {
+      if (api.activity) {
+        var dayP = typeof api.activity.getDay === 'function' ? api.activity.getDay(todayIso()).catch(function () { return null; }) : Promise.resolve(null);
+        var histP = typeof api.activity.getHistory === 'function' ? api.activity.getHistory(90).catch(function () { return null; }) : Promise.resolve(null);
+        return Promise.all([dayP, histP]).then(function (res) {
+          var day = res[0];
+          var hist = res[1];
+          if (Array.isArray(hist)) state.history = hist;
+          if (day) {
+            state.todayKeys = dayKeys(day);
+            state.todayClicks = dayClicks(day);
+            state.hourly = Array.isArray(day.hourlyKeys) ? day.hourlyKeys : [];
+          }
+        });
+      }
+    }).then(function () {
+      syncSnapshot();
+      if (api.on) {
+        try {
+          api.on('activity-tick', function (live) {
+            if (live && (!live.date || live.date === todayIso())) {
+              state.todayKeys = dayKeys(live);
+              state.todayClicks = dayClicks(live);
+              if (Array.isArray(live.hourlyKeys)) state.hourly = live.hourlyKeys;
+              refresh(false);
+            }
+          });
+          api.on('pet-changed', function () {
+            syncSnapshot();
+          });
+        } catch (e) {}
+      }
+      ready();
+    });
+
+    chain.catch(function () {
+      refresh(true);
+    });
+
+    setInterval(function () {
+      updateDock(false);
+    }, 60000);
   }
 
   if (document.readyState === 'loading') {
