@@ -2075,6 +2075,14 @@
   }
 
   /* ---- 0-FPS On-Demand Animation Scheduler ---- */
+  function clearTransientAnim() {
+    anim.untilMs = 0;
+    anim.particles.length = 0;
+    anim.floats.length = 0;
+    anim.shockwaves.length = 0;
+    anim.drops.length = 0;
+  }
+
   function wakeAnim(durationMs) {
     if (document.hidden) return;
     var now = performance.now();
@@ -2125,6 +2133,7 @@
         anim.rafId = requestAnimationFrame(stepFrame);
       } else {
         anim.rafId = null;
+        if (document.hidden) clearTransientAnim();
         drawFrame(ts);
       }
     }
@@ -2132,6 +2141,7 @@
   }
 
   function addParticles(x, y, color, count) {
+    if (document.hidden) return;
     var n = REDUCED_MOTION ? Math.min(4, count) : count;
     for (var i = 0; i < n; i++) {
       var a = (Math.PI * 2 * i) / n + Math.random() * 0.4;
@@ -2149,10 +2159,12 @@
   }
 
   function addFloat(x, y, text, color) {
+    if (document.hidden) return;
     anim.floats.push({ x: x, y: y, text: text, color: color, life: 1.05, maxLife: 1.05 });
   }
 
   function addShockwave(x, y, maxR, color) {
+    if (document.hidden) return;
     anim.shockwaves.push({ x: x, y: y, r: 10, maxR: maxR, color: color, life: 0.48, maxLife: 0.48 });
   }
 
@@ -4564,11 +4576,16 @@
           cancelAnimationFrame(anim.rafId);
           anim.rafId = null;
         }
+        clearTransientAnim();
         audio.suspend();
       } else {
         checkCondenserCompletion();
         void reconcileDockDewCounter();
-        drawFrame(performance.now());
+        if (anim.particles.length || anim.floats.length || anim.shockwaves.length || anim.drops.length) {
+          wakeAnim(420);
+        } else {
+          drawFrame(performance.now());
+        }
       }
     });
 
