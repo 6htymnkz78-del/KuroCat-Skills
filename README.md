@@ -28,6 +28,7 @@
 | 🥤 喝水久坐提醒 (`hydration-reminder`) | `KCS-HYDRATE` | 内置 20 种饮品图标与自定义容量、按体重估算目标、深浅色主题与分享图导出，适配 `v5.2.5` 底部发光进度条、免开窗 `+1` 记杯与宿主后台喝水 + 连续专注久坐起身双提醒（社区投稿 by YuS.） | Windows / macOS / Linux | [skills/hydration-reminder](skills/hydration-reminder) |
 | 🎯 星轨弹珠台 2.0 (`starlight-pinball`) | `KCS-STARLIGHT-PINBALL` | 键鼠活跃实时充能起珠，伴随挂机与手动瞄准双玩法、4 大特色星盘、8 件可升级肉鸽遗物、实拍桌宠同色系主题与星环进化、贴猫 Skill Dock 实时战绩与头顶里程碑气泡及 960×640 战绩卡导出（社区投稿 by [@nix18](https://github.com/nix18)） | Windows / macOS / Linux | [skills/starlight-pinball](skills/starlight-pinball) |
 | 🧳 猫猫旅行记 (`travel-cat`) | `KCS-TRAVEL-CAT` | 送你养的猫出门游历全国 31 个省会与直辖市，按真实时间推进并可用打字能量加速回家，带回现场 Canvas 拍立得明信片、特产与可成长为「老朋友」的小动物同伴，内置 24 节气与节日彩蛋、关窗原生倒数与回家冒泡提醒（社区投稿 by 半夏） | Windows / macOS / Linux | [skills/travel-cat](skills/travel-cat) |
+| 🫀 猫猫数值面板 (`cat-vitals`) | `KCS-CAT-VITALS` | 饱食/心情/精力三条属性随打字与休息实时变化，支持喂小鱼干/罐头/布丁、摸摸头、24 小时三色状态曲线与 720×900 状态卡导出（社区投稿 by [半夏](https://cnb.cool/banxia.abc)） | Windows / macOS / Linux | [skills/cat-vitals](skills/cat-vitals) |
 
 ## 如何使用
 
@@ -81,6 +82,6 @@
 - **[@mizyukuatu](https://github.com/mizyukuatu)** — 首个社区投稿开源技能 **💰 今日工资 (`KCS-SALARY`)**（[#1](https://github.com/qianyiai/KuroCat-Skills/issues/1) · [#11](https://github.com/qianyiai/KuroCat-Skills/pull/11) · [mizyukuatu/kurocat-salary](https://github.com/mizyukuatu/kurocat-salary)）
 - **[@yushuaige](https://github.com/yushuaige)（玉帅）** — 社区投稿开源技能 **💧 猫猫催水 (`KCS-WATER-REMIND`)**（[#2](https://github.com/qianyiai/KuroCat-Skills/pull/2) · [#10](https://github.com/qianyiai/KuroCat-Skills/pull/10) · [#14](https://github.com/qianyiai/KuroCat-Skills/pull/14)）
 - **[@Hxc0815](https://github.com/Hxc0815)（老吴）** — 社区投稿开源技能 **⏰ 下班倒计时 (`KCS-WORK-COUNTDOWN`)**（[#3](https://github.com/qianyiai/KuroCat-Skills/pull/3)）
-- **[半夏](https://cnb.cool/banxia.abc)** — 社区投稿开源技能 **🏅 敲键成就徽章墙 (`KCS-KEY-BADGES`)**、**🍅 猫咪番茄钟 (`KCS-TOMATO-CLOCK`)**、**🐟 摸鱼倒计时 (`KCS-SLACK-COUNTDOWN`)**、**🧳 猫猫旅行记 (`KCS-TRAVEL-CAT`)**（[CNB PR #1](https://cnb.cool/kurocat/KuroCat-Skills/-/pulls/1)）
+- **[半夏](https://cnb.cool/banxia.abc)** — 社区投稿开源技能 **🏅 敲键成就徽章墙 (`KCS-KEY-BADGES`)**、**🍅 猫咪番茄钟 (`KCS-TOMATO-CLOCK`)**、**🐟 摸鱼倒计时 (`KCS-SLACK-COUNTDOWN`)**、**🧳 猫猫旅行记 (`KCS-TRAVEL-CAT`)**、**🫀 猫猫数值面板 (`KCS-CAT-VITALS`)**（[CNB PR #1](https://cnb.cool/kurocat/KuroCat-Skills/-/pulls/1)）
 - **YuS.** — 社区投稿开源技能 **🥤 喝水久坐提醒 (`KCS-HYDRATE`)**（[CNB Issue #7](https://cnb.cool/kurocat/KuroCat-Skills/-/issues/7)）
 - **[@nix18](https://github.com/nix18)（NanamiAshimato / 康宇佳）** — 社区投稿开源技能 **🎯 星轨弹珠台 2.0 (`KCS-STARLIGHT-PINBALL`)**（[#6](https://github.com/qianyiai/KuroCat-Skills/pull/6) · [#9](https://github.com/qianyiai/KuroCat-Skills/pull/9) · [KuroCat#274](https://github.com/qianyiai/KuroCat/pull/274)）

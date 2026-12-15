@@ -87,6 +87,89 @@
     },
     {
       "schemaVersion": 1,
+      "id": "cat-vitals",
+      "code": "KCS-CAT-VITALS",
+      "version": "1.0.0",
+      "apiVersion": 1,
+      "minClientVersion": "5.2.3",
+      "author": "半夏",
+      "license": "MIT",
+      "official": false,
+      "featured": false,
+      "category": "companion",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "offlineOnly": true,
+      "permissions": [
+        "activity.daily_stats",
+        "pet.snapshot",
+        "pet.meta",
+        "storage.local",
+        "image.export"
+      ],
+      "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/cat-vitals",
+      "window": {
+        "width": 480,
+        "height": 720,
+        "resizable": true,
+        "minWidth": 400,
+        "minHeight": 620
+      },
+      "name": {
+        "zh-CN": "猫猫数值面板",
+        "zh-TW": "貓貓數值面板",
+        "en-US": "Cat Vitals",
+        "ja-JP": "ねこステータス",
+        "ko-KR": "고양이 스테이터스",
+        "es-ES": "Signos Vitales del Gato",
+        "pt-BR": "Sinais Vitais do Gato",
+        "ru-RU": "Показатели кота",
+        "de-DE": "Katzen-Werte"
+      },
+      "tagline": {
+        "zh-CN": "饱食、心情、精力三条命，打字会饿，歇一会就回血",
+        "zh-TW": "飽食、心情、精力三條命，打字會餓，歇一會就回血",
+        "en-US": "Satiety, mood and energy: typing burns it, resting refills it",
+        "ja-JP": "満腹度・機嫌・元気の3本バー、タイピングで減り、休むと回復",
+        "ko-KR": "포만감·기분·체력 세 가지, 타이핑하면 줄고 쉬면 회복",
+        "es-ES": "Saciedad, ánimo y energía: escribir consume, descansar repone",
+        "pt-BR": "Saciedade, humor e energia: digitar gasta, descansar repõe",
+        "ru-RU": "Сытость, настроение и силы: печать тратит, отдых восполняет",
+        "de-DE": "Sättigung, Laune und Energie: Tippen verbraucht, Pausen füllen auf"
+      },
+      "description": {
+        "zh-CN": "给猫猫装上三条会呼吸的命：饱食、心情、精力。打字会消耗饱食、攒一点心情和精力，停手三分钟后精力每分钟回升，凌晨回得更快；饿着或累着的时候心情掉得更凶。可以喂小鱼干、罐头、布丁，也可以摸摸头，每次都会即时反馈。每小时的采样会画成三色曲线，能看出这一天你把它养得怎么样，并可导出 720×900 的状态卡。全部本地运行，只读取今日键鼠次数，不记录任何按键内容。",
+        "zh-TW": "給貓貓裝上三條會呼吸的命：飽食、心情、精力。打字會消耗飽食、累積一點心情和精力，停手三分鐘後精力每分鐘回升，凌晨回得更快；餓著或累著的時候心情掉得更凶。可以餵小魚乾、罐頭、布丁，也可以摸摸頭，每次都有即時回饋。每小時取樣畫成三色曲線，看得出這一天你把它養得如何，還能匯出 720×900 的狀態卡。全部本機執行，只讀取今日鍵鼠次數，不記錄按鍵內容。",
+        "en-US": "Three living bars for your cat: satiety, mood and energy. Typing burns satiety and slowly builds mood and energy; stop for three minutes and energy recovers every minute, faster after midnight. Being hungry or tired makes mood drop harder. Feed dried fish, canned food or pudding, or pet the cat, and every action answers instantly. Hourly samples draw a three-colour curve so you can see how well you raised it today, and the whole thing exports as a 720×900 status card. Fully local, reading only today's key and click counts, never what you typed.",
+        "ja-JP": "ねこに3本の命を：満腹度・機嫌・元気。タイピングで満腹度が減り、機嫌と元気が少しずつ育ちます。3分休むと元気が毎分回復し、深夜はさらに速く戻ります。お腹が空いていたり疲れていると機嫌の落ち方が激しくなります。煮干し・缶詰・プリンをあげたり、頭をなでるとすぐ反応します。1時間ごとの記録が3色のカーブになり、今日どれだけ育てたかが分かり、720×900のステータスカードとして書き出せます。すべてローカル動作、今日のキー・クリック回数だけを読み、入力内容は読みません。",
+        "ko-KR": "고양이에게 세 개의 생명 게이지를: 포만감·기분·체력. 타이핑하면 포만감이 줄고 기분과 체력이 조금씩 쌓입니다. 3분 쉬면 체력이 매분 회복되고 새벽에는 더 빨리 찹니다. 배고프거나 지치면 기분이 더 빠르게 떨어집니다. 멸치·캔·푸딩을 주거나 머리를 쓰다듬으면 바로 반응합니다. 매시간 기록이 세 색 커브로 그려져 오늘 얼마나 잘 키웠는지 보이고, 720×900 상태 카드로 내보낼 수 있습니다. 전부 로컬 실행, 오늘의 키·클릭 횟수만 읽고 입력 내용은 읽지 않습니다.",
+        "es-ES": "Tres barras vivas para tu gato: saciedad, ánimo y energía. Escribir gasta saciedad y acumula algo de ánimo y energía; tras tres minutos sin teclear la energía se recupera cada minuto, más rápido de madrugada. Tener hambre o estar cansado hace caer el ánimo más rápido. Da pescaditos, lata o pudin, o acarícialo: cada acción responde al instante. Las muestras por hora dibujan una curva de tres colores y todo se exporta como tarjeta 720×900. Todo local: solo lee los recuentos de teclas y clics de hoy, nunca lo que escribes.",
+        "pt-BR": "Três barras vivas para o seu gato: saciedade, humor e energia. Digitar gasta saciedade e acumula humor e energia; após três minutos parado a energia volta a cada minuto, mais rápido de madrugada. Fome ou cansaço fazem o humor cair mais rápido. Dê peixinho, lata ou pudim, ou faça carinho: cada ação responde na hora. Amostras por hora formam uma curva de três cores e tudo sai como cartão 720×900. Tudo local: lê apenas as contagens de teclas e cliques de hoje, nunca o que você digita.",
+        "ru-RU": "Три живые шкалы для вашего кота: сытость, настроение и силы. Печать тратит сытость и понемногу добавляет настроение и силы; после трёх минут без ввода силы восстанавливаются каждую минуту, а ночью быстрее. Голод и усталость заставляют настроение падать сильнее. Дайте сушёную рыбку, консервы или пудинг, или погладьте кота — отклик мгновенный. Часовые замеры рисуют кривую из трёх цветов, а всё вместе сохраняется как карточка 720×900. Всё локально: читаются только сегодняшние счётчики клавиш и кликов, а не то, что вы печатаете.",
+        "de-DE": "Drei lebendige Balken für deine Katze: Sättigung, Laune und Energie. Tippen verbraucht Sättigung und baut langsam Laune und Energie auf; nach drei Minuten Pause steigt die Energie pro Minute, nachts noch schneller. Hunger oder Müdigkeit lassen die Laune stärker fallen. Gib Trockenfisch, Dose oder Pudding oder streichle den Kopf – jede Aktion antwortet sofort. Stündliche Messungen ergeben eine dreifarbige Kurve, alles exportierbar als 720×900-Statuskarte. Alles lokal: nur die heutigen Tasten- und Klickzahlen werden gelesen, nie der Inhalt."
+      },
+      "privacyNote": {
+        "zh-CN": "100% 本地离线：不联网、不读取按键内容，只使用今日键鼠总次数驱动数值。",
+        "zh-TW": "100% 本機離線：不連網、不讀取按鍵內容，只用今日鍵鼠總次數驅動數值。",
+        "en-US": "100% local and offline: no network, no keystroke contents, only today's key and click totals.",
+        "ja-JP": "完全ローカル・オフライン：通信なし、入力内容の読み取りなし、今日の合計回数だけを使用します。",
+        "ko-KR": "100% 로컬 오프라인: 네트워크 없음, 입력 내용 없음, 오늘의 총 횟수만 사용합니다.",
+        "es-ES": "100% local y sin conexión: sin red, sin leer pulsaciones, solo los totales de hoy.",
+        "pt-BR": "100% local e offline: sem rede, sem ler o que você digita, apenas os totais de hoje.",
+        "ru-RU": "100% локально и офлайн: без сети, без чтения ввода, только сегодняшние счётчики.",
+        "de-DE": "100% lokal & offline: kein Netzwerk, keine Tastatureingaben, nur die heutigen Gesamtzahlen."
+      },
+      "sourcePath": "skills/cat-vitals",
+      "packFile": "packs/cat-vitals@1.0.0.kcskill.json",
+      "packSha256": "65a2ac59d538c1352d8b3a5957f9bf4836900c7acc89b5a728e90dad4b7d15f5",
+      "packBytes": 43755,
+      "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\r\n  <path d=\"M6.5 5.2 6.2 2.4l2.6 1.5\" />\r\n  <path d=\"M17.5 5.2l.3-2.8-2.6 1.5\" />\r\n  <path d=\"M5 6.6h14v12.2a2.2 2.2 0 0 1-2.2 2.2H7.2A2.2 2.2 0 0 1 5 18.8V6.6z\" fill=\"rgba(245,184,108,0.14)\" />\r\n  <path d=\"M8.2 10.4h7.6\" stroke=\"rgba(224,104,138,0.95)\" />\r\n  <path d=\"M8.2 13.8h5.4\" stroke=\"rgba(90,168,220,0.95)\" />\r\n  <path d=\"M8.2 17.2h6.6\" stroke=\"rgba(74,169,138,0.95)\" />\r\n  <circle cx=\"16.2\" cy=\"13.8\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\" />\r\n  <circle cx=\"16.6\" cy=\"17.2\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\" />\r\n</svg>"
+    },
+    {
+      "schemaVersion": 1,
       "id": "daily-typing-report",
       "code": "KCS-DAILY-STATS",
       "version": "1.0.6",

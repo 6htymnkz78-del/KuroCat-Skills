@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>猫猫数值面板 · KCS-CAT-VITALS</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="card">
+      <header class="head">
+        <div class="head-text">
+          <span class="pill">KCS-CAT-VITALS</span>
+          <h1 id="title">猫猫数值面板</h1>
+          <p id="sub" class="sub">它今天过得怎么样，三条命说了算</p>
+        </div>
+        <div class="cat-box">
+          <img id="cat-snap" alt="当前养的猫" hidden />
+          <span id="cat-fallback" class="cat-fallback">🐾</span>
+        </div>
+      </header>
+
+      <section class="bars">
+        <div class="bar-row">
+          <div class="bar-label">
+            <span class="dot dot-hunger"></span>
+            <span id="label-hunger">饱食</span>
+          </div>
+          <div class="bar-track"><div id="bar-hunger" class="bar-fill bar-hunger"></div></div>
+          <b id="val-hunger" class="bar-val">100</b>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">
+            <span class="dot dot-mood"></span>
+            <span id="label-mood">心情</span>
+          </div>
+          <div class="bar-track"><div id="bar-mood" class="bar-fill bar-mood"></div></div>
+          <b id="val-mood" class="bar-val">100</b>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">
+            <span class="dot dot-energy"></span>
+            <span id="label-energy">精力</span>
+          </div>
+          <div class="bar-track"><div id="bar-energy" class="bar-fill bar-energy"></div></div>
+          <b id="val-energy" class="bar-val">100</b>
+        </div>
+      </section>
+
+      <p id="mood-line" class="mood-line">今天它挺满足的</p>
+
+      <section class="curve">
+        <svg viewBox="0 0 420 150" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="0" y="0" width="420" height="150" fill="transparent" />
+          <polyline id="line-hunger" class="line line-hunger" points="0,150" />
+          <polyline id="line-mood" class="line line-mood" points="0,150" />
+          <polyline id="line-energy" class="line line-energy" points="0,150" />
+        </svg>
+        <div class="curve-foot">
+          <span id="curve-label">最近 24 小时</span>
+          <span id="curve-hint">每小时记一次</span>
+        </div>
+      </section>
+
+      <section class="actions">
+        <div class="foods" id="foods">
+          <button class="chip" data-food="fish" type="button">小鱼干</button>
+          <button class="chip" data-food="can" type="button">罐头</button>
+          <button class="chip" data-food="pudding" type="button">布丁</button>
+        </div>
+        <button id="btn-pet" class="btn btn-main" type="button">摸摸头</button>
+      </section>
+
+      <section class="stats">
+        <div class="stat">
+          <b id="fed">0</b>
+          <span>今日投喂</span>
+        </div>
+        <div class="stat">
+          <b id="patted">0</b>
+          <span>今日抚摸</span>
+        </div>
+        <div class="stat">
+          <b id="keys">0</b>
+          <span>今日击键</span>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <div class="foot-row">
+          <button id="btn-png" class="btn btn-soft" type="button">保存状态卡</button>
+          <button id="btn-copy" class="btn btn-soft" type="button">复制到剪贴板</button>
+        </div>
+        <p class="note">100% 本地离线 · 不联网 · 只读今日键鼠次数</p>
+      </footer>
+    </main>
+    <div id="toast" class="toast" hidden></div>
+    <script src="./skill.js"></script>
+  </body>
+</html>
