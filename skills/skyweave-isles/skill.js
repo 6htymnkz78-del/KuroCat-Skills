@@ -1881,8 +1881,6 @@
       id: 'claim_dew',
       label: String(hud.quickLabel || '💧 Dew').slice(0, 8),
       tooltip: String(hud.quickTip || '').slice(0, 72),
-      reaction: 'stretch',
-      sfx: 'chime',
       counter: {
         storageKey: 'dockDewClaims',
         delta: 1,
@@ -1890,6 +1888,8 @@
         max: 99,
       },
     };
+    if (persisted.reactEnabled) quickAction.reaction = 'stretch';
+    if (!persisted.muted) quickAction.sfx = 'chime';
 
     var payload = {
       value: formatCompact(isle.prosperity, localeKey).slice(0, 24),
@@ -1923,7 +1923,7 @@
       };
     }
 
-    var sig = isle.id + '|' + payload.value + '|' + payload.badge + '|' + st.tilesCount + '|' + st.wonderCount + '|' + (condensing ? persisted.condenserEndAt : 0) + '|' + localeKey;
+    var sig = isle.id + '|' + payload.value + '|' + payload.badge + '|' + st.tilesCount + '|' + st.wonderCount + '|' + (condensing ? persisted.condenserEndAt : 0) + '|' + (persisted.reactEnabled ? 1 : 0) + '|' + (persisted.muted ? 1 : 0) + '|' + localeKey;
     if (dockPublished && sig === lastDockSig) return;
     lastDockSig = sig;
     dockPublished = true;
@@ -2198,14 +2198,14 @@
       persisted.bestProsperity = isle.prosperity;
     }
 
-    // Consume active tile; replenish Sandbox queue automatically
+    // Consume active tile; replenish Sandbox queue directly matching selected palette element
     isle.queue.shift();
     if (isle.isSandbox) {
       var nextElem = isle.sandboxElem === 'random'
         ? ['craft', 'astral', 'verdant'][Math.floor(Math.random() * 3)]
         : isle.sandboxElem;
       persisted.tileCounter += 1;
-      isle.queue.push(createTileSpec(nextElem, persisted.tileCounter));
+      isle.queue = [createTileSpec(nextElem, persisted.tileCounter)];
     } else if (ev.isPerfectRing) {
       persisted.tileCounter += 1;
       isle.queue.unshift(createTileSpec(spec.elem, persisted.tileCounter));
@@ -3387,12 +3387,14 @@
               b.className = 'q-chip' + (!sandboxEraseMode && isle.sandboxElem === modeId ? ' active' : '');
               b.textContent = ico;
               b.addEventListener('click', function () {
+                var curSb = persisted.sandboxIsland;
                 sandboxEraseMode = false;
-                isle.sandboxElem = modeId;
-                if (modeId !== 'random') {
-                  persisted.tileCounter += 1;
-                  isle.queue[0] = createTileSpec(modeId, persisted.tileCounter);
-                }
+                curSb.sandboxElem = modeId;
+                persisted.tileCounter += 1;
+                var nextTileElem = modeId === 'random'
+                  ? ['craft', 'astral', 'verdant'][Math.floor(Math.random() * 3)]
+                  : modeId;
+                curSb.queue = [createTileSpec(nextTileElem, persisted.tileCounter)];
                 schedulePersist();
                 syncUi();
               });
@@ -3761,7 +3763,7 @@
     newBtn.className = 'modal-btn primary';
     newBtn.textContent = txt.atlasNew;
     newBtn.addEventListener('click', function () {
-      if (createNewFlowIsland()) closeModal();
+      if (createNewFlowIsland(true)) closeModal();
     });
     acts2.appendChild(newBtn);
     card.appendChild(acts2);
@@ -3773,10 +3775,11 @@
     modalEl.appendChild(card);
   }
 
-  function createNewFlowIsland() {
+  function createNewFlowIsland(forceFlow) {
     var txt = tObj();
     sandboxEraseMode = false;
-    if (persisted.playMode === 'sandbox') {
+    lastStripSig = '';
+    if (forceFlow !== true && persisted.playMode === 'sandbox') {
       persisted.sandboxIsland = createSeedIsland('sandbox', txt.sandboxIslandName, true, localeKey);
       selectedHex = null;
       schedulePersist();
@@ -3792,6 +3795,7 @@
     persisted.nextIslandNum += 1;
     var newName = fmtTpl(txt.islandPrefix, { n: n });
     var isle = createSeedIsland('isle_' + n, newName, false, localeKey);
+    persisted.playMode = 'flow';
     persisted.islands.unshift(isle);
     persisted.activeFlowIslandId = isle.id;
     selectedHex = null;
@@ -4021,6 +4025,22 @@
     }
   }
 
+  function isValidSkyweaveBackup(obj) {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return false;
+    if (Number(obj.schemaVersion) !== 1) return false;
+    if (!Array.isArray(obj.islands) || obj.islands.length === 0) return false;
+    for (var i = 0; i < obj.islands.length; i++) {
+      var item = obj.islands[i];
+      if (!item || typeof item !== 'object' || Array.isArray(item)) return false;
+      if (!item.tiles || typeof item.tiles !== 'object' || Array.isArray(item.tiles)) return false;
+    }
+    if (obj.sandboxIsland !== undefined) {
+      if (!obj.sandboxIsland || typeof obj.sandboxIsland !== 'object' || Array.isArray(obj.sandboxIsland)) return false;
+      if (!obj.sandboxIsland.tiles || typeof obj.sandboxIsland.tiles !== 'object' || Array.isArray(obj.sandboxIsland.tiles)) return false;
+    }
+    return true;
+  }
+
   async function importJsonBackup() {
     var api = window.KuroSkill;
     if (!api || !api.file || typeof api.file.pickText !== 'function') return;
@@ -4028,7 +4048,13 @@
       var picked = await api.file.pickText({ title: tObj().atlasImport, extensions: ['json'] });
       if (!picked || picked.cancelled || !picked.content) return;
       var parsed = JSON.parse(picked.content);
+      if (!isValidSkyweaveBackup(parsed)) {
+        showToast(tObj().toastExportFail);
+        return;
+      }
       persisted = normalizePersisted(parsed);
+      lastStripSig = '';
+      selectedHex = null;
       audio.setMuted(persisted.muted);
       checkCondenserCompletion();
       if (persisted.condenserEndAt > Date.now()) startCondenserDomTick();
@@ -4405,13 +4431,14 @@
         }
       });
     }
-    if (byId('btn-new-island')) byId('btn-new-island').addEventListener('click', createNewFlowIsland);
+    if (byId('btn-new-island')) byId('btn-new-island').addEventListener('click', function () { createNewFlowIsland(false); });
     if (byId('btn-mute')) {
       byId('btn-mute').addEventListener('click', function () {
         persisted.muted = !persisted.muted;
         audio.setMuted(persisted.muted);
         schedulePersist();
         syncUi();
+        if (persisted.desktopHud) scheduleDockSync(true);
       });
     }
     if (byId('btn-hud-toggle')) {
@@ -4436,6 +4463,7 @@
         showToast(persisted.reactEnabled ? tObj().hud.reactOn : tObj().hud.reactOff);
         schedulePersist();
         syncUi();
+        if (persisted.desktopHud) scheduleDockSync(true);
       });
     }
     if (byId('btn-export-md')) byId('btn-export-md').addEventListener('click', function () { void exportMarkdownJournal(); });
