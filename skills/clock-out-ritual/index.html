@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KuroCat Clock-Out Ritual</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <span class="brand"><span class="brand-mark" aria-hidden="true"></span><span data-i18n="brand">收工仪式</span></span>
+      <span class="sku">KCS-CLOCK-OUT</span>
+    </header>
+
+    <main class="frame">
+      <section class="stage" id="stage" data-mood="work">
+        <svg class="scene" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="0" y="0" width="240" height="160" fill="#201a35" />
+          <rect x="0" y="118" width="240" height="42" fill="#171226" />
+          <rect x="0" y="117" width="240" height="1" fill="#2f2549" />
+          <rect x="0" y="60" width="240" height="1" fill="#271f3d" />
+
+          <rect x="14" y="18" width="44" height="34" fill="#3a2c5c" />
+          <rect x="18" y="22" width="36" height="26" fill="#2b2a52" />
+
+          <g class="sky-day">
+            <rect x="18" y="22" width="36" height="26" fill="#2b5f86" />
+            <rect x="18" y="22" width="36" height="7" fill="#35759e" />
+            <rect x="23" y="43" width="13" height="3" fill="#1f4a6b" />
+            <rect x="41" y="41" width="11" height="3" fill="#1f4a6b" />
+            <rect x="36" y="26" width="10" height="10" fill="#ffd27a" />
+            <rect x="38" y="28" width="6" height="6" fill="#ffe6a6" />
+            <rect x="40" y="22" width="2" height="3" fill="#ffd27a" />
+            <rect x="40" y="37" width="2" height="3" fill="#ffd27a" />
+            <rect x="32" y="30" width="3" height="2" fill="#ffd27a" />
+            <rect x="47" y="30" width="3" height="2" fill="#ffd27a" />
+          </g>
+
+          <g class="sky-dusk">
+            <rect x="18" y="22" width="36" height="26" fill="#5c3559" />
+            <rect x="18" y="22" width="36" height="9" fill="#7a4457" />
+            <rect x="24" y="31" width="24" height="2" fill="#a9605b" />
+            <rect x="30" y="26" width="13" height="2" fill="#c97a62" />
+            <rect x="34" y="36" width="14" height="7" fill="#ff9d5c" />
+            <rect x="36" y="34" width="10" height="2" fill="#ffb977" />
+            <rect x="47" y="41" width="3" height="3" fill="#ff9d5c" />
+            <rect x="27" y="41" width="3" height="2" fill="#d97a58" />
+          </g>
+
+          <g class="sky-night">
+            <rect x="18" y="22" width="36" height="26" fill="#15132a" />
+            <rect x="43" y="25" width="8" height="8" fill="#ffe6a6" />
+            <rect x="49" y="23" width="3" height="11" fill="#15132a" />
+            <rect x="24" y="27" width="2" height="2" fill="#8f7fd6" />
+            <rect x="30" y="34" width="2" height="2" fill="#8f7fd6" />
+            <rect x="35" y="26" width="2" height="2" fill="#8f7fd6" />
+            <rect x="22" y="40" width="2" height="2" fill="#6f5fae" />
+            <rect x="31" y="43" width="2" height="2" fill="#6f5fae" />
+          </g>
+
+          <rect x="200" y="40" width="3" height="72" fill="#3a2c5c" />
+          <g class="lamp-lit">
+            <rect x="186" y="46" width="31" height="54" fill="#ffd27a" opacity="0.06" />
+            <rect x="190" y="34" width="23" height="8" fill="#f2b544" />
+            <rect x="192" y="42" width="19" height="3" fill="#ffd27a" />
+          </g>
+          <g class="lamp-dark">
+            <rect x="190" y="34" width="23" height="8" fill="#221b38" />
+            <rect x="190" y="38" width="23" height="1" fill="#191430" />
+            <rect x="192" y="42" width="19" height="3" fill="#2b2140" />
+          </g>
+
+          <rect x="26" y="112" width="188" height="6" fill="#4a3a68" />
+          <rect x="34" y="118" width="4" height="18" fill="#3a2c5c" />
+          <rect x="210" y="118" width="4" height="18" fill="#3a2c5c" />
+          <g class="lamp-lit">
+            <rect x="176" y="103" width="9" height="7" fill="#f2b544" />
+            <rect x="176" y="103" width="9" height="2" fill="#ffd27a" />
+          </g>
+          <g class="lamp-dark">
+            <rect x="176" y="103" width="9" height="7" fill="#1d1730" />
+            <rect x="176" y="103" width="9" height="2" fill="#241c3a" />
+          </g>
+
+          <g class="cal-icon" id="svg-cal" aria-label="日历">
+            <rect x="176" y="66" width="20" height="26" fill="#0f0b1c" />
+            <rect x="178" y="68" width="16" height="22" fill="#efeaff" />
+            <rect x="178" y="68" width="16" height="5" fill="#f2b544" />
+            <rect x="181" y="65" width="2" height="4" fill="#8f7fd6" />
+            <rect x="189" y="65" width="2" height="4" fill="#8f7fd6" />
+            <text x="186" y="84" text-anchor="middle" font-family="monospace" font-size="8" font-weight="bold" fill="#1e1836" id="cal-icon-day">15</text>
+            <rect x="180" y="86" width="3" height="1" fill="#c3bade" />
+            <rect x="184" y="86" width="3" height="1" fill="#f2b544" />
+            <rect x="188" y="86" width="3" height="1" fill="#c3bade" />
+            <rect x="176" y="66" width="20" height="26" fill="transparent" />
+          </g>
+          <rect x="40" y="74" width="26" height="42" fill="#3a2c5c" />
+          <rect x="52" y="102" width="40" height="12" fill="#2b2140" />
+
+          <rect x="52" y="84" width="40" height="30" fill="#0e0b18" />
+          <rect x="50" y="66" width="44" height="26" fill="#0e0b18" />
+          <rect x="50" y="58" width="8" height="9" fill="#0e0b18" />
+          <rect x="86" y="58" width="8" height="9" fill="#0e0b18" />
+          <rect x="52" y="59" width="4" height="4" fill="#3a2c5c" />
+          <rect x="88" y="59" width="4" height="4" fill="#3a2c5c" />
+          <rect x="66" y="96" width="12" height="9" fill="#2b2140" />
+          <rect x="52" y="90" width="40" height="3" fill="#f2b544" />
+          <rect x="56" y="62" width="5" height="2" fill="#2a2140" />
+          <rect x="83" y="62" width="5" height="2" fill="#2a2140" />
+          <rect class="eyes-open" x="58" y="76" width="7" height="4" fill="#7ee0c0" />
+          <rect class="eyes-open" x="77" y="76" width="7" height="4" fill="#7ee0c0" />
+          <rect class="eyes-shut" x="58" y="79" width="7" height="2" fill="#7ee0c0" />
+          <rect class="eyes-shut" x="77" y="79" width="7" height="2" fill="#7ee0c0" />
+          <rect x="66" y="85" width="9" height="3" fill="#3a2c5c" />
+          <rect x="88" y="100" width="18" height="4" fill="#0e0b18" />
+
+          <g class="only-stamp">
+            <rect x="126" y="44" width="52" height="18" fill="#f2b544" />
+            <rect x="126" y="44" width="52" height="3" fill="#ffd27a" />
+            <rect x="126" y="59" width="52" height="3" fill="#c98c2a" />
+            <text x="152" y="57" text-anchor="middle" font-family="monospace" font-size="9" font-weight="bold" fill="#1e1836">CLOSED</text>
+          </g>
+
+          <g class="only-sleep">
+            <rect x="44" y="104" width="62" height="14" fill="#f2b544" />
+            <rect x="44" y="108" width="62" height="3" fill="#c98c2a" />
+            <rect x="44" y="114" width="62" height="2" fill="#ffd27a" />
+            <g transform="translate(80,52) scale(2)">
+              <g class="zz z1">
+                <rect x="0" y="0" width="5" height="1" fill="#c4b1ff" />
+                <rect x="3" y="1" width="1" height="1" fill="#c4b1ff" />
+                <rect x="2" y="2" width="1" height="1" fill="#c4b1ff" />
+                <rect x="1" y="3" width="1" height="1" fill="#c4b1ff" />
+                <rect x="0" y="4" width="5" height="1" fill="#c4b1ff" />
+              </g>
+            </g>
+            <g transform="translate(94,34) scale(2.6)">
+              <g class="zz z2">
+                <rect x="0" y="0" width="5" height="1" fill="#c4b1ff" />
+                <rect x="3" y="1" width="1" height="1" fill="#c4b1ff" />
+                <rect x="2" y="2" width="1" height="1" fill="#c4b1ff" />
+                <rect x="1" y="3" width="1" height="1" fill="#c4b1ff" />
+                <rect x="0" y="4" width="5" height="1" fill="#c4b1ff" />
+              </g>
+            </g>
+            <g transform="translate(110,16) scale(3.2)">
+              <g class="zz z3">
+                <rect x="0" y="0" width="5" height="1" fill="#c4b1ff" />
+                <rect x="3" y="1" width="1" height="1" fill="#c4b1ff" />
+                <rect x="2" y="2" width="1" height="1" fill="#c4b1ff" />
+                <rect x="1" y="3" width="1" height="1" fill="#c4b1ff" />
+                <rect x="0" y="4" width="5" height="1" fill="#c4b1ff" />
+              </g>
+            </g>
+          </g>
+
+          <rect x="112" y="62" width="62" height="40" fill="#2b2140" />
+          <rect x="116" y="66" width="54" height="32" fill="#0d0b1a" />
+          <g class="screen-on">
+            <rect x="120" y="72" width="46" height="2" fill="#1d3b32" />
+            <rect x="120" y="78" width="46" height="2" fill="#1d3b32" />
+            <rect x="120" y="84" width="30" height="2" fill="#7ee0c0" />
+            <rect x="120" y="90" width="20" height="2" fill="#3f6f5f" />
+            <rect x="168" y="68" width="2" height="2" fill="#7ee0c0" />
+          </g>
+          <g class="screen-off">
+            <rect x="116" y="66" width="54" height="32" fill="#07060d" />
+            <rect x="116" y="80" width="54" height="1" fill="#0e0c18" />
+            <rect x="116" y="93" width="54" height="1" fill="#0e0c18" />
+            <rect x="166" y="94" width="3" height="3" fill="#2a2740" />
+          </g>
+          <rect x="136" y="102" width="10" height="6" fill="#2b2140" />
+          <rect x="118" y="106" width="50" height="4" fill="#3a2c5c" />
+        </svg>
+        <div class="speech" id="speech"><span id="speech-text">再撑一会儿，我陪你。</span></div>
+        <div class="stage-hud">
+          <span class="hud-chip">ROOM&nbsp;01</span>
+          <span class="hud-date" id="hud-date">----.--.--</span>
+        </div>
+      </section>
+
+      <section class="clock-bar" id="clock-bar" data-phase="wait">
+        <div class="led" id="clock">--:--:--</div>
+        <div class="countdown">
+          <span class="cd-label" id="cd-label">距收工</span>
+          <span class="cd-value" id="cd-value">--:--:--</span>
+        </div>
+      </section>
+
+      <section class="ritual" id="ritual">
+        <div class="steps" id="steps">
+          <span class="step" data-step="1"><b>01</b><span data-i18n="s1">盖章打烊</span></span>
+          <span class="step" data-step="2"><b>02</b><span data-i18n="s2">三件事</span></span>
+          <span class="step" data-step="3"><b>03</b><span data-i18n="s3">盖被子</span></span>
+        </div>
+
+        <div class="glance" id="glance">
+          <span class="glance-cell"><span data-i18n="glanceIn">上班</span><b id="glance-in">09:30</b></span>
+          <span class="glance-cell"><span data-i18n="glanceOut">下班</span><b id="glance-out">18:00</b></span>
+          <span class="glance-cell"><span data-i18n="glanceTasks">已盖章</span><b id="glance-tasks">0 天</b></span>
+        </div>
+
+        <div class="panel" id="p1">
+          <h2 data-i18n="p1title">第一步 · 给你自己盖个章</h2>
+          <p class="hint" data-i18n="p1desc">先记下今天真正做完的三件，再按下印章封存。</p>
+          <div class="done-box">
+            <div class="done-head">
+              <span data-i18n="doneLabel">今日完成的三件要事</span>
+              <span class="done-count" id="done-count">0 / 3</span>
+            </div>
+            <div class="tasks">
+              <input class="task" id="done-0" maxlength="24" autocomplete="off" data-i18n-ph="donePh0" />
+              <input class="task" id="done-1" maxlength="24" autocomplete="off" data-i18n-ph="donePh1" />
+              <input class="task" id="done-2" maxlength="24" autocomplete="off" data-i18n-ph="donePh2" />
+            </div>
+          </div>
+          <button class="btn btn-stamp" id="btn-stamp" type="button"><span data-i18n="btnStamp">按下印章 · CLOSED</span></button>
+        </div>
+
+        <div class="panel" id="p2" hidden>
+          <h2 data-i18n="p2title">第二步 · 明天最重要的三件事</h2>
+          <p class="hint" data-i18n="p2desc">写小的、写得完的，每件 24 字以内，只留在你自己的电脑里。</p>
+          <div class="tasks">
+            <input class="task" id="task-0" maxlength="24" autocomplete="off" data-i18n-ph="taskPh0" />
+            <input class="task" id="task-1" maxlength="24" autocomplete="off" data-i18n-ph="taskPh1" />
+            <input class="task" id="task-2" maxlength="24" autocomplete="off" data-i18n-ph="taskPh2" />
+          </div>
+          <button class="btn" id="btn-tasks" type="button"><span data-i18n="btnTasks">收好，去熄灯</span></button>
+        </div>
+
+        <div class="panel" id="p3" hidden>
+          <h2 data-i18n="p3title">第三步 · 盖被子熄灯</h2>
+          <p class="hint" data-i18n="p3desc">猫会趴下睡着，桌面气泡替你跟今天说再见。</p>
+          <button class="btn btn-sleep" id="btn-sleep" type="button"><span data-i18n="btnSleep">盖被子 · 熄灯</span></button>
+        </div>
+
+        <div class="panel panel-done" id="p-done" hidden>
+          <h2 data-i18n="doneTitle">今日已收工</h2>
+          <div class="receipt">
+            <div class="receipt-head">
+              <span data-i18n="receiptDoneLabel">今日完成</span>
+              <span class="receipt-time" id="done-at">--:--</span>
+            </div>
+            <ul class="receipt-list" id="done-today-list"></ul>
+          </div>
+          <div class="receipt">
+            <div class="receipt-head">
+              <span data-i18n="receiptLabel">明日三件事</span>
+              <span class="receipt-time" id="done-time">--:--</span>
+            </div>
+            <ul class="receipt-list" id="done-list"></ul>
+          </div>
+          <p class="hint" data-i18n="doneDesc">明天上班时间一到，我会在猫头顶叫醒你。</p>
+          <button class="btn btn-ghost" id="btn-undo" type="button"><span data-i18n="btnUndo">撤销收工</span></button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="dock">
+      <div class="set-row">
+        <label class="set-cell" for="in-in"><span data-i18n="lblIn">上班</span><input type="time" id="in-in" value="09:30" /></label>
+        <label class="set-cell" for="in-out"><span data-i18n="lblOut">下班</span><input type="time" id="in-out" value="18:00" /></label>
+      </div>
+      <div class="quick" id="quick">
+        <button type="button" class="chip" data-target="out" data-time="17:30">17:30</button>
+        <button type="button" class="chip" data-target="out" data-time="18:00">18:00</button>
+        <button type="button" class="chip" data-target="out" data-time="18:30">18:30</button>
+        <button type="button" class="chip" data-target="out" data-time="19:00">19:00</button>
+      </div>
+      <div class="switch-row">
+        <label class="sw"><input type="checkbox" id="chk-bubble" checked /><span data-i18n="lblBubble">猫头顶气泡</span></label>
+        <label class="sw"><input type="checkbox" id="chk-dock" checked /><span data-i18n="lblDock">Dock 小条</span></label>
+        <label class="sw"><input type="checkbox" id="chk-sound" /><span data-i18n="lblSound">声音</span></label>
+      </div>
+      <div class="foot">
+        <span class="pill" data-i18n="note">零联网 · 不读键鼠 · 只存你自己的字</span>
+        <span class="ver">v1.0.0</span>
+      </div>
+      <div class="toast" id="toast" hidden></div>
+    </footer>
+  </div>
+
+    <div class="cal-modal" id="cal-modal" hidden>
+      <div class="cal-sheet">
+        <header class="cal-head">
+          <button class="cal-back" id="cal-back" type="button" data-i18n="calBack" hidden>‹ 日历</button>
+          <button class="cal-nav" id="cal-prev" type="button">‹</button>
+          <span class="cal-title" id="cal-title">---- · --</span>
+          <button class="cal-nav" id="cal-next" type="button">›</button>
+          <span class="cal-count" id="cal-count"></span>
+          <button class="cal-close" id="cal-close" type="button">✕</button>
+        </header>
+        <div class="cal-week" id="cal-week"></div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <p class="cal-legend" id="cal-legend"></p>
+        <div class="cal-detail" id="cal-detail" hidden>
+          <h3 class="cal-detail-date" id="cal-detail-date">--</h3>
+          <p class="cal-sub" data-i18n="receiptDoneLabel">今日完成</p>
+          <ul class="receipt-list" id="cal-done-list"></ul>
+          <p class="cal-sub" data-i18n="receiptLabel">明日三件事</p>
+          <ul class="receipt-list" id="cal-task-list"></ul>
+        </div>
+      </div>
+    </div>
+
+  <script src="./skill.js"></script>
+</body>
+</html>

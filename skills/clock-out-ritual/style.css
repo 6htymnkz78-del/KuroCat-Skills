@@ -1,0 +1,1009 @@
+/* KuroCat · Clock-Out Ritual — 8-bit pixel dashboard
+   Palette: deep indigo shell, amber stamp, mint LED, violet lamp glow. */
+
+:root {
+  --shell: #120e1e;
+  --wall: #201a35;
+  --floor: #171226;
+  --panel: #191330;
+  --line: #3a2c5c;
+  --line-soft: #2a2140;
+  --ink: #efe6ff;
+  --ink-dim: #a99ec9;
+  --amber: #f2b544;
+  --amber-dim: #c98c2a;
+  --mint: #7ee0c0;
+  --violet: #8b5cf6;
+  --rose: #ff7b9c;
+  --shadow: #0b0814;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--shell);
+  color: var(--ink);
+  font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Courier New", monospace;
+  font-size: 13px;
+  -webkit-font-smoothing: none;
+  user-select: none;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.035) 0px,
+    rgba(255, 255, 255, 0.035) 1px,
+    rgba(0, 0, 0, 0) 1px,
+    rgba(0, 0, 0, 0) 3px
+  );
+  mix-blend-mode: screen;
+  z-index: 9;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  height: 100%;
+  padding: 8px;
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px dashed var(--line);
+  flex: 0 0 auto;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.brand-mark {
+  width: 14px;
+  height: 14px;
+  background: var(--amber);
+  box-shadow: 4px 0 0 var(--amber-dim), 0 4px 0 var(--amber-dim), 4px 4px 0 var(--amber);
+}
+
+.sku {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--ink-dim);
+  border: 1px solid var(--line);
+  padding: 2px 6px;
+}
+
+/* ---------- stage ---------- */
+.frame {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+  background-image:
+    linear-gradient(rgba(58, 44, 92, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(58, 44, 92, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.stage {
+  position: relative;
+  flex: 0 0 auto;
+  height: 250px;
+  border: 3px solid var(--line);
+  background: var(--wall);
+  box-shadow: 4px 4px 0 var(--shadow);
+  overflow: hidden;
+}
+
+.scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  transition: filter 400ms steps(4);
+}
+
+.stage[data-mood="sleep"] .scene {
+  filter: brightness(0.62) saturate(0.85);
+}
+
+.stage[data-mood="stamp"] .scene {
+  filter: brightness(1.06);
+}
+
+.eyes-shut,
+.only-stamp,
+.only-sleep {
+  display: none;
+}
+
+.stage[data-mood="sleep"] .eyes-open {
+  display: none;
+}
+
+.stage[data-mood="sleep"] .eyes-shut {
+  display: block;
+}
+
+.stage[data-mood="stamp"] .only-stamp {
+  display: block;
+}
+
+.stage[data-mood="sleep"] .only-sleep {
+  display: block;
+}
+
+/* 窗外的天色：上班白天 → 打烊黄昏 → 熄灯夜里 */
+.sky-day,
+.sky-dusk,
+.sky-night {
+  display: none;
+}
+
+.stage[data-mood="work"] .sky-day,
+.stage[data-mood="stamp"] .sky-dusk,
+.stage[data-mood="sleep"] .sky-night {
+  display: block;
+}
+
+/* 熄灯后电脑关机、电源灯灭 */
+.screen-off {
+  display: none;
+}
+
+.stage[data-mood="sleep"] .screen-on {
+  display: none;
+}
+
+.stage[data-mood="sleep"] .screen-off {
+  display: block;
+}
+
+/* 睡觉时 Zz 从猫头顶往上飘、渐隐 */
+.only-sleep .zz {
+  animation: zfloat 2.4s ease-in-out infinite;
+}
+
+.only-sleep .z2 {
+  animation-delay: 0.6s;
+}
+
+.only-sleep .z3 {
+  animation-delay: 1.2s;
+}
+
+@keyframes zfloat {
+  0% {
+    opacity: 0.4;
+    transform: translate(0, 2px) scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(3px, -4px) scale(1.06);
+  }
+  100% {
+    opacity: 0.4;
+    transform: translate(0, 2px) scale(0.92);
+  }
+}
+
+.speech {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  max-width: 76%;
+  padding: 6px 10px;
+  background: var(--ink);
+  color: #1e1836;
+  border: 3px solid var(--amber);
+  box-shadow: 3px 3px 0 var(--shadow);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.speech::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  bottom: -9px;
+  width: 8px;
+  height: 8px;
+  background: var(--amber);
+}
+
+.speech.is-hot {
+  border-color: var(--rose);
+  animation: pulse 1.4s steps(2, end) infinite;
+}
+
+@keyframes pulse {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+  100% { transform: translateY(0); }
+}
+
+.stage-hud {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.hud-chip {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--mint);
+  background: rgba(13, 11, 26, 0.86);
+  border: 1px solid var(--line);
+  padding: 1px 5px;
+}
+
+.hud-date {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--ink-dim);
+  background: rgba(13, 11, 26, 0.86);
+  border: 1px solid var(--line);
+  padding: 1px 5px;
+}
+
+/* ---------- clock ---------- */
+.clock-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 10px;
+  border: 3px solid var(--line);
+  background: #0d0b1a;
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+
+.led {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--mint);
+  text-shadow: 0 0 10px rgba(126, 224, 192, 0.45);
+}
+
+.countdown {
+  text-align: right;
+  line-height: 1.2;
+}
+
+.cd-label {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--ink-dim);
+}
+
+.cd-value {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--amber);
+}
+
+.clock-bar[data-phase="over"] .cd-value {
+  color: var(--rose);
+}
+
+.clock-bar[data-phase="done"] .cd-value {
+  color: var(--mint);
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+/* ---------- ritual ---------- */
+.ritual {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.steps {
+  display: flex;
+  gap: 6px;
+}
+
+.step {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  border: 2px dashed var(--line);
+  color: var(--ink-dim);
+  font-size: 11px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.step b {
+  font-size: 10px;
+  color: var(--line);
+  letter-spacing: 0;
+}
+
+.step.is-active {
+  border: 2px solid var(--amber);
+  color: var(--ink);
+  background: rgba(242, 181, 68, 0.12);
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+.step.is-active b {
+  color: var(--amber);
+}
+
+.step.is-done {
+  border: 2px solid var(--mint);
+  color: var(--mint);
+}
+
+.step.is-done b {
+  color: var(--mint);
+}
+
+.panel {
+  border: 3px solid var(--line);
+  background: var(--panel);
+  padding: 7px 11px 8px;
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+
+.panel h2 {
+  margin: 0 0 2px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--ink);
+}
+
+.hint {
+  margin: 0 0 6px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ink-dim);
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  border: 3px solid var(--amber-dim);
+  background: var(--amber);
+  color: #1e1836;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--shadow);
+  transition: transform 60ms steps(1, end), box-shadow 60ms steps(1, end);
+}
+
+.btn:hover {
+  background: #ffd27a;
+}
+
+.btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--shadow);
+}
+
+.btn-stamp {
+  letter-spacing: 2px;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--amber) 0px,
+    var(--amber) 8px,
+    #ffd27a 8px,
+    #ffd27a 12px
+  );
+}
+
+.btn-sleep {
+  background: var(--violet);
+  border-color: #5b3fa8;
+  color: var(--ink);
+}
+
+.btn-sleep:hover {
+  background: #a78bfa;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 3px dashed var(--line);
+  color: #c4b8e4;
+  box-shadow: none;
+  font-weight: 400;
+}
+
+.btn-ghost:hover {
+  background: rgba(58, 44, 92, 0.4);
+  border-color: var(--violet);
+  color: var(--ink);
+}
+
+.glance {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+}
+
+.glance-cell {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 3px 7px;
+  border: 2px dashed var(--line);
+  font-size: 10px;
+  color: var(--ink-dim);
+  letter-spacing: 0.5px;
+}
+
+.glance-cell b {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--amber);
+  letter-spacing: 0.5px;
+}
+
+.tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.task {
+  width: 100%;
+  padding: 7px 10px;
+  border: 2px solid var(--line);
+  background: #0f0b1c;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12px;
+  user-select: text;
+}
+
+.task::placeholder {
+  color: #6c6291;
+}
+
+.task:focus {
+  outline: none;
+  border-color: var(--amber);
+  box-shadow: inset 0 0 0 1px rgba(242, 181, 68, 0.3);
+}
+
+.done-box {
+  margin: 0 0 8px;
+  padding: 6px 8px 7px;
+  border: 2px dashed var(--line);
+  background: #0f0b1c;
+}
+
+.done-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--ink-dim);
+}
+
+.done-count {
+  color: var(--amber);
+  letter-spacing: 1px;
+}
+
+.done-box .tasks {
+  gap: 4px;
+  margin-bottom: 0;
+}
+
+.done-box .task {
+  padding: 5px 9px;
+}
+
+.receipt {
+  border: 2px dashed var(--line);
+  background: #0f0b1c;
+  padding: 7px 9px;
+  margin-bottom: 8px;
+}
+
+.receipt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--ink-dim);
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.receipt-time {
+  color: var(--amber);
+  letter-spacing: 1px;
+}
+
+.receipt-list {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.receipt-list li {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink);
+  user-select: text;
+  word-break: break-all;
+}
+
+.receipt-list li span.no {
+  flex: 0 0 auto;
+  color: var(--mint);
+}
+
+.receipt-list li.is-empty {
+  color: var(--ink-dim);
+}
+
+/* ---------- dock ---------- */
+.dock {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 2px dashed var(--line);
+}
+
+.set-row {
+  display: flex;
+  gap: 8px;
+}
+
+.set-cell {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 2px solid var(--line);
+  padding: 5px 8px;
+  background: var(--panel);
+  font-size: 11px;
+  color: var(--ink-dim);
+  letter-spacing: 1px;
+}
+
+.set-cell input[type="time"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  color: var(--amber);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  outline: none;
+  color-scheme: dark;
+}
+
+.quick {
+  display: flex;
+  gap: 6px;
+}
+
+.chip {
+  flex: 1 1 0;
+  padding: 4px 0;
+  border: 2px solid var(--line);
+  background: transparent;
+  color: var(--ink-dim);
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.chip.is-on {
+  background: var(--amber);
+  border-color: var(--amber-dim);
+  color: #1e1836;
+}
+
+.switch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sw {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--ink-dim);
+  cursor: pointer;
+}
+
+.sw input {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--amber);
+  cursor: pointer;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 2px;
+}
+
+.pill {
+  font-size: 10px;
+  color: var(--ink-dim);
+  letter-spacing: 0.5px;
+}
+
+.ver {
+  font-size: 10px;
+  color: var(--line);
+}
+
+.toast {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  padding: 8px 10px;
+  background: var(--amber);
+  color: #1e1836;
+  border: 3px solid var(--amber-dim);
+  box-shadow: 4px 4px 0 var(--shadow);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+@media (max-width: 430px) {
+  .led {
+    font-size: 20px;
+    letter-spacing: 2px;
+  }
+
+  .cd-value {
+    font-size: 17px;
+  }
+
+  .step span {
+    display: none;
+  }
+
+  .step b {
+    font-size: 12px;
+  }
+}
+
+/* ---------- 熄灯后的灯：只剩壳子，不再发光 ---------- */
+.lamp-dark {
+  display: none;
+}
+
+.stage[data-mood="sleep"] .lamp-lit {
+  display: none;
+}
+
+.stage[data-mood="sleep"] .lamp-dark {
+  display: block;
+}
+
+/* ---------- 场景里的像素日历 ---------- */
+.cal-icon {
+  cursor: pointer;
+  pointer-events: all;
+}
+
+.cal-icon:hover {
+  filter: brightness(1.22);
+}
+
+/* ---------- 日历弹层 ---------- */
+.cal-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(9, 7, 18, 0.84);
+}
+
+.cal-modal[hidden] {
+  display: none;
+}
+
+.cal-sheet {
+  width: 100%;
+  max-width: 430px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 10px 12px 12px;
+  border: 3px solid var(--line);
+  background: var(--panel);
+  box-shadow: 6px 6px 0 var(--shadow);
+}
+
+.cal-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 8px;
+  border-bottom: 2px dashed var(--line);
+}
+
+.cal-title {
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  color: var(--ink);
+}
+
+.cal-count {
+  margin-left: auto;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--amber);
+}
+
+.cal-nav,
+.cal-close,
+.cal-back {
+  padding: 2px 8px;
+  border: 2px solid var(--line);
+  background: #141026;
+  color: var(--ink-dim);
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.cal-nav:hover,
+.cal-close:hover,
+.cal-back:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.cal-back {
+  padding: 2px 7px;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.cal-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  margin: 8px 0 4px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--ink-dim);
+  text-align: center;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+
+.cal-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  height: 40px;
+  padding: 0;
+  border: 2px solid transparent;
+  background: #141026;
+  font-family: inherit;
+  color: var(--ink-dim);
+}
+
+.cal-cell .cal-num {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.cal-cell .cal-tag {
+  height: 9px;
+  font-size: 8px;
+  letter-spacing: 0;
+  line-height: 9px;
+}
+
+.cal-cell.is-void {
+  background: transparent;
+  pointer-events: none;
+}
+
+.cal-cell.is-today {
+  border-color: var(--amber);
+  background: rgba(242, 181, 68, 0.12);
+}
+
+.cal-cell.is-check {
+  background: rgba(126, 224, 192, 0.2);
+  border-color: rgba(126, 224, 192, 0.55);
+  cursor: pointer;
+}
+
+.cal-cell.is-check .cal-num {
+  color: var(--mint);
+}
+
+.cal-cell.is-today.is-check {
+  border-color: var(--amber);
+  background: rgba(126, 224, 192, 0.26);
+}
+
+.cal-cell.is-holiday {
+  background: rgba(255, 122, 142, 0.13);
+}
+
+.cal-cell.is-holiday .cal-tag {
+  color: var(--rose);
+}
+
+.cal-cell.is-fest .cal-tag {
+  color: var(--amber);
+}
+
+.cal-cell.is-work {
+  background: rgba(143, 127, 214, 0.1);
+}
+
+.cal-cell.is-work .cal-tag {
+  color: #b3a8e8;
+}
+
+.cal-cell:hover {
+  border-color: var(--line);
+}
+
+.cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 5px;
+  margin: 8px 0 0;
+  font-size: 9px;
+  line-height: 1.6;
+  letter-spacing: 0.5px;
+  color: var(--ink-dim);
+}
+
+.lg-mark {
+  padding: 0 3px;
+  border: 1px solid transparent;
+  font-size: 8px;
+  line-height: 12px;
+  letter-spacing: 0;
+}
+
+.lg-h {
+  border-color: rgba(255, 122, 142, 0.45);
+  background: rgba(255, 122, 142, 0.13);
+  color: var(--rose);
+}
+
+.lg-w {
+  border-color: rgba(143, 127, 214, 0.5);
+  background: rgba(143, 127, 214, 0.14);
+  color: #a99ae8;
+}
+
+.lg-c {
+  border-color: rgba(126, 224, 192, 0.5);
+  background: rgba(126, 224, 192, 0.2);
+  color: var(--mint);
+}
+
+.lg-sep {
+  color: var(--line);
+}
+
+.lg-tip {
+  color: var(--ink-dim);
+}
+
+.cal-detail {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 2px dashed var(--line);
+}
+
+.cal-detail[hidden] {
+  display: none;
+}
+
+.cal-detail-date {
+  margin: 8px 0 2px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--amber);
+}
+
+.cal-sub {
+  margin: 8px 0 4px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--ink-dim);
+}
+

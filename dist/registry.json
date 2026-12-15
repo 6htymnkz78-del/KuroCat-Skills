@@ -170,6 +170,85 @@
     },
     {
       "schemaVersion": 1,
+      "id": "clock-out-ritual",
+      "code": "KCS-CLOCK-OUT",
+      "version": "1.0.0",
+      "apiVersion": 1,
+      "minClientVersion": "5.2.4",
+      "author": "伟大的Vinkt",
+      "license": "MIT",
+      "official": false,
+      "featured": false,
+      "category": "productivity",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "offlineOnly": true,
+      "permissions": [
+        "storage.local"
+      ],
+      "sourceUrl": "https://cnb.cool/kurocat/KuroCat-Skills/-/tree/main/skills/clock-out-ritual",
+      "window": {
+        "width": 480,
+        "height": 800,
+        "resizable": true,
+        "minWidth": 420,
+        "minHeight": 660
+      },
+      "name": {
+        "zh-CN": "收工仪式",
+        "zh-TW": "收工儀式",
+        "en-US": "Clock-Out Ritual",
+        "ja-JP": "退勤の儀式",
+        "ko-KR": "퇴근 의식",
+        "es-ES": "Ritual de Cierre",
+        "pt-BR": "Ritual de Encerramento",
+        "ru-RU": "Ритуал завершения дня",
+        "de-DE": "Feierabend-Ritual"
+      },
+      "tagline": {
+        "zh-CN": "三步像素打烊：盖章、写明日三件事、猫猫盖被子熄灯",
+        "zh-TW": "三步像素打烊：蓋章、寫明日三件事、貓貓蓋被子熄燈",
+        "en-US": "A three-step pixel shutdown: stamp out, jot tomorrow's three, let the cat switch off the lamp",
+        "ja-JP": "3ステップのピクセル退勤：スタンプ、明日の三つ、猫がランプを消す",
+        "ko-KR": "3단계 픽셀 퇴근: 도장, 내일의 세 가지, 고양이가 불을 끔",
+        "es-ES": "Cierre pixel en tres pasos: sello, tres cosas de mañana, el gato apaga la luz",
+        "pt-BR": "Fechamento pixel em três passos: carimbo, três coisas de amanhã, o gato apaga a luz",
+        "ru-RU": "Пиксельное закрытие дня в три шага: штамп, три дела на завтра, кот гасит лампу",
+        "de-DE": "Pixel-Feierabend in drei Schritten: Stempel, drei Dinge für morgen, Katze löscht das Licht"
+      },
+      "description": {
+        "zh-CN": "给一天一个像样的收尾。像素小猫守着 CRT 陪你坐到最后一个小时，屏幕上实时跳着距收工的倒计时；到点猫头顶冒出气泡催你打烊，点开进入三步仪式：① 按下印章打烊，② 写下明天最重要的三件事（每件 24 字以内），③ 给猫盖被子熄灯。收工后猫会趴下睡着，桌宠旁的 Dock 小条从「距收工」切成「已收工」，第二天上班时间一到，气泡再把这三件事叫醒你。纯本地运行，不联网、不读键鼠、不抓拍你的猫。",
+        "zh-TW": "給一天一個像樣的收尾。像素小貓守著 CRT 陪你坐到最後一小時，螢幕上即時跳著距收工的倒數；到點貓頭頂冒出氣泡催你打烊，點開進入三步儀式：① 按下印章打烊，② 寫下明天最重要的三件事（每件 24 字以內），③ 給貓蓋被子熄燈。收工後貓會趴下睡著，桌寵旁的 Dock 小條從「距收工」切成「已收工」，隔天上班時間一到，氣泡再把這三件事叫醒你。純本地執行，不連網、不讀鍵鼠、不抓拍你的貓。",
+        "en-US": "Give the day a proper ending. A pixel cat keeps you company at its CRT while a live countdown ticks down to your clock-out time. When the hour arrives, a bubble pops above the cat and walks you through a three-step ritual: stamp out, write tomorrow's three most important things (24 characters each), then let the cat switch off the lamp and tuck itself in. Afterwards the cat sleeps, the Skill Dock strip flips from “until clock-out” to “clocked out”, and next morning a bubble wakes those three things up for you. Fully local: no network, no keystroke reading, no cat screenshots.",
+        "ja-JP": "一日の終わりに、ちゃんとした区切りを。ピクセル猫がブラウン管の前で一緒に残り時間を見守り、画面には退勤までのカウントダウンが流れます。時刻になると猫の頭上にバブルが出て、3ステップの儀式へ：① スタンプで退勤、② 明日いちばん大事な三つを記入（各24字以内）、③ 猫に毛布をかけて消灯。儀式のあと猫は眠り、Dock の小バーが「退勤まで」から「退勤済み」に変わり、翌朝の始業時刻にバブルが三つを呼び起こします。完全ローカル、通信なし、キー入力も猫の撮影もしません。",
+        "ko-KR": "하루의 끝을 제대로 정리하세요. 픽셀 고양이가 CRT 앞에서 함께 앉아 있고, 화면에는 퇴근까지의 카운트다운이 흐릅니다. 시간이 되면 고양이 머리 위로 버블이 떠서 3단계 의식으로 안내합니다: ① 도장으로 퇴근, ② 내일 가장 중요한 세 가지 작성(각 24자 이내), ③ 고양이에게 담요를 덮고 소등. 의식이 끝나면 고양이는 잠들고, Dock 작은 바가 「퇴근까지」에서 「퇴근 완료」로 바뀌며, 다음 날 출근 시간에 버블이 세 가지를 다시 불러냅니다. 완전 로컬, 네트워크 없음, 키 입력과 고양이 촬영 없음.",
+        "es-ES": "Dale al día un cierre decente. Un gato pixel te acompaña frente a su CRT mientras una cuenta atrás marca tu hora de salida. Al llegar la hora, un bocadillo aparece sobre el gato y te guía por un ritual de tres pasos: sellar la salida, escribir las tres cosas más importantes de mañana (24 caracteres cada una) y dejar que el gato apague la lámpara y se tape. Después el gato duerme, la barra del Dock pasa de «falta para salir» a «jornada cerrada» y por la mañana un bocadillo te devuelve esas tres cosas. Todo local: sin red, sin leer teclas, sin capturar a tu gato.",
+        "pt-BR": "Dê ao dia um encerramento à altura. Um gato pixel fica com você na frente do CRT enquanto uma contagem regressiva mostra quanto falta para sair. Na hora certa, um balão aparece sobre o gato e conduz um ritual de três passos: carimbar a saída, escrever as três coisas mais importantes de amanhã (24 caracteres cada) e deixar o gato apagar a luz e se cobrir. Depois o gato dorme, a barra do Dock muda de «falta para sair» para «jornada encerrada» e, na manhã seguinte, um balão traz essas três coisas de volta. Tudo local: sem rede, sem ler teclas, sem capturar seu gato.",
+        "ru-RU": "Дайте дню достойное завершение. Пиксельный кот сидит рядом у ЭЛТ-монитора, а на экране идёт обратный отсчёт до конца рабочего дня. В нужный момент над котом появляется облачко и ведёт вас по трём шагам: поставить печать ухода, записать три главных дела на завтра (до 24 символов каждое) и дать коту выключить лампу и укрыться. После ритуала кот засыпает, полоска в Dock меняется с «до конца дня» на «день закрыт», а утром облачко напоминает эти три дела. Всё локально: без сети, без чтения клавиш, без снимков вашего кота.",
+        "de-DE": "Gib dem Tag einen ordentlichen Abschluss. Eine Pixelkatze sitzt mit dir vor dem CRT, während ein Countdown bis zum Feierabend läuft. Zur richtigen Zeit erscheint eine Sprechblase über der Katze und führt durch drei Schritte: Feierabend stempeln, die drei wichtigsten Dinge für morgen notieren (je 24 Zeichen) und die Katze das Licht löschen und sich zudecken lassen. Danach schläft die Katze, die Dock-Leiste wechselt von „bis Feierabend“ auf „Feierabend“, und am nächsten Morgen holt eine Sprechblase die drei Dinge zurück. Alles lokal: kein Netz, kein Tasten-Mitlesen, keine Katzen-Screenshots."
+      },
+      "privacyNote": {
+        "zh-CN": "只申请 storage.local（≤64 KB）保存你自己的下班时间与明日三件事；不读取按键与鼠标、不抓拍猫咪、零网络请求、无广告与收费。",
+        "zh-TW": "只申請 storage.local（≤64 KB）保存你自己的下班時間與明日三件事；不讀取按鍵與滑鼠、不抓拍貓咪、零網路請求、無廣告與收費。",
+        "en-US": "Only storage.local (≤64 KB) to keep your own clock-out time and three tomorrow-things; never reads keystrokes or clicks, never captures your cat, zero network requests, no ads or paid tiers.",
+        "ja-JP": "申請するのは storage.local（64 KB 以下）のみ。自分の退勤時刻と明日の三つを保存するためだけに使い、キー入力・クリックの読み取り、猫の撮影、通信は一切行いません。広告・課金もありません。",
+        "ko-KR": "storage.local(64KB 이하)만 사용해 본인의 퇴근 시간과 내일의 세 가지만 저장합니다. 키 입력·클릭 읽기, 고양이 촬영, 네트워크 요청은 없으며 광고나 유료 기능도 없습니다.",
+        "es-ES": "Solo storage.local (≤64 KB) para guardar tu hora de salida y las tres cosas de mañana; nunca lee teclas ni clics, nunca captura a tu gato, cero peticiones de red, sin anuncios ni pagos.",
+        "pt-BR": "Apenas storage.local (≤64 KB) para guardar seu horário de saída e as três coisas de amanhã; não lê teclas nem cliques, não captura seu gato, zero requisições de rede, sem anúncios ou cobranças.",
+        "ru-RU": "Только storage.local (≤64 КБ) для вашего времени ухода и трёх дел на завтра; не читает нажатия и клики, не делает снимков кота, ноль сетевых запросов, без рекламы и платных функций.",
+        "de-DE": "Nur storage.local (≤64 KB) für deine Feierabendzeit und die drei Dinge für morgen; kein Mitlesen von Tasten oder Klicks, keine Katzen-Screenshots, null Netzwerk, keine Werbung und keine Bezahlfunktionen."
+      },
+      "sourcePath": "skills/clock-out-ritual",
+      "packFile": "packs/clock-out-ritual@1.0.0.kcskill.json",
+      "packSha256": "0473324c8dd7b7965868bd1d7842ea40ac655a9aac89d4fd9b61fecf14f31983",
+      "packBytes": 102941,
+      "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\" shape-rendering=\"crispEdges\" role=\"img\" aria-label=\"KuroCat clock-out ritual icon\">\n  <rect width=\"64\" height=\"64\" fill=\"#171128\" />\n  <rect x=\"4\" y=\"4\" width=\"56\" height=\"56\" fill=\"#1e1836\" />\n  <rect x=\"4\" y=\"4\" width=\"56\" height=\"2\" fill=\"#3a2c5c\" />\n  <rect x=\"4\" y=\"58\" width=\"56\" height=\"2\" fill=\"#3a2c5c\" />\n  <rect x=\"4\" y=\"4\" width=\"2\" height=\"56\" fill=\"#3a2c5c\" />\n  <rect x=\"58\" y=\"4\" width=\"2\" height=\"56\" fill=\"#3a2c5c\" />\n  <rect x=\"18\" y=\"13\" width=\"6\" height=\"7\" fill=\"#0e0b18\" />\n  <rect x=\"40\" y=\"13\" width=\"6\" height=\"7\" fill=\"#0e0b18\" />\n  <rect x=\"18\" y=\"18\" width=\"28\" height=\"24\" fill=\"#0e0b18\" />\n  <rect x=\"24\" y=\"20\" width=\"4\" height=\"2\" fill=\"#2a2140\" />\n  <rect x=\"36\" y=\"20\" width=\"4\" height=\"2\" fill=\"#2a2140\" />\n  <rect x=\"22\" y=\"27\" width=\"6\" height=\"2\" fill=\"#7ee0c0\" />\n  <rect x=\"36\" y=\"27\" width=\"6\" height=\"2\" fill=\"#7ee0c0\" />\n  <rect x=\"28\" y=\"33\" width=\"8\" height=\"3\" fill=\"#3a2c5c\" />\n  <rect x=\"8\" y=\"40\" width=\"48\" height=\"14\" fill=\"#f2b544\" />\n  <rect x=\"8\" y=\"44\" width=\"48\" height=\"3\" fill=\"#c98c2a\" />\n  <rect x=\"8\" y=\"50\" width=\"48\" height=\"2\" fill=\"#ffd27a\" />\n  <rect x=\"8\" y=\"54\" width=\"48\" height=\"2\" fill=\"#8b5cf6\" />\n  <rect x=\"46\" y=\"8\" width=\"3\" height=\"3\" fill=\"#a78bfa\" />\n  <rect x=\"51\" y=\"12\" width=\"3\" height=\"3\" fill=\"#a78bfa\" />\n  <rect x=\"55\" y=\"16\" width=\"3\" height=\"3\" fill=\"#a78bfa\" />\n</svg>"
+    },
+    {
+      "schemaVersion": 1,
       "id": "daily-typing-report",
       "code": "KCS-DAILY-STATS",
       "version": "1.0.6",

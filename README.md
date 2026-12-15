@@ -29,6 +29,7 @@
 | 🎯 星轨弹珠台 2.0 (`starlight-pinball`) | `KCS-STARLIGHT-PINBALL` | 键鼠活跃实时充能起珠，伴随挂机与手动瞄准双玩法、4 大特色星盘、8 件可升级肉鸽遗物、实拍桌宠同色系主题与星环进化、贴猫 Skill Dock 实时战绩与头顶里程碑气泡及 960×640 战绩卡导出（社区投稿 by [@nix18](https://github.com/nix18)） | Windows / macOS / Linux | [skills/starlight-pinball](skills/starlight-pinball) |
 | 🧳 猫猫旅行记 (`travel-cat`) | `KCS-TRAVEL-CAT` | 送你养的猫出门游历全国 31 个省会与直辖市，按真实时间推进并可用打字能量加速回家，带回现场 Canvas 拍立得明信片、特产与可成长为「老朋友」的小动物同伴，内置 24 节气与节日彩蛋、关窗原生倒数与回家冒泡提醒（社区投稿 by 半夏） | Windows / macOS / Linux | [skills/travel-cat](skills/travel-cat) |
 | 🫀 猫猫数值面板 (`cat-vitals`) | `KCS-CAT-VITALS` | 饱食/心情/精力三条属性随打字与休息实时变化，支持喂小鱼干/罐头/布丁、摸摸头、24 小时三色状态曲线与 720×900 状态卡导出（社区投稿 by [半夏](https://cnb.cool/banxia.abc)） | Windows / macOS / Linux | [skills/cat-vitals](skills/cat-vitals) |
+| 🌙 收工仪式 (`clock-out-ritual`) | `KCS-CLOCK-OUT` | 像素三步打烊：盖章封存今天、写下明天最重要的三件事、给猫盖被子熄灯；步骤条下常驻上班/下班/已盖章速览，像素日历可按当年+次年翻页回看每天三件事（内置法定假期调休、农历节日、清明与西洋节日标注），今日三格提前填好昨天留下的明日任务，气泡到点催收工（社区投稿 by 伟大的Vinkt） | Windows / macOS / Linux | [skills/clock-out-ritual](skills/clock-out-ritual) |
 
 ## 如何使用
 
