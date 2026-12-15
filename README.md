@@ -51,13 +51,20 @@
 2. **目录结构、命名与体积限制**：
    - 目录 `skills/<skill-id>/` 必须与 `manifest.id` 一致（`^[a-z0-9][a-z0-9-]{2,48}$`），包含 `manifest.json`、`icon.svg`、`index.html`、`style.css`、`skill.js`、`README.md`；
    - 技能码 `code` 全局唯一，须符合 `^KCS-[A-Z0-9-]{3,32}$`（如 `KCS-DAILY-STATS`）；
-   - `schemaVersion: 1`、`apiVersion: 1`，标准 SemVer `version` 与 `minClientVersion`（如 `5.2.3`）；
-   - `index.html` 须显式引用 `./style.css` 与 `./skill.js`；单个打包产物上限 **512 KB**，单技能隔离存储上限 **64 KB**。
+   - `schemaVersion: 1`、`apiVersion: 1 | 2`（`apiVersion: 2` 需要 `minClientVersion >= 5.2.5`），标准 SemVer `version` 与 `minClientVersion`（如 `5.2.3`）；
+   - `index.html` 须显式引用 `./style.css` 与 `./skill.js`；单个打包产物上限 **2 MB**（`v5.2.4` 及更早为 512 KB），单技能隔离存储上限 **512 KB**（`v5.2.4` 及更早为 64 KB）。
 3. **最小权限白名单与桌面联动桥接 API**：
-   - 仅可按需申请 6 项白名单权限：`activity.daily_stats`、`pet.snapshot`、`pet.meta`、`storage.local`、`image.export`、`pet.reminder`（将在客户端详情页公示给用户）。
+   - 仅可按需申请 10 项白名单权限：`activity.daily_stats`、`pet.snapshot`、`pet.meta`、`pet.memory`、`pet.react`、`storage.local`、`image.export`、`pet.reminder`、`system.status`、`file.local`（将在客户端详情页公示给用户）。
    - **`v5.2.4+` 桌面联动桥接 API（免额外权限声明，建议通过可选链 `window.KuroSkill?.bubble?.show` 做兼容检测，或设置 `minClientVersion: "5.2.4"`）**：
      - **猫头顶气泡**：`KuroSkill.bubble.show({ title, sub?, icon?, actionLabel?, accent?: 'violet'|'sky'|'amber'|'lime'|'rose', ttlMs? })` / `KuroSkill.bubble.dismiss()`（技能窗口运行期间可在桌宠头顶冒出互动提醒气泡，`title` ≤ 72 字、`sub` ≤ 84 字、`ttlMs` 2500–60000 ms）；
      - **贴猫 Skill Dock 实时小条**：`KuroSkill.dock.set({ value, unit?, badge?, tooltip?, accent?: 'violet'|'lime'|'amber' })` / `KuroSkill.dock.clear()`（在猫旁持久固定实时数值槽位，点击可快速唤起技能）。
+   - **`v5.2.5+` Skill API v2 新增能力（`apiVersion: 2`，`minClientVersion: "5.2.5"`）**：
+     - **托管后台提醒**（需 `pet.reminder`）：`KuroSkill.reminder.set(rule)` / `list()` / `remove(ruleId)` / `clear()`；支持 `interval`（1–1440 分钟）、`daily`（`HH:MM` + 可选 `weekdays`，到点后 15 分钟内补触发）、`focus_streak`、`idle` 四种规则，支持 `quietStart/quietEnd` 静默窗、`reaction`、`sfx`；每技能最多 8 条，窗口关闭也由宿主轮询触发；`list()` 会返回 `lastFiredAt` 便于窗口内去重；
+     - **贴猫 Dock v2**：`dock.set` 新增 `progress`（0–1 进度条）、`countdownTo`、`quickAction`（Dock 上直接执行并累加计数）、`onFinish*` 系列；技能窗会收到 `dock-action` 事件；
+     - **桌面联动**（需 `pet.react`）：`KuroSkill.pet.react(action, { durationMs })` / `KuroSkill.pet.playSfx(sound)`；
+     - **本地文本文件**（需 `file.local`）：`KuroSkill.file.pickText(opts)` / `saveText(opts)`，原生弹窗选择/保存 `txt/md/json/csv/tsv/yaml/yml/lrc`，单文件 ≤ 2 MB，不接受任意路径；
+     - **存储**（沿用 `storage.local`）：新增 `storage.remove(key)` / `storage.listKeys()`，配额 512 KB；
+     - **系统状态 / 实时节奏**：`KuroSkill.system.getStatus()`（需 `system.status`）、`KuroSkill.activity.getLiveState()`（需 `activity.daily_stats`）。
 4. **提交前本地自检**：
    ```bash
    node scripts/build-skills.mjs --check
