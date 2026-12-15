@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>猫猫备忘清单 · KuroCat</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="card-topbar">
+      <div class="brand-mark">
+        <span class="brand-paw" aria-hidden="true">🐾</span>
+        <span class="brand-name">KuroCat · 备忘</span>
+      </div>
+      <span class="offline-pill" id="offline-pill">🔒 纯本地</span>
+    </header>
+
+    <section class="memo-card" id="memo-card">
+      <div class="card-head">
+        <div class="head-cat">
+          <img class="cat-shot hidden" id="cat-shot" alt="当前在养的猫" draggable="false" />
+          <div class="cat-fallback" id="cat-fallback" aria-hidden="true">🐈‍⬛</div>
+          <div class="cat-shadow" aria-hidden="true"></div>
+        </div>
+        <div class="head-copy">
+          <h1 class="card-title" id="card-title">今日备忘</h1>
+          <div class="card-date" id="card-date">----</div>
+          <div class="card-progress">
+            <div class="progress-track"><span class="progress-fill" id="progress-fill"></span></div>
+            <span class="progress-text" id="progress-text">0 / 0</span>
+          </div>
+          <div class="streak-line" id="streak-line">还没开始，先从一件小事记起 🌱</div>
+        </div>
+      </div>
+
+      <div class="mini-bubble hidden" id="mini-bubble" aria-live="polite"></div>
+
+      <div class="composer">
+        <div class="composer-row">
+          <input type="text" id="memo-input" maxlength="80" placeholder="要记得做点什么？" aria-label="备忘内容" />
+          <button type="button" class="add-btn" id="btn-add" aria-label="添加备忘">+</button>
+        </div>
+        <div class="composer-row composer-meta">
+          <label class="meta-field" for="memo-due">
+            <span class="meta-label" id="label-due">提醒时间</span>
+            <input type="time" id="memo-due" value="09:00" />
+          </label>
+          <label class="meta-field" for="memo-repeat">
+            <span class="meta-label" id="label-repeat">重复</span>
+            <select id="memo-repeat">
+              <option value="none" selected>不重复</option>
+              <option value="daily">每天</option>
+              <option value="weekly">每周</option>
+            </select>
+          </label>
+        </div>
+        <div class="weekday-row hidden" id="weekday-row" role="group" aria-label="每周重复日">
+          <button type="button" class="wd-btn" data-wd="1">一</button>
+          <button type="button" class="wd-btn" data-wd="2">二</button>
+          <button type="button" class="wd-btn" data-wd="3">三</button>
+          <button type="button" class="wd-btn" data-wd="4">四</button>
+          <button type="button" class="wd-btn" data-wd="5">五</button>
+          <button type="button" class="wd-btn" data-wd="6">六</button>
+          <button type="button" class="wd-btn" data-wd="0">日</button>
+        </div>
+      </div>
+
+      <div class="list-head">
+        <span id="list-title">待办清单</span>
+        <button type="button" class="text-btn hidden" id="btn-clear-done">清除已完成</button>
+      </div>
+      <ul class="memo-list" id="memo-list"></ul>
+      <div class="empty-state hidden" id="empty-state">
+        <span class="empty-emoji" aria-hidden="true">📝</span>
+        <span id="empty-text">清单空空的，写一条让猫猫帮你记着吧</span>
+      </div>
+    </section>
+
+    <section class="control-dock">
+      <div class="settings-row">
+        <button type="button" class="settings-toggle" id="btn-settings" aria-expanded="false">
+          <span aria-hidden="true">⚙️</span><span id="settings-label">提醒设置</span><span class="caret" aria-hidden="true">▾</span>
+        </button>
+        <span class="host-chip hidden" id="host-chip">关窗照常提醒</span>
+      </div>
+
+      <div class="settings-panel hidden" id="settings-panel">
+        <label class="switch-row" for="chk-digest">
+          <span id="label-digest">每日汇总播报</span>
+          <input type="checkbox" id="chk-digest" checked />
+        </label>
+        <label class="time-row" for="digest-time">
+          <span id="label-digest-time">播报时间</span>
+          <input type="time" id="digest-time" value="09:00" />
+        </label>
+        <label class="time-row" for="quiet-start">
+          <span id="label-quiet">免打扰</span>
+          <span class="quiet-wrap">
+            <input type="time" id="quiet-start" value="22:00" />
+            <span aria-hidden="true">→</span>
+            <input type="time" id="quiet-end" value="08:00" />
+          </span>
+        </label>
+        <label class="switch-row" for="chk-react">
+          <span id="label-react">完成时逗猫 + 提示音</span>
+          <input type="checkbox" id="chk-react" checked />
+        </label>
+        <p class="settings-note" id="settings-note">后台提醒规则上限 8 条（含每日汇总）。超出的备忘仅在窗口打开时到点提醒。免打扰时段内不冒泡。</p>
+      </div>
+
+      <div class="action-bar">
+        <button type="button" class="primary-btn" id="btn-save-png">
+          <span aria-hidden="true">🖼️</span><span id="lbl-save-png">保存分享图</span>
+        </button>
+        <button type="button" class="secondary-btn" id="btn-copy-png">
+          <span aria-hidden="true">📋</span><span id="lbl-copy-png">复制图片</span>
+        </button>
+      </div>
+
+      <div class="footer-row">
+        <span class="privacy-line" id="privacy-line">🔒 零外网 · 不碰按键内容 · 数据只在本机</span>
+        <button type="button" class="text-btn" id="btn-source">查看源码 ↗</button>
+      </div>
+      <div class="toast-bar hidden" id="toast-bar" role="status"></div>
+    </section>
+  </div>
+  <script src="./skill.js"></script>
+</body>
+</html>
