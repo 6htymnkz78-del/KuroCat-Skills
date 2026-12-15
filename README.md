@@ -29,6 +29,7 @@
 | 🎯 星轨弹珠台 2.0 (`starlight-pinball`) | `KCS-STARLIGHT-PINBALL` | 键鼠活跃实时充能起珠，伴随挂机与手动瞄准双玩法、4 大特色星盘、8 件可升级肉鸽遗物、实拍桌宠同色系主题与星环进化、贴猫 Skill Dock 实时战绩与头顶里程碑气泡及 960×640 战绩卡导出（社区投稿 by [@nix18](https://github.com/nix18)） | Windows / macOS / Linux | [skills/starlight-pinball](skills/starlight-pinball) |
 | 🧳 猫猫旅行记 (`travel-cat`) | `KCS-TRAVEL-CAT` | 送你养的猫出门游历全国 31 个省会与直辖市，按真实时间推进并可用打字能量加速回家，带回现场 Canvas 拍立得明信片、特产与可成长为「老朋友」的小动物同伴，内置 24 节气与节日彩蛋、关窗原生倒数与回家冒泡提醒（社区投稿 by 半夏） | Windows / macOS / Linux | [skills/travel-cat](skills/travel-cat) |
 | 🫀 猫猫数值面板 (`cat-vitals`) | `KCS-CAT-VITALS` | 饱食/心情/精力三条属性随打字与休息实时变化，支持喂小鱼干/罐头/布丁、摸摸头、24 小时三色状态曲线与 720×900 状态卡导出（社区投稿 by [半夏](https://cnb.cool/banxia.abc)） | Windows / macOS / Linux | [skills/cat-vitals](skills/cat-vitals) |
+| 🚽 摸鱼bot · 带薪马桶 (`toilet-slack-bot`) | `KCS-TOILET-SLACK` | 白瓷马桶 + 你正在养的猫坐上去玩手机，点冲水面板或底部大按钮就 +1 一次「带薪拉屎」：单次分钟数折算今日带薪时长、连续打卡与近 7 天柱状图，一键导出 1080×1440 战报 PNG 分享图（社区投稿 by 不喝百事） | Windows / macOS / Linux | [skills/toilet-slack-bot](skills/toilet-slack-bot) |
 
 ## 如何使用
 
