@@ -19,7 +19,7 @@
 | --- | --- | --- | --- | --- |
 | 📊 今日打字战绩 (`daily-typing-report`) | `KCS-DAILY-STATS` | 24 小时键鼠效率曲线 + 你的专属猫咪累瘫战绩图，支持个人历史榜、自定义下班时间提醒与手动下班打卡 | Windows / macOS / Linux | [skills/daily-typing-report](skills/daily-typing-report) |
 | ☕ 猫猫咖啡厅 (`cat-cafe`) | `KCS-CAT-CAFE` | 无缝切入 3D 透明木质吧台挂机手冲，12 款特调、5 款可放大亲手画招牌拉花、右侧 3 杯点哪杯喝哪杯与离线白噪音 | Windows / macOS / Linux | [skills/cat-cafe](skills/cat-cafe) |
-| 💰 今日工资 (`salary-report`) | `KCS-SALARY` | 按秒实时跳动的桌面工资条，支持实时抓拍当前猫咪、日薪/月薪与午休加班倍率、心愿单进度、3 套主题配色、`v5.2.5` 铭牌原生进度条与猫头定时气泡提醒（社区投稿 by [@mizyukuatu](https://github.com/mizyukuatu)） | Windows / macOS / Linux | [skills/salary-report](skills/salary-report) |
+| 💰 今日工资 (`salary-report`) | `KCS-SALARY` | 按秒实时跳动的桌面工资条，支持实时抓拍当前猫咪、日薪/月薪与午休加班倍率、心愿单进度、3 套主题配色、关窗宿主托管实时计薪与午休/下班自动切态（`dock.liveRate`）及后台心愿/整点提醒（社区投稿 by [@mizyukuatu](https://github.com/mizyukuatu)） | Windows / macOS / Linux | [skills/salary-report](skills/salary-report) |
 | 💧 猫猫催水 (`water-reminder`) | `KCS-WATER-REMIND` | 一张浅色补水卡，把你在养的猫和今天的喝水进度摆在一起：250 ml 一杯、7/30/90 天趋势、12 枚猫猫徽章、周末免断签补记、贴猫 Dock 进度条、头顶催水气泡与关窗后托管定时续催（`v5.2.5` Skill API v2），达标自动静默并可导出高清补水海报（社区投稿 by [@yushuaige](https://github.com/yushuaige)） | Windows / macOS / Linux | [skills/water-reminder](skills/water-reminder) |
 | ⏰ 下班倒计时 (`work-countdown`) | `KCS-WORK-COUNTDOWN` | 自设上下班时间，适配 `v5.2.5` 关窗原生秒级下班倒数、工作日发光进度条与到点收工气泡（支持待上班 → 工作中自动衔接），含今日键鼠 24h 活跃柱状图与提前 30 分钟收工（社区投稿 by [@Hxc0815](https://github.com/Hxc0815)） | Windows / macOS / Linux | [skills/work-countdown](skills/work-countdown) |
 | 🏅 敲键成就徽章墙 (`key-badges`) | `KCS-KEY-BADGES` | 铁/铜/银/金/传说五档金属边框、32 枚徽章（20 公开 + 12 隐藏）、90 天打卡日历、贴猫 Dock 进度条与银/金/传说解锁分色气泡，支持 1080×1440 海报导出（社区投稿 by [半夏](https://cnb.cool/banxia.abc)） | Windows / macOS / Linux | [skills/key-badges](skills/key-badges) |
