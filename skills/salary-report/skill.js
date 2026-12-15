@@ -364,8 +364,8 @@
     if (!dock || typeof dock.set !== 'function') return;
 
     var now = Date.now();
-    // 10 秒推一次就够了：金额精度到分，太频繁只是白耗 IPC；换配色/换状态时 force 立即推
-    if (!force && now - state.dockAt < 10000) return;
+    // 1 秒推一次：铭牌要“主动刷新”，否则看起来像卡住；force 时立即推
+    if (!force && now - state.dockAt < 900) return;
     state.dockAt = now;
 
     var cfg = state.cfg;
@@ -378,25 +378,25 @@
     if (snap.progress > 0) tip += ' · 进度 ' + Math.round(snap.progress * 100) + '%';
     else if (snap.state === 'overtime') tip += ' · 已加班 ' + formatCountdown(snap.overtimeSeconds);
 
-    // 原版宿主在窗口宽度 <280px 时会 display:none 掉 badge，
-    // 所以把「百分比 + ▰▱ 圆角块进度条」放进 unit（上限 10 字符），窄窗口也一定可见。
-    // 铭牌只放一条字符进度条（不显示百分比）
+    // 5.2.5 / Skill API v2：铭牌支持原生 progress（0..1），直接渲染一条成长进度条。
+    // 5.2.4 / API v1：退回「▰▱ 字符条」放在 unit 里（窄窗口 badge 会被宿主隐藏）。
+    var apiV2 = !!(window.KuroSkill && window.KuroSkill.apiVersion >= 2);
     var pct = Math.round(snap.progress * 100);
     var BARS = 5;
     var filled = Math.max(0, Math.min(BARS, Math.round((pct / 100) * BARS)));
     var unit = '';
     if (snap.state === 'restDay') unit = '';
     else if (snap.state === 'beforeWork') unit = '待上班';
-    else {
+    else if (apiV2) unit = stateLabel(snap.state);
+    else if (!apiV2) {
       unit = '\u2009';
       for (var bi = 0; bi < BARS; bi++) unit += bi < filled ? '\u25B0' : '\u25B1';
     }
 
     try {
-      dock.set({
+      var payload = {
         value: value,
         unit: unit,
-        badge: '',
         tooltip: tip,
         accent:
           snap.state === 'overtime' || snap.state === 'lunch'
@@ -406,8 +406,14 @@
               : cfg.theme === 'sunset'
                 ? 'amber'
                 : 'lime',
-        progress: pct,
-      });
+      };
+      if (apiV2) {
+        // 0..1，宿主自己画 2px 渐变进度条；不要在 unit 里再放字符条，否则会重复
+        payload.progress = Math.max(0, Math.min(1, snap.progress || 0));
+      } else {
+        payload.badge = '';
+      }
+      dock.set(payload);
     } catch (e) {
       /* 老客户端没有 dock，静默跳过 */
     }
