@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skyweave Isles · KCS-SKYWEAVE-ISLES</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand-group">
+        <div class="brand-badge" id="level-badge">🏝️ Lv.1</div>
+        <div class="brand-titles">
+          <h1 id="skill-title">浮空筑梦岛</h1>
+          <div class="brand-sub" id="pet-subtitle">KuroCat · 心流造物 · 0-FPS</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn is-on hidden" id="btn-hud-toggle" type="button" title="贴猫 Dock 与冒泡" aria-pressed="true">📌</button>
+        <button class="icon-btn is-on hidden" id="btn-react-toggle" type="button" title="桌宠动作与休息提醒" aria-pressed="true">🐈</button>
+        <button class="icon-btn" id="btn-mute" type="button" title="音效开关" aria-pressed="false">🔊</button>
+        <button class="icon-btn" id="btn-export-md" type="button" title="导出 Markdown 编年史">📝</button>
+        <button class="icon-btn" id="btn-copy-card" type="button" title="复制纪念海报 PNG">📋</button>
+        <button class="icon-btn primary-icon" id="btn-save-card" type="button" title="保存纪念海报 PNG">📷</button>
+      </div>
+    </header>
+
+    <section class="control-panel">
+      <div class="control-row">
+        <div class="seg-group">
+          <button class="seg-btn active" id="btn-mode-flow" type="button">🌿 心流</button>
+          <button class="seg-btn" id="btn-mode-sandbox" type="button">🎨 沙盒</button>
+        </div>
+        <div class="focus-group">
+          <button class="pill-preset" id="btn-condense-preset" type="button" title="切换凝晶时长 15m / 25m / 45m">25m</button>
+          <button class="pill-action" id="btn-condenser" type="button">💎 凝晶 25m</button>
+        </div>
+        <button class="pill-action subtle" id="btn-atlas" type="button">🗺️ 星图</button>
+      </div>
+
+      <div class="rhythm-row">
+        <button class="rhythm-chip craft is-interactive" id="chip-craft" type="button" title="点击切换手中匠心砖">
+          <span id="lbl-craft">🔨 0/85</span>
+          <div class="mini-bar"><div class="mini-fill craft" id="bar-craft"></div></div>
+        </button>
+        <button class="rhythm-chip astral is-interactive" id="chip-astral" type="button" title="点击切换手中星晶砖">
+          <span id="lbl-astral">💎 0/15m</span>
+          <div class="mini-bar"><div class="mini-fill astral" id="bar-astral"></div></div>
+        </button>
+        <button class="rhythm-chip verdant is-interactive" id="chip-verdant" type="button" title="点击切换手中甘霖砖">
+          <span id="lbl-verdant">🌿 ×0</span>
+        </button>
+        <button class="dew-btn hidden" id="btn-shower-dew" type="button">💧 降甘霖</button>
+      </div>
+    </section>
+
+    <main class="island-wrap" id="island-wrap">
+      <canvas id="island-canvas"></canvas>
+      <div class="hover-pill hidden" id="hover-pill"></div>
+      <div class="toast hidden" id="toast"></div>
+    </main>
+
+    <section class="queue-panel">
+      <div class="queue-head">
+        <div class="active-tile-box" id="active-tile-box">
+          <canvas id="preview-hex-canvas" width="54" height="54"></canvas>
+          <div class="active-tile-meta">
+            <div class="active-tile-title" id="active-tile-name">🔨 云端小屋</div>
+            <div class="active-tile-sub" id="active-tile-sub">待筑 · +20/契合边</div>
+          </div>
+        </div>
+        <div class="upcoming-strip" id="upcoming-strip"></div>
+      </div>
+
+      <div class="queue-actions">
+        <button class="act-btn primary" id="btn-rotate" type="button">↻ 旋转 60° [R]</button>
+        <button class="act-btn" id="btn-inscribe" type="button">🏷️ 铭牌</button>
+        <button class="act-btn" id="btn-new-island" type="button">✨ 新建岛</button>
+      </div>
+    </section>
+
+    <footer class="stats-grid">
+      <div class="stat-cell"><span id="lbl-prosperity">繁荣度</span><strong id="val-prosperity">0</strong></div>
+      <div class="stat-cell"><span id="lbl-best-island">最高岛</span><strong id="val-best-island">0</strong></div>
+      <div class="stat-cell"><span id="lbl-wonders">奇观</span><strong id="val-wonders">0/6</strong></div>
+      <div class="stat-cell"><span id="lbl-plaques">铭牌</span><strong id="val-plaques">0</strong></div>
+      <div class="stat-cell"><span id="lbl-today">今日键鼠</span><strong id="val-today">0/0</strong></div>
+      <div class="stat-cell"><span id="lbl-rhythm">专注/露</span><strong id="val-rhythm">0/0</strong></div>
+    </footer>
+
+    <div class="hint-line" id="hint-line">左键筑岛 · 右键/滚轮/R 旋转 · 点击建筑刻铭牌 · 点击元素条换砖</div>
+    <div class="island-modal hidden" id="island-modal" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <script src="./skill.js"></script>
+</body>
+</html>
