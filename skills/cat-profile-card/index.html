@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>喵格鉴定 · KCS-CAT-PROFILE</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="card">
+      <header class="head">
+        <div class="head-text">
+          <span class="pill">KCS-CAT-PROFILE</span>
+          <h1 id="title">喵格鉴定</h1>
+          <p id="sub" class="sub">8 道题，测出这位猫主子的专属人格</p>
+        </div>
+        <div class="cat-box">
+          <img id="cat-snap" alt="当前养的猫" hidden />
+          <span id="cat-fallback" class="cat-fallback">🐾</span>
+        </div>
+      </header>
+
+      <section id="quiz" class="quiz">
+        <p id="quiz-intro" class="quiz-intro">首次鉴定 · 请回答 8 题</p>
+        <div class="quiz-progress">
+          <span id="step-label">第 1 / 8 题</span>
+          <div class="track"><div id="step-fill" class="fill"></div></div>
+        </div>
+        <h2 id="q-title" class="q-title">题目</h2>
+        <p id="q-hint" class="q-hint">选择最接近的一项</p>
+        <div id="options" class="options"></div>
+        <button id="btn-back" class="btn btn-soft" type="button">上一题</button>
+      </section>
+
+      <section id="result" class="result hidden">
+        <div class="verdict">
+          <span id="verdict-badge" class="verdict-badge">喵格</span>
+          <h2 id="verdict-name" class="verdict-name">深夜码字猫</h2>
+          <p id="verdict-desc" class="verdict-desc">描述</p>
+          <p id="verdict-meta" class="verdict-meta">与它相伴 0 天</p>
+        </div>
+
+        <div class="radar-wrap">
+          <svg id="radar" viewBox="0 0 240 220" aria-label="性格雷达">
+            <g id="radar-grid" class="radar-grid"></g>
+            <polygon id="radar-shape" class="radar-shape" points="" />
+            <g id="radar-labels" class="radar-labels"></g>
+          </svg>
+          <div id="trait-list" class="trait-list"></div>
+        </div>
+
+        <div class="collection">
+          <div class="collection-head">
+            <span id="collection-title">喵格图鉴</span>
+            <b id="collection-count">0 / 16</b>
+          </div>
+          <div id="collection-grid" class="collection-grid"></div>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <div class="foot-row">
+          <button id="btn-pet" class="btn btn-soft hidden" type="button">摸摸它 +</button>
+          <button id="btn-save" class="btn btn-main" type="button">保存档案卡</button>
+          <button id="btn-copy" class="btn btn-soft" type="button">复制图片</button>
+          <button id="btn-again" class="btn btn-soft hidden" type="button">再鉴一次</button>
+        </div>
+        <p id="note" class="note">100% 本地离线 · 每只猫独立档案 · 不联网</p>
+      </footer>
+    </main>
+    <div id="toast" class="toast" hidden></div>
+    <script src="./skill.js"></script>
+  </body>
+</html>

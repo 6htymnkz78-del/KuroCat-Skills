@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "cat-profile-card",
+  "code": "KCS-CAT-PROFILE",
+  "version": "1.1.0",
+  "apiVersion": 2,
+  "minClientVersion": "5.2.5",
+  "author": "温小水",
+  "license": "MIT",
+  "official": false,
+  "featured": false,
+  "category": "companion",
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "offlineOnly": true,
+  "permissions": [
+    "pet.snapshot",
+    "pet.meta",
+    "pet.memory",
+    "pet.react",
+    "storage.local",
+    "image.export",
+    "system.status"
+  ],
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/cat-profile-card",
+  "window": {
+    "width": 480,
+    "height": 820,
+    "resizable": true,
+    "minWidth": 420,
+    "minHeight": 700
+  },
+  "name": {
+    "zh-CN": "喵格鉴定",
+    "zh-TW": "喵格鑑定",
+    "en-US": "Cat Persona Profile",
+    "ja-JP": "ねこ性格診断",
+    "ko-KR": "고양이 성격 진단",
+    "es-ES": "Perfil Felino",
+    "pt-BR": "Perfil Felino",
+    "ru-RU": "Профиль кота",
+    "de-DE": "Katzentyp-Test"
+  },
+  "tagline": {
+    "zh-CN": "4 题测出你家猫的专属喵格 · 16 款图鉴 · 陪伴档案卡导出",
+    "zh-TW": "4 題測出你家貓的專屬喵格 · 16 款圖鑑 · 陪伴檔案卡匯出",
+    "en-US": "4 questions reveal your cat's persona · 16 collectible types · export a keepsake card",
+    "ja-JP": "4問で愛猫の性格が分かる · 16種類の図鑑 · 思い出カード書き出し",
+    "ko-KR": "4가지 질문으로 알아보는 우리 고양이 성격 · 16종 도감 · 기념 카드 저장",
+    "es-ES": "4 preguntas revelan la personalidad de tu gato · 16 tipos · exporta una tarjeta",
+    "pt-BR": "4 perguntas revelam a personalidade do seu gato · 16 tipos · exporte um cartão",
+    "ru-RU": "4 вопроса раскроют характер вашего кота · 16 типов · экспорт открытки",
+    "de-DE": "4 Fragen enthüllen deine Katze · 16 Typen · Karte exportieren"
+  },
+  "description": {
+    "zh-CN": "给正在养的猫做一次喵格鉴定：回答 4 道趣味小题，结合它的品种、陪伴天数与当前时段，从 16 种喵格中算出专属结果。浅色档案卡实时展示你的猫、五维性格雷达与图鉴收集进度；猫旁 Dock 常驻当前喵格称号，鉴定完成时头顶冒泡庆祝并配有内置提示音与桌宠动作。支持重新鉴定、图鉴收集与 1080×1440 高清档案卡导出。100% 本地离线，只读取脱敏的猫咪资料与陪伴里程碑。",
+    "zh-TW": "幫正在養的貓做一次喵格鑑定：回答 4 道趣味小題，結合品種、陪伴天數與當前時段，從 16 種喵格中算出專屬結果。淺色檔案卡即時展示你的貓、五維性格雷達與圖鑑收集進度；貓旁 Dock 常駐當前喵格稱號，鑑定完成時頭頂冒泡慶祝並附內建提示音與桌寵動作。支援重新鑑定、圖鑑收集與 1080×1440 高清檔案卡匯出。100% 本機離線，只讀取去識別化的貓咪資料與陪伴里程碑。",
+    "en-US": "Run a persona reading on the cat you are raising: answer 4 playful questions, then combine its breed, days together and current time of day to reveal one of 16 unique personas. A soft card shows your live cat, a five-axis personality radar and collection progress; a Skill Dock chip keeps the current persona beside your cat, while a completion bubble, built-in chime and pet reaction celebrate each reveal. Re-roll, collect all 16 and export a crisp 1080×1440 keepsake card. Fully local and offline, reading only desensitised pet info and companionship milestones.",
+    "ja-JP": "いま育てている猫の性格診断：4つの設問に答えると、品種・一緒に過ごした日数・現在の時間帯を組み合わせて16種類から専用の結果を導き出します。淡い色のカードに愛猫と5軸の性格レーダー、図鑑の収集状況を表示。猫の横のDockに現在の性格が常駐し、診断完了時は頭上のバブルと内蔵効果音・しぐさでお祝い。再診断・図鑑収集・1080×1440の記念カード書き出しに対応。すべてローカル・オフラインで、匿名化された猫の情報と記録だけを読みます。",
+    "ko-KR": "키우는 고양이의 성격을 진단해 보세요. 4가지 질문에 답하면 품종, 함께한 날짜, 현재 시간대를 조합해 16가지 성격 중 하나를 알려줍니다. 밝은 카드에 우리 고양이와 5축 성격 레이더, 도감 수집 현황이 표시되고, 고양이 옆 Dock에 현재 성격이 상주하며 진단 완료 시 말풍선과 내장 효과음, 동작으로 축하합니다. 다시 진단하고 수집하며 1080×1440 기념 카드를 저장할 수 있습니다. 모두 로컬 오프라인에서 익명화된 정보만 읽습니다.",
+    "es-ES": "Haz un test de personalidad a tu gato: responde 4 preguntas y, combinando raza, días juntos y franja horaria, descubre uno de 16 perfiles. Una tarjeta clara muestra tu gato, un radar de cinco ejes y el progreso de la colección; el Dock junto al gato muestra el perfil actual y una burbuja, un sonido y un gesto celebran cada resultado. Repite el test, colecciona los 16 y exporta una tarjeta de 1080×1440. Todo local y sin conexión, leyendo solo datos anonimizados.",
+    "pt-BR": "Faça um teste de personalidade para o seu gato: responda 4 perguntas e, combinando raça, dias juntos e horário atual, descubra um de 16 perfis. Um cartão claro mostra seu gato, um radar de cinco eixos e o progresso da coleção; o Dock ao lado do gato mantém o perfil atual, e uma bolha, som e gesto comemoram o resultado. Refaça o teste, colecione os 16 e exporte um cartão 1080×1440. Tudo local e offline, lendo apenas dados anonimizados.",
+    "ru-RU": "Узнайте характер своего кота: ответьте на 4 вопроса, и, объединив породу, дни вместе и время суток, получите один из 16 профилей. Светлая карточка показывает вашего кота, пятиосевой радар и прогресс коллекции; виджет рядом с котом показывает текущий профиль, а всплывающее сообщение, звук и жест поздравляют с результатом. Перепроходите тест, собирайте всех и экспортируйте открытку 1080×1440. Всё локально и офлайн, читаются только обезличенные данные.",
+    "de-DE": "Teste den Charakter deiner Katze: Beantworte 4 Fragen. Rasse, gemeinsame Tage und Tageszeit ergeben einen von 16 Typen. Eine helle Karte zeigt deine Katze, einen Fünf-Achsen-Radar und den Sammelfortschritt; der Dock-Chip neben der Katze zeigt den aktuellen Typ, Blase, Ton und Geste feiern das Ergebnis. Wiederhole den Test, sammle alle 16 und exportiere eine 1080×1440-Karte. Alles lokal und offline, nur anonymisierte Daten werden gelesen."
+  },
+  "privacyNote": {
+    "zh-CN": "100% 纯本地离线运行：只读取猫咪实拍快照、脱敏品种资料、只读陪伴里程碑与本地时段，答题结果仅存入技能隔离存储，零网络请求，绝不记录任何按键内容。",
+    "zh-TW": "100% 純本機離線運行：只讀取貓咪實拍快照、去識別化品種資料、唯讀陪伴里程碑與本地時段，答題結果僅存入技能隔離儲存，零網路請求，絕不記錄任何按鍵內容。",
+    "en-US": "100% local and offline: reads only a live cat snapshot, desensitised breed info, read-only companionship milestones and local time. Answers live solely in isolated skill storage, zero network requests, never any key contents.",
+    "ja-JP": "完全ローカル・オフライン：読み取るのは愛猫の実写スナップ、匿名化された品種情報、読み取り専用の記録とローカル時刻だけ。回答は技能の隔離ストレージにのみ保存し、通信ゼロ、キー入力内容は一切記録しません。",
+    "ko-KR": "100% 로컬 오프라인: 고양이 스냅샷, 익명화된 품종 정보, 읽기 전용 기록과 로컬 시간만 읽습니다. 답변은技能 격리 저장소에만 저장하며 통신은 전혀 없고 키 입력 내용을 기록하지 않습니다.",
+    "es-ES": "100% local y sin conexión: solo lee una instantánea del gato, raza anonimizada, hitos de compañía de solo lectura y hora local. Las respuestas quedan en almacenamiento aislado, cero red, sin registrar pulsaciones.",
+    "pt-BR": "100% local e offline: lê apenas um snap do gato, raça anonimizada, marcos de convivência somente leitura e hora local. Respostas ficam só no armazenamento isolado, zero rede, sem registrar teclas.",
+    "ru-RU": "100% локально и офлайн: читаются только снимок кота, обезличенная порода, доступные только для чтения вехи и местное время. Ответы хранятся в изолированном хранилище, без сети и без записи нажатий.",
+    "de-DE": "100% lokal und offline:-liest nur einen Schnappschuss, anonymisierte Rasse, schreibgeschützte Meilensteine und Lokalzeit. Antworten bleiben im isolierten Speicher, keine Netzwerkanfragen, keine Tasteneingaben."
+  }
+}
