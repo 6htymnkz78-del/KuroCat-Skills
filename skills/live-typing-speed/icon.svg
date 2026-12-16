@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 猫耳朵 -->
+  <path d="M13 24 L8 7 L24 15 Z" fill="#3b3b46"/>
+  <path d="M51 24 L56 7 L40 15 Z" fill="#3b3b46"/>
+  <path d="M13.5 21.5 L10.5 11 L20 16 Z" fill="#f2a541"/>
+  <path d="M50.5 21.5 L53.5 11 L44 16 Z" fill="#f2a541"/>
+  <!-- 表盘主体 -->
+  <circle cx="32" cy="35" r="24" fill="#fff6e8" stroke="#3b3b46" stroke-width="3"/>
+  <!-- 速度弧：慢速段 -->
+  <path d="M13.5 41 A19.5 19.5 0 0 1 20.5 22.5" fill="none" stroke="#4aa3df" stroke-width="5" stroke-linecap="round"/>
+  <!-- 速度弧：中速段 -->
+  <path d="M22.5 20.8 A19.5 19.5 0 0 1 41.5 20.8" fill="none" stroke="#58b368" stroke-width="5" stroke-linecap="round"/>
+  <!-- 速度弧：高速段 -->
+  <path d="M43.5 22.5 A19.5 19.5 0 0 1 50.5 41" fill="none" stroke="#ef476f" stroke-width="5" stroke-linecap="round"/>
+  <!-- 指针 -->
+  <line x1="32" y1="43" x2="44" y2="27" stroke="#3b3b46" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="32" cy="43" r="4" fill="#f2a541" stroke="#3b3b46" stroke-width="2"/>
+  <!-- 胡须 -->
+  <line x1="3" y1="33" x2="11" y2="35" stroke="#3b3b46" stroke-width="2" stroke-linecap="round"/>
+  <line x1="3" y1="40" x2="11" y2="40" stroke="#3b3b46" stroke-width="2" stroke-linecap="round"/>
+  <line x1="61" y1="33" x2="53" y2="35" stroke="#3b3b46" stroke-width="2" stroke-linecap="round"/>
+  <line x1="61" y1="40" x2="53" y2="40" stroke="#3b3b46" stroke-width="2" stroke-linecap="round"/>
+</svg>

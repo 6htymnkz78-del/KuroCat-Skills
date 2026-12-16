@@ -1,0 +1,434 @@
+/* 实时手速仪表盘 KCS-LIVE-SPEED · 浅色奶油卡片风 */
+
+:root {
+  --bg: #f6f1e7;
+  --card: #fffdf8;
+  --card-border: #efe6d6;
+  --ink: #3b3b46;
+  --ink-soft: #6f6a60;
+  --ink-faint: #a49b8d;
+  --accent: #f2a541;
+  --tier-0: #9aa5b1;
+  --tier-1: #4aa3df;
+  --tier-2: #58b368;
+  --tier-3: #f2a541;
+  --tier-4: #8b5cf6;
+  --shadow: 0 10px 30px rgba(120, 100, 70, 0.12);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 14px 10px;
+  min-height: 100%;
+}
+
+/* ---------- 战绩卡主体 ---------- */
+
+.speed-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 18px 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-glow {
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 165, 65, 0.16), transparent 70%);
+  pointer-events: none;
+}
+
+/* 头部 */
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.head-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.app-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.status-pill {
+  align-self: flex-start;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.status-pill.connecting {
+  background: #f3ede2;
+  color: var(--ink-faint);
+}
+
+.status-pill.live {
+  background: rgba(88, 179, 104, 0.12);
+  color: #3e8a4c;
+  border-color: rgba(88, 179, 104, 0.35);
+}
+
+.status-pill.dozing {
+  background: rgba(154, 165, 177, 0.14);
+  color: #7b8694;
+  border-color: rgba(154, 165, 177, 0.4);
+}
+
+.status-pill.offline {
+  background: rgba(239, 71, 111, 0.08);
+  color: #c04a63;
+  border-color: rgba(239, 71, 111, 0.3);
+}
+
+/* 猫咪抓拍 */
+
+.cat-wrap {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  flex: none;
+}
+
+.cat-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(120, 100, 70, 0.18));
+}
+
+.cat-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #fdf3e0, #f6e8cf);
+}
+
+.cat-refresh {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(120, 100, 70, 0.15);
+}
+
+.cat-refresh:hover {
+  color: var(--accent);
+}
+
+/* ---------- 表盘 ---------- */
+
+.gauge-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#gauge-canvas {
+  width: 300px;
+  height: 230px;
+  display: block;
+}
+
+/* 数字读数位于指针轴心下方、画布底部开口区内，不与指针重叠 */
+.gauge-readout {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 7px;
+  pointer-events: none;
+}
+
+.gauge-value {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.4s ease;
+}
+
+.gauge-unit {
+  font-size: 13px;
+  color: var(--ink-faint);
+  letter-spacing: 1px;
+}
+
+.tier-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.tier-chip {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 16px;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--tier-0);
+  transition: background 0.4s ease;
+}
+
+.tier-chip.tier-0 { background: var(--tier-0); }
+.tier-chip.tier-1 { background: var(--tier-1); }
+.tier-chip.tier-2 { background: var(--tier-2); }
+.tier-chip.tier-3 { background: var(--tier-3); }
+.tier-chip.tier-4 { background: var(--tier-4); }
+
+/* ---------- 实时读数 ---------- */
+
+.chips-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.chip {
+  background: #faf5ea;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+}
+
+.chip-label {
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.chip-value {
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 火花线 ---------- */
+
+.spark-card {
+  background: #faf5ea;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 10px 12px 6px;
+}
+
+.spark-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+.spark-now {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+#spark-canvas {
+  width: 100%;
+  height: 84px;
+  display: block;
+}
+
+/* ---------- 战绩格 ---------- */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.stat {
+  background: #faf5ea;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.stat-value {
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-value.accent {
+  color: var(--accent);
+}
+
+.quote-bar {
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-faint);
+  padding-bottom: 2px;
+}
+
+/* ---------- 底部操作区 ---------- */
+
+.control-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.action-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+}
+
+.primary-btn,
+.secondary-btn,
+.toggle-btn {
+  border: none;
+  border-radius: 12px;
+  padding: 11px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.08s ease, filter 0.15s ease;
+}
+
+.primary-btn:active,
+.secondary-btn:active,
+.toggle-btn:active {
+  transform: scale(0.97);
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(242, 165, 65, 0.35);
+}
+
+.primary-btn:hover {
+  filter: brightness(1.05);
+}
+
+.secondary-btn {
+  background: #fff;
+  border: 1px solid var(--card-border);
+  color: var(--ink-soft);
+}
+
+.secondary-btn:hover {
+  color: var(--accent);
+}
+
+.toggle-btn {
+  background: #efe9dd;
+  color: var(--ink-faint);
+}
+
+.toggle-btn.on {
+  background: rgba(88, 179, 104, 0.16);
+  color: #3e8a4c;
+}
+
+.footer-row {
+  display: flex;
+  justify-content: center;
+}
+
+.privacy-pill {
+  font-size: 11px;
+  color: var(--ink-faint);
+  background: #f3ede2;
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+
+/* ---------- Toast ---------- */
+
+.toast {
+  text-align: center;
+  font-size: 12px;
+  color: #3e8a4c;
+  background: rgba(88, 179, 104, 0.12);
+  border-radius: 10px;
+  padding: 7px 10px;
+}
+
+.toast.error {
+  color: #c04a63;
+  background: rgba(239, 71, 111, 0.1);
+}
+
+.hidden {
+  display: none !important;
+}

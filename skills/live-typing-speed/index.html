@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KuroCat Live Typing Speedometer</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 可导出的浅色战绩卡主体 -->
+    <main class="speed-card" id="speed-card">
+      <div class="card-glow" aria-hidden="true"></div>
+
+      <header class="card-head">
+        <div class="head-left">
+          <h1 class="app-title" id="app-title">实时手速仪表盘</h1>
+          <span class="status-pill connecting" id="status-pill">连接中…</span>
+        </div>
+        <div class="cat-wrap">
+          <img id="cat-img" class="cat-img hidden" alt="我的猫" draggable="false" />
+          <div id="cat-fallback" class="cat-fallback" aria-hidden="true">🐱</div>
+          <button type="button" class="cat-refresh" id="btn-refresh-cat" title="重新抓拍我的猫">↻</button>
+        </div>
+      </header>
+
+      <!-- 表盘舞台 -->
+      <section class="gauge-stage">
+        <canvas id="gauge-canvas"></canvas>
+        <div class="gauge-readout">
+          <span class="gauge-value" id="val-cpm">0</span>
+          <span class="gauge-unit" id="val-unit">键 / 分</span>
+        </div>
+      </section>
+      <div class="tier-row">
+        <div class="tier-chip tier-0" id="tier-chip">静卧中</div>
+      </div>
+
+      <!-- 实时读数小卡 -->
+      <section class="chips-row">
+        <div class="chip">
+          <span class="chip-label" id="lbl-k10">近 10 秒</span>
+          <span class="chip-value" id="val-k10">0</span>
+        </div>
+        <div class="chip">
+          <span class="chip-label" id="lbl-k60">近 60 秒</span>
+          <span class="chip-value" id="val-k60">0</span>
+        </div>
+        <div class="chip">
+          <span class="chip-label" id="lbl-active">连续活跃</span>
+          <span class="chip-value" id="val-active">0 分钟</span>
+        </div>
+      </section>
+
+      <!-- 60 秒实时火花线 -->
+      <section class="spark-card">
+        <div class="spark-head">
+          <span id="spark-title">实时曲线 · 最近 60 秒</span>
+          <span class="spark-now" id="spark-now"></span>
+        </div>
+        <canvas id="spark-canvas"></canvas>
+      </section>
+
+      <!-- 今日与历史战绩 -->
+      <section class="stat-grid">
+        <div class="stat">
+          <span class="stat-label" id="lbl-peak">今日峰值</span>
+          <span class="stat-value accent" id="val-peak">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label" id="lbl-best">历史峰值</span>
+          <span class="stat-value" id="val-best">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label" id="lbl-keys">今日按键</span>
+          <span class="stat-value" id="val-keys">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label" id="lbl-clicks">今日点击</span>
+          <span class="stat-value" id="val-clicks">0</span>
+        </div>
+      </section>
+
+      <footer class="quote-bar">
+        <span id="quote-text">键盘越敲越热，猫咪越看越困。</span>
+      </footer>
+    </main>
+
+    <!-- 卡片外操作区 -->
+    <section class="control-dock">
+      <div class="action-bar">
+        <button type="button" class="primary-btn" id="btn-copy">
+          <span id="lbl-copy">复制战绩卡</span>
+        </button>
+        <button type="button" class="secondary-btn" id="btn-save">
+          <span id="lbl-save">保存 PNG</span>
+        </button>
+        <button type="button" class="toggle-btn on" id="btn-dock" title="猫旁 Dock 实时小条开关">
+          <span id="lbl-dock">Dock 开</span>
+        </button>
+      </div>
+      <div class="footer-row">
+        <span class="privacy-pill" id="privacy-pill">🔒 纯本地脱敏读数 · 零按键内容 · 零联网</span>
+      </div>
+      <div class="toast hidden" id="toast" role="status"></div>
+    </section>
+  </div>
+
+  <script src="./skill.js"></script>
+</body>
+</html>
