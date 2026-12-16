@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "salary-ticker",
+  "code": "KCS-SALARY-TICKER",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minClientVersion": "5.2.3",
+  "author": "牛马",
+  "authorUrl": "https://cnb.cool/niuma",
+  "license": "MIT",
+  "official": false,
+  "featured": false,
+  "category": "productivity",
+  "platforms": ["windows", "macos", "linux"],
+  "offlineOnly": true,
+  "permissions": [
+    "pet.snapshot",
+    "pet.meta",
+    "storage.local",
+    "image.export"
+  ],
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/salary-ticker",
+  "window": {
+    "width": 480,
+    "height": 820,
+    "resizable": true,
+    "minWidth": 400,
+    "minHeight": 640
+  },
+  "name": {
+    "zh-CN": "工资到账计时器",
+    "zh-TW": "薪水到帳計時器",
+    "en-US": "Salary Ticker",
+    "ja-JP": "給与カウントアップ",
+    "ko-KR": "급여 적립 타이머"
+  },
+  "tagline": {
+    "zh-CN": "每一秒都在到账，你的猫陪你数钱",
+    "zh-TW": "每一秒都在入帳，你的貓陪你數錢",
+    "en-US": "Every second counts up — your cat counts with you",
+    "ja-JP": "毎秒積み上がる給与、猫も一緒に数えます",
+    "ko-KR": "매초 쌓이는 급여, 고양이와 함께 세어보세요"
+  },
+  "description": {
+    "zh-CN": "只需填写月薪、每日工时与每月工作日，技能即在纯本地自动推算出每秒、每小时与每天的工资，并让「已到账工资」按秒实时累加。同时自动抓拍你当前正在养的猫咪（含皮肤、饰品与捏脸），一键复制或保存 1080×1440 深色仪表盘分享图。所有设置仅保存在技能隔离存储中，零网络请求。",
+    "zh-TW": "只需填寫月薪、每日工時與每月工作日，技能即在純本地自動推算出每秒、每小時與每天的薪水，並讓「已到帳薪水」按秒即時累加。同時自動抓拍你目前正在養的貓咪（含皮膚、飾品與捏臉），一鍵複製或儲存 1080×1440 深色儀表板分享圖。所有設定僅保存在技能隔離儲存中，零網路請求。",
+    "en-US": "Just enter your monthly salary, daily hours and working days per month; the skill derives your per-second, hourly and daily pay purely on your machine, and counts up earned money in real time. It snapshots your currently active cat (including skins, accessories and custom face) and exports a 1080×1440 dark dashboard card. Settings live only in isolated skill storage with zero network access.",
+    "ja-JP": "月給・1日の労働時間・月の出勤日数を入力するだけですべてローカルで計算し、每秒・毎時・每日の給与を導き出し、「積み上がる給与」をリアルタイムで加算します。現在育てている猫（スキン・アクセサリ・捏ね顔を含む）を撮影し、1080×1440のダークダッシュボード画像をコピー／保存できます。設定は隔離ストレージにのみ保存され、通信はゼロです。",
+    "ko-KR": "월급·일일 근무 시간·월 근무일만 입력하면 모든 계산이 로컬에서 이루어져 초당·시간당·일당 급여를 도출하고 '적립된 급여'를 실시간으로 누적합니다. 현재 키우는 고양이(스킨·장식·커스텀 얼굴 포함)를 캡처하고 1080×1440 다크 대시보드 이미지를 복사/저장할 수 있습니다. 설정은 격리 저장소에만 보관되며 네트워크 요청은 없습니다."
+  },
+  "privacyNote": {
+    "zh-CN": "100% 纯本地离线运行：仅根据你填写的薪资参数在本地做数学推算，不读取按键、密码框或窗口标题，不产生任何网络请求；设置仅存于技能隔离存储（≤64 KB），无广告无收费。",
+    "zh-TW": "100% 純本地離線運行：僅根據你填寫的薪資參數在本地做數學推算，不讀取按鍵、密碼框或視窗標題，不產生任何網路請求；設定僅存於技能隔離儲存（≤64 KB），無廣告無收費。",
+    "en-US": "100% local and offline: all figures are derived purely from the salary parameters you enter, with no access to keystrokes, password fields or window titles and zero network calls; preferences stay in isolated skill storage (≤64 KB), with no ads or fees.",
+    "ja-JP": "100%ローカル・オフライン：入力した給与パラメータのみからローカルで算出し、キー入力・パスワード欄・ウィンドウ名にはアクセスせず通信もゼロです。設定は隔離ストレージ（≤64 KB）にのみ保存し、広告・課金はありません。",
+    "ko-KR": "100% 로컬 오프라인: 입력한 급여 파라미터만으로 로컬에서 계산하며 키 입력·비밀번호·창 제목에 접근하지 않고 네트워크 요청도 없습니다. 설정은 격리 저장소(≤64 KB)에만 보관되며 광고·과금은 없습니다."
+  }
+}

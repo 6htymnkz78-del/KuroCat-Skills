@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KuroCat Cat Sticky Notes</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="title-block">
+        <h1>猫咪便签</h1>
+        <p class="title-sub">到点猫叫 · 头顶冒泡 · 离线运行</p>
+      </div>
+      <button type="button" id="btn-new" class="new-btn">＋ 新便签</button>
+    </header>
+
+    <!-- 当前猫咪展示区 -->
+    <section class="cat-stage">
+      <div class="cat-frame">
+        <img id="cat-img" class="cat-img hidden" alt="当前正在养的猫咪" draggable="false" />
+        <div id="cat-fallback" class="cat-fallback" aria-hidden="true">
+          <span class="fb-ear fb-ear-l"></span>
+          <span class="fb-ear fb-ear-r"></span>
+          <span class="fb-eye fb-eye-l"></span>
+          <span class="fb-eye fb-eye-r"></span>
+        </div>
+      </div>
+      <div class="cat-meta">
+        <div class="cat-name" id="cat-name">正在寻找猫咪…</div>
+        <div class="cat-breed" id="cat-breed"></div>
+      </div>
+      <button type="button" id="btn-refresh" class="refresh-btn" title="重新抓拍当前猫咪">↻</button>
+    </section>
+
+    <!-- 便签编辑面板 -->
+    <section class="editor hidden" id="editor" aria-label="便签编辑器">
+      <input type="text" id="ed-title" class="ed-title" maxlength="60" placeholder="便签标题，例如：下班喂猫" />
+      <textarea id="ed-body" class="ed-body" rows="3" maxlength="500" placeholder="再写点细节，猫会替你记着…"></textarea>
+      <div class="ed-row">
+        <div class="ed-colors" role="group" aria-label="便签纸颜色">
+          <button type="button" class="color-dot yellow active" data-color="yellow" title="鹅黄"></button>
+          <button type="button" class="color-dot pink" data-color="pink" title="樱粉"></button>
+          <button type="button" class="color-dot blue" data-color="blue" title="天青"></button>
+        </div>
+      </div>
+      <div class="ed-row ed-time-row">
+        <input type="datetime-local" id="ed-time" class="ed-time" />
+        <label class="ed-daily" for="ed-daily">
+          <input type="checkbox" id="ed-daily" /> 每天重复
+        </label>
+      </div>
+      <div class="ed-actions">
+        <button type="button" id="ed-cancel" class="ed-btn ghost">取消</button>
+        <button type="button" id="ed-save" class="ed-btn primary">贴上去</button>
+      </div>
+    </section>
+
+    <!-- 便签列表 -->
+    <section class="notes-wrap">
+      <div class="list-head">
+        <span id="list-summary">共 0 张</span>
+        <button type="button" id="btn-clear-done" class="clear-done-btn hidden">清除已完成</button>
+      </div>
+      <div id="notes-list" class="notes-list"></div>
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-art" aria-hidden="true">🐾</div>
+        <p>还没有便签，点「＋ 新便签」开始吧</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span class="privacy-pill">🔒 纯本地 · 零外网 · 不记录按键</span>
+    </footer>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+  </div>
+
+  <script src="./skill.js"></script>
+</body>
+</html>

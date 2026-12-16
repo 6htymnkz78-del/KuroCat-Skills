@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "cyber-wooden-fish",
+  "code": "KCS-CYBER-WOODEN-FISH",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minClientVersion": "5.2.3",
+  "author": "小蛤蟆",
+  "license": "MIT",
+  "category": "companion",
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "offlineOnly": true,
+  "permissions": [
+    "activity.daily_stats",
+    "storage.local"
+  ],
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/cyber-wooden-fish",
+  "window": {
+    "width": 540,
+    "height": 940,
+    "resizable": true,
+    "minWidth": 460,
+    "minHeight": 760
+  },
+  "name": {
+    "zh-CN": "赛博木鱼·键鼠版",
+    "zh-TW": "賽博木魚·鍵鼠版",
+    "en-US": "Cyber Wooden Fish · Keys & Clicks"
+  },
+  "tagline": {
+    "zh-CN": "键鼠都记功德；下班倒计时、午休工资、功德日记与炼气到道祖的累计修为，一页看完。",
+    "zh-TW": "鍵鼠都記功德；下班倒數、午休工資、功德日記與煉氣到道祖的累計修為，一頁看完。",
+    "en-US": "Keys and clicks both count — off-work countdown, lunch-aware pay, merit diary, and cultivation from Qi Refining to Dao Ancestor on one page."
+  },
+  "description": {
+    "zh-CN": "打开赛博木鱼，键盘和鼠标都会记一笔功德。今日总结显示按键、鼠标和今日功德；底部有可设置上班/下班/午休/时薪的下班倒计时与工资计算器，以及可按最近/排行查看、点击日期看明细的功德日记。今日成就已移除，所有小阶段并入当前修为：从炼气、筑基、结丹、元婴、化神、炼虚、合体、大乘、渡劫、真仙、金仙、太乙、大罗到道祖，共 14 个境界；每境一层到圆满 10 个小阶段，共 140 重。10,000 次入筑基、50,000 次结丹、150,000 次元婴……最终 10,000,000 次道祖。进度条带 14 个境界节点，累计永不清零。只读取 KuroCat 脱敏后的按键/点击数字总次数，绝不记录内容，零网络请求；技能启用后窗口关闭也会在后台计数，下次打开自动补齐。",
+    "zh-TW": "打開賽博木魚，鍵盤和滑鼠都會記一筆功德。今日總結顯示按鍵、滑鼠和今日功德；底部有可設定上班/下班/午休/時薪的下班倒數與工資計算器，以及可按最近/排行查看、點擊日期看明細的功德日記。今日成就已移除，所有小階段併入當前修為：從煉氣、築基、結丹、元嬰、化神、煉虛、合體、大乘、渡劫、真仙、金仙、太乙、大羅到道祖，共 14 個境界；每境一層到圓滿 10 個小階段，共 140 重。10,000 次入築基、50,000 次結丹、150,000 次元嬰……最終 10,000,000 次道祖。進度條帶 14 個境界節點，累計永不清零。只讀取 KuroCat 脫敏後的按鍵/點擊數字總次數，絕不記錄內容，零網路請求；技能啟用後視窗關閉也會在後台計數，下次打開自動補齊。",
+    "en-US": "Open Cyber Wooden Fish and every key press and mouse click earns one tap. Today’s summary shows keys, clicks, and today’s merit; below it are a configurable off-work countdown and lunch-aware pay calculator, plus a merit diary with recent/ranking views and per-day details. Daily achievements are gone: every stage now belongs to cumulative cultivation, from Qi Refining and Foundation through Core Formation, Nascent Soul, Deity Transformation, Void Refinement, Body Integration, Mahayana, Tribulation, True Immortal, Golden Immortal, Taiyi, and Daluo to Dao Ancestor — 14 realms, each with 10 stages for 140 total. 10,000 taps reaches Foundation; 50,000 reaches Core Formation; 150,000 reaches Nascent Soul; the final 10,000,000 reaches Dao Ancestor. The progress bar marks all 14 realms, and cumulative merit never resets. Only anonymized numeric key/click totals are read — never content, zero network requests. Once enabled, counting continues in the background even when the window is closed and catches up next time."
+  },
+  "privacyNote": {
+    "zh-CN": "100% 纯本地离线：只读取 KuroCat 脱敏后的按键与点击数字总次数，不接触按键字符、密码框或窗口标题；累计与偏好仅写入 64 KB 隔离存储，零网络请求。",
+    "zh-TW": "100% 純本地離線：只讀取 KuroCat 脫敏後的按鍵與點擊數字總次數，不接觸按鍵字元、密碼框或視窗標題；累計與偏好僅寫入 64 KB 隔離儲存，零網路請求。",
+    "en-US": "100% local and offline: only anonymized numeric key and click totals are read; no key characters, password fields, or window titles are touched. Lifetime merit and preferences stay in the 64 KB sandbox storage, with zero network requests."
+  }
+}

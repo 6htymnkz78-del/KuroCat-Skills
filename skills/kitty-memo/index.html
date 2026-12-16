@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>进度猫 · Progress Cat</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body data-view="list">
+    <main class="app">
+      <header class="brand">
+        <div class="brand-text">
+          <span class="brand-pill" id="brand-pill">KCS-KITTY-MEMO</span>
+          <h1 class="brand-title" id="brand-title">进度猫</h1>
+          <p class="brand-sub" id="brand-sub">遥遥有期 · 把未来的事排成一条进度条</p>
+        </div>
+        <div class="cat-box">
+          <img id="cat-snap" alt="" hidden />
+          <span class="cat-fallback" id="cat-fallback">🐾</span>
+        </div>
+      </header>
+
+      <div class="theme-head">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-expanded="true" title="展开 / 收起配色">
+          <span class="theme-toggle-dot" id="theme-toggle-dot"></span>
+          <span id="theme-toggle-text">配色</span>
+          <span class="theme-caret" id="theme-caret">▾</span>
+        </button>
+      </div>
+
+      <div class="theme-wrap" id="theme-wrap">
+        <div class="theme-bar" id="theme-bar">
+          <div class="theme-swatches" id="theme-swatches"></div>
+          <button type="button" class="theme-custom" id="theme-custom-btn" title="自定义主色">
+            <span class="theme-custom-dot" id="theme-custom-dot"></span>
+            <span id="theme-custom-text">自定义</span>
+          </button>
+        </div>
+
+        <div class="theme-custom-panel" id="theme-custom-panel" hidden>
+          <div class="custom-dots" id="custom-dots"></div>
+          <div class="custom-row">
+            <button type="button" class="custom-more" id="custom-more-btn" title="展开取色器">
+              <span class="custom-more-dot" id="custom-more-dot"></span>
+              <span id="custom-more-text">取色</span>
+              <span class="custom-more-caret" id="custom-more-caret">▾</span>
+            </button>
+            <div class="theme-bg-toggle" id="theme-bg-toggle">
+              <button type="button" class="theme-bg-btn" data-bg="light" title="浅色底">浅</button>
+              <button type="button" class="theme-bg-btn" data-bg="dark" title="深色底">深</button>
+            </div>
+          </div>
+          <div class="picker-box" id="picker-box" hidden>
+            <label class="picker-row">
+              <span class="picker-label">色相</span>
+              <input type="range" id="pick-h" min="0" max="360" step="1" value="70" />
+            </label>
+            <label class="picker-row">
+              <span class="picker-label">浓淡</span>
+              <input type="range" id="pick-s" min="0" max="100" step="1" value="80" />
+            </label>
+            <label class="picker-row">
+              <span class="picker-label">明暗</span>
+              <input type="range" id="pick-l" min="10" max="90" step="1" value="62" />
+            </label>
+            <div class="picker-foot">
+              <span class="picker-preview" id="picker-preview"></span>
+              <span class="picker-hex" id="pick-hex">#d3f24b</span>
+              <span class="picker-hint" id="picker-hint">拖动三行调色，实时生效</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="view view-list" id="view-list">
+        <article class="hero" id="hero">
+          <div class="hero-top">
+            <span class="hero-kicker" id="hero-kicker">最近的一件</span>
+            <span class="hero-tag" id="hero-tag">单次</span>
+          </div>
+          <h2 class="hero-name" id="hero-name">还没有记下任何事</h2>
+          <div class="hero-time" id="hero-time">--</div>
+          <div class="hero-sub" id="hero-sub">点右上角的「＋ 记一件」，把要记的事写下来</div>
+          <div class="meter meter-hero">
+            <span class="meter-fill" id="hero-fill"></span>
+          </div>
+          <div class="meter-meta">
+            <span id="hero-left">0%</span>
+            <span id="hero-right">100%</span>
+          </div>
+        </article>
+
+        <div class="list-head">
+          <span id="list-head-title">全部安排</span>
+          <div class="list-head-right">
+            <span id="list-count">0 件</span>
+            <button class="add-btn" id="add-btn" type="button">＋ 记一件</button>
+          </div>
+        </div>
+
+        <div class="memo-list" id="memo-list"></div>
+        <div class="empty" id="empty-box" hidden>
+          <span class="empty-icon">🗒</span>
+          <p id="empty-text">这里还是空的。约会、电话、大清扫，先记一件试试。</p>
+        </div>
+
+        <div class="archive" id="archive-box" hidden>
+          <button class="archive-toggle" id="archive-toggle" type="button" aria-expanded="false">
+            <span id="archive-label">已完成</span>
+            <span class="archive-caret">›</span>
+          </button>
+          <div class="archive-list" id="archive-list" hidden></div>
+        </div>
+      </section>
+
+      <section class="view view-detail" id="view-detail">
+        <button class="back-btn" id="dt-back" type="button">← 返回总览</button>
+        <article class="detail-card">
+          <div class="detail-head">
+            <span class="hero-tag" id="dt-kind">单次</span>
+            <span class="detail-left" id="dt-left">--</span>
+          </div>
+          <h2 class="detail-title" id="dt-title">--</h2>
+          <p class="detail-when" id="dt-when">--</p>
+          <div class="meter meter-detail">
+            <span class="meter-fill" id="dt-fill"></span>
+          </div>
+          <div class="meter-meta">
+            <span id="dt-percent">0%</span>
+            <span id="dt-window">--</span>
+          </div>
+          <p class="detail-note" id="dt-note"></p>
+          <dl class="detail-facts">
+            <div><dt id="dt-f1">日期</dt><dd id="dt-v1">--</dd></div>
+            <div><dt id="dt-f2">周期</dt><dd id="dt-v2">--</dd></div>
+            <div><dt id="dt-f3">记下于</dt><dd id="dt-v3">--</dd></div>
+          </dl>
+          <div class="detail-actions">
+            <button class="btn btn-ghost" id="dt-edit" type="button">编辑</button>
+            <button class="btn btn-ghost" id="dt-done" type="button">标记完成</button>
+            <button class="btn btn-danger" id="dt-delete" type="button">删除</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="view view-form" id="view-form">
+        <button class="back-btn" id="fm-back" type="button">← 取消</button>
+        <article class="form-card">
+          <h2 class="form-title" id="form-title">记一件</h2>
+
+          <label class="field">
+            <span class="field-label" id="lb-title">要做什么</span>
+            <input class="field-input" id="fm-title" type="text" maxlength="48" placeholder="例如：体检预约、交房租、朋友生日" />
+          </label>
+
+          <div class="field" id="field-kind">
+            <span class="field-label">重复方式</span>
+            <div class="seg" role="group">
+              <button class="seg-btn" type="button" data-kind="once" id="seg-once">单次</button>
+              <button class="seg-btn" type="button" data-kind="weekly" id="seg-weekly">每周</button>
+              <button class="seg-btn" type="button" data-kind="monthly" id="seg-monthly">每月</button>
+            </div>
+          </div>
+
+          <div class="field" id="field-once">
+            <span class="field-label" id="lb-date">哪一天</span>
+            <input class="field-input" id="fm-date" type="date" />
+          </div>
+
+          <div class="field" id="field-weekly" hidden>
+            <span class="field-label">每个星期几</span>
+            <select class="field-input" id="fm-weekday">
+              <option value="1">周一</option>
+              <option value="2">周二</option>
+              <option value="3">周三</option>
+              <option value="4">周四</option>
+              <option value="5">周五</option>
+              <option value="6">周六</option>
+              <option value="7">周日</option>
+            </select>
+          </div>
+
+          <div class="field" id="field-monthly" hidden>
+            <span class="field-label">每个月的几号</span>
+            <select class="field-input" id="fm-day"></select>
+          </div>
+
+          <div class="field" id="field-time">
+            <span class="field-label">几点</span>
+            <input class="field-input" id="fm-time" type="time" step="60" value="10:00" />
+          </div>
+
+          <label class="field">
+            <span class="field-label" id="lb-note">备注（可选）</span>
+            <textarea class="field-input field-area" id="fm-note" rows="3" maxlength="160" placeholder="要带什么、找谁、怎么联系"></textarea>
+          </label>
+
+          <p class="form-hint" id="fm-hint">单次事件从你记下的这一刻开始算进度</p>
+          <p class="form-error" id="fm-error" hidden></p>
+
+          <button class="btn btn-primary" id="fm-save" type="button">保存</button>
+        </article>
+      </section>
+
+      <footer class="foot">
+        <span id="foot-note">纯本地计算 · 不联网 · 不弹提醒 · 数据只在这台机器上</span>
+      </footer>
+    </main>
+
+    <div class="toast" id="toast" hidden></div>
+    <script src="./skill.js"></script>
+  </body>
+</html>

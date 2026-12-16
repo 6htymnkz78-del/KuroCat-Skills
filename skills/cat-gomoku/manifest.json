@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "cat-gomoku",
+  "code": "KCS-CAT-GOMOKU",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minClientVersion": "5.2.3",
+  "author": "野渡",
+  "license": "MIT",
+  "official": false,
+  "featured": false,
+  "category": "companion",
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "offlineOnly": true,
+  "permissions": [
+    "pet.snapshot",
+    "pet.meta",
+    "storage.local",
+    "image.export"
+  ],
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/cat-gomoku",
+  "window": {
+    "width": 560,
+    "height": 780,
+    "resizable": true,
+    "minWidth": 440,
+    "minHeight": 640
+  },
+  "name": {
+    "zh-CN": "猫咪五子棋",
+    "zh-TW": "貓咪五子棋",
+    "en-US": "Cat Gomoku",
+    "ja-JP": "ねこ五目並べ",
+    "ko-KR": "고양이 오목",
+    "es-ES": "Gomoku Felino",
+    "pt-BR": "Gomoku do Gato",
+    "ru-RU": "Кошачье гомоку",
+    "de-DE": "Katzen-Gomoku"
+  },
+  "tagline": {
+    "zh-CN": "你养的这只猫，执白跟你下五子棋",
+    "zh-TW": "你養的這隻貓，執白跟你下五子棋",
+    "en-US": "The cat you actually own takes white and plays you",
+    "ja-JP": "飼っている猫が白を持って相手をしてくれます",
+    "ko-KR": "키우는 고양이가 백을 잡고 둡니다",
+    "es-ES": "Tu propio gato juega con blancas contra ti",
+    "pt-BR": "O seu gato joga de brancas contra você",
+    "ru-RU": "Ваш кот играет белыми против вас",
+    "de-DE": "Deine eigene Katze spielt mit Weiß gegen dich"
+  },
+  "description": {
+    "zh-CN": "15 路五子棋，你执黑先手，对面就是你在养的那只猫。三档难度：陪玩会给机会，认真会读你的双三，不让棋会算你下一手。猫会边下边说话，赢了夸你、输了嘴硬。今日胜负与连胜记在技能隔离存储里，跨天归零。下完一盘可导出 960×1280 战报 PNG，含猫咪实拍、胜负、总手数、今日战绩与整盘棋谱缩略图。全部在技能卡片内完成，不弹窗、不跳转、零网络请求，不读取任何按键内容。",
+    "zh-TW": "15 路五子棋，你執黑先手，對面就是你正在養的那隻貓。三檔難度：陪玩會給機會，認真會讀你的雙三，不讓棋會算你下一手。貓會邊下邊說話，贏了誇你、輸了嘴硬。今日勝負與連勝記在技能隔離儲存裡，跨天歸零。下完一盤可匯出 960×1280 戰報 PNG，含貓咪實拍、勝負、總手數、今日戰績與整盤棋譜縮圖。全部在技能卡片內完成，不彈窗、不跳轉、零網路請求，不讀取任何按鍵內容。",
+    "en-US": "A 15x15 gomoku board where you take black and the opponent is your own cat. Three levels: Playful gives you room, Serious reads your double threats, No Mercy calculates your next move. Your cat talks while it plays, gloats when it wins and gets defensive when it loses. Today's wins, losses and streak persist in the skill's isolated storage and reset each day. After each game you can export a 960x1280 report PNG with your cat's live snapshot, the result, move count, daily record and a thumbnail of the finished board. Everything stays inside the skill card: no popups, no navigation, zero network requests and no keystroke reading.",
+    "ja-JP": "15路の五目並べ。あなたが黒を持ち、相手は飼っている猫です。難易度は3段階——「遊び」は手を緩め、「本気」はあなたの連続三を読み、「手加減なし」は次の一手まで計算します。猫は打ちながら話し、勝てば褒め、負ければ言い訳します。今日の勝敗と連勝はスキルの隔離ストレージに保存され、日付が変わるとリセット。一局終了後は猫の実写・勝敗・総手数・今日の戦績・盤面サムネイル入りの960×1280戦報PNGを書き出せます。すべてスキルカード内で完結し、ポップアップも画面遷移もなく、通信ゼロ、入力内容は読みません。",
+    "ko-KR": "15줄 오목. 당신이 흑을 잡고, 상대는 키우는 고양이입니다. 난이도 3단계 — '같이 놀기'는 봐주고, '진지하게'는 당신의 연속 삼을 읽고, '안 봐주기'는 다음 수까지 계산합니다. 고양이는 두면서 말을 걸고, 이기면 칭찬하고 지면 변명합니다. 오늘의 승패와 연승은 격리 저장소에 보관되고 날짜가 바뀌면 초기화됩니다. 한 판이 끝나면 고양이 스냅샷, 승패, 총 수, 오늘 전적, 판면 썸네일이 담긴 960×1280 전적 PNG를 내보낼 수 있습니다. 모든 동작은 스킬 카드 안에서 끝나며 팝업도 화면 이동도 없고, 네트워크 요청 없이 입력 내용도 읽지 않습니다.",
+    "es-ES": "Un gomoku de 15x15 donde tú llevas negras y el rival es tu propio gato. Tres niveles: Jugar da ventaja, En serio lee tus dobles amenazas, Sin piedad calcula tu siguiente jugada. El gato habla mientras juega, te felicita si ganas y se justifica si pierde. Las victorias, derrotas y la racha del día se guardan en el almacenamiento aislado y se reinician cada día. Al terminar puedes exportar un PNG de 960x1280 con la foto del gato, el resultado, el número de jugadas, el récord diario y una miniatura del tablero final. Todo ocurre dentro de la tarjeta del skill: sin ventanas emergentes, sin navegación, sin red y sin leer lo que escribes.",
+    "pt-BR": "Um gomoku 15x15 em que você joga de pretas e o adversário é o seu próprio gato. Três níveis: Brincadeira dá espaço, Sério lê suas ameaças duplas, Sem piedade calcula sua próxima jogada. O gato conversa enquanto joga, elogia quando você ganha e se justifica quando perde. Vitórias, derrotas e sequência do dia ficam no armazenamento isolado e zeram a cada dia. Ao terminar você exporta um PNG 960x1280 com o snapshot do gato, o resultado, o total de jogadas, o recorde diário e uma miniatura do tabuleiro final. Tudo dentro do cartão do skill: sem pop-ups, sem navegação, sem rede e sem ler o que você digita.",
+    "ru-RU": "Гомоку на поле 15x15: вы играете чёрными, а соперник — ваш собственный кот. Три уровня: «Поиграем» даёт фору, «Серьёзно» читает ваши двойные угрозы, «Без пощады» просчитывает следующий ход. Кот комментирует партию, хвалит за победу и оправдывается за поражение. Победы, поражения и серия дня хранятся в изолированном хранилище и сбрасываются ежедневно. После партии можно выгрузить PNG 960x1280 со снимком кота, результатом, числом ходов, дневным счётом и миниатюрой финальной доски. Всё внутри карточки навыка: без окон, без переходов, без сети и без чтения ввода.",
+    "de-DE": "Ein 15x15-Gomoku: du spielst Schwarz, dein Gegner ist deine eigene Katze. Drei Stufen: „Zum Spielen“ lässt dir Luft, „Ernst“ liest deine Doppeldrohungen, „Ohne Gnade“ berechnet deinen nächsten Zug. Die Katze redet mit, lobt dich beim Sieg und rechtfertigt sich bei Niederlage. Siege, Niederlagen und die Serie des Tages liegen im isolierten Speicher und werden täglich zurückgesetzt. Nach jeder Partie lässt sich ein 960x1280-Bericht als PNG exportieren — mit Katzenfoto, Ergebnis, Zügen, Tagesbilanz und Miniatur des Endbretts. Alles bleibt in der Skill-Karte: keine Pop-ups, kein Seitenwechsel, kein Netzwerk und kein Mitlesen von Eingaben."
+  },
+  "privacyNote": {
+    "zh-CN": "100% 本地离线：不联网、不记录按键内容，只在隔离存储里保存今天的胜负与连胜。",
+    "zh-TW": "100% 本機離線：不連網、不記錄按鍵內容，只在隔離儲存裡保存今天的勝負與連勝。",
+    "en-US": "100% local and offline: no network, never logs keystrokes, only today's results and streak in isolated storage.",
+    "ja-JP": "完全ローカル・オフライン：通信なし、入力の記録なし。今日の勝敗と連勝のみを隔離ストレージに保存します。",
+    "ko-KR": "100% 로컬 오프라인: 네트워크 없음, 입력 내용 기록 없음. 오늘의 승패와 연승만 격리 저장소에 보관합니다.",
+    "es-ES": "100% local y sin conexión: sin red, sin registrar pulsaciones, solo los resultados y la racha de hoy en almacenamiento aislado.",
+    "pt-BR": "100% local e offline: sem rede, sem registrar o que você digita, apenas resultados e sequência de hoje em armazenamento isolado.",
+    "ru-RU": "100% локально и офлайн: без сети и без записи ввода, только результаты и серия дня в изолированном хранилище.",
+    "de-DE": "100% lokal & offline: kein Netzwerk, keine Eingabeaufzeichnung, nur Ergebnisse und Serie des Tages im isolierten Speicher."
+  }
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KuroCat Cat Billiards</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="head">
+      <div class="head-main">
+        <span class="pill">KCS-CAT-BILLIARDS</span>
+        <h1 id="title">猫咪台球厅</h1>
+        <p class="sub" id="sub">拖一杆，它替你把球撞进去</p>
+      </div>
+
+      <div class="cat-seat">
+        <div class="cat-frame" id="cat-frame">
+          <img id="cat-img" alt="当前养的小猫" draggable="false" hidden />
+          <svg class="cat-fallback" id="cat-fallback" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M18 22c0-3-2-6-2-9 3 0 6 2 7 4 2-1 5-1 8 0 1-2 4-4 7-4 0 3-2 6-2 9 2 3 3 6 3 10 0 8-6 14-13 14S13 40 13 32c0-4 1-7 5-10z" />
+            <circle cx="25" cy="32" r="2.4" class="eye" />
+            <circle cx="39" cy="32" r="2.4" class="eye" />
+          </svg>
+          <span class="cat-glow" aria-hidden="true"></span>
+        </div>
+        <p class="bubble" id="bubble">摆球了，你先开。</p>
+      </div>
+    </header>
+
+    <section class="stat-row">
+      <div class="stat">
+        <b id="stat-potted">0</b>
+        <span id="lb-potted">今日进球</span>
+      </div>
+      <div class="stat">
+        <b id="stat-clears">0</b>
+        <span id="lb-clears">今日清台</span>
+      </div>
+      <div class="stat">
+        <b id="stat-best">—</b>
+        <span id="lb-best">最佳杆数</span>
+      </div>
+    </section>
+
+    <section class="table-card" id="table-card">
+      <canvas id="board" width="520" height="300" aria-label="台球桌"></canvas>
+      <div class="table-hint" id="hint">按住台面拖动瞄准，松手开杆</div>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" id="btn-rack">重新摆球</button>
+      <button type="button" class="btn btn-soft" id="btn-copy">复制战报</button>
+      <button type="button" class="btn btn-main" id="btn-save">保存 PNG</button>
+    </div>
+
+    <p class="note" id="note">纯本地离线 · 零网络请求 · 不记录任何按键内容</p>
+
+    <div class="toast" id="toast" hidden></div>
+  </div>
+
+  <script src="./skill.js"></script>
+</body>
+</html>

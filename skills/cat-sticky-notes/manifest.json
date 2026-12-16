@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "cat-sticky-notes",
+  "code": "KCS-CAT-NOTES",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minClientVersion": "5.2.4",
+  "author": "此间无六耳",
+  "license": "MIT",
+  "official": false,
+  "featured": false,
+  "category": "productivity",
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "offlineOnly": true,
+  "permissions": [
+    "pet.snapshot",
+    "pet.meta",
+    "storage.local",
+    "image.export",
+    "pet.reminder"
+  ],
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/cat-sticky-notes",
+  "window": {
+    "width": 460,
+    "height": 720,
+    "resizable": true,
+    "minWidth": 400,
+    "minHeight": 600
+  },
+  "name": {
+    "zh-CN": "猫咪便签",
+    "zh-TW": "貓咪便籤",
+    "en-US": "Cat Sticky Notes"
+  },
+  "tagline": {
+    "zh-CN": "三色便签纸记下琐事，到点你家猫应激式催叫，头顶冒泡提醒你",
+    "zh-TW": "三色便籤紙記下瑣事，到點你家貓應激式催叫，頭頂冒泡提醒你",
+    "en-US": "Pinned notes with a stress-mode meow and a bubble nudge from your cat"
+  },
+  "description": {
+    "zh-CN": "把待办写在黄、粉、蓝三色便签纸上，顶部展示你此刻正在养的猫咪。每张便签可设置单次或每日重复的提醒时间：到点后猫头顶弹出玫红气泡，并连续两声应激式催叫，猫旁 Dock 小条同步显示待办数量与最近提醒时间。支持将任意一张便签连同猫咪抓拍导出为 1080×1440 PNG 分享图。全部数据仅保存在本地隔离存储，零网络请求，不读取任何按键内容。",
+    "zh-TW": "把待辦寫在黃、粉、藍三色便籤紙上，頂部展示你此刻正在養的貓咪。每張便籤可設定單次或每日重複的提醒時間：到點後貓頭頂彈出玫紅氣泡，並連續兩聲應激式催叫，貓旁 Dock 小條同步顯示待辦數量與最近提醒時間。支援將任意一張便籤連同貓咪抓拍匯出為 1080×1440 PNG 分享圖。全部資料僅保存在本機隔離儲存，零網路請求，不讀取任何按鍵內容。",
+    "en-US": "Pin your to-dos on yellow, pink and blue sticky notes with your active cat on top. Each note can carry a one-time or daily reminder: when it is due, a rose bubble appears above the cat, two urgent meows fire in a row, and the Skill Dock keeps the pending count and the next reminder time. Any note can be exported as a 1080x1440 PNG poster together with the cat snapshot. Everything stays in local isolated storage with zero network requests and no keystroke access."
+  },
+  "privacyNote": {
+    "zh-CN": "100% 纯本地离线运行：便签内容仅写入技能隔离存储（上限 64 KB），猫咪抓拍只在内存中使用，零网络请求，绝不记录按键内容。",
+    "zh-TW": "100% 純本機離線執行：便籤內容僅寫入技能隔離儲存（上限 64 KB），貓咪抓拍只在記憶體中使用，零網路請求，絕不記錄按鍵內容。",
+    "en-US": "100% local and offline: notes live only in isolated storage (64 KB cap), the cat snapshot stays in memory, zero network requests and no keystroke logging."
+  }
+}

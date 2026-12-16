@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KuroCat Salary Ticker</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">¥</span>
+        <div class="brand-copy">
+          <strong id="app-title">工资到账计时器</strong>
+          <span id="app-code">KCS-SALARY-TICKER</span>
+        </div>
+      </div>
+      <span class="offline-badge" id="offline-badge">● 100% 本地</span>
+    </header>
+
+    <main class="dashboard" id="export-card">
+      <section class="hero">
+        <div class="hero-kicker" id="hero-kicker">本次开工已到账</div>
+        <div class="amount" id="amount">¥0.00</div>
+        <div class="rate-row">
+          <span class="rate" id="rate">¥0.00 / 秒</span>
+          <span class="sep">·</span>
+          <span class="elapsed" id="elapsed">00:00:00</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-caption">
+          <span id="progress-caption">今日工时进度 0%</span>
+          <span id="progress-right">0.0 / 8.0 h</span>
+        </div>
+      </section>
+
+      <section class="cat-panel">
+        <div class="cat-head">
+          <span class="cat-title" id="cat-title">你的猫咪</span>
+          <button type="button" class="icon-btn" id="btn-refresh-cat" title="重新抓拍当前猫咪" aria-label="重新抓拍">↻</button>
+        </div>
+        <div class="cat-stage">
+          <div class="cat-glow" aria-hidden="true"></div>
+          <img id="cat-img" class="cat-img hidden" alt="当前 KuroCat" draggable="false" />
+          <div class="cat-placeholder" id="cat-placeholder" aria-hidden="true">🐈‍⬛</div>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <div class="stat">
+          <span class="stat-label" id="label-hourly">时薪</span>
+          <strong class="stat-value" id="stat-hourly">¥0.00</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label" id="label-daily">日薪</span>
+          <strong class="stat-value accent" id="stat-daily">¥0.00</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label" id="label-persec">每秒</span>
+          <strong class="stat-value" id="stat-persec">¥0.00</strong>
+        </div>
+      </section>
+    </main>
+
+    <section class="controls">
+      <button type="button" class="settings-toggle" id="btn-settings" aria-expanded="false">
+        <span aria-hidden="true">⚙</span><span id="settings-label">薪资设置</span><span class="caret" aria-hidden="true">▾</span>
+      </button>
+
+      <div class="settings-panel hidden" id="settings-panel">
+        <label class="field" for="inp-monthly">
+          <span id="label-monthly">月薪（元）</span>
+          <input type="number" id="inp-monthly" min="1" step="100" value="12000" />
+        </label>
+        <div class="field-row">
+          <label class="field" for="inp-hours">
+            <span id="label-hours">每日工时</span>
+            <input type="number" id="inp-hours" min="0.5" max="24" step="0.5" value="8" />
+          </label>
+          <label class="field" for="inp-days">
+            <span id="label-days">每月工作日</span>
+            <input type="number" id="inp-days" min="1" max="31" step="0.25" value="21.75" />
+          </label>
+        </div>
+        <button type="button" class="apply-btn" id="btn-apply">应用设置</button>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="primary-btn" id="btn-copy">复制 PNG</button>
+        <button type="button" class="secondary-btn" id="btn-save">保存 PNG</button>
+      </div>
+
+      <div class="footnote" id="footnote">🔒 纯本地薪资推算 · 不联网 · 不读按键</div>
+      <div class="toast hidden" id="toast" role="status"></div>
+    </section>
+  </div>
+  <script src="./skill.js"></script>
+</body>
+</html>

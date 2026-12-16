@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>猫鱼池塘</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true">🐟</span>
+        <span class="brand-name" id="brand-name">猫鱼池塘</span>
+      </div>
+      <div class="coin-pill" id="coin-pill" title="金币余额">
+        <span class="coin-icon" aria-hidden="true">🪙</span>
+        <span id="coin-balance">0</span>
+      </div>
+    </header>
+
+    <main class="pane">
+      <section class="cat-stage">
+        <div class="cat-visual">
+          <img id="cat-img" class="hidden" alt="你此刻正在养的猫" draggable="false" />
+          <div class="cat-fallback" id="cat-fallback" aria-hidden="true">
+            <svg viewBox="0 0 100 100" width="72" height="72" role="img" aria-label="小猫">
+              <path d="M28 38 L22 18 L40 28 Z" fill="#8fbcd6"/>
+              <path d="M72 38 L78 18 L60 28 Z" fill="#8fbcd6"/>
+              <circle cx="50" cy="56" r="30" fill="#a9d2e8"/>
+              <circle cx="39" cy="52" r="4" fill="#20303a"/>
+              <circle cx="61" cy="52" r="4" fill="#20303a"/>
+              <path d="M46 62 L54 62 L50 67 Z" fill="#e89ab0"/>
+              <path d="M50 67 Q50 74 43 75 M50 67 Q50 74 57 75" stroke="#5a7a8c" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              <path d="M30 60 L18 56 M30 66 L19 68 M70 60 L82 56 M70 66 L81 68" stroke="#5a7a8c" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="cat-bubble" id="cat-bubble" role="status">蹲在池边，等鱼游过来…</div>
+      </section>
+
+      <section class="pond-wrap">
+        <canvas id="pond" aria-label="小池塘：小鱼在水面游动"></canvas>
+        <div class="pond-empty" id="pond-empty">水面空空的，点下面按钮画一尾鱼吧</div>
+      </section>
+
+      <section class="action-row">
+        <button type="button" class="primary wide" id="btn-draw">🎣 画一尾鱼 · 2 金币</button>
+      </section>
+
+      <section class="stats-grid">
+        <div class="stat-cell">
+          <span class="stat-value" id="stat-caught">0</span>
+          <span class="stat-label">抓到</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-value" id="stat-escaped">0</span>
+          <span class="stat-label">游走</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-value" id="stat-drawn">0</span>
+          <span class="stat-label">已画</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-value" id="stat-streak">0</span>
+          <span class="stat-label">连抓</span>
+        </div>
+      </section>
+
+      <section class="export-bar">
+        <button type="button" class="ghost" id="btn-copy-img">复制分享图</button>
+        <button type="button" class="ghost" id="btn-save-img">保存 PNG</button>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span class="privacy-pill" id="privacy-pill">🔒 纯本地 · 零联网 · 不读按键</span>
+    </footer>
+
+    <div class="toast hidden" id="toast" role="status"></div>
+  </div>
+  <script src="./skill.js"></script>
+</body>
+</html>

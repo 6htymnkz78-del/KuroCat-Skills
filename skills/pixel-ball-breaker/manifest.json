@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "pixel-ball-breaker",
+  "code": "KCS-PIXEL-BREAKER",
+  "version": "1.4.0",
+  "apiVersion": 1,
+  "minClientVersion": "5.2.4",
+  "author": "bbbbbbo",
+  "license": "MIT",
+  "official": false,
+  "featured": false,
+  "category": "companion",
+  "platforms": ["windows", "macos", "linux"],
+  "offlineOnly": true,
+  "permissions": ["storage.local"],
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/pixel-ball-breaker",
+  "window": {
+    "width": 460,
+    "height": 730,
+    "resizable": true,
+    "minWidth": 380,
+    "minHeight": 620
+  },
+  "name": {
+    "zh-CN": "像素消方块",
+    "zh-TW": "像素消方塊",
+    "en-US": "Pixel Ball Breaker",
+    "ja-JP": "ピクセル・ボールブレイカー",
+    "ko-KR": "픽셀 볼 브레이커",
+    "es-ES": "Rompebloques Pixel",
+    "pt-BR": "Quebra-Blocos Pixel",
+    "ru-RU": "Пиксельный разрушитель блоков",
+    "de-DE": "Pixel-Klotzbrecher"
+  },
+  "tagline": {
+    "zh-CN": "8-bit 像素弹球消块 · 无关卡循环下降 + 经验升级三选一词条 + 6 种特殊方块 + 6 种球属性 + 6 种分数解锁发射器，炮台旁一只像素小黑猫替你按爪子",
+    "zh-TW": "8-bit 像素彈球消塊 · 無關卡循環下降 + 經驗升級三選一詞條 + 6 種特殊方塊 + 6 種球屬性 + 6 種分數解鎖發射器，砲台旁一隻像素小黑貓替你按爪子",
+    "en-US": "8-bit brick breaker · an endlessly descending wall, XP level-ups with 3-card picks, 6 special blocks, 6 ball perks, 6 score-unlocked turrets and a pixel black cat that paws the cannon",
+    "ja-JP": "8-bit ブロック崩し · ステージなしの無限落下 + XP レベルアップの 3 択強化 + 6 種の特殊ブロック + 6 種のボール特性 + スコアで解放される 6 種の発射台"
+  },
+  "description": {
+    "zh-CN": "一个塞进桌宠窗口里的 8-bit 像素弹球消块小游戏。每回合选一个角度，小球依次从炮口打出去，在方块墙之间反复弹射，每撞一下把方块数字削掉「伤害 ×N」点，归零即炸开。这版没有关卡：小球全部回收后，没被消灭的方块整排下降 1 格、顶上补一行新方块，一直循环到方块压到底线为止，方块数字每下降 5 格整体翻倍（1-10 → 5-20 → 15-40 …）。为了降低开局压力，墙上每行会混进 1–2 个特殊方块：● 加 1 颗球、× 伤害 +1、✦ 经验 +25、↺ 存一次「方阵上移」（最多存 2 次，点炮位旁的上移键主动放）、♥ 护盾 +1（上限 1，压线时自动顶掉一次）、◎ 溅射 +2。每击碎 1 格 +1 经验，攒满就升级、全场暂停，从三个词条里挑一个：伤害 +2、球数 +1、穿透 +1、暴击 +2、体积 +1、分裂 +1、溅射 +1、赏金 +1，升级所需经验 = 10 × 当前等级。球属性里穿透最多 3 级、其余无上限，本局累积、失败清空。6 种发射器全部按分数解锁（20,000 / 80,000 / 250,000 / 600,000 / 1,200,000）：标准、扇形、克隆、单向挡板、镜像、连发重炮，一律一颗接一颗依次出手、不齐射，窗口顶部随时切换。全程鼠标/触控瞄准，点击或 Space 发射；炮台整体挪到虚线下方，旁边有一块会明暗闪动的装饰操控钮（纯装饰，按了什么也不会发生）和一只像素小黑猫：眼睛跟着瞄准角度瞟、每三秒眨一次、尾巴一直甩，你一发射它就抬起前爪朝炮口拍一下，球回收时跑过去捞，全清时眯眼笑、失败时耷拉眼。在 KuroCat v5.2.4+ 上还会把「累计下降格数 / 剩余球数 / 距失败格数」实时挂到桌宠旁的 Skill Dock 小条上，点一下就能回到游戏。最高分、解锁进度与音效开关只写进本技能自己的隔离存储，零网络请求、零广告、零收费，100% 纯本地离线沙箱运行。",
+    "zh-TW": "一個塞進桌寵視窗裡的 8-bit 像素彈球消塊小遊戲。每回合選一個角度，小球依次從砲口打出去，在方塊牆之間反覆彈射，每撞一下把方塊數字削掉「傷害 ×N」點，歸零即炸開。這版沒有關卡：小球全部回收後，沒被消滅的方塊整排下降 1 格、頂上補一行新方塊，一直循環到方塊壓到底線為止，方塊數字每下降 5 格整體翻倍（1-10 → 5-20 → 15-40 …）。為了降低開局壓力，牆上每行會混進 1–2 個特殊方塊：● 加 1 顆球、× 傷害 +1、✦ 經驗 +25、↺ 存一次「方陣上移」（最多存 2 次，點砲位旁的上移鍵主動放）、♥ 護盾 +1（上限 1，壓線時自動頂掉一次）、◎ 濺射 +2。每擊碎 1 格 +1 經驗，攢滿就升級、全場暫停，從三個詞條裡挑一個：傷害 +2、球數 +1、貫穿 +1、爆擊 +2、體積 +1、分裂 +1、濺射 +1、賞金 +1，升級所需經驗 = 10 × 當前等級。球屬性中貫穿最多 3 級、其餘無上限，本局累積、失敗清空。6 種發射器全部按分數解鎖（20,000 / 80,000 / 250,000 / 600,000 / 1,200,000）：標準、扇形、克隆、單向擋板、鏡像、連發重砲，一律一顆接一顆依次出手、不齊射，視窗頂部隨時切換。全程滑鼠/觸控瞄準，點擊或 Space 發射；砲台整體移到虛線下方，旁邊有一塊會明暗閃動的裝飾操控鈕與一隻像素小黑貓：眼睛跟著瞄準角度瞟、每三秒眨一次、尾巴一直甩，你一發射牠就抬起前爪朝砲口拍一下，球回收時跑過去撈，全清時瞇眼笑、失敗時垂眼。KuroCat v5.2.4+ 上會把「累計下降格數 / 剩餘球數 / 距失敗格數」即時掛到桌寵旁的 Skill Dock 小條。最高分、解鎖進度與音效開關只寫入本技能的隔離儲存，零網路、零廣告、100% 純本地離線。",
+    "en-US": "An 8-bit brick breaker living inside your desktop pet's window. Each turn you pick one launch angle and the balls leave the barrel one after another, ricocheting off the block wall and shaving 'damage x N' off every block's number; a block pops the moment its number hits zero. There are no levels here: once every ball is collected the surviving blocks drop one row and a fresh row slides in on top, looping until the wall reaches the bottom line, and block numbers double every 5 rows descended (1-10 → 5-20 → 15-40 ...). To keep the opening gentle, every row hides one or two special blocks: ● +1 ball, × +1 damage, ✦ +25 XP, ↺ store one wall-lift (max 2, release it with the LIFT button beside the turret), ♥ +1 shield (max 1, auto-saves you once at the line) and ◎ +2 splash. Every broken block gives 1 XP; when the bar fills the whole board pauses and you pick one of three cards — Damage +2, Ball +1, Pierce +1, Crit +2, Size +1, Split +1, Splash +1 or Bounty +1 (XP needed = 10 × current level). Pierce caps at 3, everything else stacks without limit, and perks last until the run ends. All six turrets unlock purely by score (20,000 / 80,000 / 250,000 / 600,000 / 1,200,000): Classic, Fan, Clone, Bumper, Mirror and Heavy, every one of them firing a single ball at a time, switchable from the chip bar on top. Aim with mouse or touch, click or press Space to fire. The turret now sits below the dashed line, next to a blinking decorative control knob that does absolutely nothing, and the pixel black cat: its eyes track the aim angle, it blinks every few seconds, its tail keeps swishing, it raises a paw toward the muzzle every time you fire, dashes over to scoop returned balls, squints happily on a board clear and droops when the run ends. On KuroCat v5.2.4+ the rows descended, ball count and rows-to-defeat distance ride along in the cat-side Skill Dock chip. High score, unlocks and sound preference stay in this skill's own isolated storage: zero network, zero ads, zero payment, 100% local and offline.",
+    "ja-JP": "デスクトップペットのウィンドウに収まった 8-bit ブロック崩し。毎ターン角度をひとつ選ぶと、ボールが砲口から 1 球ずつ打ち出され、ブロックの壁で反射しながら数字を「ダメージ ×N」ずつ削り、0 になったブロックは弾けます。このバージョンにステージはありません。全ボール回収後に残ったブロックが 1 段下がり、上にもっと大きな数字の列が入り、壁が下限に届くまでループします。数字は落下 5 段ごとに倍増（1-10 → 5-20 → 15-40 …）。序盤を軽くするため、各行に 1〜2 個の特殊ブロックが混ざります：● ボール +1、× ダメージ +1、✦ 経験値 +25、↺ 「壁押し上げ」を 1 回ストック（最大 2 回、砲台横の LIFT ボタンで発動）、♥ シールド +1（上限 1、下限で 1 回だけ自動救済）、◎ 拡散 +2。ブロックを 1 個壊すごとに経験値 +1、バーが溜まると全停止して 3 択から 1 つ選択：ダメージ +2、ボール +1、貫通 +1、会心 +2、サイズ +1、分裂 +1、拡散 +1、賞金 +1（必要経験値 = 10 × 現在レベル）。貫通のみ最大 3、それ以外は上限なしでそのラン中有効です。6 種の発射台はすべてスコアで解放（20,000 / 80,000 / 250,000 / 600,000 / 1,200,000）：標準・扇状・クローン・一方通行バンパー・ミラー・連射重砲、いずれも 1 球ずつ順番に発射します。マウス／タッチで照準、クリックか Space で発射。砲台は破線の下に移動し、隣には点滅するだけの飾りの操作ノブとピクセルの黒猫がいます。照準に合わせて瞳が動き、数秒おきにまばたきし、尻尾を振り続け、発射のたびに前脚を砲口へ振り上げ、ボール回収時には走って受け止め、全消しでは目を細めて喜び、ゲームオーバーでは目を伏せます。KuroCat v5.2.4+ では落下段数・ボール数・残り段数が猫の隣の Skill Dock に表示されます。最高スコア・解放状況・設定は本スキルの隔離ストレージのみに保存、ネットワーク・広告・課金は一切なしの完全ローカル動作です。"
+  },
+  "privacyNote": {
+    "zh-CN": "100% 纯本地离线运行（connect-src 'none'）：不读键鼠内容、不读窗口标题、不抓拍屏幕、零网络请求。只申请 storage.local，用于在本技能自己的隔离存储（≤64 KB）里保存最高分、累计下降格数、已解锁发射器、击碎统计与音效开关。无广告、无打赏、无外链资源。",
+    "zh-TW": "100% 純本地離線運行（connect-src 'none'）：不讀鍵鼠內容、不讀視窗標題、不抓拍螢幕、零網路請求。只申請 storage.local，於本技能自己的隔離儲存（≤64 KB）內保存最高分、累計下降格數、已解鎖發射器、擊碎統計與音效開關。無廣告、無打賞、無外鏈資源。",
+    "en-US": "100% local & offline (connect-src 'none'): no keystroke contents, no window titles, no screen capture, no network requests. The only permission is storage.local, used to keep high score, rows descended, unlocked turrets, broken-block count and sound preference inside this skill's own ≤64 KB sandboxed storage. No ads, no tipping, no external assets.",
+    "ja-JP": "100% ローカル・オフライン動作（connect-src 'none'）。キー入力内容・ウィンドウタイトル・画面キャプチャは一切扱わず、通信もゼロ。権限は storage.local のみで、最高スコア・累計落下段数・解放済み発射台・サウンド設定を本スキル専用の隔離ストレージ（64 KB 以内）に保存します。広告・投げ銭・外部リンクなし。"
+  }
+}

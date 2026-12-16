@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>猫咪五子棋</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="bar">
+      <div class="brand">
+        <span class="brand-stone"></span>
+        <span class="brand-name">猫咪五子棋</span>
+      </div>
+      <div class="levels" id="levels">
+        <button class="lv" data-level="easy" type="button">陪玩</button>
+        <button class="lv on" data-level="normal" type="button">认真</button>
+        <button class="lv" data-level="hard" type="button">不让棋</button>
+      </div>
+    </header>
+
+    <section class="stage">
+      <div class="board-wrap">
+        <canvas id="board" width="520" height="520"></canvas>
+        <div class="turn" id="turn">
+          <span class="turn-dot" id="turnDot"></span>
+          <span class="turn-text" id="turnText">你执黑，先落子</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="pet-strip">
+      <div class="pet-frame" id="petFrame">
+        <img id="petImg" alt="" />
+        <span class="pet-fallback" id="petFallback">🐾</span>
+      </div>
+      <div class="pet-bubble">
+        <p id="petSay">来一盘？我让你先手。</p>
+        <p class="pet-meta" id="petMeta">正在加载你的猫</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="nums">
+        <div class="num"><b id="nWin">0</b><span>今日胜</span></div>
+        <div class="num"><b id="nLose">0</b><span>今日负</span></div>
+        <div class="num"><b id="nStreak">0</b><span>连胜</span></div>
+        <div class="num"><b id="nMoves">0</b><span>手数</span></div>
+      </div>
+      <div class="acts">
+        <button class="btn ghost" id="btnUndo" type="button">悔棋</button>
+        <button class="btn ghost" id="btnNew" type="button">重开</button>
+        <button class="btn solid" id="btnShare" type="button">导出战报</button>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+  </div>
+  <script src="./skill.js"></script>
+</body>
+</html>

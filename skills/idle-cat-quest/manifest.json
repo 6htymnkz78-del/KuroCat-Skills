@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "idle-cat-quest",
+  "code": "KCS-IDLE-CAT-QUEST",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minClientVersion": "5.2.3",
+  "author": "Loran",
+  "license": "MIT",
+  "official": false,
+  "featured": false,
+  "category": "game",
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "offlineOnly": true,
+  "permissions": [
+    "activity.daily_stats",
+    "pet.snapshot",
+    "pet.meta",
+    "storage.local",
+    "image.export"
+  ],
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/idle-cat-quest",
+  "window": {
+    "width": 480,
+    "height": 760,
+    "resizable": true,
+    "minWidth": 400,
+    "minHeight": 600
+  },
+  "name": {
+    "zh-CN": "猫猫同频远征",
+    "zh-TW": "貓貓同頻遠征",
+    "en-US": "Cat Sync Quest",
+    "ja-JP": "ねこシンク遠征",
+    "ko-KR": "고양이 싱크 원정대",
+    "es-ES": "Sincronía Felina",
+    "pt-BR": "Sincronia Felina",
+    "ru-RU": "Кот в резонансе",
+    "de-DE": "Katzensynchro"
+  },
+  "tagline": {
+    "zh-CN": "晴空草地，你打字，猫出爪：手速变成攻速，点击占比变成暴击率",
+    "zh-TW": "你打字，貓出爪：手速變成攻速，點擊佔比變成暴擊率",
+    "en-US": "A pixel tower run where you type and your cat strikes: keystroke rate becomes attack speed, click share becomes crit rate",
+    "ja-JP": "あなたが打つほど猫が爪を振るう。打鍵速度が攻撃速度に、クリック比率がクリティカル率に",
+    "ko-KR": "당신이 타이핑하면 고양이가 할퀴죠. 타건 속도는 공격 속도로, 클릭 비율은 치명타율로",
+    "es-ES": "Tú tecleas, tu gato ataca: tu ritmo de tecleo es velocidad de ataque y tu proporción de clics es la crítica",
+    "pt-BR": "Você digita, seu gato ataca: o ritmo de digitação vira velocidade de ataque e a proporção de cliques vira crítico",
+    "ru-RU": "Вы печатаете — кот бьёт: скорость набора становится скоростью атаки, доля кликов — шансом крита",
+    "de-DE": "Du tippst, deine Katze schlägt zu: Tipptempo wird Angriffsgeschwindigkeit, Klickanteil wird Kritchance"
+  },
+  "description": {
+    "zh-CN": "小清新日间像素的桌面放置小游戏：你的键盘就是猫的武器。客户端只提供脱敏后的每小时按键与点击次数，技能把它们换算成即时手速——手速越高猫出爪越快，鼠标点击占比越高暴击越狠，连击每层再叠 2% 伤害。同频槽攒满后可手动「爆发」：吃掉当前全部连击，换 6 秒双倍攻速，伤害从 1.2 倍叠到 2.4 倍，所以什么时候开是你自己的决定。首领每 8 秒蓄力一击，连击不足 8 层就会被吃掉一成金币；你一停手猫就打盹，伤害减半，但会攒「憋劲」，回来第一爪最高 ×3。每五层的首领倒下后三选一词条，共 10 种、可叠加。卡面就是你正在养的那只猫，可导出 1080×1440 像素战绩卡。不记录任何按键内容，纯本地、无广告、无付费。",
+    "zh-TW": "小清新日間像素的桌面放置小遊戲：你的鍵盤就是貓的武器。用戶端只提供去識別化後的每小時按鍵與點擊次數，技能把它們換算成即時手速——手速越高貓出爪越快，滑鼠點擊佔比越高暴擊越狠，連擊每層再疊 2% 傷害。同頻槽攢滿後可手動「爆發」：吃掉當前全部連擊，換 6 秒雙倍攻速，傷害從 1.2 倍疊到 2.4 倍，所以什麼時候開是你自己的決定。首領每 8 秒蓄力一擊，連擊不足 8 層就會被吃掉一成金幣；你一停手貓就打盹，傷害減半，但會攢「憋勁」，回來第一爪最高 ×3。每五層的首領倒下後三選一詞條，共 10 種、可疊加。卡面就是你正在養的那隻貓，可匯出 1080×1440 像素戰績卡。不記錄任何按鍵內容，純本地、無廣告、無付費。",
+    "en-US": "A soft pastel pixel-art idle game that only makes sense on a desktop: your keyboard is your cat's weapon. The client hands over nothing but anonymised hourly key and click counts, and the skill turns them into a live typing rate — faster typing means faster strikes, more mouse clicks means harder crits, and every combo step adds 2% damage. Fill the sync gauge and tap Burst: it eats your entire combo and buys 6 seconds of doubled attack speed with damage scaling from 1.2x to 2.4x, so when to fire is your call. Bosses charge a strike every 8 seconds — break your combo below 8 and it takes 10% of your gold. Stop typing and the cat naps at half damage but banks a charge worth up to 3x on the first claw back. Every fifth floor drops a three-card perk draft, ten stackable perks in all. The avatar is the cat you are actually raising, and a 1080x1440 pixel share card is one click away. No key contents are read, fully local, no ads, no payments.",
+    "ja-JP": "ピクセル16ビット調のデスクトップ放置ゲーム。あなたのキーボードが猫の武器になります。クライアントは匿名化された毎時のキー／クリック回数だけを渡し、本スキルがそれをリアルタイムの打鍵速度に変換します。打つほど爪が速くなり、クリック比率が高いほどクリティカルが伸び、コンボ1段ごとにダメージ+2%。シンクゲージが満タンになったら「バースト」を発動：コンボをすべて消費し、6秒間の攻撃速度2倍と、1.2〜2.4倍のダメージを得ます。いつ撃つかはあなたの判断です。ボスは8秒ごとに溜め攻撃を仕掛け、コンボが8未満だと所持金の1割を奪われます。手を止めると猫は丸くなってダメージ半減、その代わり「力溜め」が貯まり、復帰初撃は最大3倍。5階ごとにパーク3択（全10種・重複可）。カードの主役は今飼っているその猫で、1080×1440のピクセル戦績カードを書き出せます。キー内容は読まず、完全ローカル・広告なし・課金なし。",
+    "ko-KR": "픽셀 16비트 감성의 데스크톱 방치형 게임. 당신의 키보드가 고양이의 무기입니다. 클라이언트는 익명화된 시간당 키·클릭 횟수만 넘겨주고, 이 스킬이 그것을 실시간 타건 속도로 환산합니다. 많이 칠수록 발톱이 빨라지고, 클릭 비중이 높을수록 치명타가 강해지며, 콤보 한 단계마다 피해 +2%. 싱크 게이지가 차면 '버스트'를 사용해 콤보를 전부 소모하고 6초간 공격 속도 2배와 1.2~2.4배 피해를 얻습니다. 언제 터뜨릴지는 당신의 판단입니다. 보스는 8초마다 강한 일격을 준비하고, 콤보가 8 미만이면 보유 골드의 10%를 빼앗깁니다. 손을 멈추면 고양이는 낮잠을 자며 피해가 절반이 되지만 '힘 모으기'가 쌓여 복귀 첫 공격은 최대 3배. 5층마다 특성 3장 중 1개(총 10종, 중첩 가능). 카드의 주인공은 지금 키우는 그 고양이이며 1080×1440 픽셀 전적 카드를 내보낼 수 있습니다. 키 내용은 읽지 않으며 완전 로컬, 광고·결제 없음.",
+    "es-ES": "Un juego idle con estética pixel de 16 bits que solo tiene sentido en el escritorio: tu teclado es el arma de tu gato. El cliente solo entrega recuentos horarios anonimizados de teclas y clics, y la skill los convierte en ritmo de tecleo en vivo: más velocidad, golpes más rápidos; más clics, críticos más duros; y cada paso de combo suma 2% de daño. Llena la barra de sincronía y pulsa Ráfaga: consume todo tu combo y compra 6 segundos con el doble de velocidad y daño de 1,2x a 2,4x, así que cuándo dispararla es tu decisión. Los jefes cargan un golpe cada 8 segundos: si tu combo baja de 8, se lleva el 10% de tu oro. Si dejas de escribir, el gato duerme a la mitad de daño pero acumula una carga que vale hasta 3x en la primera garra al volver. Cada cinco pisos llega un draft de tres ventajas entre diez acumulables. El avatar es el gato que crías de verdad, y puedes exportar una tarjeta pixelada de 1080x1440. No se lee el contenido de las teclas: todo local, sin anuncios ni pagos.",
+    "pt-BR": "Um jogo idle em pixel art pastel que só faz sentido no desktop: seu teclado é a arma do seu gato. O cliente entrega apenas contagens horárias anonimizadas de teclas e cliques, e a skill as transforma em ritmo de digitação ao vivo: mais rápido você digita, mais rápido ataca; mais cliques, críticos mais fortes; e cada passo de combo soma 2% de dano. Encha a barra de sincronia e toque em Explosão: ela consome todo o seu combo e compra 6 segundos com o dobro de velocidade e dano de 1,2x a 2,4x, então quando soltar é decisão sua. Chefes carregam um golpe a cada 8 segundos: se o combo cair abaixo de 8, ele leva 10% do seu ouro. Se você parar de digitar, o gato cochila com metade do dano mas acumula uma carga que vale até 3x na primeira garra ao voltar. A cada cinco andares vem um draft de três vantagens entre dez acumuláveis. O avatar é o gato que você cria, e o card pixelado 1080x1440 sai em um clique. Nenhum conteúdo de tecla é lido: tudo local, sem anúncios nem pagamentos.",
+    "ru-RU": "Пиксельная 16-битная idle-игра, которая возможна только на десктопе: ваша клавиатура — оружие вашего кота. Клиент передаёт лишь обезличенные почасовые счётчики нажатий и кликов, а навык превращает их в живой темп печати: быстрее печатаете — быстрее бьёт кот, больше кликов — сильнее криты, и каждый шаг комбо даёт +2% урона. Заполните шкалу синхронизации и нажмите «Всплеск»: он съедает всё комбо и даёт 6 секунд двойной скорости с уроном от 1,2 до 2,4 раза, так что момент — ваше решение. Боссы каждые 8 секунд заряжают удар: если комбо ниже 8, они забирают 10% золота. Стоит перестать печатать — кот дремлет с половинным уроном, но копит «заряд», который даёт до 3x на первый удар после возвращения. Каждые пять этажей — выбор из трёх перков (всего десять, складываются). На карточке — ваш кот, а карточку 1080x1440 можно выгрузить в один клик. Содержимое клавиш не читается: всё локально, без рекламы и платежей.",
+    "de-DE": "Ein Pixel-Idle-Spiel im 16-Bit-Look, das nur auf dem Desktop Sinn ergibt: Deine Tastatur ist die Waffe deiner Katze. Der Client liefert ausschließlich anonymisierte stündliche Tasten- und Klickzahlen, und die Skill macht daraus ein Live-Tipptempo: schneller tippen heißt schneller zuschlagen, mehr Klicks heißt härtere Krits, und jeder Combo-Schritt gibt +2% Schaden. Füll die Sync-Leiste und tippe auf Burst: er frisst deine gesamte Combo und kauft 6 Sekunden doppelte Angriffsgeschwindigkeit mit Schaden von 1,2x bis 2,4x – wann du feuerst, entscheidest du. Bosse laden alle 8 Sekunden einen Schlag auf: fällt deine Combo unter 8, nehmen sie 10% deines Goldes. Tippst du nicht, döst die Katze mit halbem Schaden, sammelt aber eine Ladung, die beim ersten Kratzen danach bis zu 3x bringt. Alle fünf Etagen kommt ein Draft aus drei Perks (zehn insgesamt, stapelbar). Auf der Karte steht deine echte Katze, und eine 1080x1440-Pixelkarte ist einen Klick entfernt. Tasteninhalte werden nie gelesen: alles lokal, keine Werbung, keine Zahlungen."
+  },
+  "privacyNote": {
+    "zh-CN": "100% 纯本地离线：只调用 activity.daily_stats 读取客户端已脱敏的每小时按键/点击次数，用来计算手速与暴击率；绝不读取按键内容、密码输入、窗口标题或任何文本。进度只写入本技能 64 KB 隔离存储，猫咪形象与名称仅用于卡面，零网络请求、无广告无付费。",
+    "zh-TW": "100% 純本地離線：僅呼叫 activity.daily_stats 讀取用戶端已去識別化的每小時按鍵／點擊次數，用來計算手速與暴擊率；絕不讀取按鍵內容、密碼輸入、視窗標題或任何文字。進度只寫入本技能 64 KB 隔離儲存，貓咪形象與名稱僅用於卡面，零網路請求、無廣告無付費。",
+    "en-US": "100% local and offline: activity.daily_stats is used only to read the client's already-anonymised hourly key and click counts for computing typing rate and crit chance. Key contents, password fields, window titles and any text are never accessed. Progress is written only to this skill's 64 KB sandbox storage, and the cat image and name are used solely for the share card. No network requests, no ads, no payments.",
+    "ja-JP": "完全ローカル・オフライン。activity.daily_stats は、クライアントがすでに匿名化した毎時のキー／クリック回数を打鍵速度とクリティカル率の計算に使うためだけに呼び出します。キーの中身、パスワード欄、ウィンドウタイトル、テキストは一切読み取りません。進行状況は本スキルの64KB隔離ストレージのみに保存し、猫の画像と名前はカード作成にのみ使用します。通信・広告・課金はありません。",
+    "ko-KR": "100% 로컬 오프라인. activity.daily_stats는 클라이언트가 이미 익명화한 시간당 키·클릭 횟수를 타건 속도와 치명타율 계산에 쓰기 위해서만 호출합니다. 키 내용, 비밀번호 입력란, 창 제목, 어떤 텍스트도 읽지 않습니다. 진행 상황은 이 스킬의 64KB 격리 저장소에만 기록하고, 고양이 이미지와 이름은 카드 제작에만 사용합니다. 네트워크 요청, 광고, 결제가 없습니다.",
+    "es-ES": "100% local y sin conexión: activity.daily_stats solo se usa para leer los recuentos horarios de teclas y clics ya anonimizados por el cliente, y calcular el ritmo de tecleo y la crítica. Nunca se accede al contenido de las teclas, a campos de contraseña, títulos de ventana ni a ningún texto. El progreso solo se guarda en el almacenamiento aislado de 64 KB de esta skill y la imagen y el nombre del gato se usan únicamente para la tarjeta. Sin red, sin anuncios, sin pagos.",
+    "pt-BR": "100% local e offline: activity.daily_stats é usada apenas para ler as contagens horárias de teclas e cliques já anonimizadas pelo cliente, calculando ritmo de digitação e chance de crítico. Conteúdo de teclas, campos de senha, títulos de janela e qualquer texto nunca são acessados. O progresso fica somente no armazenamento isolado de 64 KB desta skill, e a imagem e o nome do gato servem apenas para o card. Sem rede, sem anúncios, sem pagamentos.",
+    "ru-RU": "100% локально и офлайн: activity.daily_stats вызывается только для чтения уже обезличенных клиентом почасовых счётчиков нажатий и кликов — чтобы посчитать темп печати и шанс крита. Содержимое клавиш, поля паролей, заголовки окон и любой текст не читаются. Прогресс хранится лишь в изолированном хранилище навыка (64 КБ), изображение и имя кота используются только для карточки. Без сети, без рекламы, без платежей.",
+    "de-DE": "100% lokal & offline: activity.daily_stats wird ausschließlich genutzt, um die bereits anonymisierten stündlichen Tasten- und Klickzahlen des Clients zu lesen und daraus Tipptempo und Kritchance zu berechnen. Tasteninhalte, Passwortfelder, Fenstertitel und Texte werden nie ausgelesen. Der Fortschritt liegt nur im isolierten 64-KB-Speicher dieser Skill, Bild und Name der Katze dienen allein der Teilen-Karte. Keine Netzwerkzugriffe, keine Werbung, keine Zahlungen."
+  }
+}

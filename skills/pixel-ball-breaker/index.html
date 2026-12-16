@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>像素消方块 · Pixel Ball Breaker</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-theme="arcade">
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-pix" aria-hidden="true">
+          <i class="bp bp1"></i><i class="bp bp2"></i><i class="bp bp3"></i><i class="bp bp4"></i>
+        </span>
+        <div class="brand-text">
+          <h1 class="brand-title" data-i18n="title">像素消方块</h1>
+          <p class="brand-sub" data-i18n="sub">8-BIT 弹球消块 · 一发定生死</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="px-btn px-btn-icon" id="btn-sound" title="音效">♪</button>
+        <button type="button" class="px-btn px-btn-icon" id="btn-help" title="玩法说明">?</button>
+      </div>
+    </header>
+
+    <section class="hud" aria-live="polite">
+      <div class="hud-cell">
+        <span class="hud-k" data-i18n="lvl">下降</span>
+        <span class="hud-v" id="hud-level">0</span>
+      </div>
+      <div class="hud-cell">
+        <span class="hud-k" data-i18n="balls">球</span>
+        <span class="hud-v" id="hud-balls">3</span>
+      </div>
+      <div class="hud-cell">
+        <span class="hud-k" data-i18n="power">伤害</span>
+        <span class="hud-v" id="hud-power">×1</span>
+      </div>
+      <div class="hud-cell">
+        <span class="hud-k" data-i18n="best">最高</span>
+        <span class="hud-v" id="hud-best">0</span>
+      </div>
+      <div class="hud-cell hud-cell-gap" id="hud-gap-cell">
+        <span class="hud-k" data-i18n="gap">距失败</span>
+        <span class="hud-v" id="hud-gap">10</span>
+      </div>
+    </section>
+
+    <section class="gear" aria-label="装备">
+      <button type="button" class="gear-btn" id="gear-launcher" title="切换发射器（T）">
+        <span class="gear-icon" aria-hidden="true">▮</span>
+        <span class="gear-name" id="gear-name">标准发射器</span>
+      </button>
+      <div class="gear-perks" id="gear-perks"></div>
+    </section>
+
+    <section class="stage" id="stage">
+      <div class="stage-inner">
+        <canvas id="board" width="240" height="444"></canvas>
+        <div class="scanlines" aria-hidden="true"></div>
+        <div class="stage-overlay" id="overlay">
+          <div class="overlay-card">
+            <div class="overlay-title" id="overlay-title">准备发射</div>
+            <p class="overlay-sub" id="overlay-sub">移动鼠标瞄准，点击画面或按 Space 发射</p>
+            <button type="button" class="px-btn px-btn-primary" id="overlay-btn">开始</button>
+          </div>
+        </div>
+        <div class="toast" id="toast" role="status"></div>
+      </div>
+    </section>
+
+    <section class="actionbar">
+      <button type="button" class="px-btn px-btn-primary px-btn-wide" id="btn-fire" data-i18n="fire">发射</button>
+      <button type="button" class="px-btn px-btn-wide" id="btn-lift" title="方阵上移 2 格（存起来的道具）">上移 ×0</button>
+      <button type="button" class="px-btn px-btn-wide" id="btn-restart" data-i18n="restart">重开</button>
+    </section>
+
+    <footer class="foot">
+      <span class="privacy-pill" data-i18n="privacy">🔒 纯本机离线 · 只读写本技能存储</span>
+    </footer>
+
+    <div class="sheet hidden" id="sheet">
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <strong id="sheet-title" data-i18n="helps">玩法说明</strong>
+          <button type="button" class="px-btn px-btn-icon" id="btn-sheet-close">×</button>
+        </div>
+        <div class="sheet-body" id="sheet-body"></div>
+      </div>
+    </div>
+
+    <div class="cards hidden" id="cards">
+      <div class="cards-card">
+        <div class="cards-head">
+          <strong id="cards-title">升级！选一个词条</strong>
+          <span class="cards-lv" id="cards-lv">Lv.2</span>
+        </div>
+        <div class="cards-body" id="cards-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./skill.js"></script>
+</body>
+</html>

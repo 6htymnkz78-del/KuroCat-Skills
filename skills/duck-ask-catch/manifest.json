@@ -11,7 +11,11 @@
   "official": false,
   "featured": false,
   "category": "game",
-  "platforms": ["windows", "macos", "linux"],
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
   "offlineOnly": true,
   "permissions": [
     "pet.snapshot",
@@ -19,7 +23,7 @@
     "storage.local",
     "image.export"
   ],
-  "sourceUrl": "https://cnb.cool/kurocat/KuroCat-Skills/-/tree/main/skills/duck-ask-catch",
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/duck-ask-catch",
   "window": {
     "width": 480,
     "height": 720,

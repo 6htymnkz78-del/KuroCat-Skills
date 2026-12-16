@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "cat-billiards",
+  "code": "KCS-CAT-BILLIARDS",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minClientVersion": "5.2.3",
+  "author": "野渡",
+  "license": "MIT",
+  "official": false,
+  "featured": false,
+  "category": "companion",
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "offlineOnly": true,
+  "permissions": [
+    "pet.snapshot",
+    "pet.meta",
+    "storage.local",
+    "image.export",
+    "pet.reminder"
+  ],
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/cat-billiards",
+  "window": {
+    "width": 580,
+    "height": 780,
+    "resizable": true,
+    "minWidth": 460,
+    "minHeight": 640
+  },
+  "name": {
+    "zh-CN": "猫咪台球厅",
+    "zh-TW": "貓咪撞球廳",
+    "en-US": "Cat Billiards",
+    "ja-JP": "ねこビリヤード",
+    "ko-KR": "고양이 당구장",
+    "es-ES": "Billar Felino",
+    "pt-BR": "Bilhar do Gato",
+    "ru-RU": "Кошачий бильярд",
+    "de-DE": "Katzen-Billard"
+  },
+  "tagline": {
+    "zh-CN": "九球一桌，猫在旁边看你怎么打",
+    "zh-TW": "九球一桌，貓在旁邊看你怎麼打",
+    "en-US": "Nine balls, one table, and a cat judging your stroke",
+    "ja-JP": "ナインボールの台と、あなたの撞き方を眺める猫",
+    "ko-KR": "나인볼 한 대, 옆에서 지켜보는 고양이",
+    "es-ES": "Nueve bolas, una mesa y un gato juzgando tu taco",
+    "pt-BR": "Nove bolas, uma mesa e um gato julgando sua tacada",
+    "ru-RU": "Девять шаров, стол и кот, оценивающий ваш удар",
+    "de-DE": "Neun Kugeln, ein Tisch und eine Katze, die zuschaut"
+  },
+  "description": {
+    "zh-CN": "一张可以真打的九球桌：按住台面拖动瞄准、松手出杆，白球带真实碰撞与摩擦减速，六袋下沉、白球掉袋自动重摆。你在养的猫就坐在桌边，进球、空杆、清台都有各自的反应和吐槽。今日进球、今日清台与最佳杆数存在技能隔离存储里，跨天自动归零。清台后可一键生成 900×1200 台球战报 PNG（含猫咪实拍、三项数据与桌面小图）复制或保存。全部本地运行，零网络请求，不读取任何按键内容。",
+    "zh-TW": "一張真的能打的九球桌：按住檯面拖曳瞄準、放手出桿，母球具備真實碰撞與摩擦減速，六個袋口下沉、母球進袋自動重擺。你正在養的貓就坐在桌邊，進球、空桿、清檯各有反應與吐槽。今日進球、今日清檯與最佳桿數存在技能隔離儲存中，跨天自動歸零。清檯後可一鍵生成 900×1200 撞球戰報 PNG（含貓咪實拍、三項數據與桌面小圖）複製或儲存。全部本機執行，零網路請求，不讀取任何按鍵內容。",
+    "en-US": "A nine-ball table you can actually play: drag on the cloth to aim, release to shoot, with real ball-to-ball collisions, friction slow-down, six pockets and automatic cue-ball re-spot. Your own cat sits at the rail and reacts to pots, misses and cleared racks. Today's pots, cleared racks and best stroke count persist in the skill's isolated storage and roll over each day. Clear the table and export a 900×1200 report PNG with your cat's live snapshot, the three numbers and a mini table. Everything runs locally with zero network requests and never reads what you type.",
+    "ja-JP": "本当に撞けるナインボール台。クロス上をドラッグして狙い、離すとショット。球同士の衝突・摩擦による減速・6つのポケット・手球の自動再配置まで再現します。飼っている猫が台のそばに座り、入球・空振り・台清扫でそれぞれ反応します。今日の入球数・クリア数・最少ショット数はスキルの隔離ストレージに保存され、日付が変わるとリセット。クリア後は猫の実写スナップショット入り 900×1200 の戦報 PNG を保存・コピーできます。すべてローカル動作、通信ゼロ、入力内容は一切読みません。",
+    "ko-KR": "실제로 칠 수 있는 나인볼 테이블. 천 위를 드래그해 조준하고 손을 떼면 샷이 나가며, 공끼리 충돌과 마찰 감속, 6개 포켓, 큐볼 자동 재배치까지 구현했습니다. 키우는 고양이가 테이블 옆에 앉아 성공·실패·클리어에 각각 반응합니다. 오늘의 포켓 수, 클리어 수, 최소 샷 수는 격리 저장소에 보관되고 날짜가 바뀌면 초기화됩니다. 클리어 후에는 고양이 스냅샷이 들어간 900×1200 전적 PNG를 저장하거나 복사할 수 있습니다. 전부 로컬 실행, 네트워크 요청 없음, 입력 내용은 읽지 않습니다.",
+    "es-ES": "Una mesa de nueve bolas realmente jugable: arrastra sobre el paño para apuntar y suelta para tirar, con colisiones reales, frenado por fricción, seis troneras y recolocación automática de la blanca. Tu propio gato se sienta junto a la mesa y reacciona a cada bola, fallo y mesa limpiada. Las bolas embolsadas, las mesas limpiadas y tu mejor número de tiros se guardan en el almacenamiento aislado y se reinician cada día. Al limpiar la mesa puedes exportar un PNG de 900×1200 con la foto de tu gato, las tres cifras y una mini mesa. Todo local, sin red y sin leer lo que escribes.",
+    "pt-BR": "Uma mesa de nove bolas de verdade: arraste no pano para mirar e solte para tacar, com colisões reais, desaceleração por atrito, seis caçapas e reposicionamento automático da branca. O seu gato senta ao lado da mesa e reage a cada bola, erro e mesa limpa. Bolas encaçapadas, mesas limpas e o melhor número de tacadas ficam no armazenamento isolado e zeram a cada dia. Ao limpar a mesa você exporta um PNG 900×1200 com o snapshot do gato, os três números e uma mini mesa. Tudo local, sem rede e sem ler o que você digita.",
+    "ru-RU": "Стол для настоящей игры в девятку: тяните по сукну для прицела и отпускайте для удара — с честными столкновениями шаров, затуханием от трения, шестью лузами и авто-возвратом битка. Ваш кот сидит у стола и реагирует на забитые, промахи и очищенный стол. Забитые шары, очищенные столы и лучший результат по ударам хранятся в изолированном хранилище и сбрасываются каждый день. После очистки стола можно сохранить PNG-отчёт 900×1200 со снимком кота, тремя цифрами и мини-столом. Всё локально, без сети и без чтения ввода.",
+    "de-DE": "Ein Neuner-Tisch, auf dem man wirklich spielen kann: zum Zielen über das Tuch ziehen, zum Stoßen loslassen — mit echten Kugelstößen, Reibungsabbremsung, sechs Taschen und automatischem Wiederaufsetzen der Weißen. Deine eigene Katze sitzt am Rand und reagiert auf Treffer, Fehlstöße und abgeräumte Tische. Versenkte Kugeln, abgeräumte Tische und die beste Stoßzahl liegen im isolierten Speicher und werden täglich zurückgesetzt. Nach dem Abräumen lässt sich ein 900×1200-Bericht als PNG mit Katzenfoto, den drei Zahlen und einem Mini-Tisch speichern. Alles lokal, ohne Netzwerk und ohne Tastatureingaben zu lesen."
+  },
+  "privacyNote": {
+    "zh-CN": "100% 本地离线：不联网、不记录按键内容，只在你自己的隔离存储里保存今日进球、清台与最佳杆数。",
+    "zh-TW": "100% 本機離線：不連網、不記錄按鍵內容，只在自己的隔離儲存裡保存今日進球、清檯與最佳桿數。",
+    "en-US": "100% local and offline: no network, never logs keystrokes, only today's pots, clears and best strokes in your own isolated storage.",
+    "ja-JP": "完全ローカル・オフライン：通信なし、入力内容の記録なし。今日の入球数・クリア数・最少ショット数のみを自分の隔離ストレージに保存します。",
+    "ko-KR": "100% 로컬 오프라인: 네트워크 없음, 입력 내용 기록 없음. 오늘의 포켓·클리어·최소 샷 수만 격리 저장소에 보관합니다.",
+    "es-ES": "100% local y sin conexión: sin red, sin registrar pulsaciones, solo tus bolas, mesas y mejor marca del día en almacenamiento aislado.",
+    "pt-BR": "100% local e offline: sem rede, sem registrar o que você digita, apenas suas bolas, mesas e melhor marca do dia em armazenamento isolado.",
+    "ru-RU": "100% локально и офлайн: без сети и без записи ввода, только ваши шары, столы и лучший результат дня в изолированном хранилище.",
+    "de-DE": "100% lokal & offline: kein Netzwerk, keine Tastatureingaben, nur deine Kugeln, Tische und Bestwerte im isolierten Speicher."
+  }
+}

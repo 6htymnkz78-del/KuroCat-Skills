@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KuroCat 猫猫小厨神</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-paw" aria-hidden="true">🐾</span>
+        <span class="brand-text" id="brand-text">猫猫小厨神</span>
+      </div>
+      <div class="top-stats">
+        <span class="badge" id="top-badge">🍲 出锅 0</span>
+        <span class="badge badge-streak" id="top-streak">🔥 0</span>
+      </div>
+    </header>
+
+    <main class="board">
+
+      <!-- 猫咪舞台 -->
+      <section class="cat-card">
+        <div class="cat-frame" id="cat-frame">
+          <span class="cat-floor" aria-hidden="true"></span>
+          <img class="cat-img" id="cat-img" alt="当前 KuroCat" draggable="false" hidden />
+          <div class="cat-fallback" id="cat-fallback" aria-hidden="true">
+            <span class="fallback-ears"></span>
+            <span class="fallback-face">ᓚᘏᗢ</span>
+          </div>
+          <div class="cat-mood" id="cat-mood" aria-hidden="true">😺</div>
+          <div class="cat-glint" id="cat-glint" aria-hidden="true"></div>
+        </div>
+        <div class="bubble" id="bubble">先抓点食材，我等着开饭呢。</div>
+        <div class="cat-meta">
+          <span id="cat-name">KuroCat</span>
+          <span class="dot">·</span>
+          <span id="cat-breed">小黑猫</span>
+        </div>
+      </section>
+
+      <!-- 食材筐 -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title"><span class="panel-icon" aria-hidden="true">🧺</span><span data-i18n="pantry">食材筐</span></h2>
+          <button type="button" class="ghost-btn" id="btn-fish">🎣 <span data-i18n="goFish">去钓一竿</span></button>
+        </div>
+        <div class="pantry-grid" id="pantry-grid"></div>
+      </section>
+
+      <!-- 灶台 -->
+      <section class="panel stove-panel">
+        <div class="panel-head">
+          <h2 class="panel-title"><span class="panel-icon" aria-hidden="true">🍳</span><span data-i18n="stove">灶台</span></h2>
+          <span class="hint" id="combo-hint" data-i18n="pickHint">挑 2-3 样下锅</span>
+        </div>
+
+        <div class="stove-stage" id="stove-stage" data-heat="low">
+          <div class="stove-glow" aria-hidden="true"></div>
+
+          <div class="steam-wrap" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="smoke-wrap" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+          <div class="pot" id="pot">
+            <div class="pot-lid" id="pot-lid" aria-hidden="true"><span class="lid-knob"></span></div>
+            <div class="pot-rim" aria-hidden="true"></div>
+            <div class="pot-body" id="pot-body">
+              <div class="pot-soup" aria-hidden="true"></div>
+              <div class="pot-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="slots" id="slots">
+                <button type="button" class="slot" data-slot="0"><span class="slot-ph">+</span></button>
+                <button type="button" class="slot" data-slot="1"><span class="slot-ph">+</span></button>
+                <button type="button" class="slot" data-slot="2"><span class="slot-ph">+</span></button>
+              </div>
+            </div>
+            <span class="pot-handle left" aria-hidden="true"></span>
+            <span class="pot-handle right" aria-hidden="true"></span>
+          </div>
+
+          <div class="burner" aria-hidden="true">
+            <span class="flame f1"></span>
+            <span class="flame f2"></span>
+            <span class="flame f3"></span>
+            <span class="burner-bar"></span>
+          </div>
+
+          <div class="spark-burst" id="spark-burst" aria-hidden="true">✨</div>
+
+          <div class="cook-progress hidden" id="cook-progress" aria-hidden="true">
+            <span class="cook-progress-fill" id="cook-progress-fill"></span>
+          </div>
+          <p class="stage-caption" id="stage-caption">把食材放进锅里</p>
+        </div>
+
+        <div class="heat-row" id="heat-row" role="group" aria-label="火候">
+          <button type="button" class="heat-chip" data-heat="low"><span class="heat-icon">🔥</span><span data-i18n="low">小火</span></button>
+          <button type="button" class="heat-chip" data-heat="mid"><span class="heat-icon">🔥🔥</span><span data-i18n="mid">中火</span></button>
+          <button type="button" class="heat-chip" data-heat="high"><span class="heat-icon">🔥🔥🔥</span><span data-i18n="high">大火</span></button>
+        </div>
+
+        <div class="cook-bar">
+          <div class="rate-box">
+            <span class="rate-label" data-i18n="successRate">成功率</span>
+            <strong class="rate-value" id="rate-val">--</strong>
+          </div>
+          <button type="button" class="primary-btn" id="btn-cook" disabled>
+            <span data-i18n="cook">下锅！</span>
+          </button>
+        </div>
+
+        <div class="combo-strip">
+          <span class="combo-item" id="streak-pill">🔥 <span data-i18n="streak">连击</span> 0</span>
+          <span class="combo-item" id="fail-pill">🫠 <span data-i18n="burnt">糊锅</span> 0</span>
+        </div>
+      </section>
+
+      <!-- 结果卡 -->
+      <section class="result-card hidden" id="result-card">
+        <div class="result-confetti" id="result-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="result-top">
+          <span class="result-emoji" id="result-emoji">🍲</span>
+          <div class="result-title-wrap">
+            <h3 id="result-title">猫爪鲜鱼鸡腿煲</h3>
+            <p id="result-sub">小猫吃得呼噜呼噜。</p>
+          </div>
+        </div>
+        <div class="result-chips" id="result-chips"></div>
+        <div class="result-actions">
+          <button type="button" class="secondary-btn" id="btn-share-result" data-i18n="shareThis">导出这张图</button>
+          <button type="button" class="ghost-btn" id="btn-again" data-i18n="again">再来一锅</button>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="dock">
+      <button type="button" class="dock-btn" id="btn-export">🖼️ <span data-i18n="exportPng">导出分享图</span></button>
+      <button type="button" class="dock-btn" id="btn-dex">📖 <span data-i18n="dex">图鉴</span> <em id="dex-count">0/9</em></button>
+      <span class="privacy-pill" data-i18n="privacy">🔒 纯本地离线</span>
+    </footer>
+  </div>
+
+  <!-- 钓鱼小游戏 -->
+  <div class="overlay hidden" id="fish-overlay">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 data-i18n="fishTitle">抛竿 · 看准绿区起钩</h3>
+        <button type="button" class="icon-btn" id="btn-fish-close" aria-label="关闭">×</button>
+      </div>
+      <p class="sheet-desc" data-i18n="fishDesc">浮标滑到金区能钓到龙虾，绿区是鸡腿和鲜鱼，扑空就只能空手回家。</p>
+
+      <div class="fish-stage" id="fish-stage">
+        <span class="fish-ripple" id="fish-ripple" aria-hidden="true"></span>
+        <div class="fish-track" id="fish-track">
+          <span class="fish-zone"></span>
+          <span class="fish-gold"></span>
+          <span class="fish-marker" id="fish-marker">
+            <span class="float-bob"></span>
+            <span class="float-arm"></span>
+          </span>
+        </div>
+        <div class="catch-pop" id="catch-pop" aria-hidden="true">🐟</div>
+      </div>
+
+      <div class="sheet-actions">
+        <button type="button" class="primary-btn" id="btn-hook" data-i18n="hook">起钩！</button>
+      </div>
+      <p class="sheet-tip" id="fish-tip">今天手气：—</p>
+    </div>
+  </div>
+
+  <!-- 图鉴 -->
+  <div class="overlay hidden" id="dex-overlay">
+    <div class="sheet sheet-tall">
+      <div class="sheet-head">
+        <h3 data-i18n="dexTitle">菜谱图鉴</h3>
+        <button type="button" class="icon-btn" id="btn-dex-close" aria-label="关闭">×</button>
+      </div>
+      <p class="dex-legend" data-i18n="dexLegend">未解锁的菜谱会给出食材数与部分线索，多试几种火候就能补齐。</p>
+      <div class="dex-list" id="dex-list"></div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status"></div>
+
+  <script src="./skill.js"></script>
+</body>
+</html>

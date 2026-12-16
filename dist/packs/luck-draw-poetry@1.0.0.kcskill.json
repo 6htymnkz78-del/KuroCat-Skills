@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "luck-draw-poetry",
+  "code": "KCS-LUCK-DRAW",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minClientVersion": "5.2.3",
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "luck-draw-poetry",
+    "code": "KCS-LUCK-DRAW",
+    "version": "1.0.0",
+    "apiVersion": 1,
+    "minClientVersion": "5.2.3",
+    "author": "你好",
+    "license": "MIT",
+    "official": false,
+    "featured": false,
+    "category": "companion",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "offlineOnly": true,
+    "permissions": [
+      "storage.local",
+      "image.export"
+    ],
+    "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/luck-draw-poetry",
+    "window": {
+      "width": 440,
+      "height": 540,
+      "resizable": true,
+      "minWidth": 360,
+      "minHeight": 460
+    },
+    "name": {
+      "zh-CN": "上上签",
+      "zh-TW": "上上籤",
+      "en-US": "Luck Draw Poetry"
+    },
+    "tagline": {
+      "zh-CN": "每日三支古风上上签，随机抽签并导出签卡 PNG",
+      "zh-TW": "每日三支古風上上籤，隨機抽籤並匯出籤卡 PNG",
+      "en-US": "Draw up to 3 classic fortune slips daily and export your luck card PNG"
+    },
+    "description": {
+      "zh-CN": "趣味古风抽签小游戏，每日最多抽取 3 支签（大吉/中吉/小吉/平签），支持一键导出 800×1000 签卡图片，仅供娱乐。",
+      "zh-TW": "趣味古風抽籤小遊戲，每日最多抽取 3 支籤（大吉/中吉/小吉/平籤），支援一鍵匯出 800×1000 籤卡圖片，僅供娛樂。",
+      "en-US": "A lightweight fortune draw mini-game with up to 3 daily draws and 800×1000 PNG fortune card export."
+    },
+    "privacyNote": {
+      "zh-CN": "100% 纯本地离线：仅在隔离存储中保存当日抽签次数与结果，零网络请求。",
+      "zh-TW": "100% 純本地離線：僅在隔離儲存中保存當日抽籤次數與結果，零網路請求。",
+      "en-US": "100% local and offline: only stores daily draw count and last slip locally, zero network requests."
+    },
+    "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"128\" height=\"128\" viewBox=\"0 0 128 128\">\n  <circle cx=\"64\" cy=\"64\" r=\"56\" fill=\"#946b3c\"/>\n  <text x=\"64\" y=\"76\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"48\">签</text>\n</svg>"
+  },
+  "bundleHtml": "<!DOCTYPE html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"UTF-8\">\r\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n<title>上上签</title>\r\n<style>\n*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,serif;}\r\nbody{background:#111;color:#f4e9d8;padding:20px;}\r\n.container{max-width:420px;margin:0 auto;text-align:center;}\r\nh2{margin-bottom:12px;color:#e6c88a;}\r\n.tip{margin-bottom:16px;color:#aaa;min-height:20px;}\r\n.card-wrap{min-height:260px;margin-bottom:20px;padding:16px;border:1px solid #5a4b38;border-radius:12px;color:#f0ddb8;white-space:pre-line;}\r\nbutton{padding:10px 20px;margin:6px;border:none;border-radius:8px;background:#946b3c;color:#fff;font-size:16px;cursor:pointer;}\r\nbutton:disabled{background:#444;cursor:not-allowed;}\n</style>\r\n</head>\r\n<body>\r\n  <div class=\"container\">\r\n    <h2>上上签</h2>\r\n    <div class=\"tip\" id=\"tipText\"></div>\r\n    <div class=\"card-wrap\" id=\"cardWrap\"></div>\r\n    <button id=\"drawBtn\">抽签</button>\r\n    <button id=\"saveBtn\" disabled>保存签卡</button>\r\n  </div>\r\n  <script>\nconst KuroSkill = window.KuroSkill;\r\nconst POOL = [\r\n  {title:\"大吉\",text:\"云开雾散，前路坦荡，所愿皆有回响。\"},\r\n  {title:\"大吉\",text:\"时来运转，安稳顺遂，好事慢慢靠近。\"},\r\n  {title:\"中吉\",text:\"稳步前行，不必心急，耕耘自有收获。\"},\r\n  {title:\"中吉\",text:\"风波渐息，守心自安，静待时机。\"},\r\n  {title:\"小吉\",text:\"平淡是福，少虑少忧，平安即是上上。\"},\r\n  {title:\"平签\",text:\"守正自持，静待变化，不宜冒进。\"},\r\n];\r\n\r\nconst drawBtn = document.getElementById(\"drawBtn\");\r\nconst saveBtn = document.getElementById(\"saveBtn\");\r\nconst tipText = document.getElementById(\"tipText\");\r\nconst cardWrap = document.getElementById(\"cardWrap\");\r\n\r\nlet todayKey;\r\nlet state = { count:0, date:\"\", last:null };\r\n\r\n// 初始化\r\nasync function init(){\r\n  const now = new Date();\r\n  todayKey = `${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()}`;\r\n  const raw = await KuroSkill.storage.get(\"luck_draw_state\");\r\n  if(raw){\r\n    state = JSON.parse(raw);\r\n  }\r\n  // 跨天重置次数\r\n  if(state.date !== todayKey){\r\n    state = { count:0, date:todayKey, last:null };\r\n    await saveState();\r\n  }\r\n  render();\r\n}\r\n\r\nasync function saveState(){\r\n  await KuroSkill.storage.set(\"luck_draw_state\", JSON.stringify(state));\r\n}\r\n\r\nfunction render(){\r\n  tipText.innerText = `今日剩余抽签次数：${3 - state.count}`;\r\n  if(state.last){\r\n    cardWrap.innerText = `${state.last.title}\\n\\n${state.last.text}`;\r\n    saveBtn.disabled = false;\r\n  }else{\r\n    cardWrap.innerText = \"\";\r\n    saveBtn.disabled = true;\r\n  }\r\n  drawBtn.disabled = state.count >= 3;\r\n}\r\n\r\ndrawBtn.addEventListener(\"click\", async ()=>{\r\n  if(state.count >= 3) return;\r\n  const pick = POOL[Math.floor(Math.random() * POOL.length)];\r\n  state.count += 1;\r\n  state.last = pick;\r\n  await saveState();\r\n  render();\r\n});\r\n\r\nsaveBtn.addEventListener(\"click\", async ()=>{\r\n  // 截取卡片区域生成图片，调用平台导出接口\r\n  const canvas = document.createElement(\"canvas\");\r\n  canvas.width = 800;\r\n  canvas.height = 1000;\r\n  const ctx = canvas.getContext(\"2d\");\r\n  ctx.fillStyle = \"#111\";\r\n  ctx.fillRect(0,0,800,1000);\r\n  ctx.fillStyle = \"#e6c88a\";\r\n  ctx.font = \"bold 48px serif\";\r\n  ctx.textAlign = \"center\";\r\n  ctx.fillText(state.last.title, 400, 220);\r\n  ctx.fillStyle = \"#f0ddb8\";\r\n  ctx.font = \"28px serif\";\r\n  ctx.fillText(state.last.text, 400, 320);\r\n  const png = canvas.toDataURL(\"image/png\");\r\n  await KuroSkill.image.savePng(png);\r\n});\r\n\r\ninit();\n</script>\r\n</body>\r\n</html>\r\n"
+}

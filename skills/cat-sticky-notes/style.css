@@ -1,0 +1,613 @@
+/* KuroCat · 猫咪便签 (KCS-CAT-NOTES) — 浅色便签纸主题，纯本地离线技能 */
+
+:root {
+  --paper-bg: #f6f1e6;
+  --paper-bg-deep: #efe7d6;
+  --card-cream: #fffdf7;
+  --ink: #3d382f;
+  --ink-soft: #7c7466;
+  --ink-faint: #a99f8e;
+  --line: #e4dccb;
+  --dark: #2c2823;
+  --rose: #e05577;
+  --rose-soft: #f7d3dd;
+  --yellow: #fff1b6;
+  --yellow-deep: #ecd77e;
+  --pink: #ffd8e3;
+  --pink-deep: #f0aebf;
+  --blue: #d3e5ff;
+  --blue-deep: #a6c6f2;
+  --shadow: 0 10px 26px rgba(74, 61, 38, 0.12);
+  --shadow-sm: 0 4px 12px rgba(74, 61, 38, 0.1);
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Segoe UI",
+    system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  background:
+    radial-gradient(1200px 480px at 12% -8%, rgba(255, 241, 182, 0.55), transparent 60%),
+    radial-gradient(900px 420px at 108% 0%, rgba(211, 229, 255, 0.5), transparent 55%),
+    var(--paper-bg);
+}
+
+.app-shell {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 20px 18px 26px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---------- 顶部栏 ---------- */
+
+.topbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.title-block h1 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: 1px;
+  font-weight: 800;
+}
+
+.title-sub {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--ink-soft);
+  letter-spacing: 0.5px;
+}
+
+.new-btn {
+  flex: none;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 999px;
+  background: var(--dark);
+  color: #fdf6e3;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.new-btn:hover {
+  transform: translateY(-1px);
+}
+
+.new-btn:active {
+  transform: translateY(0);
+  opacity: 0.85;
+}
+
+/* ---------- 猫咪展示区 ---------- */
+
+.cat-stage {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  background: rgba(255, 253, 247, 0.82);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.cat-frame {
+  position: relative;
+  flex: none;
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #fffdf6, #f4ecdb);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.cat-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cat-fallback {
+  position: relative;
+  width: 66px;
+  height: 56px;
+  margin-top: 10px;
+  background: #2c2926;
+  border-radius: 46% 46% 42% 42%;
+}
+
+.fb-ear {
+  position: absolute;
+  top: -11px;
+  width: 0;
+  height: 0;
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+  border-bottom: 15px solid #2c2926;
+}
+
+.fb-ear-l {
+  left: 6px;
+  transform: rotate(-14deg);
+}
+
+.fb-ear-r {
+  right: 6px;
+  transform: rotate(14deg);
+}
+
+.fb-eye {
+  position: absolute;
+  top: 18px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f3c455;
+}
+
+.fb-eye-l {
+  left: 16px;
+}
+
+.fb-eye-r {
+  right: 16px;
+}
+
+.cat-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.cat-name {
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cat-breed {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.refresh-btn {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--card-cream);
+  color: var(--ink-soft);
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.3s ease, color 0.15s ease;
+}
+
+.refresh-btn:hover {
+  color: var(--ink);
+}
+
+.refresh-btn.spin {
+  transform: rotate(360deg);
+}
+
+/* ---------- 编辑面板 ---------- */
+
+.editor {
+  margin-top: 14px;
+  padding: 16px;
+  background: var(--card-cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.ed-title,
+.ed-body,
+.ed-time {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffefa;
+  color: var(--ink);
+  font: inherit;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ed-title:focus,
+.ed-body:focus,
+.ed-time:focus {
+  border-color: var(--yellow-deep);
+  box-shadow: 0 0 0 3px rgba(236, 215, 126, 0.25);
+}
+
+.ed-title {
+  font-weight: 700;
+}
+
+.ed-body {
+  margin-top: 10px;
+  resize: vertical;
+  min-height: 72px;
+}
+
+.ed-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.ed-colors {
+  display: flex;
+  gap: 10px;
+}
+
+.color-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  box-shadow: inset 0 -3px 6px rgba(0, 0, 0, 0.08);
+  padding: 0;
+}
+
+.color-dot.yellow {
+  background: var(--yellow);
+}
+
+.color-dot.pink {
+  background: var(--pink);
+}
+
+.color-dot.blue {
+  background: var(--blue);
+}
+
+.color-dot.active {
+  border-color: var(--ink);
+}
+
+.ed-time-row {
+  justify-content: space-between;
+}
+
+.ed-time {
+  width: auto;
+  flex: 1;
+  min-width: 180px;
+  padding: 8px 10px;
+}
+
+.ed-daily {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ed-daily input {
+  accent-color: var(--rose);
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+
+.ed-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.ed-btn {
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.ed-btn:hover {
+  transform: translateY(-1px);
+}
+
+.ed-btn.ghost {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+.ed-btn.primary {
+  border: none;
+  background: var(--dark);
+  color: #fdf6e3;
+}
+
+/* ---------- 便签列表 ---------- */
+
+.notes-wrap {
+  margin-top: 18px;
+}
+
+.list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding: 0 2px;
+}
+
+#list-summary {
+  font-size: 12px;
+  color: var(--ink-soft);
+  letter-spacing: 0.5px;
+}
+
+.clear-done-btn {
+  border: none;
+  background: none;
+  color: var(--ink-faint);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.clear-done-btn:hover {
+  color: var(--rose);
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.note-card {
+  position: relative;
+  padding: 16px 16px 12px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  animation: note-in 0.28s ease both;
+}
+
+.note-card:nth-child(odd) {
+  transform: rotate(-0.55deg);
+}
+
+.note-card:nth-child(even) {
+  transform: rotate(0.65deg);
+}
+
+.note-card.paper-yellow {
+  background: linear-gradient(165deg, var(--yellow) 0%, #f8e69a 100%);
+}
+
+.note-card.paper-pink {
+  background: linear-gradient(165deg, var(--pink) 0%, #f8bfce 100%);
+}
+
+.note-card.paper-blue {
+  background: linear-gradient(165deg, var(--blue) 0%, #b9d4f7 100%);
+}
+
+.note-card.is-done {
+  opacity: 0.6;
+}
+
+.note-card.is-done .note-title {
+  text-decoration: line-through;
+  text-decoration-color: var(--ink-faint);
+}
+
+.note-card.urgent-pulse {
+  animation: urgent-pulse 0.9s ease 2;
+}
+
+.note-title {
+  margin: 0 4px 0 0;
+  font-size: 15px;
+  font-weight: 800;
+  word-break: break-word;
+}
+
+.note-body {
+  margin: 6px 0 0;
+  color: #5b5448;
+  font-size: 13px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.note-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #6b6253;
+}
+
+.note-meta .meta-urgent {
+  color: var(--rose);
+  font-weight: 800;
+}
+
+.note-actions {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 4px;
+}
+
+.note-act-btn {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  color: #5b5448;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.note-act-btn:hover {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink);
+}
+
+.note-act-btn.danger:hover {
+  color: var(--rose);
+}
+
+/* ---------- 空状态与页脚 ---------- */
+
+.empty-state {
+  padding: 40px 12px;
+  text-align: center;
+  color: var(--ink-faint);
+}
+
+.empty-art {
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.footer {
+  margin-top: 22px;
+  text-align: center;
+}
+
+.privacy-pill {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 253, 247, 0.7);
+  color: var(--ink-faint);
+  font-size: 11px;
+  letter-spacing: 0.4px;
+}
+
+/* ---------- Toast ---------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  max-width: 86%;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(44, 40, 35, 0.92);
+  color: #fdf6e3;
+  font-size: 13px;
+  box-shadow: var(--shadow);
+  animation: toast-in 0.2s ease both;
+  z-index: 30;
+}
+
+/* ---------- 动画 ---------- */
+
+@keyframes note-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes urgent-pulse {
+  0%,
+  100% {
+    box-shadow: var(--shadow);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(224, 85, 119, 0.35), var(--shadow);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- 滚动条 ---------- */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d8cdb6;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (max-width: 420px) {
+  .app-shell {
+    padding: 16px 12px 22px;
+  }
+
+  .cat-stage {
+    gap: 10px;
+    padding: 12px;
+  }
+}

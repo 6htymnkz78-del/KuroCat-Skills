@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Cat Billiards">
+  <defs>
+    <radialGradient id="feltG" cx="34%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#3f7363" />
+      <stop offset="1" stop-color="#22453b" />
+    </radialGradient>
+    <radialGradient id="ballG" cx="34%" cy="30%" r="70%">
+      <stop offset="0" stop-color="#5a5a5a" />
+      <stop offset="1" stop-color="#141414" />
+    </radialGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#c9a87c" />
+  <rect x="7" y="7" width="50" height="50" rx="12" fill="url(#feltG)" />
+  <circle cx="16" cy="16" r="4.6" fill="#0c1512" />
+  <circle cx="48" cy="16" r="4.6" fill="#0c1512" />
+  <circle cx="16" cy="48" r="4.6" fill="#0c1512" />
+  <circle cx="48" cy="48" r="4.6" fill="#0c1512" />
+  <circle cx="32" cy="33" r="13" fill="url(#ballG)" />
+  <circle cx="32" cy="33" r="6.4" fill="#f7f3ec" />
+  <text x="32" y="36.6" font-family="Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" text-anchor="middle" fill="#1c1c1c">8</text>
+  <circle cx="17.5" cy="38" r="6" fill="#fbf8f0" />
+  <circle cx="19" cy="36" r="3.4" fill="#b4763f" opacity="0.28" />
+  <path d="M44 22l3-4 2 4z" fill="#c9a87c" opacity="0.65" />
+</svg>

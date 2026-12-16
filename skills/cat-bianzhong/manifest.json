@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "cat-bianzhong",
+  "code": "KCS-CAT-BIANZHONG",
+  "version": "2.2.0",
+  "apiVersion": 2,
+  "minClientVersion": "5.2.5",
+  "author": "窗边栗子",
+  "license": "MIT",
+  "official": false,
+  "featured": false,
+  "category": "entertainment",
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "offlineOnly": true,
+  "permissions": [
+    "pet.react",
+    "file.local",
+    "activity.daily_stats"
+  ],
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/cat-bianzhong",
+  "window": {
+    "width": 1152,
+    "height": 708,
+    "minWidth": 720,
+    "minHeight": 470,
+    "resizable": true
+  },
+  "name": {
+    "zh-CN": "猫咪编钟 · 听岚",
+    "en-US": "Cat Chimes · Tinglan"
+  },
+  "tagline": {
+    "zh-CN": "跟着小乐官听岚敲响十二口钟，打字成曲或双手联弹。",
+    "en-US": "Play twelve bells with Tinglan, type to a melody or join a duet."
+  },
+  "description": {
+    "zh-CN": "听曲、打字、联弹、自由和四键音游。支持钢琴厅 v1 曲谱、变速、单曲循环、猫咪护航和猫旁控制。",
+    "en-US": "Listen, type, play a duet, improvise or take a rhythm challenge. Import piano v1 scores, change speed, repeat and use the pet dock."
+  },
+  "privacyNote": {
+    "zh-CN": "曲谱由你手选，只在内存中解析。仅在主动开启跨窗跟奏后读取脱敏按键总数差值。不保存按键内容、曲谱或成绩。",
+    "en-US": "Selected scores stay in memory. Only opt-in cross-window play reads aggregate key counts. No key contents, scores or results are stored."
+  },
+  "changelog": {
+    "zh-CN": "新增列表循环。三首原创曲和导入曲可连续演奏，切歌保留倍速和联弹模式。",
+    "en-US": "Play the entire set on repeat, including your imported score. Speed and duet mode carry over."
+  }
+}

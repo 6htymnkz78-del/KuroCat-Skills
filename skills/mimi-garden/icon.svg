@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="咪咪菜园">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdf6ec"/>
+      <stop offset="1" stop-color="#e6f6e9"/>
+    </linearGradient>
+    <linearGradient id="pot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e8a97e"/>
+      <stop offset="1" stop-color="#cf7f52"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#4fae62"/>
+      <stop offset="1" stop-color="#8ed67a"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="none" stroke="#e2ded3" stroke-width="1.4"/>
+
+  <g fill="#3a3a44">
+    <path d="M12 17.5 L15.6 12.4 L19 17.2 Z"/>
+    <path d="M45 17.2 L48.4 12.4 L52 17.5 Z"/>
+  </g>
+
+  <path d="M22 34 h20 l-2.6 15.4 a3 3 0 0 1 -2.97 2.5 h-9.86 a3 3 0 0 1 -2.97 -2.5 Z" fill="url(#pot)"/>
+  <rect x="19.6" y="29.6" width="24.8" height="5.6" rx="2.2" fill="#f0b98f"/>
+  <path d="M22.4 33.2 h19.2 l-0.5 3.2 h-18.2 Z" fill="#8b5a3c" opacity="0.85"/>
+
+  <path d="M32 30 C32 25.4 32 22 32 19.4" stroke="#4fae62" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M32 24.4 C27.4 24.4 24.2 21.6 23.6 17.4 C28.4 17.2 31.4 20 32 24.4 Z" fill="url(#leaf)"/>
+  <path d="M32 21.6 C32.6 17.6 35.4 14.8 40 14.4 C40.6 18.8 37.6 21.4 32 21.6 Z" fill="url(#leaf)"/>
+
+  <circle cx="48.5" cy="42" r="2.1" fill="#ffd76e"/>
+  <circle cx="15.5" cy="45" r="1.5" fill="#ffd76e" opacity="0.75"/>
+</svg>

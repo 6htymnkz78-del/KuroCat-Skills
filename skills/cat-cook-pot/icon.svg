@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="KuroCat 猫猫小厨神">
+  <defs>
+    <linearGradient id="potBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB877"/>
+      <stop offset="1" stop-color="#F0864A"/>
+    </linearGradient>
+    <linearGradient id="bgWarm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF6E9"/>
+      <stop offset="1" stop-color="#FFE6CE"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" rx="16" fill="url(#bgWarm)"/>
+  <!-- steam -->
+  <path d="M25 17c0-3 3-3.5 3-6.5" fill="none" stroke="#E8C6A6" stroke-width="2" stroke-linecap="round"/>
+  <path d="M33 16c0-3.5 3.5-4 3.5-7.5" fill="none" stroke="#E8C6A6" stroke-width="2" stroke-linecap="round"/>
+  <path d="M40 18c0-2.5 2.5-3 2.5-5.5" fill="none" stroke="#E8C6A6" stroke-width="2" stroke-linecap="round"/>
+  <!-- cat ears on pot -->
+  <path d="M16 26l2-8 7 5z" fill="#F0864A"/>
+  <path d="M48 26l-2-8-7 5z" fill="#F0864A"/>
+  <!-- pot body -->
+  <rect x="10" y="24" width="44" height="27" rx="9" fill="url(#potBody)"/>
+  <!-- lid rim -->
+  <rect x="13" y="24" width="38" height="6" rx="3" fill="#FFD9B0"/>
+  <!-- cat face on pot -->
+  <circle cx="26" cy="38" r="2.4" fill="#4A3A2E"/>
+  <circle cx="38" cy="38" r="2.4" fill="#4A3A2E"/>
+  <path d="M29 43q3 3 6 0" fill="none" stroke="#4A3A2E" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="21" cy="42" r="2" fill="#FF9F8E" opacity="0.75"/>
+  <circle cx="43" cy="42" r="2" fill="#FF9F8E" opacity="0.75"/>
+  <!-- handles -->
+  <path d="M6 32c-4 0-4 8 0 8" fill="none" stroke="#E0763A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M58 32c4 0 4 8 0 8" fill="none" stroke="#E0763A" stroke-width="3" stroke-linecap="round"/>
+  <!-- paw plate -->
+  <ellipse cx="32" cy="55" rx="9" ry="2.6" fill="#E8C6A6" opacity="0.6"/>
+</svg>

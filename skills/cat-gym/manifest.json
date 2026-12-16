@@ -10,7 +10,11 @@
   "official": false,
   "featured": false,
   "category": "companion",
-  "platforms": ["windows", "macos", "linux"],
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
   "offlineOnly": true,
   "permissions": [
     "pet.snapshot",
@@ -19,7 +23,7 @@
     "image.export",
     "pet.reminder"
   ],
-  "sourceUrl": "https://cnb.cool/kurocat/KuroCat-Skills/-/tree/main/skills/cat-gym",
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/cat-gym",
   "window": {
     "width": 420,
     "height": 780,

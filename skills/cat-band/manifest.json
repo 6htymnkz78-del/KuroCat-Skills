@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "cat-band",
+  "code": "KCS-CAT-BAND",
+  "version": "1.0.0",
+  "apiVersion": 2,
+  "minClientVersion": "5.2.5",
+  "author": "无限进化",
+  "authorUrl": "https://cnb.cool/",
+  "license": "MIT",
+  "official": false,
+  "featured": false,
+  "category": "companion",
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "offlineOnly": true,
+  "permissions": [
+    "pet.meta",
+    "pet.react",
+    "pet.snapshot",
+    "storage.local",
+    "image.export"
+  ],
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/cat-band",
+  "window": {
+    "width": 500,
+    "height": 840,
+    "resizable": true,
+    "minWidth": 400,
+    "minHeight": 680
+  },
+  "name": {
+    "zh-CN": "猫咪乐队",
+    "zh-TW": "貓咪樂隊",
+    "en-US": "Cat Band",
+    "ja-JP": "ねこバンド",
+    "ko-KR": "고양이 밴드"
+  },
+  "tagline": {
+    "zh-CN": "点鼓垫、扫吉他和弦，16 步鼓机自动伴奏，猫在旁边跟着节奏欢呼",
+    "zh-TW": "點鼓墊、掃吉他和弦，16 步鼓機自動伴奏，貓在旁邊跟著節奏歡呼",
+    "en-US": "Tap drum pads, strum guitar chords, run a 16-step groove while your cat cheers along",
+    "ja-JP": "ドラムを叩き、ギターを鳴らし、16ステップのリズムで猫が盛り上がる",
+    "ko-KR": "드럼 패드를 누르고 기타 코드를 치며 16스텝 그루브에 고양이가 환호해요"
+  },
+  "description": {
+    "zh-CN": "一个 100% 本地合成的迷你乐队：6 个架子鼓垫（底鼓、军鼓、踩镲、拍手、嗵鼓、镲）、6 个吉他和弦（C/Dm/Em/F/G/Am）一键扫弦，以及 16 步鼓机和 C-G-Am-F 自动和弦伴奏。可调节 BPM 与音量，支持键盘快捷键，演奏音符数与设置保存在隔离存储。开始/停止、每百个音符时猫头顶冒泡，猫旁 Dock 显示 BPM 与播放进度并可一键暂停，桌宠会随演奏开心、欢呼、挥手。还能把当前猫咪和演奏数据导出成一张高清演奏卡。所有声音由 Web Audio 实时合成，不加载任何音频文件、不联网、不记录按键内容。",
+    "en-US": "A fully local synthesized mini band: 6 drum pads, 6 guitar chords with strum, a 16-step sequencer and an auto C-G-Am-F chord backing. Adjust BPM and volume, use keyboard shortcuts, and persist note counts and settings in isolated storage. The cat bubbles on start/stop and every 100 notes, the side Dock shows BPM/progress with a quick pause, and the pet reacts to the groove. Export a high-res performance card with your current cat. Every sound is synthesized live with Web Audio; no audio files, no network, no key logging."
+  },
+  "privacyNote": {
+    "zh-CN": "100% 纯本地离线运行：声音全部由浏览器音频接口实时合成，不加载外部音频、不发起任何网络请求，也不记录你按了哪些键；仅把 BPM、音量、鼓点编排与演奏计数保存在本技能隔离存储中。",
+    "en-US": "100% local and offline: all sounds are synthesized in real time, no external audio, no network requests, and no key logging. Only BPM, volume, drum pattern and note counts are kept in the skill's isolated storage."
+  }
+}

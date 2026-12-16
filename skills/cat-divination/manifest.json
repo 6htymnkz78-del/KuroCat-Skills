@@ -10,7 +10,11 @@
   "official": false,
   "featured": false,
   "category": "companion",
-  "platforms": ["windows", "macos", "linux"],
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
   "offlineOnly": true,
   "permissions": [],
   "window": {
@@ -39,5 +43,6 @@
     "zh-CN": "在本地离线生成结果，无权限申请，不收集或保存数据。",
     "zh-TW": "在本機離線產生結果，無權限申請，不收集或儲存資料。",
     "en-US": "Results are generated offline. No permissions, data collection, or storage."
-  }
+  },
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/cat-divination"
 }

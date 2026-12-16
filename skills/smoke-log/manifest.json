@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "smoke-log",
+  "code": "KCS-SMOKE-LOG",
+  "version": "1.0.0",
+  "apiVersion": 2,
+  "minClientVersion": "5.2.5",
+  "author": "情歌",
+  "license": "MIT",
+  "official": false,
+  "featured": false,
+  "category": "lifestyle",
+  "platforms": ["windows", "macos", "linux"],
+  "offlineOnly": true,
+  "permissions": [
+    "pet.snapshot",
+    "storage.local",
+    "image.export"
+  ],
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/smoke-log",
+  "window": {
+    "width": 660,
+    "height": 800,
+    "resizable": true,
+    "minWidth": 560,
+    "minHeight": 620
+  },
+  "name": {
+    "zh-CN": "抽烟记录",
+    "zh-TW": "抽菸紀錄",
+    "en-US": "Smoke Log",
+    "ja-JP": "喫煙記録",
+    "ko-KR": "흡연 기록",
+    "es-ES": "Registro de Tabaco",
+    "pt-BR": "Registro de Cigarro",
+    "ru-RU": "Дневник курения",
+    "de-DE": "Rauch-Tagebuch"
+  },
+  "tagline": {
+    "zh-CN": "一张浅色小卡：猫守着烟灰缸，记下今天第几根、抽的什么烟",
+    "zh-TW": "一張淺色小卡：貓守著菸灰缸，記下今天第幾根、抽的什麼菸",
+    "en-US": "A light card where your cat guards the ashtray: today's tally, brands and your limit",
+    "ja-JP": "明るいカードに、愛猫と灰皿。今日の本数・銘柄・上限まであと何本",
+    "ko-KR": "밝은 카드에 고양이와 재떨이. 오늘 몇 개비인지, 어떤 브랜드인지, 한도까지 얼마나 남았는지",
+    "es-ES": "Una tarjeta clara con tu gato y el cenicero: cuántos hoy, de qué marca y cuánto queda",
+    "pt-BR": "Um cartão claro com seu gato e o cinzeiro: quantos hoje, qual marca e quanto resta",
+    "ru-RU": "Светлая карточка с котом и пепельницей: сколько сегодня, какой марки и сколько осталось",
+    "de-DE": "Eine helle Karte mit Katze und Aschenbecher: wie viele heute, welche Marke, wie viel bleibt"
+  },
+  "description": {
+    "zh-CN": "一张浅色卡片：左边是你此刻正在养的猫，右边是今天抽了几根、离自设上限还剩几根。点「记一根」就落账，可以填抽的是什么烟（自动记住最近常抽的牌子，下次一键复用），也可以标一句当时在干什么（饭后 / 压力 / 犯困 / 习惯 / 社交）。下面那只烟灰缸会随着记录一根根堆起烟头，今天抽了多少一眼就有数；7 天柱状图看节奏，连续没超上限的天数会一直亮着。想少抽的时候按「先忍 5 / 10 / 15 分钟」，猫旁 Dock 会显示原生倒数，忍过去了猫猫从头顶冒泡夸你一句。支持一键复制或保存 1080×1440 分享图，纯本地运行、零联网、不读取任何按键内容。",
+    "zh-TW": "一張淺色卡片：左邊是你此刻正在養的貓，右邊是今天抽了幾根、離自訂上限還剩幾根。點「記一根」就入帳，可以填抽的是什麼菸（自動記住最近常抽的牌子，下次一鍵沿用），也能標一句當下在做什麼（飯後 / 壓力 / 犯困 / 習慣 / 社交）。下面的菸灰缸會隨著紀錄一根根堆起菸蒂，今天抽了多少一眼就有數；7 天柱狀圖看節奏，連續沒超上限的天數會一直亮著。想少抽時按「先忍 5 / 10 / 15 分鐘」，貓旁 Dock 會顯示原生倒數，忍過去了貓貓從頭頂冒泡誇你一句。支援一鍵複製或儲存 1080×1440 分享圖，純本機執行、零連網、不讀取任何按鍵內容。",
+    "en-US": "A light card: your active cat on the left, today's tally and how many are left before your own limit on the right. Tap once to log a cigarette, type the brand (recent brands are remembered and reusable in one tap) and optionally tag what you were doing (after a meal / stress / sleepy / habit / social). The ashtray below fills up one butt at a time so the day's count is visible at a glance; a 7-day bar chart shows the rhythm and your streak of days under the limit stays lit. When you want to hold off, tap “hold 5 / 10 / 15 min” and the Skill Dock next to the cat runs a native countdown — the cat pops a bubble to cheer you when you make it. Copy or save a 1080×1440 share card. Fully local, zero network, never reads keystrokes.",
+    "ja-JP": "明るいカード：左に今の愛猫、右に今日の本数と自分で決めた上限までの残り。1タップで記録でき、銘柄を入力すれば最近の銘柄を覚えて次回はワンタップ。その時の状況（食後／ストレス／眠気／習慣／付き合い）も選べます。下の灰皿には吸い殻が1本ずつ増え、今日の本数が一目で分かります。7日間の棒グラフでリズムを確認、上限を超えなかった連続日数が点灯。控えたいときは「5／10／15分だけ我慢」を押すと、猫の横の Skill Dock がネイティブのカウントダウンを表示し、乗り切ると猫が頭上で褒めてくれます。1080×1440 の共有画像をコピー／保存可能。完全ローカル、通信ゼロ、キー入力は読み取りません。",
+    "ko-KR": "밝은 카드: 왼쪽에는 지금 키우는 고양이, 오른쪽에는 오늘 몇 개비인지와 스스로 정한 한도까지 남은 수. 한 번 누르면 기록되고, 브랜드를 입력하면 최근 브랜드를 기억해 다음에 한 번에 쓸 수 있습니다. 그때 하던 일(식후 / 스트레스 / 졸음 / 습관 / 사교)도 표시할 수 있어요. 아래 재떨이에는 꽁초가 하나씩 쌓여 오늘 몇 개비인지 한눈에 보이고, 7일 막대 그래프와 한도를 넘지 않은 연속 일수가 표시됩니다. 줄이고 싶을 때 ‘5 / 10 / 15분 참기’를 누르면 고양이 옆 Skill Dock이 네이티브 카운트다운을 보여주고, 버텨내면 고양이가 머리 위 말풍선으로 칭찬해 줍니다. 1080×1440 공유 이미지 복사·저장 지원. 완전 로컬, 통신 없음, 키 입력 내용은 읽지 않습니다.",
+    "es-ES": "Una tarjeta clara: tu gato actual a la izquierda, cuántos llevas hoy y cuánto queda del límite que tú mismo pusiste a la derecha. Un toque para registrar, escribe la marca (se recuerdan las recientes) y etiqueta qué estabas haciendo. El cenicero se va llenando colilla a colilla para que el día se vea de un vistazo; un gráfico de 7 días muestra el ritmo y tu racha de días sin pasarte queda encendida. Si quieres aguantar, pulsa «esperar 5 / 10 / 15 min» y el Skill Dock junto al gato hace la cuenta atrás nativa; si lo logras, el gato te felicita con un globo. Copia o guarda una tarjeta 1080×1440. Todo local, sin red y sin leer tus teclas.",
+    "pt-BR": "Um cartão claro: seu gato atual à esquerda, quantos você fumou hoje e quanto resta do limite que você definiu à direita. Um toque para registrar, digite a marca (as recentes ficam salvas) e marque o que estava fazendo. O cinzeiro vai enchendo bituca por bituca para você ver o dia de relance; um gráfico de 7 dias mostra o ritmo e a sequência de dias sem passar do limite fica acesa. Se quiser segurar, toque em «esperar 5 / 10 / 15 min» e o Skill Dock ao lado do gato faz a contagem nativa; se aguentar, o gato solta um balão elogiando. Copie ou salve um card 1080×1440. Totalmente local, sem rede e sem ler teclas.",
+    "ru-RU": "Светлая карточка: слева ваш кот, справа — сколько выкурили сегодня и сколько осталось до собственного лимита. Одно нажатие для записи, можно указать марку (недавние запоминаются) и отметить, чем занимались. Пепельница ниже наполняется окурками, так что день видно сразу; график за 7 дней показывает ритм, а серия дней без превышения лимита подсвечивается. Если хочется сдержаться, нажмите «продержаться 5 / 10 / 15 мин» — Skill Dock рядом с котом покажет нативный отсчёт, а кот похвалит вас пузырём. Копирование и сохранение карточки 1080×1440. Всё локально, без сети, без чтения клавиш.",
+    "de-DE": "Eine helle Karte: links deine aktuelle Katze, rechts wie viele du heute geraucht hast und wie viel bis zu deinem eigenen Limit bleibt. Ein Tipp zum Erfassen, Marke eintippen (letzte Marken werden gemerkt) und optional notieren, was du gerade gemacht hast. Der Aschenbecher unten füllt sich Kippe für Kippe, sodass der Tag auf einen Blick sichtbar ist; ein 7-Tage-Balkendiagramm zeigt den Rhythmus, und deine Serie an Tagen unter dem Limit bleibt hervorgehoben. Wenn du durchhalten willst, tippe auf „5 / 10 / 15 Min aushalten“ – das Skill Dock neben der Katze zeigt einen nativen Countdown, und die Katze lobt dich per Sprechblase. 1080×1440-Karte kopieren oder speichern. Alles lokal, ohne Netz, ohne Tasteneingaben."
+  },
+  "privacyNote": {
+    "zh-CN": "100% 纯本地离线：记录、烟名与偏好只写入本机隔离存储（上限 512 KB），零网络请求，不读取任何按键内容、窗口标题或密码框输入，无广告、无付费诱导。",
+    "zh-TW": "100% 純本機離線：紀錄、菸名與偏好只寫入本機隔離儲存（上限 512 KB），零網路請求，不讀取任何按鍵內容、視窗標題或密碼框輸入，無廣告、無付費誘導。",
+    "en-US": "100% local & offline: logs, brand names and preferences live only in the isolated local store (512 KB cap), with zero network requests, no keystroke or window-title access, no ads and no paid prompts.",
+    "ja-JP": "完全ローカル・オフライン：記録・銘柄・設定は端末の分離ストレージ（512 KB 上限）のみに保存。通信ゼロ、キー入力・ウィンドウタイトル・パスワード欄は一切読み取りません。広告や課金誘導もありません。",
+    "ko-KR": "100% 로컬 오프라인: 기록·브랜드·설정은 기기 내 격리 저장소(512 KB 제한)에만 저장됩니다. 네트워크 요청 없음, 키 입력·창 제목·비밀번호 입력은 읽지 않으며 광고나 결제 유도도 없습니다.",
+    "es-ES": "100 % local y sin conexión: registros, marcas y preferencias solo en el almacén aislado del equipo (límite 512 KB), sin peticiones de red, sin leer teclas, títulos de ventana ni contraseñas, sin anuncios ni pagos.",
+    "pt-BR": "100% local e offline: registros, marcas e preferências ficam apenas no armazenamento isolado do dispositivo (limite de 512 KB), sem requisições de rede, sem ler teclas, títulos de janela ou senhas, e sem anúncios ou cobranças.",
+    "ru-RU": "100 % локально и офлайн: записи, марки и настройки хранятся только в изолированном хранилище устройства (до 512 КБ), без сетевых запросов, без доступа к клавишам, заголовкам окон и паролям, без рекламы и платных предложений.",
+    "de-DE": "100 % lokal & offline: Einträge, Marken und Einstellungen liegen nur im isolierten Speicher des Geräts (max. 512 KB), ohne Netzwerkanfragen, ohne Zugriff auf Tasten, Fenstertitel oder Passwörter, ohne Werbung und ohne Bezahlhinweise."
+  }
+}

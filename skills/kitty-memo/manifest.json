@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "kitty-memo",
+  "code": "KCS-KITTY-MEMO",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minClientVersion": "5.2.5",
+  "author": "狼人",
+  "license": "MIT",
+  "official": false,
+  "featured": false,
+  "category": "productivity",
+  "platforms": ["windows", "macos", "linux"],
+  "offlineOnly": true,
+  "permissions": ["pet.meta", "pet.snapshot", "storage.local"],
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/kitty-memo",
+  "window": {
+    "width": 420,
+    "height": 760,
+    "resizable": true,
+    "minWidth": 360,
+    "minHeight": 560
+  },
+  "name": {
+    "zh-CN": "进度猫",
+    "zh-TW": "進度貓",
+    "en-US": "Progress Cat"
+  },
+  "tagline": {
+    "zh-CN": "遥遥有期——把未来要做的事排成一条进度条，最近的排最上面，点开就看细节",
+    "zh-TW": "遙遙有期——把未來要做的事排成一條進度條，最近的排最上面，點開就看細節",
+    "en-US": "Future plans as progress bars: soonest on top, tap any card for details"
+  },
+  "description": {
+    "zh-CN": "一个纯本地的事件进度总览。把约会、体检、三天后的换季整理，或者每周固定某天、每月固定某日要做的事记下来，列表按「距离现在还有多久」排序，最近的在最上面、远的往下排；每张卡片带一条细进度条，点进去能看完整标题、备注、具体日期时刻、还剩多久与当前进度百分比。单次事件从你记下它的那一刻开始计时；每周/每月周期事件按「上一次发生 → 下一次发生」滚动，每到一个周期就归零重来。猫旁边的小条只显示最近那一条的发光进度与剩余时间，点一下就打开面板。全部数据只存在本机隔离存储，不联网、不提醒、不打扰。",
+    "zh-TW": "一個純本地的事件進度總覽。把約會、要打的電話、三天後的房屋大清掃，或者每週固定某天、每月固定某日要做的事記下來，列表按「距離現在還有多久」排序，最近的在最上面、遠的往下排；每張卡片帶一條細進度條，點進去能看完整標題、備註、具體日期時刻、還剩多久與當前進度百分比。單次事件從你記下它的那一刻開始計時；每週／每月週期事件按「上一次發生 → 下一次發生」滾動，每到一個週期就歸零重來。貓旁邊的小條只顯示最近那一條的發光進度與剩餘時間，點一下就打開面板。全部資料只存在本機隔離存儲，不聯網、不提醒、不打擾。",
+    "en-US": "A local-only progress overview of everything ahead of you: dates, calls you owe somebody, a deep-clean three days out, or recurring plans every week or every month. The list sorts by time remaining — soonest on top, furthest below — and every card carries a slim progress bar. Open one to see the full title, note, exact date and time, remaining time and current percentage. One-off plans count from the moment you wrote them down; weekly and monthly plans roll from the previous occurrence to the next one and reset every cycle. The dock widget beside your cat shows the nearest plan's glowing progress and time left; click it to open the panel. Everything stays in local isolated storage — offline, no reminders, no interruptions."
+  },
+  "privacyNote": {
+    "zh-CN": "100% 纯本地离线：只保存你自己填写的事件标题、备注与时间，猫的截图只在面板内显示、不落盘也不上传；零网络请求，不读取任何按键内容。",
+    "zh-TW": "100% 純本機離線：只保存你自己填寫的事件標題、備註與時間，貓的截圖只在面板內顯示、不落盤也不上傳；零網路請求，不讀取任何按鍵內容。",
+    "en-US": "100% local & offline: only the titles, notes and times you type are stored. The cat snapshot renders in the panel only and is never written to disk or uploaded. No network, no keystroke data."
+  }
+}

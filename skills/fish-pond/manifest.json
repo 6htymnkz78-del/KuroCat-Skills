@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "fish-pond",
+  "code": "KCS-FISH-POND",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minClientVersion": "5.2.3",
+  "author": "桃桃",
+  "license": "MIT",
+  "official": false,
+  "featured": false,
+  "category": "entertainment",
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "offlineOnly": true,
+  "permissions": [
+    "pet.snapshot",
+    "pet.meta",
+    "storage.local",
+    "image.export"
+  ],
+  "window": {
+    "width": 520,
+    "height": 700,
+    "resizable": true,
+    "minWidth": 460,
+    "minHeight": 620
+  },
+  "name": {
+    "zh-CN": "猫鱼池塘",
+    "zh-TW": "貓魚池塘",
+    "en-US": "Cat Fish Pond",
+    "ja-JP": "ねこの魚つり池"
+  },
+  "tagline": {
+    "zh-CN": "画一尾小鱼在水面游，猫咪蹲守扑鱼，抓到赚金币、金币再兑换画鱼次数",
+    "zh-TW": "畫一尾小魚在水面游，貓咪蹲守撲魚，抓到賺金幣、金幣再兌換畫魚次數",
+    "en-US": "Draw a fish swimming on the pond; your cat pounces to catch it and earns coins for more draws.",
+    "ja-JP": "水面に魚を描いて泳がせ、ねこが飛びついて捕るとコインゲット。コインで次の魚を描けます。"
+  },
+  "description": {
+    "zh-CN": "一张海洋蓝小池塘卡片：左边是你此刻正在养的猫（3D / 2D 实时抓拍，透明背景）蹲在池边，点「画一尾鱼」花 2 金币，小鱼在水面来回游动；过几秒小猫随机扑鱼，抓到一尾返 2 金币（稀有金鱼 +5），扑空则鱼游走、退回 1 金币。挂机时小猫每 20 秒自己摸来 1 金币（上限 10），不会因连续扑空而卡死。金币余额、画鱼 / 抓到 / 逃脱 / 连抓计数都存在本地隔离存储，跨天不清零；支持把当前战绩与猫咪合成 1080×1350 分享图复制或保存 PNG。纯本地运行、零联网、不读取任何按键内容。",
+    "zh-TW": "一張海洋藍小池塘卡片：左邊是你此刻正在養的貓（3D / 2D 即時抓拍，透明背景）蹲在池邊，點「畫一尾魚」花 2 金幣，小魚在水面來回游動；過幾秒小貓隨機撲魚，抓到一尾返 2 金幣（稀有金魚 +5），撲空則魚游走、退回 1 金幣。掛機時小貓每 20 秒自己摸來 1 金幣（上限 10），不會因連續撲空而卡死。金幣餘額、畫魚 / 抓到 / 逃脫 / 連抓計數都存在本機隔離儲存，跨天不清零；支援把當前戰績與貓咪合成 1080×1350 分享圖複製或儲存 PNG。純本機執行、零連網、不讀取任何按鍵內容。",
+    "en-US": "An ocean-blue pond card: your current cat (live 3D / 2D snapshot on transparent background) crouches by the water. Tap \"draw a fish\" for 2 coins and a little fish swims across the surface; after a few seconds the cat randomly pounces — a catch refunds 2 coins (rare golden fish +5), a miss lets the fish swim away and refunds 1 coin. While idle the cat fishes up 1 coin every 20s (cap 10), so you never get stuck at zero. Coin balance and draw / caught / escaped / streak counts persist in isolated local storage across days. Compose a 1080×1350 score card with your cat and copy or save it as PNG. Fully local, zero network, never reads keystrokes.",
+    "ja-JP": "マリンブルーの小さな池カード：左に今の愛猫（3D/2D リアルタイム撮影・透過背景）が池辺に伏せます。「魚を描く」で2コイン払うと魚が水面を泳ぎ、数秒後にねこがランダムで飛びつき、捕れば2コイン還元（金色魚は+5）、外せば魚は逃げて1コイン返却。放置中は20秒ごとに1コインを自力で獲得（上限10）、ゼロで詰まりません。コイン残高・描画/捕獲/逃走/連続記録はローカル隔離ストレージに保存され日をまたいでも消えません。成績と猫を合成した1080×1350カードをコピー/保存。完全ローカル、通信ゼロ、入力内容は読み取りません。"
+  },
+  "privacyNote": {
+    "zh-CN": "100% 纯本地离线运行：不申请键鼠统计权限，不接触任何按键内容、窗口标题或密码框；金币与战绩只写入宿主隔离存储，零网络请求；无广告、无打赏、无付费诱导。",
+    "zh-TW": "100% 純本機離線執行：不申請鍵鼠統計權限，不接觸任何按鍵內容、視窗標題或密碼框；金幣與戰績只寫入宿主隔離儲存，零網路請求；無廣告、無打賞、無付費誘導。",
+    "en-US": "100% local & offline: no keystroke-statistics permission, no key contents, window titles or password fields touched; coins and scores live only in isolated local storage with zero network requests; no ads, tips, or paid prompts.",
+    "ja-JP": "完全ローカル・オフライン：キー統計権限は要求せず、入力内容・ウィンドウタイトル・パスワード欄に触れません。コインと成績は隔離ローカルストレージのみ、通信ゼロ。広告・投げ銭・課金誘導なし。"
+  },
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/fish-pond"
+}

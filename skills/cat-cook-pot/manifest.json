@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "cat-cook-pot",
+  "code": "KCS-CAT-COOK",
+  "version": "1.1.0",
+  "apiVersion": 1,
+  "minClientVersion": "5.2.3",
+  "author": "鸽鸽",
+  "license": "MIT",
+  "official": false,
+  "featured": false,
+  "category": "companion",
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "offlineOnly": true,
+  "permissions": [
+    "pet.meta",
+    "pet.snapshot",
+    "storage.local",
+    "image.export"
+  ],
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/cat-cook-pot",
+  "window": {
+    "width": 480,
+    "height": 760,
+    "resizable": true,
+    "minWidth": 400,
+    "minHeight": 620
+  },
+  "name": {
+    "zh-CN": "猫猫小厨神",
+    "zh-TW": "貓貓小廚神",
+    "en-US": "Kitty Little Chef",
+    "ja-JP": "ねこシェフの台所",
+    "ko-KR": "고양이 셰프 주방",
+    "es-ES": "Pequeño Chef Gatuno",
+    "pt-BR": "Pequeno Chef Felino",
+    "ru-RU": "Кот-поварёнок",
+    "de-DE": "Katzen-Kochstudio"
+  },
+  "tagline": {
+    "zh-CN": "钓鱼抓鸡腿龙虾，2-3 样下锅选对火候，喂猫成功它会开心，糊锅了它会生气",
+    "zh-TW": "釣魚抓雞腿龍蝦，2-3 樣下鍋選對火候，餵貓成功牠會開心，燒焦了牠會生氣",
+    "en-US": "Fish for drumsticks & lobster, pick 2-3 ingredients, nail the heat — happy cat, or a burnt pot and an angry one",
+    "ja-JP": "釣りで魚・手羽・ロブスターを集め、2〜3品を鍋へ。火加減が合えば喜び、焦がせば怒る",
+    "ko-KR": "낚시로 생선·닭다리·랍스터를 모아 2~3가지를 냄비에. 불 조절 성공 시 행복, 실패 시 화남",
+    "es-ES": "Pesca pescado, muslos y langosta, cocina 2-3 ingredientes y acierta el fuego: gato feliz o enfadado",
+    "pt-BR": "Pesque peixe, coxa e lagosta, cozinhe 2-3 itens e acerte o fogo: gato feliz ou bravo",
+    "ru-RU": "Наловите рыбу, окорочка и лобстера, сварите 2-3 ингредиента с верным огнём — кот рад или сердит",
+    "de-DE": "Angle Fisch, Keulen und Hummer, koche 2-3 Zutaten mit richtiger Hitze: glückliche oder wütende Katze"
+  },
+  "description": {
+    "zh-CN": "在你正在养的桌面猫猫面前开一间小厨房：抛竿看准绿区起钩，能钓上鲜鱼、鸡腿，运气好还有龙虾；挑 2-3 样食材下锅，再用小火/中火/大火对上调料表，就能端出猫爪鲜鱼鸡腿煲、海陆双拼锅甚至隐藏的三鲜猫皇宴。做成了小猫会开心喵喵，火候错了就会糊锅翻脸。共 9 道菜谱可解锁图鉴，带连击加成与今日战果，支持一键导出高清 PNG 分享图。v1.1 新增锅具炖煮动画（火焰随火候变化、气泡与蒸汽、锅盖跳动）、出锅闪光与糊锅冒烟反馈、浮标正弦缓动与落点评级、图鉴线索提示。",
+    "zh-TW": "在你正在養的桌面貓貓面前開一間小廚房：拋竿看準綠區起鉤，能釣上新鮮魚貨、雞腿，運氣好還有龍蝦；挑 2-3 樣食材下鍋，再用小火／中火／大火對上調味表，就能端出貓爪鮮魚雞腿煲、海陸雙拼鍋甚至隱藏的三鮮貓皇宴。做成了貓咪會開心喵喵，火候錯了就會燒焦翻臉。共 9 道菜譜可解鎖圖鑑，附連擊加成與今日戰果，支援一鍵匯出高畫質 PNG 分享圖。",
+    "en-US": "Open a tiny kitchen right in front of your desktop cat: cast the rod, hook in the green zone, and reel in fish, drumsticks and the occasional lobster. Drop 2-3 ingredients into the pot, match the right heat, and serve Cat-Paw Fish & Drumstick Stew, a surf-and-turf pot, or the hidden Triple-Treasure Feast. Success earns a happy meow; a wrong heat burns the pot and earns a glare. 9 unlockable recipes, combo bonuses and today's results, plus one-click HD PNG export. v1.1 adds a full simmer animation (flames follow the heat, bubbles, steam, dancing lid), a sparkle finish vs. smoking burnt-pot feedback, eased float drift with hit grading, and recipe clues in the book.",
+    "ja-JP": "デスクトップの愛猫の目の前に小さな厨房を。釣り竿を投げて緑ゾーンで合わせれば魚や手羽、運が良ければロブスターが釣れます。2〜3品を鍋に入れ、弱火・中火・強火を合わせれば「肉球の魚と手羽の煮込み」「海陸コンビ鍋」、隠しレシピ「三鮮猫皇宴」も。成功すれば喜んで鳴き、火加減を間違えると焦げて怒ります。9種のレシピ図鑑、コンボ補正、今日の戦果、高画質PNG書き出し対応。",
+    "ko-KR": "키우는 데스크톱 고양이 앞에 작은 주방을 엽니다. 낚싯대를 던져 초록 구간에서 당기면 생선·닭다리, 운이 좋으면 랍스터까지. 2~3가지 재료를 냄비에 넣고 약불·중불·강불을 맞추면 고양이발 생선닭다리조림, 해물육류 전골, 숨겨진 삼선 고양이 황제연까지 완성됩니다. 성공하면 기뻐서 울고, 불 조절에 실패하면 탄 냄비에 화를 냅니다. 9가지 레시피 도감, 콤보 보너스, 오늘의 전적, 고화질 PNG 내보내기 지원.",
+    "es-ES": "Abre una pequeña cocina delante de tu gato de escritorio: lanza la caña, engancha en la zona verde y saca pescado, muslos y algún bogavante. Pon 2-3 ingredientes en la olla y acierta el fuego para servir estofado de pescado y muslo, olla mar y tierra o el festín secreto. Si aciertas, ronronea; si fallas, se quema y se enfada. 9 recetas, combos y exportación PNG en HD.",
+    "pt-BR": "Abra uma cozinha pequena na frente do seu gato de desktop: lance a vara, fisgue na zona verde e pegue peixe, coxa e, com sorte, lagosta. Coloque 2-3 ingredientes na panela e acerte o fogo para servir ensopado de peixe com coxa, panela mar e terra ou o banquete secreto. Deu certo? Ronrona; queimou? Fica bravo. 9 receitas, combos e exportação PNG em HD.",
+    "ru-RU": "Маленькая кухня прямо перед вашим настольным котом: забросьте удочку, подсеките в зелёной зоне и поймайте рыбу, окорочка и, если повезёт, лобстера. Положите 2-3 ингредиента в котёл и угадайте огонь — получится рагу из рыбы с окорочком, морской котёл или тайный пир. Успех — довольное мяу, промах — сгоревший котёл и обида. 9 рецептов, комбо и экспорт PNG.",
+    "de-DE": "Eine kleine Küche direkt vor deiner Desktop-Katze: Wirf die Rute aus, hake in der grünen Zone ein und hole Fisch, Keulen und mit Glück Hummer. Gib 2-3 Zutaten in den Topf und triff die richtige Hitze für Fisch-Keulen-Eintopf, Surf-and-Turf oder das geheime Festmahl. Klappt es, schnurrt sie; verbrennt es, ist sie sauer. 9 Rezepte, Combo-Bonus und PNG-Export."
+  },
+  "privacyNote": {
+    "zh-CN": "100% 纯本地离线运行：食材库存、连击与图鉴只写进技能自己的 64KB 隔离存储，不读任何按键内容、不联网、无广告与付费入口。",
+    "zh-TW": "100% 純本機離線執行：食材庫存、連擊與圖鑑只寫進技能自己的 64KB 隔離儲存，不讀取任何按鍵內容、不連網、無廣告與付費入口。",
+    "en-US": "100% local & offline: inventory, streak and recipe book live only in this skill's 64 KB isolated storage. No keystroke content, no network, no ads or payments.",
+    "ja-JP": "完全ローカル・オフライン動作：食材・コンボ・図鑑は本スキルの64KB隔離ストレージのみに保存。キー入力内容の取得、通信、広告・課金は一切ありません。",
+    "ko-KR": "100% 로컬 오프라인 실행: 재료·콤보·도감은 이 스킬의 64KB 격리 저장소에만 저장됩니다. 키 입력 내용 수집, 네트워크, 광고·결제가 없습니다.",
+    "es-ES": "100% local y sin conexión: inventario, combos y recetario solo en el almacenamiento aislado de 64 KB de esta skill. Sin registro de teclas, sin red, sin anuncios ni pagos.",
+    "pt-BR": "100% local e offline: inventário, combos e receitas ficam apenas no armazenamento isolado de 64 KB desta skill. Sem captura de teclas, sem rede, sem anúncios ou pagamentos.",
+    "ru-RU": "100% локально и офлайн: инвентарь, комбо и книга рецептов хранятся только в изолированном хранилище 64 КБ этой скилл-программы. Без записи клавиш, сети, рекламы и платежей.",
+    "de-DE": "100% lokal & offline: Vorrat, Combos und Rezeptbuch liegen nur im isolierten 64-KB-Speicher dieses Skills. Keine Tastaturinhalte, kein Netzwerk, keine Werbung oder Bezahlung."
+  }
+}

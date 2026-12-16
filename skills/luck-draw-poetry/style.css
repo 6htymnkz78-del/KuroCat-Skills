@@ -1,0 +1,8 @@
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,serif;}
+body{background:#111;color:#f4e9d8;padding:20px;}
+.container{max-width:420px;margin:0 auto;text-align:center;}
+h2{margin-bottom:12px;color:#e6c88a;}
+.tip{margin-bottom:16px;color:#aaa;min-height:20px;}
+.card-wrap{min-height:260px;margin-bottom:20px;padding:16px;border:1px solid #5a4b38;border-radius:12px;color:#f0ddb8;white-space:pre-line;}
+button{padding:10px 20px;margin:6px;border:none;border-radius:8px;background:#946b3c;color:#fff;font-size:16px;cursor:pointer;}
+button:disabled{background:#444;cursor:not-allowed;}

@@ -72,5 +72,6 @@
     "pt-BR": "100% local e offline: lê apenas totais horários anonimizados para calcular moedas, nunca acessa caracteres, campos de senha ou títulos de janela; o progresso fica em armazenamento local isolado (<64 KB) sem requisições de rede.",
     "ru-RU": "100% локально и офлайн: для расчёта монет читаются только обезличенные почасовые суммы нажатий, без доступа к символам, полям паролей и заголовкам окон; прогресс хранится в локальном изолированном хранилище (<64 КБ), сетевых запросов нет.",
     "de-DE": "100% lokal & offline: zur Berechnung der Münzen werden nur anonymisierte stündliche Tastensummen gelesen, kein Zugriff auf Zeichen, Passwortfelder oder Fenstertitel; Fortschritt liegt im lokalen isolierten Speicher (<64 KB), keine Netzwerkanfragen."
-  }
+  },
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/cat-card-gacha"
 }

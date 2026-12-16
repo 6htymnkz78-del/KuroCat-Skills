@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "mimi-garden",
+  "code": "KCS-MIMI-GARDEN",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minClientVersion": "5.2.3",
+  "author": "长弓玄",
+  "license": "MIT",
+  "official": false,
+  "featured": false,
+  "category": "companion",
+  "platforms": ["windows", "macos", "linux"],
+  "offlineOnly": true,
+  "permissions": [
+    "activity.daily_stats",
+    "pet.snapshot",
+    "pet.meta",
+    "storage.local",
+    "image.export"
+  ],
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/mimi-garden",
+  "window": {
+    "width": 480,
+    "height": 760,
+    "resizable": true,
+    "minWidth": 400,
+    "minHeight": 620
+  },
+  "name": {
+    "zh-CN": "咪咪菜园",
+    "zh-TW": "咪咪菜園",
+    "en-US": "Mimi's Veggie Garden",
+    "ja-JP": "ミミのちいさな菜園",
+    "ko-KR": "미미의 텃밭",
+    "es-ES": "El Huerto de Mimi",
+    "pt-BR": "A Horta da Mimi",
+    "ru-RU": "Огород Мими",
+    "de-DE": "Mimis Gemüsegarten"
+  },
+  "tagline": {
+    "zh-CN": "猫咪掏出花盆帮你种菜，一轮 1~3 分钟，12 种蔬菜 + 超大/发光稀有版",
+    "zh-TW": "貓咪掏出花盆幫你種菜，一輪 1~3 分鐘，12 種蔬菜 + 超大/發光稀有版",
+    "en-US": "Your cat digs out a pot and grows veggies in 1–3 min rounds: 12 crops plus giant & glowing rare versions",
+    "ja-JP": "愛猫が鉢を出して野菜を栽培。1回1〜3分で12種類、巨大＆発光のレア版つき",
+    "ko-KR": "고양이가 화분을 꺼내 채소를 키워요. 한 판 1~3분, 12종 + 거대/발광 레어",
+    "es-ES": "Tu gato saca una maceta y cultiva en rondas de 1–3 min: 12 hortalizas y versiones gigante y brillante",
+    "pt-BR": "Seu gato tira um vaso e planta em rodadas de 1–3 min: 12 hortaliças e versões gigante e brilhante",
+    "ru-RU": "Кот достаёт горшок и выращивает овощи за 1–3 минуты: 12 культур, а также гигантские и светящиеся версии",
+    "de-DE": "Deine Katze holt einen Topf hervor und zieht Gemüse in 1–3-Minuten-Runden: 12 Sorten plus Riesen- und Leuchtversionen"
+  },
+  "description": {
+    "zh-CN": "点「播种」后，桌面上的猫咪会从爪边掏出一个陶土花盆，替你守着这盆菜。一轮只在本次打开内完成：松土、浇水、抓虫三种照料按当前需求给加成（急需时 ×1.6、多余时 ×0.5），照料得好菜苗会自己慢慢长，几十秒到两三分钟就能从种子长到成熟收获。体力来源可自由二选一：「工作模式」把你当前真实键鼠活跃度换算成体力并额外加 12% 生长，「摸鱼模式」纯靠时间回复；中途切换不影响菜苗。12 种蔬菜全部开放（猫草、大白菜、胡萝卜、黄瓜、西兰花、南瓜、番茄、草莓、玉米、茄子、西瓜、朝天椒），收获时按公示概率掷稀有度：普通 81%、超大 16%、发光 3%，超大与发光单独记入图鉴。收获后可一键把「你的猫咪 + 这盆菜 + 稀有度」绘成 1080×1440 浅色分享卡，复制或保存为 PNG。全程 100% 本地离线运行，零网络请求，不读取任何按键内容。",
+    "zh-TW": "點「播種」後，桌面上的貓咪會從爪邊掏出一個陶土花盆，替你守著這盆菜。一輪只在本次開啟內完成：鬆土、澆水、抓蟲三種照料依當前需求給加成（急需時 ×1.6、多餘時 ×0.5），照料得好菜苗會自己慢慢長，數十秒到兩三分鐘就能從種子長到成熟收成。體力來源可自由二選一：「工作模式」把你當下真實鍵鼠活躍度換算成體力並額外加 12% 生長，「摸魚模式」純靠時間回復；中途切換不影響菜苗。12 種蔬菜全部開放，收成時依公示機率擲稀有度：普通 81%、超大 16%、發光 3%，超大與發光單獨記入圖鑑。收成後可一鍵把「你的貓咪 + 這盆菜 + 稀有度」繪成 1080×1440 淺色分享卡，複製或存成 PNG。全程 100% 本地離線運行，零網路請求，不讀取任何按鍵內容。",
+    "en-US": "Tap plant and your desktop cat digs out a terracotta pot to mind the crop. Each round finishes inside one session: loosen, water and de-bug give bonuses matched to the current need (×1.6 when urgent, ×0.5 when already satisfied), and a well-tended sprout keeps growing on its own, so a seed reaches harvest in anything from 40 seconds to a few minutes. Stamina comes from either source you pick: Work mode converts your real keystroke and click activity into stamina plus a 12% growth bonus, Idle mode regenerates purely with time, and switching mid-round never resets the plant. All 12 crops are unlocked from the start (cat grass, napa cabbage, carrot, cucumber, broccoli, pumpkin, tomato, strawberry, corn, eggplant, watermelon, chili). Harvest rolls a published rarity: normal 81%, giant 16%, glowing 3%, with the two rare kinds tracked separately in the codex. Then draw your cat, the crop and its rarity into a 1080×1440 light share card and copy or save it as PNG. Fully local and offline, zero network requests, and no keystroke content is ever read.",
+    "ja-JP": "「種をまく」を押すと、デスクトップの猫が鉢を取り出して野菜を見守ります。1回の栽培はこの画面を開いている間に完結：土ほぐし・水やり・虫取りは現在の必要量に応じてボーナス（不足時 ×1.6、十分時 ×0.5）、手入れが良ければ苗は自然に成長し、40秒〜数分で収穫まで到達します。体力は「仕事モード」（実際のキー・クリック量を体力に変換＋成長12%ボーナス）と「サボりモード」（時間経過のみ）から自由に選択でき、途中で切り替えても苗は消えません。12種類の野菜はすべて最初から解放（猫草・白菜・にんじん・きゅうり・ブロッコリー・かぼちゃ・トマト・いちご・とうもろこし・なす・すいか・唐辛子）。収穫時に公開確率でレア判定：通常81%、巨大16%、発光3%。収穫後は愛猫と野菜を1080×1440の明るい共有カードに描画し、コピーまたはPNG保存できます。完全ローカル・オフライン、通信ゼロ、キー入力内容は一切読み取りません。",
+    "ko-KR": "‘심기’를 누르면 데스크톱 고양이가 화분을 꺼내 채소를 돌봅니다. 한 판은 이 화면을 열어 둔 동안 완결됩니다. 흙 풀기·물 주기·벌레 잡기는 현재 필요량에 따라 보너스(부족 시 ×1.6, 충분 시 ×0.5)를 주고, 잘 돌보면 새싹이 스스로 자라 40초~몇 분이면 수확에 이릅니다. 체력은 ‘일 모드’(실제 키·클릭 활동을 체력으로 환산 + 성장 12% 보너스)와 ‘딩동댕 모드’(시간 회복) 중 자유롭게 고를 수 있고 중간에 바꿔도 작물은 유지됩니다. 12종 채소가 처음부터 열려 있으며, 수확 시 공개 확률로 희귀도 판정: 일반 81%, 거대 16%, 발광 3%. 수확 후 고양이와 작물을 1080×1440 라이트 공유 카드로 그려 복사하거나 PNG로 저장합니다. 100% 로컬 오프라인, 네트워크 요청 없음, 키 입력 내용은 읽지 않습니다.",
+    "es-ES": "Al pulsar plantar, tu gato saca una maceta de barro y cuida el cultivo. Cada ronda termina dentro de esta sesión: aflojar, regar y quitar bichos dan bonus según la necesidad actual (×1.6 si urge, ×0.5 si sobra) y, bien cuidada, la planta crece sola: de semilla a cosecha en 40 segundos a pocos minutos. La energía se elige libremente: modo Trabajo convierte tu actividad real de teclado y clics en energía con un 12% extra de crecimiento, modo Relax regenera solo con el tiempo, y cambiar a mitad no reinicia la planta. Las 12 hortalizas están abiertas desde el inicio y al cosechar se sortea una rareza publicada: normal 81%, gigante 16%, brillante 3%. Después se dibuja una tarjeta clara 1080×1440 con tu gato, el cultivo y su rareza para copiar o guardar en PNG. 100% local y sin conexión, sin peticiones de red y sin leer ninguna pulsación.",
+    "pt-BR": "Ao plantar, seu gato tira um vaso de barro e cuida da horta. Cada rodada termina nesta sessão: afofar, regar e tirar pragas rendem bônus conforme a necessidade atual (×1.6 se urgente, ×0.5 se já satisfeita) e, bem cuidada, a muda cresce sozinha: de semente à colheita em 40 segundos a poucos minutos. A energia é escolhida livremente: modo Trabalho converte sua atividade real de teclado e cliques em energia com 12% extra de crescimento, modo Relaxamento regenera só com o tempo, e trocar no meio não reinicia a planta. As 12 hortaliças já vêm abertas e a colheita sorteia raridade divulgada: normal 81%, gigante 16%, brilhante 3%. Depois um card claro 1080×1440 com seu gato, a hortaliça e a raridade pode ser copiado ou salvo em PNG. 100% local e offline, sem requisições de rede e sem ler nenhuma tecla.",
+    "ru-RU": "При нажатии «посадить» кот достаёт глиняный горшок и присматривает за грядкой. Раунд завершается в этом же окне: рыхление, полив и сбор жуков дают бонус по текущей потребности (×1.6 при нехватке, ×0.5 при избытке), а при хорошем уходе росток растёт сам — от семени до сбора за 40 секунд или несколько минут. Энергию выбираете сами: режим «Работа» переводит реальную активность клавиш и кликов в энергию и даёт +12% к росту, режим «Отдых» восстанавливает её со временем, и переключение не сбрасывает растение. Все 12 культур открыты сразу, а при сборе по опубликованным шансам выпадает редкость: обычная 81%, гигантская 16%, светящаяся 3%. Затем ваша кошка, урожай и редкость рисуются на светлой карточке 1080×1440 — её можно скопировать или сохранить в PNG. Всё локально и офлайн, без сетевых запросов и без чтения нажатий.",
+    "de-DE": "Beim Pflanzen holt deine Katze einen Terrakottatopf hervor und hütet das Beet. Jede Runde endet in dieser Sitzung: Auflockern, Gießen und Käferjagd geben je nach aktuellem Bedarf Bonus (×1.6 bei Mangel, ×0.5 bei Überfluss), und gut gepflegt wächst der Keimling von selbst – vom Samen zur Ernte in 40 Sekunden bis wenigen Minuten. Die Ausdauer wählst du frei: Der Arbeitsmodus rechnet deine echte Tasten- und Klickaktivität in Ausdauer um und gibt 12% Wachstumsbonus, der Müßiggang-Modus regeneriert rein über Zeit, und ein Wechsel setzt die Pflanze nicht zurück. Alle 12 Sorten sind sofort frei, bei der Ernte wird eine offengelegte Seltenheit gewürfelt: normal 81%, riesig 16%, leuchtend 3%. Danach wird deine Katze samt Ernte und Seltenheit als helle 1080×1440-Karte gezeichnet und als PNG kopiert oder gespeichert. 100% lokal und offline, keine Netzwerkanfragen, kein Auslesen von Tastendrücken."
+  },
+  "privacyNote": {
+    "zh-CN": "100% 纯本地离线运行：零网络请求，「工作模式」只读取内核已脱敏的每小时键鼠总次数（只有数字，没有任何字符、密码框内容或窗口标题），图鉴与设置仅保存在本技能 64 KB 隔离空间内。",
+    "zh-TW": "100% 純本地離線運行：零網路請求，「工作模式」只讀取核心已脫敏的每小時鍵鼠總次數（只有數字，沒有任何字元、密碼框內容或視窗標題），圖鑑與設定僅保存在本技能 64 KB 隔離空間內。",
+    "en-US": "100% local & offline: zero network requests. Work mode only reads the core's already-anonymised hourly keystroke/click totals (numbers only, never characters, password fields or window titles), and the codex plus settings live solely in this skill's 64 KB isolated storage.",
+    "ja-JP": "完全ローカル・オフライン：通信ゼロ。仕事モードはカーネル側で匿名化済みの1時間ごとのキー・クリック合計（数値のみ）を読むだけで、文字・パスワード欄・ウィンドウタイトルは扱いません。図鑑と設定は本スキルの64KB隔離領域のみに保存されます。",
+    "ko-KR": "100% 로컬 오프라인: 네트워크 요청 없음. 일 모드는 커널에서 이미 익명화된 시간별 키·클릭 합계(숫자만)를 읽을 뿐 문자, 비밀번호 입력, 창 제목은 다루지 않으며, 도감과 설정은 이 스킬의 64KB 격리 저장소에만 보관됩니다.",
+    "es-ES": "100% local y sin conexión: cero peticiones de red. El modo Trabajo solo lee los totales horarios ya anonimizados por el núcleo (solo números, nunca caracteres, contraseñas ni títulos de ventana); el códice y los ajustes viven en los 64 KB aislados de esta skill.",
+    "pt-BR": "100% local e offline: zero requisições de rede. O modo Trabalho só lê os totais horários já anonimizados pelo núcleo (apenas números, nunca caracteres, senhas ou títulos de janela); o códice e as configurações ficam nos 64 KB isolados desta skill.",
+    "ru-RU": "100% локально и офлайн: никаких сетевых запросов. Режим «Работа» читает только уже обезличенные ядром почасовые суммы клавиш и кликов (лишь числа, без символов, паролей и заголовков окон), а коллекция и настройки хранятся в изолированных 64 КБ этой skill.",
+    "de-DE": "100% lokal & offline: keine Netzwerkanfragen. Der Arbeitsmodus liest nur die vom Kern bereits anonymisierten stündlichen Tasten- und Klickzahlen (reine Zahlen, keine Zeichen, Passwortfelder oder Fenstertitel); Sammlung und Einstellungen liegen ausschließlich im 64-KB-Isolatspeicher dieser Skill."
+  }
+}

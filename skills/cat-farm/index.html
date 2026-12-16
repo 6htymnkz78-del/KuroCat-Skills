@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>猫咪种田 · Cat Farm</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23eaf5d8'/%3E%3Cpath d='M16 24c-6.5 0-8.5-5.4-8.5-8.7 4.3-1.1 7.6 1.1 8.5 4.4 0.9-3.3 4.2-5.5 8.5-4.4 0 3.3-2 8.7-8.5 8.7Z' fill='%236f9e4f'/%3E%3Cpath d='M16 24V13' stroke='%234f7f33' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="pet-badge">
+        <div class="pet-avatar" id="pet-avatar">
+          <img id="pet-img" class="pet-img" alt="" draggable="false" hidden />
+          <div class="pet-fallback" id="pet-fallback" aria-hidden="true"></div>
+        </div>
+        <div class="pet-text">
+          <div class="pet-line"><span class="pet-name" id="pet-name">KuroCat</span><span class="pet-owner" id="pet-owner">的农场</span></div>
+          <div class="pet-sub">
+            <span class="level-chip" id="farm-level">Lv.1</span>
+            <span class="dot" aria-hidden="true">·</span>
+            <span id="pet-breed">小黑猫</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gold-wrap">
+        <div class="gold-pill" title="金币">
+          <span class="coin" aria-hidden="true">🪙</span>
+          <b id="gold-val">20</b><span class="unit">G</span>
+        </div>
+        <button type="button" class="icon-btn" id="btn-settings" aria-label="设置">⚙</button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="农场数据">
+      <div class="hud-item">
+        <span class="hud-label" id="lbl-today">今日键入</span>
+        <b class="hud-value" id="today-keys">0</b>
+      </div>
+      <div class="hud-sep" aria-hidden="true"></div>
+      <div class="hud-item">
+        <span class="hud-label" id="lbl-growing">生长中</span>
+        <b class="hud-value" id="growing-count">0</b>
+      </div>
+      <div class="hud-sep" aria-hidden="true"></div>
+      <div class="hud-item">
+        <span class="hud-label" id="lbl-harvest">累计收获</span>
+        <b class="hud-value" id="harvest-count">0</b>
+      </div>
+      <div class="hud-sep" aria-hidden="true"></div>
+      <div class="hud-item">
+        <span class="hud-label" id="lbl-gold-earned">总收入</span>
+        <b class="hud-value" id="gold-earned">0</b>
+      </div>
+    </section>
+
+    <main class="main" id="main">
+      <div class="farm-stage" id="farm-stage">
+        <div class="stage-sky" aria-hidden="true">
+          <span class="sun"></span>
+          <span class="cloud cloud-a"></span>
+          <span class="cloud cloud-b"></span>
+        </div>
+        <div class="fence" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="page-tabs" id="page-tabs" role="group" aria-label="土地分页"></div>
+        <div class="field-grid" id="field-grid"></div>
+        <div class="yard" aria-hidden="true">
+          <span class="hay hay-a"></span>
+          <span class="hay hay-b"></span>
+          <span class="grass g1"></span>
+          <span class="grass g2"></span>
+          <span class="grass g3"></span>
+          <span class="grass g4"></span>
+          <span class="flower f1"></span>
+          <span class="flower f2"></span>
+          <span class="flower f3"></span>
+        </div>
+        <div class="cat-actor" id="cat-actor" aria-hidden="true">
+          <div class="cat-shadow"></div>
+          <img id="cat-walk-img" class="cat-walk-img" alt="" draggable="false" hidden />
+          <div id="cat-walk-svg" class="cat-walk-svg" aria-hidden="true"></div>
+          <span class="cat-bubble" id="cat-bubble" hidden></span>
+        </div>
+      </div>
+
+      <div class="pace-row">
+        <button type="button" class="pace-pill" id="pace-pill">
+          <span aria-hidden="true">🌾</span>
+          <span data-i18n="paceTitle">生长节奏</span>
+          <b id="pace-value">1.00×</b>
+        </button>
+        <button type="button" class="harvest-all" id="btn-harvest-all" hidden>一键收获</button>
+      </div>
+    </main>
+
+    <footer class="dock">
+      <button type="button" class="dock-btn" id="btn-shop">
+        <span class="dock-icon" aria-hidden="true">🌱</span>
+        <span data-i18n="shop">种子商店</span>
+      </button>
+      <button type="button" class="dock-btn" id="btn-bag">
+        <span class="dock-icon" aria-hidden="true">🎒</span>
+        <span data-i18n="bag">背包</span>
+        <b class="dock-badge" id="bag-count">0</b>
+      </button>
+      <button type="button" class="dock-btn" id="btn-card">
+        <span class="dock-icon" aria-hidden="true">🖼️</span>
+        <span data-i18n="card">收成卡</span>
+      </button>
+    </footer>
+
+    <div class="sheet" id="sheet" hidden>
+      <div class="sheet-mask" id="sheet-mask"></div>
+      <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <div class="sheet-grip" aria-hidden="true"></div>
+        <div class="sheet-head">
+          <h2 id="sheet-title">种子商店</h2>
+          <div class="sheet-head-right">
+            <span class="sheet-gold" id="sheet-gold">🪙 0</span>
+            <button type="button" class="sheet-close" id="sheet-close" aria-label="关闭">✕</button>
+          </div>
+        </div>
+        <div class="tier-tabs" id="tier-tabs"></div>
+        <div class="sheet-body" id="sheet-body"></div>
+      </div>
+    </div>
+
+    <div class="fly-layer" id="fly-layer" aria-hidden="true"></div>
+    <div class="toast" id="toast" hidden></div>
+  </div>
+
+  <script src="./skill.js"></script>
+</body>
+</html>

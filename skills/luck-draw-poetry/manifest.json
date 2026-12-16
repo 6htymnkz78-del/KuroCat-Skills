@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "luck-draw-poetry",
+  "code": "KCS-LUCK-DRAW",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minClientVersion": "5.2.3",
+  "author": "你好",
+  "license": "MIT",
+  "official": false,
+  "featured": false,
+  "category": "companion",
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "offlineOnly": true,
+  "permissions": [
+    "storage.local",
+    "image.export"
+  ],
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/luck-draw-poetry",
+  "window": {
+    "width": 440,
+    "height": 540,
+    "resizable": true,
+    "minWidth": 360,
+    "minHeight": 460
+  },
+  "name": {
+    "zh-CN": "上上签",
+    "zh-TW": "上上籤",
+    "en-US": "Luck Draw Poetry"
+  },
+  "tagline": {
+    "zh-CN": "每日三支古风上上签，随机抽签并导出签卡 PNG",
+    "zh-TW": "每日三支古風上上籤，隨機抽籤並匯出籤卡 PNG",
+    "en-US": "Draw up to 3 classic fortune slips daily and export your luck card PNG"
+  },
+  "description": {
+    "zh-CN": "趣味古风抽签小游戏，每日最多抽取 3 支签（大吉/中吉/小吉/平签），支持一键导出 800×1000 签卡图片，仅供娱乐。",
+    "zh-TW": "趣味古風抽籤小遊戲，每日最多抽取 3 支籤（大吉/中吉/小吉/平籤），支援一鍵匯出 800×1000 籤卡圖片，僅供娛樂。",
+    "en-US": "A lightweight fortune draw mini-game with up to 3 daily draws and 800×1000 PNG fortune card export."
+  },
+  "privacyNote": {
+    "zh-CN": "100% 纯本地离线：仅在隔离存储中保存当日抽签次数与结果，零网络请求。",
+    "zh-TW": "100% 純本地離線：僅在隔離儲存中保存當日抽籤次數與結果，零網路請求。",
+    "en-US": "100% local and offline: only stores daily draw count and last slip locally, zero network requests."
+  }
+}

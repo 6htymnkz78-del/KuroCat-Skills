@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KuroCat · 猫猫同频远征</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-theme="ink">
+  <div class="app">
+    <main class="cabinet" id="cabinet">
+
+      <!-- ===== 顶部状态条 ===== -->
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">KC</span>
+          <span class="brand-txt">
+            <b>猫猫同频远征</b>
+            <span class="brand-sub"><span class="realm-tag" id="hud-realm">喵修</span></span>
+          </span>
+        </div>
+        <div class="res-row">
+          <span class="res"><i class="res-ic ic-flr">F</i><b id="hud-stage">1</b></span>
+          <span class="res"><i class="res-ic ic-gold">G</i><b id="hud-gold">0</b></span>
+          <span class="res"><i class="res-ic ic-kill">K</i><b id="hud-kills">0</b></span>
+          <span class="res"><i class="res-ic ic-soul">命</i><b id="hud-souls">0</b></span>
+          <span class="res res-rate"><b id="hud-rate">0.0</b><i>HPS</i></span>
+        </div>
+      </header>
+
+      <!-- ===== 战斗屏 ===== -->
+      <div class="monitor">
+        <div class="hp-block">
+          <div class="hp-top">
+            <span class="hp-name" id="monster-name">灰皮鼠妖</span>
+            <span class="boss-tag hidden" id="boss-tag">BOSS</span>
+            <span class="boss-tag charge hidden" id="charge-tag">蓄力</span>
+            <span class="hp-num" id="hp-text">90 / 90</span>
+          </div>
+          <div class="hp-track"><div class="hp-fill" id="hp-fill"></div></div>
+        </div>
+
+        <div class="stage">
+          <canvas id="stage" width="214" height="96"></canvas>
+          <div class="combo hidden" id="combo">
+            <b id="combo-num">0</b><span>COMBO</span>
+          </div>
+          <div class="rhythm hidden" id="rhythm"><i id="rhythm-fill"></i></div>
+          <div class="burst-veil hidden" id="burst-veil"></div>
+          <div class="burst-banner hidden" id="burst-banner">同频爆发</div>
+        </div>
+      </div>
+
+      <!-- ===== 同频槽 ===== -->
+      <section class="sync">
+        <div class="sync-label">SYNC</div>
+        <div class="sync-track">
+          <div class="sync-fill" id="sync-fill"></div>
+          <div class="sync-ticks" aria-hidden="true"></div>
+        </div>
+        <button type="button" class="burst-btn" id="burst-btn" disabled>爆发</button>
+      </section>
+
+      <!-- ===== 页签 ===== -->
+      <nav class="tabbar" role="tablist">
+        <button type="button" class="tab active" data-tab="upg" role="tab"><i class="tab-ic">▲</i>升级</button>
+        <button type="button" class="tab" data-tab="record" role="tab"><i class="tab-ic">▣</i>战绩</button>
+        <button type="button" class="tab" data-tab="guide" role="tab"><i class="tab-ic">?</i>玩法</button>
+        <button type="button" class="tab" data-tab="soul" role="tab"><i class="tab-ic">✦</i>命</button>
+      </nav>
+
+      <!-- ===== 升级页 ===== -->
+      <section class="tabpage" data-page="upg">
+        <section class="upgrades" id="upgrades"></section>
+      </section>
+
+      <!-- ===== 战绩页 ===== -->
+      <section class="tabpage hidden" data-page="record">
+        <section class="stats">
+          <div class="stat"><span>每击</span><b id="stat-dmg">9</b></div>
+          <div class="stat"><span>出爪</span><b id="stat-speed">0.7</b></div>
+          <div class="stat"><span>金币</span><b id="stat-gold">0</b></div>
+          <div class="stat"><span>词条</span><b id="stat-perks">0</b></div>
+        </section>
+
+        <section class="exp">
+          <span class="exp-lv" id="exp-lv">LV.1</span>
+          <div class="exp-track"><div class="exp-fill" id="exp-fill"></div></div>
+          <span class="exp-num" id="exp-num">0/55</span>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <span class="label">今日节奏</span>
+            <span class="value">峰值 <b id="hour-peak">0</b> 键/时</span>
+          </div>
+          <div class="hours" id="hours"></div>
+          <div class="hours-axis"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <span class="label">键盘强度</span>
+            <span class="value"><b id="rate-value">0.0</b> 击/秒</span>
+          </div>
+          <div class="meter"><div class="meter-fill" id="meter-fill"></div></div>
+          <div class="mini-row">
+            <div class="mini"><span>今日按键</span><b id="mini-keys">0</b></div>
+            <div class="mini"><span>今日点击</span><b id="mini-clicks">0</b></div>
+            <div class="mini"><span>暴击率</span><b id="mini-crit">5%</b></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ===== 命页（元进度） ===== -->
+      <section class="tabpage hidden" data-page="soul">
+        <section class="panel">
+          <div class="panel-head">
+            <span class="label">行囊</span>
+            <span class="value">首领掉落 · 更强自动替换</span>
+          </div>
+          <div class="gear-row" id="gear-row"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <span class="label">九条命</span>
+            <span class="value">每点 <b id="soul-bonus">+0%</b></span>
+          </div>
+          <div class="soul-top">
+            <b id="soul-count">0</b>
+            <span>点命 · 转生 <i id="soul-rebirth">0</i> 次 · 最深 <i id="soul-best">1</i> 层</span>
+          </div>
+          <button type="button" class="soul-btn" id="btn-rebirth" disabled>转生</button>
+          <div class="soul-note" id="soul-note">突破第 30 层后可转生</div>
+        </section>
+
+        <div class="rule"><b>06</b><span><i>转生重置进度，但留下命。</i>层数、金币、升级、词条归零，命与行囊永久保留。</span></div>
+      </section>
+
+      <!-- ===== 玩法页 ===== -->
+      <section class="tabpage hidden" data-page="guide">
+        <div class="rule"><b>01</b><span><i>你打字，猫出爪。</i>键盘与点击越快，出爪越勤。</span></div>
+        <div class="rule"><b>02</b><span><i>连击吃爆发。</i>1.6 秒内连续出爪叠 COMBO，攒满点「爆发」一次打完。</span></div>
+        <div class="rule"><b>03</b><span><i>首领蓄力要打断。</i>金色「蓄力」倒计时内把 COMBO 顶到 8，否则掉金币。</span></div>
+        <div class="rule"><b>04</b><span><i>停手不亏。</i>没敲键盘时猫会打盹攒劲，醒来第一爪最高 ×3。</span></div>
+        <div class="rule"><b>05</b><span><i>每五层选词条。</i>十种词条可叠加，攒成自己的流派。</span></div>
+      </section>
+
+      <!-- ===== 底部提示条 ===== -->
+      <footer class="hintbar">
+        <span class="hint-mark">◆</span>
+        <span class="hint-text" id="quote">猫猫蹲在键盘边上，你敲一下，它就扑一下。</span>
+        <span class="privacy-pill">本地</span>
+      </footer>
+
+      <!-- ===== 词条选择 ===== -->
+      <div class="perk-layer hidden" id="perk-layer">
+        <div class="perk-box">
+          <div class="perk-title">SELECT PERK</div>
+          <div class="perk-sub" id="perk-sub">每五层，猫在想新招</div>
+          <div class="perk-list" id="perk-list"></div>
+        </div>
+      </div>
+
+      <div class="toast hidden" id="toast" role="status"></div>
+    </main>
+
+    <!-- ===== 控制台 ===== -->
+    <section class="dock">
+      <div class="action-row">
+        <button type="button" class="btn primary" id="btn-copy"><span>复制战绩图</span></button>
+        <button type="button" class="btn" id="btn-save"><span>保存 PNG</span></button>
+      </div>
+      <div class="meta-row">
+        <div class="theme-picker" role="group" aria-label="Theme">
+          <button type="button" class="theme-dot active" data-theme-pick="ink" title="晨光"></button>
+          <button type="button" class="theme-dot" data-theme-pick="ember" title="蜜桃"></button>
+          <button type="button" class="theme-dot" data-theme-pick="jade" title="薄荷"></button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="./skill.js"></script>
+</body>
+</html>

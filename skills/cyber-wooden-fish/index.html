@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>赛博木鱼·键鼠版 · KuroCat</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-seal" aria-hidden="true">木</span>
+          <div class="brand-text">
+            <h1 data-i18n="appTitle">赛博木鱼·键鼠版</h1>
+            <p data-i18n="appSub">KuroCat · 本地离线</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span class="local-pill"><i aria-hidden="true"></i><span data-i18n="local">本地</span></span>
+          <button type="button" class="icon-btn" id="btn-settings" data-i18n-title="settingsTitle" aria-label="设置">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Zm8 3.8c0-.5 0-.9-.1-1.3l2-1.5-2-3.4-2.3.9c-.7-.6-1.4-1-2.2-1.4L15 3h-4l-.4 2.3c-.8.3-1.6.8-2.2 1.4l-2.3-.9-2 3.4 2 1.5a8 8 0 0 0 0 2.6l-2 1.5 2 3.4 2.3-.9c.7.6 1.4 1 2.2 1.4L11 21h4l.4-2.3c.8-.3 1.6-.8 2.2-1.4l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.3Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="btn-sound" data-i18n-title="soundOn" aria-pressed="true">
+            <svg class="ico-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9.5v5h3.2l4.3 3.4V6.1L7.2 9.5H4Z" fill="currentColor" />
+              <path d="M15 8.4c1.5 1 2.3 2.2 2.3 3.6S16.5 14.6 15 15.6M17.6 5.8c2.4 1.6 3.7 3.7 3.7 6.2s-1.3 4.6-3.7 6.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <svg class="ico-sound-off" viewBox="0 0 24 24" aria-hidden="true" hidden>
+              <path d="M4 9.5v5h3.2l4.3 3.4V6.1L7.2 9.5H4Z" fill="currentColor" />
+              <path d="m15.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="stage" id="stage" aria-label="赛博木鱼">
+        <div class="stage-head">
+          <span class="stage-tag" data-i18n="stageTag">键盘 + 鼠标</span>
+          <span class="reset-note" data-i18n="resetNote">今日数据 00:00 重置</span>
+        </div>
+        <div class="stage-circle" aria-hidden="true"></div>
+
+        <div class="fish-layer" aria-hidden="true">
+          <svg class="fish-svg" viewBox="0 0 520 340" preserveAspectRatio="xMidYMax meet">
+            <defs>
+              <radialGradient id="woodBody" cx="38%" cy="24%" r="82%">
+                <stop offset="0" stop-color="#d59a6c" />
+                <stop offset="0.45" stop-color="#b97448" />
+                <stop offset="1" stop-color="#774025" />
+              </radialGradient>
+              <linearGradient id="cushionGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#d65a4b" />
+                <stop offset="1" stop-color="#a92f29" />
+              </linearGradient>
+            </defs>
+            <g class="cushion">
+              <ellipse cx="260" cy="304" rx="172" ry="25" fill="#b53b31" />
+              <ellipse cx="260" cy="298" rx="166" ry="21" fill="url(#cushionGrad)" />
+            </g>
+            <g class="fish">
+              <path d="M260 140C175 140 132 195 132 250c0 42 55 64 128 64s128-22 128-64c0-55-43-110-128-110Z" fill="url(#woodBody)" stroke="#7a4428" stroke-width="2" />
+              <path d="M154 244h130c18 0 30 9 30 20 0 12-15 21-35 21H212c-30 0-50-17-58-41Z" fill="#2a1711" stroke="#8d5a36" stroke-width="4" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="mallet-layer" aria-hidden="true">
+          <svg class="mallet-svg" viewBox="0 0 520 340" preserveAspectRatio="xMidYMax meet">
+            <defs>
+              <linearGradient id="handleGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#5d2f1a" />
+                <stop offset="0.5" stop-color="#a96438" />
+                <stop offset="1" stop-color="#d28d5a" />
+              </linearGradient>
+              <radialGradient id="headGrad" cx="36%" cy="30%" r="78%">
+                <stop offset="0" stop-color="#fff6e5" />
+                <stop offset="0.55" stop-color="#f1dcc0" />
+                <stop offset="1" stop-color="#c9aa86" />
+              </radialGradient>
+              <filter id="malletBlur" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="4" />
+              </filter>
+            </defs>
+            <ellipse cx="300" cy="172" rx="26" ry="7" fill="#8b6a50" opacity="0.28" filter="url(#malletBlur)" />
+            <g class="mallet-group" id="mallet-group">
+              <path d="M300 148 440 112" stroke="url(#handleGrad)" stroke-width="12" stroke-linecap="round" />
+              <path d="M306 146 434 114" stroke="#f3c292" stroke-width="1.6" opacity="0.28" stroke-linecap="round" />
+              <circle cx="300" cy="148" r="22" fill="url(#headGrad)" stroke="#8a5a35" stroke-width="2" />
+              <path d="M288 136c7-7 17-8 24-3" fill="none" stroke="#fff8ea" stroke-width="3" opacity="0.55" stroke-linecap="round" />
+              <path d="M289 160c7 5 16 5 22 1" fill="none" stroke="#a9845f" stroke-width="1.6" opacity="0.45" stroke-linecap="round" />
+              <circle cx="440" cy="112" r="3.2" fill="#e9b45f" stroke="#8a5a35" stroke-width="1" />
+            </g>
+          </svg>
+        </div>
+
+        <button type="button" class="fish-hit" id="fish-hit" aria-label="试敲木鱼（不记功德）"></button>
+        <div class="float-layer" id="float-layer" aria-hidden="true"></div>
+        <div class="impact-layer" id="impact-layer" aria-hidden="true"></div>
+
+        <div class="ach-toast" id="ach-toast" hidden>
+          <span class="ach-dot" aria-hidden="true"></span>
+          <strong id="ach-toast-name">突破</strong>
+        </div>
+      </main>
+
+      <section class="summary-card" aria-labelledby="summary-title">
+        <div class="summary-head">
+          <h2 id="summary-title" data-i18n="summaryTitle">今日总结</h2>
+          <span id="today-date">2026/12/10</span>
+        </div>
+        <div class="summary-grid">
+          <div class="stat">
+            <span data-i18n="keysLabel">按键</span>
+            <strong id="keys-value">0</strong>
+            <em data-i18n="times">次</em>
+          </div>
+          <div class="stat">
+            <span data-i18n="clicksLabel">鼠标</span>
+            <strong id="clicks-value">0</strong>
+            <em data-i18n="times">次</em>
+          </div>
+          <div class="stat">
+            <span data-i18n="todayMeritLabel">今日功德</span>
+            <strong id="today-merit">0</strong>
+            <em data-i18n="unitTaps">响</em>
+          </div>
+        </div>
+      </section>
+
+      <section class="life-card" aria-labelledby="life-title">
+        <div class="life-head">
+          <h2 id="life-title" data-i18n="cultivationTitle">当前修为</h2>
+          <div><strong id="life-value">0</strong><span data-i18n="unitTaps">响</span><em class="life-target">/ 10,000,000</em></div>
+        </div>
+        <div class="cultivation-line">
+          <strong id="cultivation-name">炼气 · 一层</strong>
+          <span id="cultivation-next">下一层 1,000</span>
+        </div>
+        <div class="realm-track">
+          <div class="life-bar"><span class="life-fill" id="life-fill"></span></div>
+          <div class="realm-nodes" id="realm-nodes" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="bottom-grid" aria-label="下班与工资">
+        <button type="button" class="mini-card" id="clock-card">
+          <span data-i18n="clockLabel">下班倒计时</span>
+          <strong id="clock-value">--:--:--</strong>
+          <em id="clock-sub">18:00 下班</em>
+        </button>
+        <button type="button" class="mini-card" id="salary-card">
+          <span data-i18n="salaryLabel">今日工资</span>
+          <strong id="salary-value">¥0.00</strong>
+          <em id="salary-sub">时薪 ¥0.00</em>
+        </button>
+      </section>
+
+      <section class="diary-card" aria-labelledby="diary-title">
+        <div class="diary-head">
+          <h2 id="diary-title" data-i18n="diaryTitle">功德日记</h2>
+          <div class="diary-tabs" role="tablist" aria-label="日记视图">
+            <button type="button" class="diary-tab is-active" data-mode="recent" data-i18n="recentTab">最近</button>
+            <button type="button" class="diary-tab" data-mode="rank" data-i18n="rankTab">排行</button>
+          </div>
+        </div>
+        <div class="diary-list" id="diary-list"></div>
+        <div class="diary-detail" id="diary-detail">—</div>
+      </section>
+
+      <footer class="footer">
+        <span data-i18n="footer">仅统计按键/点击次数 · 不读取内容 · 本地离线</span>
+      </footer>
+    </div>
+
+    <div class="sheet-backdrop" id="settings" hidden>
+      <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <header class="sheet-head">
+          <h2 id="settings-title" data-i18n="settingsTitle">设置</h2>
+          <button type="button" class="icon-btn" id="settings-close" aria-label="关闭">×</button>
+        </header>
+        <label class="field">
+          <span data-i18n="startLabel">上班时间</span>
+          <input type="time" id="set-start" value="09:00" />
+        </label>
+        <label class="field">
+          <span data-i18n="endLabel">下班时间</span>
+          <input type="time" id="set-end" value="18:00" />
+        </label>
+        <label class="field">
+          <span data-i18n="lunchStartLabel">午休开始</span>
+          <input type="time" id="set-lunch-start" value="12:00" />
+        </label>
+        <label class="field">
+          <span data-i18n="lunchEndLabel">午休结束</span>
+          <input type="time" id="set-lunch-end" value="13:00" />
+        </label>
+        <label class="field">
+          <span data-i18n="wageLabel">时薪（元）</span>
+          <input type="number" id="set-wage" min="0" step="0.01" value="32.97" />
+        </label>
+        <div class="sheet-actions">
+          <button type="button" class="ghost-btn" id="settings-cancel" data-i18n="cancel">取消</button>
+          <button type="button" class="primary-btn" id="settings-save" data-i18n="save">保存</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="sr-only" id="live" aria-live="polite"></div>
+    <script src="./skill.js"></script>
+  </body>
+</html>

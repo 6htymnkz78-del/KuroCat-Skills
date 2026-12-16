@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KuroCat Smoke Log</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <main class="card" id="card">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name" id="brand-name">抽烟记录</span>
+        </div>
+        <div class="topbar-right">
+          <span class="date-label" id="date-label">--月--日</span>
+          <button type="button" class="icon-btn" id="btn-settings" title="设置" aria-label="设置">⚙</button>
+        </div>
+      </header>
+
+      <section class="stage">
+        <div class="cat-stage" id="cat-stage">
+          <div class="cat-glow" aria-hidden="true"></div>
+          <img class="cat-img hidden" id="cat-img" alt="当前桌宠" draggable="false" />
+          <div class="cat-fallback" id="cat-fallback" aria-hidden="true"></div>
+        </div>
+
+        <div class="meter">
+          <div class="meter-num">
+            <span id="count-num">0</span>
+            <span class="meter-unit" id="unit-label">根</span>
+          </div>
+          <div class="meter-sub" id="count-sub">今天 · 上限 10 根</div>
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="ring-bg" cx="50" cy="50" r="42"></circle>
+              <circle class="ring-fill" id="ring-fill" cx="50" cy="50" r="42"></circle>
+            </svg>
+            <span class="ring-pct" id="ring-pct">0%</span>
+          </div>
+          <div class="chips">
+            <span class="chip" id="chip-streak">连续 0 天没超</span>
+            <span class="chip" id="chip-avg">日均 0 根</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="ashtray-card">
+        <div class="section-head">
+          <span id="ashtray-title">今天的烟灰缸</span>
+          <span class="section-note" id="ashtray-note">空着</span>
+        </div>
+        <svg class="ashtray-svg" id="ashtray-svg" viewBox="0 0 360 128" role="img" aria-label="今日烟头"></svg>
+      </section>
+
+      <section class="log-panel">
+        <div class="section-head">
+          <span id="log-title">今天记下的</span>
+          <span class="section-note" id="log-note"></span>
+        </div>
+
+        <div class="brand-row">
+          <div class="brand-chips" id="brand-chips"></div>
+          <input class="brand-input" id="brand-input" type="text" maxlength="16" placeholder="抽的什么烟？" autocomplete="off" spellcheck="false" />
+        </div>
+
+        <div class="tag-row" id="tag-bar">
+          <button type="button" class="tag" data-tag="饭后">饭后</button>
+          <button type="button" class="tag" data-tag="压力">压力</button>
+          <button type="button" class="tag" data-tag="犯困">犯困</button>
+          <button type="button" class="tag" data-tag="习惯">习惯</button>
+          <button type="button" class="tag" data-tag="社交">社交</button>
+        </div>
+
+        <ul class="timeline" id="timeline"></ul>
+        <p class="empty hidden" id="timeline-empty">今天还没记，烟灰缸是干净的。</p>
+      </section>
+
+      <section class="trend-card">
+        <div class="section-head">
+          <span id="trend-title">最近 7 天</span>
+          <div class="range-tabs">
+            <button type="button" class="range-tab active" data-range="7">7 天</button>
+            <button type="button" class="range-tab" data-range="30">30 天</button>
+          </div>
+        </div>
+        <canvas id="trend-canvas" width="1200" height="300"></canvas>
+        <div class="trend-foot">
+          <span id="trend-avg"></span>
+          <span id="trend-hint">虚线 = 上限</span>
+        </div>
+      </section>
+
+      <footer class="card-foot">
+        <span class="foot-dot" aria-hidden="true"></span>
+        <span id="foot-note">只记在本机 · 不联网 · 不读你键盘</span>
+      </footer>
+    </main>
+
+    <section class="controls">
+      <button type="button" class="btn-add" id="btn-add">
+        <span class="btn-add-plus" aria-hidden="true">＋</span>
+        <span class="btn-add-text" id="add-label">记一根</span>
+        <span class="btn-add-brand" id="add-brand"></span>
+      </button>
+
+      <div class="control-side">
+        <button type="button" class="btn-ghost" id="btn-undo">撤销</button>
+        <button type="button" class="btn-ghost" id="btn-hold">先忍 5 分钟</button>
+      </div>
+
+      <div class="export-row">
+        <button type="button" class="btn-line" id="btn-copy">复制分享图</button>
+        <button type="button" class="btn-line" id="btn-save">保存 PNG</button>
+        <span class="privacy-mini" id="privacy-mini">100% 本地</span>
+      </div>
+
+      <div class="toast hidden" id="toast" role="status"></div>
+    </section>
+
+    <div class="drawer-mask hidden" id="drawer-mask"></div>
+    <aside class="drawer hidden" id="drawer" aria-hidden="true">
+      <div class="drawer-head">
+        <span id="drawer-title">设置</span>
+        <button type="button" class="icon-btn" id="btn-drawer-close" aria-label="关闭">×</button>
+      </div>
+      <div class="drawer-body">
+        <div class="field">
+          <label class="field-label" for="inp-limit">
+            <span id="lbl-limit">每日上限</span>
+            <b id="limit-val">10 根</b>
+          </label>
+          <input type="range" id="inp-limit" min="1" max="40" step="1" value="10" />
+          <div class="preset-row" id="limit-presets"></div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="inp-brand"><span id="lbl-brand">常抽的烟</span></label>
+          <input class="text-input" id="inp-brand" type="text" maxlength="16" placeholder="留空则每次手填" autocomplete="off" spellcheck="false" />
+        </div>
+
+        <div class="field">
+          <span class="field-label" id="lbl-hold">「先忍一会儿」时长</span>
+          <div class="preset-row" id="hold-presets"></div>
+        </div>
+
+        <div class="field">
+          <span class="field-label" id="lbl-data">数据</span>
+          <div class="danger-row">
+            <button type="button" class="btn-danger" id="btn-clear-today">清空今天</button>
+            <button type="button" class="btn-danger" id="btn-clear-all">清空全部</button>
+          </div>
+        </div>
+
+        <p class="drawer-note" id="drawer-note">所有记录只存在本机隔离存储，不联网、不上传，也不读取按键内容。</p>
+        <p class="drawer-ver" id="drawer-ver">KCS-SMOKE-LOG · v1.0.0</p>
+      </div>
+    </aside>
+  </div>
+
+  <script src="./skill.js"></script>
+</body>
+</html>

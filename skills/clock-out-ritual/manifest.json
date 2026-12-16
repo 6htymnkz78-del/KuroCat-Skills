@@ -10,10 +10,16 @@
   "official": false,
   "featured": false,
   "category": "productivity",
-  "platforms": ["windows", "macos", "linux"],
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
   "offlineOnly": true,
-  "permissions": ["storage.local"],
-  "sourceUrl": "https://cnb.cool/kurocat/KuroCat-Skills/-/tree/main/skills/clock-out-ritual",
+  "permissions": [
+    "storage.local"
+  ],
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/clock-out-ritual",
   "window": {
     "width": 480,
     "height": 800,

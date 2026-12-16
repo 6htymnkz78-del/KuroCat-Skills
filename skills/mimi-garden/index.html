@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>咪咪菜园 · KuroCat 桌面技能</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<div class="app">
+  <main class="garden-card" id="garden-card">
+
+    <header class="card-head">
+      <div class="head-text">
+        <span class="code-pill">KCS-MIMI-GARDEN</span>
+        <h1 class="garden-title" id="garden-title">咪咪菜园</h1>
+        <p class="garden-sub" id="garden-sub">猫咪掏出一个花盆，替你种一盆菜 · 一轮 1~3 分钟</p>
+      </div>
+      <div class="cat-badge">
+        <img class="cat-badge-img" id="cat-badge-img" alt="" hidden />
+        <span class="cat-badge-fallback" id="cat-badge-fallback" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="44" height="44">
+            <path d="M10 16 L12.4 7.6 L19 13.2 Z" fill="#33333c"/>
+            <path d="M38 16 L35.6 7.6 L29 13.2 Z" fill="#33333c"/>
+            <ellipse cx="24" cy="27" rx="17" ry="14.6" fill="#33333c"/>
+            <circle cx="18.4" cy="25" r="2.6" fill="#ffe27a"/>
+            <circle cx="29.6" cy="25" r="2.6" fill="#ffe27a"/>
+            <path d="M21.4 31.4 q2.6 2.4 5.2 0" stroke="#ffe27a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </div>
+    </header>
+
+    <div class="mode-row">
+      <button type="button" class="mode-btn" id="mode-idle" data-mode="idle">🐟 摸鱼模式</button>
+      <button type="button" class="mode-btn" id="mode-work" data-mode="work">⌨️ 工作模式</button>
+      <span class="mode-hint" id="mode-hint">体力靠时间慢慢回</span>
+    </div>
+
+    <section class="stage" id="stage">
+      <div class="stage-sun" aria-hidden="true"></div>
+      <div class="stage-cloud stage-cloud-a" aria-hidden="true"></div>
+      <div class="stage-cloud stage-cloud-b" aria-hidden="true"></div>
+
+      <div class="cat-wrap">
+        <div class="cat-bubble" id="cat-bubble">今天种点什么好呢～</div>
+        <img class="stage-cat-img" id="stage-cat-img" alt="" hidden />
+        <div class="stage-cat-fallback" id="stage-cat-fallback" aria-hidden="true">
+          <svg viewBox="0 0 120 132" width="118" height="130">
+            <ellipse cx="60" cy="126" rx="38" ry="5" fill="#000000" opacity="0.07"/>
+            <path d="M96 106 q24 -6 18 -28" stroke="#33333c" stroke-width="11" fill="none" stroke-linecap="round"/>
+            <ellipse cx="60" cy="102" rx="39" ry="25" fill="#33333c"/>
+            <path d="M20 42 L24 11 L47 30 Z" fill="#33333c"/>
+            <path d="M100 42 L96 11 L73 30 Z" fill="#33333c"/>
+            <circle cx="60" cy="57" r="38" fill="#33333c"/>
+            <circle cx="46" cy="53" r="6.8" fill="#ffe27a"/>
+            <circle cx="74" cy="53" r="6.8" fill="#ffe27a"/>
+            <circle cx="46" cy="53" r="2.8" fill="#22222a"/>
+            <circle cx="74" cy="53" r="2.8" fill="#22222a"/>
+            <path d="M56 67 q4 3.4 8 0" stroke="#ffe27a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M53 73 q7 5 14 0" stroke="#ffe27a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <ellipse cx="42" cy="118" rx="12" ry="7" fill="#3f3f49"/>
+            <ellipse cx="78" cy="118" rx="12" ry="7" fill="#3f3f49"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="pot-wrap">
+        <div class="plant" id="plant" aria-hidden="true">🌱</div>
+        <div class="pot">
+          <div class="pot-rim"></div>
+          <div class="pot-body">
+            <div class="soil" id="soil-fill"></div>
+          </div>
+        </div>
+        <div class="pot-shadow" aria-hidden="true"></div>
+      </div>
+
+      <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+    </section>
+
+    <div class="prop-bank" id="prop-bank" aria-hidden="true" hidden>
+      <svg id="prop-trowel" viewBox="0 0 64 64" width="64" height="64">
+        <path d="M39 8 q7 -3 11 2 q3 4 0 8 l-6 6 l-9 -9 Z" fill="#e8b98a"/>
+        <path d="M39 8 q7 -3 11 2 q3 4 0 8 l-6 6 l-9 -9 Z" fill="none" stroke="#c9986a" stroke-width="1.6"/>
+        <rect x="30" y="15" width="7" height="16" rx="3.5" transform="rotate(45 30 15)" fill="#d8a878"/>
+        <path d="M27 30 q6 -1 9 4 l6 12 q1 3 -2 5 q-9 6 -18 1 q-3 -2 -2 -5 Z" fill="#d5dee3"/>
+        <path d="M27 30 q6 -1 9 4 l6 12 q1 3 -2 5 q-9 6 -18 1 q-3 -2 -2 -5 Z" fill="none" stroke="#b3c0c7" stroke-width="1.6"/>
+        <path d="M26 34 q7 3 12 8" stroke="#eef3f6" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="22" cy="24" r="2" fill="#8a6248" opacity="0.55"/>
+        <circle cx="17" cy="31" r="1.6" fill="#8a6248" opacity="0.45"/>
+        <circle cx="52" cy="20" r="1.5" fill="#8a6248" opacity="0.4"/>
+      </svg>
+
+      <svg id="prop-can" viewBox="0 0 64 64" width="64" height="64">
+        <path d="M18 26 q0 -8 12 -8 q12 0 12 8 v18 q0 8 -12 8 q-12 0 -12 -8 Z" fill="#a8d9ee"/>
+        <path d="M18 26 q0 -8 12 -8 q12 0 12 8 v18 q0 8 -12 8 q-12 0 -12 -8 Z" fill="none" stroke="#7cbdd8" stroke-width="1.8"/>
+        <path d="M40 34 l14 -8 q3 -1 4 2 q1 3 -2 4 l-14 8 Z" fill="#9fd3ea" stroke="#7cbdd8" stroke-width="1.6"/>
+        <circle cx="57" cy="27" r="4" fill="#bfe4f4" stroke="#7cbdd8" stroke-width="1.4"/>
+        <path d="M20 20 q-6 6 0 14" stroke="#7cbdd8" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="30" cy="26" rx="9" ry="3.4" fill="#d9f0fa" opacity="0.9"/>
+        <circle cx="27" cy="22" r="1.8" fill="#ffffff" opacity="0.8"/>
+      </svg>
+
+      <svg id="prop-net" viewBox="0 0 64 64" width="64" height="64">
+        <rect x="8" y="46" width="30" height="5" rx="2.5" transform="rotate(-38 8 46)" fill="#e8b98a"/>
+        <path d="M36 22 q10 -4 16 4 q6 8 -2 14 q-9 6 -16 -2 q-6 -9 2 -16 Z" fill="#ffe9ef" opacity="0.9"/>
+        <path d="M36 22 q10 -4 16 4 q6 8 -2 14 q-9 6 -16 -2 q-6 -9 2 -16 Z" fill="none" stroke="#f0a7b8" stroke-width="2.4"/>
+        <path d="M38 26 q8 4 12 10 M36 32 q7 3 11 9 M41 23 q6 6 9 11" stroke="#f6c8d3" stroke-width="1.2" fill="none" opacity="0.9"/>
+      </svg>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <span class="panel-title" id="veg-name">还没播种</span>
+        <span class="panel-stage" id="veg-stage">选一颗种子开始</span>
+      </div>
+      <div class="bar-line"><div class="bar-fill fill-growth" id="bar-growth"></div></div>
+      <div class="bar-caption" id="growth-caption">生长 0%</div>
+
+      <div class="need-grid">
+        <div class="need">
+          <span class="need-label" id="need-label-soil">土壤</span>
+          <div class="bar-line is-thin"><div class="bar-fill fill-soil" id="bar-soil"></div></div>
+        </div>
+        <div class="need">
+          <span class="need-label" id="need-label-water">水分</span>
+          <div class="bar-line is-thin"><div class="bar-fill fill-water" id="bar-water"></div></div>
+        </div>
+        <div class="need">
+          <span class="need-label" id="need-label-bugs">虫害</span>
+          <div class="bar-line is-thin"><div class="bar-fill fill-bugs" id="bar-bugs"></div></div>
+        </div>
+      </div>
+
+      <div class="stamina-row">
+        <span class="need-label" id="stamina-label">体力</span>
+        <div class="bar-line is-thin"><div class="bar-fill fill-stamina" id="bar-stamina"></div></div>
+        <span class="stamina-num" id="stamina-num">60</span>
+      </div>
+    </section>
+
+    <div class="action-row">
+      <button type="button" class="act-btn" id="act-loosen">
+        <span class="act-icon">⛏️</span>
+        <span class="act-text" id="act-loosen-text">松土</span>
+        <span class="act-cost">-8</span>
+      </button>
+      <button type="button" class="act-btn" id="act-water">
+        <span class="act-icon">💧</span>
+        <span class="act-text" id="act-water-text">浇水</span>
+        <span class="act-cost">-8</span>
+      </button>
+      <button type="button" class="act-btn" id="act-bugs">
+        <span class="act-icon">🐛</span>
+        <span class="act-text" id="act-bugs-text">抓虫</span>
+        <span class="act-cost">-10</span>
+      </button>
+    </div>
+
+    <button type="button" class="harvest-btn" id="btn-harvest" hidden>🧺 收菜 · 猫咪等你摘</button>
+
+    <section class="panel is-soft">
+      <div class="section-head">
+        <span class="section-title" id="seed-title">选种子</span>
+        <span class="section-tag" id="seed-tag">12 种蔬菜全部开放</span>
+      </div>
+      <div class="seed-grid" id="seed-grid"></div>
+    </section>
+
+    <section class="panel is-soft">
+      <div class="section-head">
+        <span class="section-title" id="codex-title">菜园图鉴</span>
+        <span class="section-tag" id="codex-tag">0 / 12</span>
+      </div>
+      <div class="codex-grid" id="codex-grid"></div>
+      <div class="stat-line" id="stat-line">累计收获 0 盆 · 超大 0 · 发光 0</div>
+    </section>
+
+    <div class="action-bar">
+      <button type="button" class="primary-btn" id="btn-copy" disabled>复制分享图</button>
+      <button type="button" class="secondary-btn" id="btn-save" disabled>保存 PNG</button>
+      <button type="button" class="ghost-btn" id="btn-reset">重置</button>
+    </div>
+
+    <div class="footer-row">
+      <span class="privacy-pill" id="privacy-pill">🔒 纯本地 · 零联网 · 不记录按键</span>
+      <button type="button" class="text-btn" id="btn-source">开源代码 ↗</button>
+    </div>
+
+    <div class="toast" id="toast" hidden></div>
+  </main>
+
+  <div class="harvest-mask" id="harvest-mask" hidden>
+    <div class="harvest-card" id="harvest-card">
+      <span class="rarity-badge" id="harvest-rarity">普通</span>
+      <div class="harvest-emoji" id="harvest-emoji">🥕</div>
+      <h2 class="harvest-title" id="harvest-title">收获成功</h2>
+      <p class="harvest-desc" id="harvest-desc"></p>
+      <div class="harvest-odds" id="harvest-odds">普通 81% · 超大 16% · 发光 3%</div>
+      <div class="harvest-actions">
+        <button type="button" class="primary-btn" id="btn-again">再种一盆</button>
+        <button type="button" class="secondary-btn" id="btn-harvest-png">存成分享图</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="poster" width="1080" height="1440" class="poster-canvas" aria-hidden="true"></canvas>
+</div>
+<script src="./skill.js"></script>
+</body>
+</html>
