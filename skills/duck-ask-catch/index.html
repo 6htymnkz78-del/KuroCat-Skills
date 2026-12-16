@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KuroCat 抓鸭子抓几只</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-sky="day">
+  <div class="app">
+    <main class="card" id="card">
+      <header class="card-head">
+        <div class="head-left">
+          <h1 class="title" id="title-text">抓鸭子抓几只</h1>
+          <p class="subtitle" id="cat-line">正在叫醒你的猫…</p>
+        </div>
+        <div class="streak-chip">
+          <span class="streak-label" id="best-label">最高连胜</span>
+          <strong class="streak-value" id="best-streak">0</strong>
+        </div>
+      </header>
+
+      <section class="scene" id="scene">
+        <div class="sky" aria-hidden="true">
+          <span class="sun"></span>
+          <span class="cloud cloud-a"></span>
+          <span class="cloud cloud-b"></span>
+          <span class="cloud cloud-c"></span>
+          <svg class="rainbow" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="none" stroke-linecap="round" stroke-width="9">
+              <path d="M14 118a136 136 0 0 1 272 0" stroke="#ff9aa2" opacity=".75" />
+              <path d="M24 118a126 126 0 0 1 252 0" stroke="#ffcf8b" opacity=".7" />
+              <path d="M34 118a116 116 0 0 1 232 0" stroke="#ffe98b" opacity=".65" />
+              <path d="M44 118a106 106 0 0 1 212 0" stroke="#a6e3a1" opacity=".62" />
+              <path d="M54 118a96 96 0 0 1 192 0" stroke="#8ecae6" opacity=".6" />
+              <path d="M64 118a86 86 0 0 1 172 0" stroke="#a9a7e8" opacity=".55" />
+              <path d="M74 118a76 76 0 0 1 152 0" stroke="#e3a9dd" opacity=".5" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="grass" aria-hidden="true">
+          <span class="hill hill-a"></span>
+          <span class="hill hill-b"></span>
+          <span class="blade blade-a"></span>
+          <span class="blade blade-b"></span>
+          <span class="blade blade-c"></span>
+          <span class="blade blade-d"></span>
+          <span class="blade blade-e"></span>
+        </div>
+
+        <div class="duck-layer" id="duck-layer"></div>
+        <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+
+        <div class="cat-seat" id="cat-seat">
+          <div class="cat-shadow" aria-hidden="true"></div>
+          <img class="cat-img hidden" id="cat-img" alt="" draggable="false" />
+          <svg class="cat-fallback" id="cat-fallback" viewBox="0 0 180 170" aria-hidden="true">
+            <ellipse cx="90" cy="161" rx="48" ry="6" fill="rgba(46,66,52,.14)" />
+            <path d="M124 126c22 4 30-8 28-24" stroke="#3d3a44" stroke-width="11" fill="none" stroke-linecap="round" />
+            <ellipse cx="90" cy="118" rx="30" ry="26" fill="#3d3a44" />
+            <circle cx="90" cy="72" r="33" fill="#3d3a44" />
+            <path d="M61 50l-6-23 23 11z" fill="#3d3a44" />
+            <path d="M119 50l6-23-23 11z" fill="#3d3a44" />
+            <path d="M65 49l-3-12 11 5z" fill="#c98d8a" />
+            <path d="M115 49l3-12-11 5z" fill="#c98d8a" />
+            <g class="cat-eyes">
+              <ellipse cx="77" cy="70" rx="8" ry="9" fill="#8ef0d6" />
+              <ellipse cx="103" cy="70" rx="8" ry="9" fill="#8ef0d6" />
+              <ellipse cx="78" cy="71" rx="3.4" ry="4.6" fill="#23302d" />
+              <ellipse cx="104" cy="71" rx="3.4" ry="4.6" fill="#23302d" />
+            </g>
+            <path d="M86 84h8l-4 5z" fill="#f2a9a0" />
+            <path class="cat-mouth" d="M90 90c0 6-6 8-10 6M90 90c0 6 6 8 10 6" stroke="#5f5a66" stroke-width="2.4" fill="none" stroke-linecap="round" />
+            <ellipse cx="76" cy="133" rx="11" ry="7.5" fill="#4a4652" />
+            <ellipse cx="104" cy="133" rx="11" ry="7.5" fill="#4a4652" />
+          </svg>
+          <svg class="cat-tongue hidden" id="cat-tongue" viewBox="0 0 60 60" aria-hidden="true">
+            <path d="M30 8c0 22-9 30-9 36a9 9 0 0 0 18 0c0-6-9-14-9-36z" fill="#f2738c" />
+            <path d="M30 22v20" stroke="#d94f6c" stroke-width="2" stroke-linecap="round" opacity=".6" />
+          </svg>
+          <div class="cat-bubble hidden" id="cat-bubble">抓 3 只！</div>
+        </div>
+
+        <div class="ask-bubble hidden" id="ask-bubble">抓鸭子抓几只？</div>
+        <div class="stage-banner hidden" id="stage-banner">预备…</div>
+
+        <div class="chase-bar hidden" id="chase-bar">
+          <i class="chase-fill" id="chase-fill"></i>
+          <span class="chase-count" id="chase-count">0 / 3</span>
+        </div>
+
+        <div class="overlay" id="ov-start">
+          <p class="ov-title" id="start-title">鸭子要问你一个问题</p>
+          <p class="ov-text" id="start-text">鸭子围着猫转一圈，问你“抓几只”，猫随口报 1–5。你只有 2 秒，抓全才算赢。</p>
+          <button type="button" class="btn btn-primary" id="btn-start">开始抓鸭子</button>
+        </div>
+
+        <div class="overlay hidden" id="ov-result">
+          <div class="result-panel">
+          <div class="rank-badge" id="rank-badge">🎉</div>
+          <p class="ov-title" id="result-title">抓全了！</p>
+          <p class="ov-text" id="result-text">下次一定抓到你</p>
+          <div class="result-stats">
+            <div class="rs-item"><span id="rs-need-label">猫说</span><strong id="rs-need">0</strong></div>
+            <div class="rs-item"><span id="rs-caught-label">抓到</span><strong id="rs-caught">0</strong></div>
+            <div class="rs-item"><span id="rs-streak-label">连胜</span><strong id="rs-streak">0</strong></div>
+          </div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-again">再来一局</button>
+            <button type="button" class="btn btn-ghost" id="btn-close-result">看看猫</button>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="card-foot">
+        <div class="foot-row">
+          <div class="sky-dots" role="group" aria-label="天空配色">
+            <button type="button" class="sky-dot active" data-sky-pick="day" title="晴天"></button>
+            <button type="button" class="sky-dot" data-sky-pick="dusk" title="黄昏"></button>
+            <button type="button" class="sky-dot" data-sky-pick="rain" title="雨后"></button>
+          </div>
+          <div class="foot-actions">
+            <button type="button" class="btn btn-mini" id="btn-copy" title="复制分享图到剪贴板">复制分享图</button>
+            <button type="button" class="btn btn-mini btn-mini-strong" id="btn-save" title="保存 1080×1440 PNG">保存 PNG</button>
+          </div>
+        </div>
+        <p class="privacy" id="privacy-line">🔒 纯本地离线 · 零网络请求 · 不记录任何输入</p>
+      </footer>
+    </main>
+
+    <div class="toast hidden" id="toast" role="status"></div>
+  </div>
+
+  <script src="./skill.js"></script>
+</body>
+</html>

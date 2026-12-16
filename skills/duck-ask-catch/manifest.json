@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "duck-ask-catch",
+  "code": "KCS-DUCK-ASK",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minClientVersion": "5.2.3",
+  "author": "缥缈",
+  "authorUrl": "https://cnb.cool/u/cnb.dIJY3idYwEA",
+  "license": "MIT",
+  "official": false,
+  "featured": false,
+  "category": "game",
+  "platforms": ["windows", "macos", "linux"],
+  "offlineOnly": true,
+  "permissions": [
+    "pet.snapshot",
+    "pet.meta",
+    "storage.local",
+    "image.export"
+  ],
+  "sourceUrl": "https://cnb.cool/kurocat/KuroCat-Skills/-/tree/main/skills/duck-ask-catch",
+  "window": {
+    "width": 480,
+    "height": 720,
+    "resizable": true,
+    "minWidth": 400,
+    "minHeight": 620
+  },
+  "name": {
+    "zh-CN": "抓鸭子抓几只",
+    "zh-TW": "抓鴨子抓幾隻",
+    "en-US": "Duck, How Many?",
+    "ja-JP": "あひる何羽つかまえる？",
+    "ko-KR": "오리 몇 마리 잡을까?",
+    "es-ES": "Pato, ¿cuántos?",
+    "pt-BR": "Pato, quantos?",
+    "ru-RU": "Утёнок, сколько?",
+    "de-DE": "Ente, wie viele?"
+  },
+  "tagline": {
+    "zh-CN": "鸭子围着你家猫转一圈，问“抓几只”，猫随口答 1–5，你只有 2 秒抓全",
+    "zh-TW": "鴨子圍著你家貓轉一圈，問「抓幾隻」，貓隨口答 1–5，你只有 2 秒抓全",
+    "en-US": "Ducks circle your cat, ask how many to catch, the cat answers 1–5 — you have two seconds",
+    "ja-JP": "あひるが愛猫の周りを一周し「何羽？」と聞き、猫が1〜5で即答。つかまえられるのは2秒だけ",
+    "ko-KR": "오리가 고양이 주위를 한 바퀴 돌며 몇 마리 잡을지 묻고, 고양이가 1~5로 답합니다. 2초 안에 잡아야 합니다",
+    "es-ES": "Los patos rodean a tu gato, preguntan cuántos y él responde 1–5: tienes dos segundos",
+    "pt-BR": "Os patos rodeiam seu gato, perguntam quantos e ele responde 1–5: você tem dois segundos",
+    "ru-RU": "Утята обходят кота кругом, спрашивают «сколько?», он отвечает 1–5 — у вас две секунды",
+    "de-DE": "Enten umrunden deine Katze, fragen „wie viele?“, sie antwortet 1–5 – du hast zwei Sekunden"
+  },
+  "description": {
+    "zh-CN": "彩虹天空下的草地小游戏：鸭子先围着猫转一整圈，其中一只跳出来问“抓鸭子抓几只？”，猫随口报一个 1–5 的数字，鸭子立刻四散乱跑，你必须在 2 秒内把报出的只数全抓到。抓全了猫举手庆祝，差一只它就吐舌头做鬼脸说“下次一定抓到你”。支持连胜记录、三套天空配色，并用你当前正在养的猫一键导出 1080×1440 分享图。",
+    "zh-TW": "彩虹天空下的草地小遊戲：鴨子先圍著貓轉一整圈，其中一隻跳出來問「抓鴨子抓幾隻？」，貓隨口報一個 1–5 的數字，鴨子立刻四散亂跑，你必須在 2 秒內把報出的隻數全抓到。抓全了貓舉手慶祝，差一隻牠就吐舌頭做鬼臉說「下次一定抓到你」。支援連勝記錄、三套天空配色，並用你目前正在養的貓一鍵匯出 1080×1440 分享圖。",
+    "en-US": "A grass-field mini game under a rainbow sky: ducks first walk a full circle around your cat, one steps out and asks how many to catch, the cat calls a random number from 1 to 5, then the flock scatters — you have two seconds to catch exactly that many. Catch them all and the cat throws its paws up in victory; miss one and it sticks out its tongue and promises to get you next time. Streak tracking, three sky palettes, and a one-tap 1080×1440 share card drawn with your current cat.",
+    "ja-JP": "虹の空の下の草原ミニゲーム。あひるが愛猫の周りを一周し、一羽が「何羽つかまえる？」と聞くと、猫が1〜5の数字を即答。その瞬間に群れが散り、2秒以内にその数だけ捕まえます。全部捕まえれば猫が万歳、逃したら舌を出して「次は絶対つかまえる」と宣言。連勝記録、3種類の空の配色、いま飼っている猫で1080×1440の共有画像を書き出せます。",
+    "ko-KR": "무지개 하늘 아래 초원 미니 게임. 오리 떼가 고양이 주위를 한 바퀴 돌고, 한 마리가 “몇 마리 잡을까?”라고 묻습니다. 고양이가 1~5 중 숫자를 즉답하면 오리가 흩어지고, 2초 안에 그 수만큼 잡아야 합니다. 모두 잡으면 고양이가 만세, 하나라도 놓치면 혀를 내밀고 “다음엔 꼭 잡을게”라고 합니다. 연승 기록, 세 가지 하늘 테마, 지금 키우는 고양이로 1080×1440 공유 카드 내보내기를 지원합니다.",
+    "es-ES": "Minijuego en un prado bajo un cielo de arcoíris: los patos dan una vuelta completa alrededor de tu gato, uno pregunta cuántos atrapar, el gato responde un número del 1 al 5 y la bandada se dispersa. Tienes dos segundos para atrapar exactamente esa cantidad. Si los atrapas todos, el gato levanta las patas; si falla uno, saca la lengua y promete pillarte la próxima. Racha, tres paletas de cielo y tarjeta 1080×1440 con tu gato actual.",
+    "pt-BR": "Minijogo no gramado sob um céu de arco-íris: os patos dão uma volta completa em torno do seu gato, um pergunta quantos pegar, o gato responde um número de 1 a 5 e o bando se espalha. Você tem dois segundos para pegar exatamente essa quantidade. Pegando todos, o gato comemora; se escapar um, ele põe a língua para fora e promete pegar na próxima. Sequência de vitórias, três paletas de céu e card 1080×1440 com o seu gato atual.",
+    "ru-RU": "Мини-игра на лугу под радужным небом: утята обходят кота полным кругом, один спрашивает, сколько ловить, кот называет число от 1 до 5, и стая разбегается. У вас две секунды, чтобы поймать ровно столько. Поймали всех — кот поднимает лапы, упустили хоть одного — показывает язык и обещает поймать в следующий раз. Серии побед, три палитры неба и открытка 1080×1440 с вашим котом.",
+    "de-DE": "Mini-Spiel auf der Wiese unter einem Regenbogenhimmel: Enten laufen einmal um deine Katze, eine fragt, wie viele gefangen werden, die Katze nennt eine Zahl von 1 bis 5, dann stiebt der Schwarm auseinander. Du hast zwei Sekunden, um genau so viele zu fangen. Alle erwischt – die Katze jubelt; eine entwischt – sie streckt die Zunge raus und verspricht, dich nächstes Mal zu kriegen. Serienzähler, drei Himmel-Paletten und eine 1080×1440-Karte mit deiner aktuellen Katze."
+  },
+  "privacyNote": {
+    "zh-CN": "100% 纯本地离线运行：零网络请求，不读取键盘、剪贴板或窗口标题；连胜与配色仅写入本技能 64 KB 隔离存储，猫咪快照只用于本面板与分享图。",
+    "zh-TW": "100% 純本地離線運行：零網路請求，不讀取鍵盤、剪貼簿或視窗標題；連勝與配色僅寫入本技能 64 KB 隔離儲存，貓咪快照只用於本面板與分享圖。",
+    "en-US": "100% local and offline: no network requests, no keyboard, clipboard or window-title access. Streaks and palette live only in this skill's 64 KB isolated storage, and the cat snapshot is used only in the panel and the share card.",
+    "ja-JP": "完全ローカル・オフライン動作：通信ゼロ、キーボード・クリップボード・ウィンドウタイトルは読み取りません。連勝と配色は本スキルの64KB隔離ストレージのみ、猫の画像はパネルと共有画像にのみ使用します。",
+    "ko-KR": "100% 로컬 오프라인 실행: 네트워크 요청 없음, 키보드·클립보드·창 제목에 접근하지 않습니다. 연승과 테마는 이 스킬의 64KB 격리 저장소에만, 고양이 사진은 패널과 공유 카드에만 사용됩니다.",
+    "es-ES": "100% local y sin conexión: sin peticiones de red ni acceso al teclado, portapapeles o títulos de ventana. La racha y la paleta solo van al almacenamiento aislado de 64 KB, y la foto del gato se usa únicamente en el panel y la tarjeta.",
+    "pt-BR": "100% local e offline: sem requisições de rede e sem acesso a teclado, área de transferência ou títulos de janela. A sequência e a paleta ficam apenas no armazenamento isolado de 64 KB, e a foto do gato é usada só no painel e no card.",
+    "ru-RU": "100% локально и офлайн: без сетевых запросов и без доступа к клавиатуре, буферу обмена и заголовкам окон. Серия и палитра хранятся только в изолированном хранилище 64 КБ, а снимок кота используется лишь в панели и открытке.",
+    "de-DE": "100% lokal und offline: keine Netzwerkanfragen, kein Zugriff auf Tastatur, Zwischenablage oder Fenstertitel. Serie und Palette liegen nur im isolierten 64-KB-Speicher, das Katzenfoto wird nur im Panel und auf der Karte verwendet."
+  }
+}
