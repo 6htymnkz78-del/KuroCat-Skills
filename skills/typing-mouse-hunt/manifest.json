@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "typing-mouse-hunt",
+  "code": "KCS-TYPING-MOUSE",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minClientVersion": "5.2.3",
+  "author": "佳佳",
+  "license": "MIT",
+  "official": false,
+  "featured": false,
+  "category": "productivity",
+  "platforms": ["windows", "macos", "linux"],
+  "offlineOnly": true,
+  "permissions": [
+    "activity.daily_stats",
+    "pet.snapshot",
+    "pet.meta",
+    "storage.local",
+    "image.export"
+  ],
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/typing-mouse-hunt",
+  "window": {
+    "width": 540,
+    "height": 820,
+    "resizable": true,
+    "minWidth": 460,
+    "minHeight": 680
+  },
+  "name": {
+    "zh-CN": "码字抓鼠",
+    "zh-TW": "碼字抓鼠",
+    "en-US": "Typing Mouse Hunt",
+    "ja-JP": "タイピングねずみ捕り",
+    "ko-KR": "타이핑 쥐잡기",
+    "es-ES": "Caza de Ratones al Teclear",
+    "pt-BR": "Caça-Ratos ao Digitar",
+    "ru-RU": "Охота на мышей",
+    "de-DE": "Tippen & Mäusejagd"
+  },
+  "tagline": {
+    "zh-CN": "你敲的每个字都变成爪力，看小猫在院子里抓住小老鼠",
+    "zh-TW": "你敲的每個字都變成爪力，看小貓在院子裡抓住小老鼠",
+    "en-US": "Every key becomes paw power — watch your cat pounce on a mouse",
+    "ja-JP": "打つたびに爪力チャージ、愛猫がねずみを捕まえる",
+    "ko-KR": "한 글자마다 발톱 파워 충전, 고양이가 쥐를 잡아요",
+    "es-ES": "Cada tecla carga sus patas y tu gato atrapa ratones",
+    "pt-BR": "Cada tecla vira força de pata e seu gato caça ratinhos",
+    "ru-RU": "Каждая клавиша — сила лап, и ваш кот ловит мышей",
+    "de-DE": "Jeder Anschlag lädt die Pfoten auf, deine Katze jagt Mäuse"
+  },
+  "description": {
+    "zh-CN": "一张浅色捕鼠小院卡：把你此刻正在养的猫放进院子，今天敲下的按键会累积成「爪力」，每满 300 字小猫就扑出去抓一只小老鼠。实时显示今日捕获数、下一只所需字数、捕鼠职称与近 7 天战绩，支持 200/300/500 字三档难度，并可一键复制或保存 1080×1440 分享图。",
+    "zh-TW": "一張淺色捕鼠小院卡：把你此刻正在養的貓放進院子，今天敲下的按鍵會累積成「爪力」，每滿 300 字小貓就撲出去抓一隻小老鼠。即時顯示今日捕獲數、下一隻所需字數、捕鼠職稱與近 7 天戰績，支援 200/300/500 字三檔難度，並可一鍵複製或儲存 1080×1440 分享圖。",
+    "en-US": "A light little courtyard for your cat: today's keystrokes charge a paw-power meter, and every 300 keys sends your cat pouncing after another mouse. See today's catch, keys left to the next mouse, your hunter title and a 7-day record, with 200/300/500-key difficulty and a one-tap 1080×1440 share card.",
+    "ja-JP": "明るい捕獲カード：今育てている猫を庭に置き、今日のキー入力が「爪力」になって、300打ごとに猫がねずみを捕まえます。今日の捕獲数、次のねずみまでの文字数、狩人称号、7日間の記録を表示。200/300/500打の3段階難易度と、1080×1440の共有画像のコピー／保存に対応。",
+    "ko-KR": "밝은 사냥 카드: 지금 키우는 고양이를 마당에 두고, 오늘 입력한 키가 '발톱 파워'가 되어 300타마다 고양이가 쥐를 잡습니다. 오늘의 포획 수, 다음 쥐까지 남은 타수, 사냥꾼 칭호, 최근 7일 기록을 보여주며 200/300/500타 난이도와 1080×1440 공유 이미지 복사·저장을 지원합니다.",
+    "es-ES": "Una tarjeta clara de caza: tu gato actual en un pequeño patio, y cada tecla de hoy carga su energía. Cada 300 pulsaciones se lanza a por otro ratón. Muestra la captura del día, las teclas que faltan, tu título de cazador y el récord de 7 días, con dificultad de 200/300/500 teclas y tarjeta 1080×1440 para compartir.",
+    "pt-BR": "Um cartão claro de caça: seu gato atual em um pequeno quintal, e cada tecla de hoje carrega a energia das patas. A cada 300 teclas ele pula em outro ratinho. Veja a captura do dia, as teclas restantes, seu título de caçador e o recorde de 7 dias, com dificuldade de 200/300/500 teclas e card 1080×1440 para compartilhar.",
+    "ru-RU": "Светлая карточка охоты: ваш кот во дворике, а сегодняшние нажатия заряжают «силу лап». Каждые 300 клавиш — и он ловит ещё одну мышь. Видно добычу за день, сколько осталось до следующей, звание охотника и рекорд за 7 дней; сложность 200/300/500 клавиш и карточка 1080×1440 для публикации.",
+    "de-DE": "Eine helle Jagdkarte: deine aktuelle Katze im kleinen Hof, und jeder heutige Tastenanschlag lädt die Pfotenkraft. Alle 300 Anschläge springt sie nach einer weiteren Maus. Heutige Beute, verbleibende Anschläge, Jäger-Titel und 7-Tage-Rekord, mit Schwierigkeit 200/300/500 und 1080×1440-Teilkarte."
+  },
+  "privacyNote": {
+    "zh-CN": "100% 纯本地离线运行：只通过受控接口读取每小时按键与点击总次数，绝不记录任何按键内容、密码或窗口标题；猫咪截图只在卡片内展示，难度偏好保存在技能隔离存储，零网络请求。",
+    "zh-TW": "100% 純本機離線執行：只透過受控介面讀取每小時按鍵與點擊總次數，絕不記錄任何按鍵內容、密碼或視窗標題；貓咪截圖只在卡片內顯示，難度偏好保存在技能隔離儲存，零網路請求。",
+    "en-US": "100% local and offline: only hourly key and click totals from the controlled API are read — never key contents, passwords or window titles. The cat snapshot stays inside the card, the difficulty preference lives in isolated skill storage, and no network request is made.",
+    "ja-JP": "完全ローカル・オフライン：制御されたAPIから1時間ごとのキー・クリック合計のみを読み、入力内容・パスワード・ウィンドウタイトルは一切記録しません。猫の画像はカード内だけに表示し、難易度の設定はスキル専用ストレージに保存。通信はゼロです。",
+    "ko-KR": "100% 로컬 오프라인: 제어된 API에서 시간별 키·클릭 합계만 읽으며 입력 내용, 비밀번호, 창 제목은 절대 기록하지 않습니다. 고양이 캡처는 카드 안에서만 보여 주고, 난이도 설정은 스킬 전용 저장소에 보관하며 네트워크 요청은 없습니다.",
+    "es-ES": "100% local y sin conexión: solo se leen los totales horarios de teclas y clics de la API controlada; nunca el contenido, contraseñas ni títulos de ventana. La captura del gato solo se muestra en la tarjeta y la preferencia de dificultad queda en el almacén aislado del skill, sin red.",
+    "pt-BR": "100% local e offline: apenas os totais horários de teclas e cliques da API controlada são lidos — nunca o conteúdo, senhas ou títulos de janela. A captura do gato fica só no cartão e a preferência de dificuldade no armazenamento isolado do skill, sem rede.",
+    "ru-RU": "100% локально и офлайн: читаются только почасовые суммы клавиш и кликов из контролируемого API — без содержимого ввода, паролей и заголовков окон. Снимок кота показывается только в карточке, настройка сложности хранится в изолированном хранилище навыка, сетевых запросов нет.",
+    "de-DE": "100% lokal & offline: gelesen werden nur stündliche Tasten- und Klick-Summen über die kontrollierte API — niemals Eingaben, Passwörter oder Fenstertitel. Der Katzen-Snapshot bleibt in der Karte, die Schwierigkeitswahl im isolierten Skill-Speicher, ohne Netzwerkanfragen."
+  }
+}
