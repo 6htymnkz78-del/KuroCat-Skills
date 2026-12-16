@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>猫猫签筒 · KCS-LUCKY-PAW</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="card">
+      <header class="head">
+        <div class="head-text">
+          <span class="pill">KCS-LUCKY-PAW</span>
+          <h1 id="title">猫猫签筒</h1>
+          <p id="sub" class="sub">摇一摇，看看今天猫给你什么话</p>
+        </div>
+        <div class="cat-box">
+          <img id="cat-snap" alt="当前养的猫" hidden />
+          <span id="cat-fallback" class="cat-fallback">🐾</span>
+        </div>
+      </header>
+
+      <section class="draw">
+        <div id="slip" class="slip is-idle">
+          <div class="slip-top">
+            <span id="grade" class="grade">未抽</span>
+            <span id="slip-date" class="slip-date">—</span>
+          </div>
+          <p id="slip-text" class="slip-text">点一下猫爪，抽今天这一签</p>
+          <p id="slip-advice" class="slip-advice">每天一签，抽了就会收进下面的相册</p>
+        </div>
+        <button id="btn-shake" class="paw" type="button">
+          <span class="paw-icon">🐾</span>
+          <span id="btn-label" class="paw-label">摇一摇</span>
+        </button>
+      </section>
+
+      <section class="album">
+        <div class="album-head">
+          <span id="lbl-album">运气相册</span>
+          <span id="album-empty" class="album-empty">还没有记录</span>
+        </div>
+        <div id="album-grid" class="album-grid"></div>
+      </section>
+
+      <section class="stats">
+        <div class="cell"><b id="st-total">0</b><span id="lbl-total">累计求签</span></div>
+        <div class="cell"><b id="st-streak">0</b><span id="lbl-streak">连续天数</span></div>
+        <div class="cell"><b id="st-best">0</b><span id="lbl-best">最好签</span></div>
+      </section>
+
+      <footer class="foot">
+        <div class="foot-row">
+          <button id="btn-png" class="btn btn-soft" type="button">保存签卡</button>
+          <button id="btn-sfx" class="btn btn-soft" type="button">🔊 音效</button>
+        </div>
+        <p class="note">100% 本地离线 · 签库写在代码里 · 不联网、不记录按键</p>
+      </footer>
+    </main>
+    <div id="toast" class="toast" hidden></div>
+    <script src="./skill.js"></script>
+  </body>
+</html>

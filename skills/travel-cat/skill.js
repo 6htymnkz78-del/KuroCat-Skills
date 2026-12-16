@@ -719,10 +719,14 @@
   var bridge = {
     bubble: null,
     dock: null,
+    pet: null,
     supportsCountdown: false,
     supportsProgress: false,
     lastDockKey: '',
     lastProgressBucket: -1,
+    actLast: {},
+    actCount: 0,
+    actWindowAt: 0,
     init: function (api) {
       if (!api) return;
       if (api.bubble && typeof api.bubble.show === 'function') bridge.bubble = api.bubble;
@@ -731,6 +735,7 @@
         bridge.supportsCountdown = !!api.dock.supportsCountdown;
         bridge.supportsProgress = !!api.dock.supportsProgress;
       }
+      if (api.pet) bridge.pet = api.pet;
     },
     clip: function (s, n) {
       s = String(s == null ? '' : s);
@@ -803,6 +808,31 @@
         window.KuroSkill.pet.remind(text).then(function () {}).catch(function () {});
       } catch (e) {}
     }
+  }
+
+  // ---- 1.5.0：让猫真做动作 / 真叫（需 pet.react 权限；老客户端静默跳过）----
+  function hostAct(action, ms, sound) {
+    var pet = bridge.pet;
+    if (!pet) return;
+    try {
+      if (action && typeof pet.react === 'function') {
+        var now = Date.now();
+        if (now - bridge.actWindowAt > 60000) {
+          bridge.actWindowAt = now;
+          bridge.actCount = 0;
+        }
+        if (bridge.actCount < 4 && !(bridge.actLast[action] && now - bridge.actLast[action] < 2000)) {
+          bridge.actLast[action] = now;
+          bridge.actCount += 1;
+          var r = pet.react(action, { durationMs: ms || 2000 });
+          if (r && typeof r.catch === 'function') r.catch(function () {});
+        }
+      }
+      if (sound && state.sfx && typeof pet.playSfx === 'function') {
+        var s = pet.playSfx(sound);
+        if (s && typeof s.catch === 'function') s.catch(function () {});
+      }
+    } catch (e) {}
   }
 
   // ---------------- 音效（WebAudio 现场合成，无外链） ----------------
@@ -993,6 +1023,7 @@
     render();
     updateDock(true);
     showToast(useBento ? t().bentoSent : t().goSent);
+    hostAct(useBento ? 'knead' : 'wave', useBento ? 1800 : 1600, '');
   }
 
   function revealArrival(card) {
@@ -1062,6 +1093,10 @@
     sfx.chime(rare);
     if (!silent) {
       var palUp = pal && Number(store.palCount[pal]) === 3;
+      if (palUp) hostAct('purr', 3000, 'purr');
+      else if (rare === 'legend') hostAct('cheer', 3000, 'chime');
+      else if (rare === 'epic') hostAct('cheer', 2000, 'chime');
+      else hostAct('happy', 2000, '');
       var said = bridge.say({
         title: palUp ? (state.lang === 'zh' ? pal + ' 成了老朋友' : 'Old pal: ' + pal) : t().bubbleTitle,
         sub: palUp
@@ -1101,6 +1136,7 @@
     store.trip.boostTiles = (Number(store.trip.boostTiles) || 0) + 1;
     store.trip.returnAt -= TILE_MINUTES * 60000;
     sfx.tick();
+    hostAct('cheer', 1200, 'chime');
     var body = document.body;
     if (body) {
       body.classList.add('boosting');
