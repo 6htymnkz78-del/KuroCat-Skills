@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "cat-memo",
+  "code": "KCS-CAT-MEMO",
+  "version": "1.0.0",
+  "apiVersion": 2,
+  "minClientVersion": "5.2.5",
+  "author": "珊迪",
+  "license": "MIT",
+  "official": false,
+  "featured": false,
+  "category": "productivity",
+  "platforms": ["windows", "macos", "linux"],
+  "offlineOnly": true,
+  "permissions": [
+    "pet.snapshot",
+    "pet.react",
+    "storage.local",
+    "image.export",
+    "pet.reminder"
+  ],
+  "sourceUrl": "https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/cat-memo",
+  "window": {
+    "width": 540,
+    "height": 780,
+    "resizable": true,
+    "minWidth": 440,
+    "minHeight": 600
+  },
+  "name": {
+    "zh-CN": "猫猫备忘清单",
+    "zh-TW": "貓貓備忘清單",
+    "en-US": "Cat Memo List",
+    "ja-JP": "ねこのメモリスト",
+    "ko-KR": "고양이 메모 리스트",
+    "es-ES": "Lista de Recuerdos del Gato",
+    "pt-BR": "Lista de Lembranças do Gato",
+    "ru-RU": "Список напоминаний кота",
+    "de-DE": "Katzen-Merkliste"
+  },
+  "tagline": {
+    "zh-CN": "浅色备忘卡 + 你在养的猫：到点头顶冒泡、猫旁 Dock 倒数，关窗照常提醒",
+    "zh-TW": "淺色備忘卡＋你在養的貓：到點頭頂冒泡、貓旁 Dock 倒數，關窗照樣提醒",
+    "en-US": "A light memo card with your cat: top bubbles, a dock countdown, and reminders that keep running window-free",
+    "ja-JP": "明るいメモカードと今の愛猫：時間になったら頭上に吹き出し、Dock にカウントダウン、閉じても通知継続",
+    "ko-KR": "밝은 메모 카드와 지금 키우는 고양이: 시간이 되면 머리 위 말풍선, Dock 카운트다운, 창을 닫아도 알림 지속",
+    "es-ES": "Una tarjeta clara con tu gato: avisos sobre su cabeza, cuenta atrás en el dock y recordatorios aunque cierres la ventana",
+    "pt-BR": "Um cartão claro com seu gato: avisos acima dele, contagem no dock e lembretes mesmo com a janela fechada",
+    "ru-RU": "Светлая карточка с вашим котом: всплывающие напоминания, обратный отсчёт на панели и работа после закрытия окна",
+    "de-DE": "Helle Merkkarte mit deiner Katze: Hinweise über dem Kopf, Dock-Countdown und Erinnerungen auch bei geschlossenem Fenster"
+  },
+  "description": {
+    "zh-CN": "一张浅色备忘卡：左边是你此刻正在养的猫（实时抓拍，透明背景），右边是今日待办清单。可以添加带截止时间的备忘，设置每天或每周几重复；勾选完成时猫咪会做动作并响起内置提示音。到点猫头顶冒提醒气泡，猫旁 Dock 常驻显示待办数与最近截止倒计时，关掉窗口后由宿主继续托管提醒（每技能最多 8 条后台规则，含每日汇总）。可设定每日汇总播报今日安排，并导出 1080×1440 高清分享图。备忘文本、时间与重复规则只存本地沙箱，零联网、不读取任何按键内容。",
+    "zh-TW": "一張淺色備忘卡：左邊是你此刻正在養的貓（即時抓拍、透明背景），右邊是今日待辦清單。可加入附截止時間的備忘、設定每天或每週幾重複；勾選完成時貓咪會動作並響起提示音。到點貓頭頂冒泡提醒，貓旁 Dock 常駐顯示待辦數與最近截止倒數，關掉視窗後由宿主繼續代管提醒（每技能最多 8 條背景規則，含每日彙總）。可設定每日彙總播報今日安排，並匯出 1080×1440 分享圖。備忘文字、時間與重複規則只存本機沙箱，零連網、不讀取任何按鍵內容。",
+    "en-US": "A light memo card: your active cat on the left (live transparent snapshot) and today's to-dos on the right. Add items with a due time, repeat them daily or on chosen weekdays, and get a little pet reaction with a built-in chime when you tick one off. Due items pop a bubble above your cat, while the dock keeps a live count and a native countdown to the next deadline; the host keeps reminders running even after you close the window (8 background rules max per skill, including the daily digest). Set a daily digest time and export a crisp 1080×1440 share card. Memo text, times and repeat rules stay in local sandboxed storage — no network, no keystroke access.",
+    "ja-JP": "明るいメモカード：左に今の愛猫（透過背景のリアルタイム撮影）、右に今日のやることリスト。期限付きメモを追加し、毎日または指定曜日の繰り返しを設定できます。完了にチェックすると猫が反応し、内蔵チャイムが鳴ります。時間になると猫の頭上に吹き出しが出て、Dock には残件数と直近期限のカウントダウンが常駐。ウィンドウを閉じてもホストが通知を引き継ぎます（スキルあたり背景ルールは毎日の要約含め最大8件）。毎朝の要約時刻を設定でき、1080×1440 の共有カードも書き出せます。メモ本文・時刻・繰り返し設定はローカルのサンドボックスにのみ保存され、通信もキー入力の読み取りもありません。",
+    "ko-KR": "밝은 메모 카드: 왼쪽에는 지금 키우는 고양이(투명 배경 실시간 캡처), 오른쪽에는 오늘의 할 일 목록. 마감 시간이 있는 항목을 추가하고 매일 또는 요일별 반복을 설정할 수 있습니다. 완료 체크 시 고양이가 반응하고 내장 알림음이 울립니다. 시간이 되면 머리 위 말풍선이 뜨고, Dock에는 남은 건수와 가장 가까운 마감 카운트다운이 상주합니다. 창을 닫아도 호스트가 알림을 이어받습니다(스킬당 백그라운드 규칙은 일일 요약 포함 최대 8개). 매일 요약 시각을 정하고 1080×1440 공유 카드도 내보낼 수 있습니다. 메모 내용·시간·반복 설정은 로컬 샌드박스에만 저장되며 네트워크나 키 입력 접근은 없습니다.",
+    "es-ES": "Una tarjeta clara: tu gato activo a la izquierda (captura transparente en vivo) y tus tareas de hoy a la derecha. Añade avisos con hora límite y repítelos a diario o en días concretos; al marcar uno, tu gato reacciona con un sonido integrado. Al llegar la hora aparece una burbuja sobre el gato y el dock muestra el número de pendientes y una cuenta atrás nativa hasta el próximo plazo; el anfitrión mantiene los avisos aunque cierres la ventana (8 reglas en segundo plano por skill, incluido el resumen diario). Programa un resumen diario y exporta una tarjeta 1080×1440. El texto, las horas y las repeticiones viven solo en el almacenamiento local: sin red y sin leer pulsaciones.",
+    "pt-BR": "Um cartão claro: seu gato ativo à esquerda (captura transparente em tempo real) e as tarefas de hoje à direita. Adicione lembretes com horário limite e repita diariamente ou em dias escolhidos; ao marcar como feito, seu gato reage com um som integrado. Na hora certa, uma bolha aparece acima do gato e o dock mostra a quantidade de pendências e uma contagem regressiva até o próximo prazo; o anfitrião mantém os lembretes mesmo com a janela fechada (no máximo 8 regras em segundo plano por skill, incluindo o resume diário). Defina um horário de resumo e exporte um cartão 1080×1440. Texto, horários e repetições ficam apenas no armazenamento local — sem rede e sem ler teclas.",
+    "ru-RU": "Светлая карточка: ваш текущий кот слева (живой прозрачный снимок) и задачи на сегодня справа. Добавляйте напоминания со сроком, повторяйте ежедневно или в выбранные дни недели; при отметке выполнения кот реагирует и звучит встроенный сигнал. В нужное время над котом появляется облачко, а на панели постоянно видны число незавершённых дел и обратный отсчёт до ближайшего срока; ведущее приложение продолжает напоминать даже после закрытия окна (до 8 фоновых правил на навык, включая ежедневную сводку). Можно задать время ежедневной сводки и сохранить карточку 1080×1440. Текст, время и повторы хранятся только локально — без сети и без чтения нажатий клавиш.",
+    "de-DE": "Eine helle Merkkarte: deine aktuelle Katze links (live transparent) und die heutigen Aufgaben rechts. Füge Einträge mit Uhrzeit hinzu und wiederhole sie täglich oder an gewählten Wochentagen; beim Abhaken reagiert die Katze mit einem integrierten Ton. Zur festgelegten Zeit erscheint eine Sprechblase über der Katze, und das Dock zeigt dauerhaft die Anzahl offener Punkte sowie einen nativen Countdown bis zur nächsten Frist; die Host-App erinnert auch bei geschlossenem Fenster (maximal 8 Hintergrundregeln pro Skill, inklusive Tagesübersicht). Stell eine tägliche Übersichtszeit ein und exportiere eine 1080×1440-Karte. Text, Zeiten und Wiederholungen bleiben ausschließlich lokal — kein Netzwerk, keine Tastatureingaben."
+  },
+  "privacyNote": {
+    "zh-CN": "100% 纯本地离线运行（零外网沙箱）：备忘文本、时间与重复规则只存放在本技能的隔离存储，猫咪快照仅在页面内展示，不落盘、不外传；零网络请求，不读取任何按键内容、窗口标题或系统状态。pet.reminder 让宿主在关窗后继续按你设定的时间提醒；pet.react 仅用于完成打卡时的逗猫与提示音，遵守全局静音设置。",
+    "zh-TW": "100% 純本機離線執行（零外網沙箱）：備忘文字、時間與重複規則只存放在本技能的隔離儲存，貓咪快照僅在頁面內展示，不落盤、不外傳；零網路請求，不讀取任何按鍵內容、視窗標題或系統狀態。pet.reminder 讓宿主在關窗後繼續依你設定的時間提醒；pet.react 僅用於完成打卡時的逗貓與提示音，並遵守全域靜音設定。",
+    "en-US": "100% local and offline (zero-network sandbox): memo text, times and repeat rules live only in this skill's isolated storage; the cat snapshot is shown in-page only and is never saved or uploaded. No network requests, no key contents, no window titles, no system state. pet.reminder lets the host keep your schedule after the window closes; pet.react is used only for the completion reaction and chime, respecting the global mute setting.",
+    "ja-JP": "完全ローカル・オフライン（通信ゼロのサンドボックス）：メモ本文・時刻・繰り返し設定は本スキルの隔離ストレージにのみ保存され、猫のスナップショットは画面内表示だけで保存・送信されません。通信ゼロ、キー入力内容・ウィンドウタイトル・システム状態は読み取りません。pet.reminder はウィンドウを閉じた後も設定時刻に通知し、pet.react は完了時のリアクションとチャイムのみに使用し、全体のミュート設定に従います。",
+    "ko-KR": "100% 로컬 오프라인(통신 없는 샌드박스): 메모 내용·시간·반복 설정은 이 스킬의 격리 저장소에만 저장되고, 고양이 스냅샷은 화면에만 표시되며 저장·전송되지 않습니다. 네트워크 요청 없이 키 입력 내용·창 제목·시스템 상태를 읽지 않습니다. pet.reminder는 창을 닫은 뒤에도 설정한 시간에 알림을 이어가며, pet.react는 완료 반응과 알림음에만 사용하고 전체 음소거 설정을 따릅니다.",
+    "es-ES": "100 % local y sin conexión (sandbox sin red): el texto, las horas y las repeticiones solo se guardan en el almacenamiento aislado del skill; la captura del gato solo se muestra en la página y nunca se guarda ni se envía. Sin peticiones de red, sin contenido de pulsaciones, títulos de ventana ni estado del sistema. pet.reminder permite al anfitrión seguir avisando con la ventana cerrada; pet.react se usa solo para la reacción y el sonido al completar, respetando el silencio global.",
+    "pt-BR": "100% local e offline (sandbox sem rede): o texto, os horários e as repetições ficam apenas no armazenamento isolado da skill; a captura do gato aparece só na página e nunca é salva ou enviada. Sem requisições de rede, sem conteúdo de teclas, títulos de janela ou estado do sistema. pet.reminder permite que o anfitrião continue avisando com a janela fechada; pet.react é usado apenas na reação e no som de conclusão, respeitando o mudo global.",
+    "ru-RU": "100 % локально и офлайн (песочница без сети): текст, время и повторы хранятся только в изолированном хранилище навыка; снимок кота показывается только на странице и никогда не сохраняется и не отправляется. Никаких сетевых запросов, содержимого нажатий, заголовков окон или состояния системы. pet.reminder позволяет ведущему приложению напоминать и после закрытия окна; pet.react используется только для реакции и звука при выполнении с учётом глобального беззвучного режима.",
+    "de-DE": "100 % lokal und offline (Sandobox ohne Netz): Text, Zeiten und Wiederholungen liegen nur im isolierten Speicher des Skills; die Katzenaufnahme wird nur in der Seite angezeigt und nie gespeichert oder gesendet. Keine Netzwerkaufrufe, keine Tasteninhalte, Fenstertitel oder Systemzustände. pet.reminder lässt die Host-App auch bei geschlossenem Fenster nach Plan erinnern; pet.react dient nur der Abschlussreaktion und dem Ton und beachtet die globale Stummschaltung."
+  }
+}
